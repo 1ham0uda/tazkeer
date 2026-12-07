@@ -24,7 +24,7 @@
 | 0.7 | Confirm operational ownership of `tazkeer.app`: registrar control, DNS, TLS, renewals, contact and hosting responsibilities. Do not print or commit credentials. | `docs/DOMAIN_OPERATIONS.md` (proposed) | Owner confirms control and records safe operational procedure |
 | 0.8 | Decide whether the initial public website is product/support pages only or includes a browser reader/tools; define page inventory and support owner. | Web scope decision / ADR | PO approves scope and acceptance criteria |
 | 0.9 | Define website privacy and measurement approach, including logs, search terms and any future campaign attribution. No ad pixels by default. | Privacy decision | PO/privacy owner approves before analytics or campaign integrations |
-| 0.10 | Complete the identity brief, create a small set of visual directions, and prototype coordinated light/dark themes for representative flows. No production screens or final palette before owner review. | `docs/09_VISUAL_IDENTITY_BRIEF.md` and design artifacts | Owner approves identity direction, theme behavior and accessible tokens; Arabic/English layouts reviewed |
+| 0.10 | Refine the owner-selected Warm Archive direction, validate derived light/dark tokens, and prototype representative flows. Do not replace the four selected base colors without owner approval. | `docs/09_VISUAL_IDENTITY_BRIEF.md` and `design/identity/` | Owner reviews draft logo/icon, supporting tokens, Arabic/English layouts and accessibility before production screens |
 
 ## Phase 1 — Governance skeleton (before any sacred content)
 **Gate 1 prerequisites.** **Approval:** RR + SR named by PO.
@@ -117,7 +117,7 @@ Plan → check religious/rights/location/notification/auth/data impact → imple
 4. Egypt benchmark: permitted sample or written permission.
 5. Initial additional country profiles and Hijri policy per region.
 6. Name/domain are selected/reported by the owner; verify name/legal status and registrar/DNS/deployment control before launch (D-001/D-002/D-023).
-7. Visual identity, logo/icon, palette, light/dark tokens and UI typography need owner decisions before production screen work (D-024/D-025/D-026).
+7. Warm Archive and its base palette are selected; review the framed-page logo/icon drafts, derived theme tokens and typography before production screen work (D-024/D-025/D-026).
 8. Website browser-reader scope and exact publishable/indexable assets remain open (D-019/D-020).
 9. Funding/legal set-up before any contributions are collected; external campaign budget and platforms need separate governance (D-016/D-021).
 10. VPS access for the audit.

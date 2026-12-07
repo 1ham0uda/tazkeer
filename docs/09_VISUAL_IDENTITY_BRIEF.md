@@ -1,128 +1,122 @@
-# Tazkeer Visual Identity and Theme Design Brief
+# Tazkeer Visual Identity — Warm Archive
 
-**Status:** Required design work before production UI; no logo, palette or font selection is approved  
+**Status:** Warm Archive direction and four-color base palette selected by the project owner; supporting theme tokens and logo drafts are open for review  
 **Product:** Tazkeer (تذكير)  
-**Owner direction:** Calm, spiritually appropriate and comfortable for reading; complete coordinated light and dark themes  
-**Prepared:** 7 December 2026
+**Domain:** `tazkeer.app`  
+**Updated:** 8 December 2026
 
-## 1. Current state
+## 1. Owner-selected direction
 
-- Product name: **Tazkeer (تذكير)**, selected by the project owner.
-- Domain: `tazkeer.app`, reported purchased; DNS and operational ownership still require verification.
-- Brand identity: not yet designed or approved.
-- Color values, logo, app icon, UI font family, icon set, illustration style and component system: not selected.
-- Theme requirement: a complete light scheme and a complete dark scheme, coordinated as one identity and available across mobile and public web.
-- Theme behavior: users should be able to choose light or dark. Following the device setting is a recommended option to evaluate; the owner has not separately specified default behavior.
+The owner selected **Warm Archive / أثر دافئ** from the submitted identity concepts. The selected board defines this foundation palette:
 
-No colors are selected in this brief. In particular, do not assume a particular green, gold, blue, beige, calligraphic or geometric motif just because the product is Islamic.
+| Color | HEX | Owner-selected role |
+|---|---|---|
+| Clay | `#BD9278` | Warm accent |
+| Deep plum | `#30252D` | Dark foundation |
+| Warm paper | `#F3EDE7` | Light reading foundation |
+| Plum | `#503C4B` | Brand plum |
 
-## 2. Design goals
+The style direction is warm, editorial, quiet and reading-oriented. Use restrained framing, clear typography and generous space. Avoid busy ornament, heavy shadows, neon or gradients, and automatic religious clichés. Do not place patterns behind Quran text.
 
-The identity and interface should:
+The selected image also shows the English line **“Quiet reading. Clear guidance. A thoughtful daily companion.”** Record it as copy from the selected concept, pending final copy approval. Review the word “guidance” carefully so it cannot be mistaken for religious rulings or fatwas; the product is not a fatwa service. Do not translate religious content as part of slogan localization.
 
-1. Feel calm, trustworthy, respectful and current without relying on stereotyped religious decoration.
-2. Support long Quran and other text-reading sessions, with clear hierarchy and readable Arabic shaping.
-3. Work equally deliberately in Arabic RTL and English LTR.
-4. Preserve a recognizable Tazkeer identity in both light and dark themes without making one theme look like a secondary afterthought.
-5. Make controls, selected states, errors, reminders and navigation understandable without relying on color alone.
-6. Allow adjustable text size and platform accessibility settings without clipping or breaking either theme.
-7. Keep Quran source text visually clear and distinct from translations, tafsir, references and app instructions.
-8. Work across small phones, larger phones, tablets if supported, and the responsive public website.
+### Source conflict and precedence
 
-“Comfortable for the eyes” is a goal to test with real users, not something that can be proven by choosing a color name. Comfort differs by person, screen, lighting, font size, visual acuity and duration of use.
+The submitted guide presents three concepts and recommends **Quiet Index**, while the image selected by the owner is labeled **Warm Archive**. The direct owner selection takes precedence. The original guide, ZIP and extracted files remain unchanged under [`design/identity/source/`](../design/identity/source/). Its teal palette, open-book mark and Quiet Index UI preview are archived source alternatives, not active assets.
 
-## 3. Decisions required from the project owner
+## 2. What is selected and what remains a draft
 
-Before production UI implementation, the owner should approve:
+**Selected:** product identity direction Warm Archive and the four base colors above; light and dark themes are required; Arabic and English remain first-release languages.
 
-- Brand personality and audience impression: for example, quiet/modern/classic; avoid deciding by palette alone.
-- The visual identity direction and final logo/app icon approach.
-- Light and dark theme palettes, including whether the dark scheme uses a near-black, charcoal or another background family.
-- Whether theme selection is `Light`, `Dark`, and `System/Automatic`, and which option is the first-launch default.
-- UI font family/weight system for Arabic and English, after license and platform-rendering checks.
-- Whether the website and app share the same design tokens and how responsive components differ.
-- Any use of pattern, ornament, photography, illustrations or calligraphy, including where such elements are inappropriate.
+**Still proposed:** derived surface/status colors, semantic token mapping, final logo and app icon, font choices, system-following theme default, final UI components, and final web treatment. The frame-page SVGs and UI image in `design/identity/` are design drafts, not legal clearance or final store artwork.
 
-These are product/brand decisions. Rights reviewers must separately clear any selected font, icon, illustration, photo or other third-party asset.
+The uploaded guide proposes Noto Sans Arabic and Inter for interface typography. No font binaries were included. Verify the exact font source/version and license before bundling. Quran font/rendering is a separate decision governed by content-source and scholarly review.
 
-## 4. Proposed design workflow before production screens
+## 3. Active working files
 
-### Step A — Identity brief
+- [`design/identity/README.md`](../design/identity/README.md) — directory map and source-of-truth rules.
+- [`design/identity/tokens/tazkeer-palette.json`](../design/identity/tokens/tazkeer-palette.json) — base colors and proposed semantic theme tokens.
+- [`design/identity/tokens/tazkeer-theme.css`](../design/identity/tokens/tazkeer-theme.css) — CSS token draft for light/dark web previews.
+- [`design/identity/logos/`](../design/identity/logos/) — editable framed-page SVG mark, bilingual wordmarks and app-icon concept.
+- [`design/identity/mockups/warm-archive-light-dark-exploration.png`](../design/identity/mockups/warm-archive-light-dark-exploration.png) — generated mobile theme exploration, not a production screen.
+- [`design/identity/mockups/warm-archive-responsive-website-exploration.png`](../design/identity/mockups/warm-archive-responsive-website-exploration.png) — generated responsive site exploration, not a production design.
+- [`design/identity/source/upload/`](../design/identity/source/upload/) — original Markdown and ZIP supplied by the owner.
+- [`design/identity/source/package/`](../design/identity/source/package/) — extracted, unchanged contents of the supplied ZIP.
 
-Write one concise owner-approved brief covering intended audience, product qualities, competitor references, visual differentiation, brand voice, accessibility constraints, and motifs or emotional tactics to avoid. Keep the product name and public-facing spelling consistent: Tazkeer / تذكير.
+Keep the source archive unchanged. Put active refinements in the working folders and use versioned filenames for future generated concepts.
 
-### Step B — Visual directions
+## 4. Proposed semantic theme extension
 
-Prepare two or three clearly different mood-board directions using temporary swatches and sample components. These are exploration artifacts, not approved brand assets. Compare the directions on a home/prayer view, Quran reading page, navigation, and a simple public website section. Do not put actual religious text into generated mockups or synthetic fixtures; use approved source material only after rights/review gates, or use clearly marked neutral placeholders such as `TEST_TEXT_DO_NOT_SHIP`.
+The supplied image selects four foundation colors, not a complete UI token system. The working JSON/CSS adds proposed neutrals and status colors so the concept can be previewed. These additions may be tuned after reviewing real screens but should remain recognizably Warm Archive.
 
-### Step C — Theme foundations
+### Light scheme
 
-For each selected direction, define semantic tokens rather than scattered raw values:
+- Page: `#F3EDE7`; surface: `#FFFCF8`; subtle surface: `#E8DDD4`.
+- Primary text: `#30252D`; secondary text and links: `#503C4B`.
+- Primary action: plum `#503C4B` with warm-paper text `#F3EDE7`.
+- Clay `#BD9278` is an accent or a filled selection with deep-plum text. Do not use it as small text on warm paper: that pair is only about **2.40:1**.
+- Meaningful control outlines use plum; quiet dividers may use a softer derived border.
 
-- Canvas and elevated surface levels.
-- Primary, secondary and disabled text.
-- Primary and secondary action colors.
-- Borders, dividers, selected/focused states and keyboard focus ring.
-- Links and navigation states.
-- Success, warning, error and informational states.
-- Reading-specific text/background controls and a clear separation between canonical source content and surrounding UI.
+### Dark scheme
 
-Specify each token independently for light and dark themes. Avoid mechanically inverting one scheme to create the other. Verify state differentiation in grayscale and with common color-vision differences.
+- Page: deep plum `#30252D`; surface: `#3F323C`; subtle surface: plum `#503C4B`.
+- Primary text: warm paper `#F3EDE7`; secondary text: proposed warm neutral `#D8CBC3`.
+- Primary action and focus indicator: clay `#BD9278` with deep-plum text `#30252D`.
+- Links use warm-paper text with an underline or another non-color cue.
+- Use clay for meaningful outlines/focus on dark surfaces; the quiet divider token is decorative only.
 
-### Step D — Typography and content rendering
+Theme selection must be independent of language, country and location. Provide Light and Dark; System/Automatic may be offered, but the initial default remains open. Design the dark palette deliberately rather than mechanically inverting the light palette.
 
-- Select UI fonts for Arabic and English only after checking license, embedding and redistribution rights, supported glyphs, shaping, weights, performance and platform fallback.
-- Test Arabic joining, diacritics, punctuation, mixed Arabic/Latin references, numerals and bidirectional text.
-- Treat the Quran font/rendering asset and canonical text as separate from brand typography; follow the content-source rights and integrity policies.
-- Ensure larger text, line spacing and user font scaling remain usable in both themes.
+### Contrast check for current derived tokens
 
-### Step E — Representative prototype and review
+Current calculations use the listed exact sRGB values and the WCAG relative-luminance formula. They cover these token pairs only; overlays, opacity, images, gradients or later color edits require recalculation.
 
-Prototype at least:
+| Scheme | Pair | Ratio | Minimum used | Result |
+|---|---|---:|---:|---|
+| Light | Primary text / page | 12.66:1 | 4.5:1 | Pass |
+| Light | Secondary text / page | 8.65:1 | 4.5:1 | Pass |
+| Light | Primary button text / plum button | 8.65:1 | 4.5:1 | Pass |
+| Light | Deep-plum text / clay fill | 5.28:1 | 4.5:1 | Pass |
+| Light | Clay / warm-paper text pair | 2.40:1 | 4.5:1 | Fail; do not use for small text |
+| Light | Control outline / page | 8.65:1 | 3:1 | Pass |
+| Dark | Primary text / page | 12.66:1 | 4.5:1 | Pass |
+| Dark | Secondary text / surface | 7.65:1 | 4.5:1 | Pass |
+| Dark | Deep-plum text / clay action | 5.28:1 | 4.5:1 | Pass |
+| Dark | Clay control outline / surface | 4.36:1 | 3:1 | Pass |
 
-- Home/prayer screen, including a time-sensitive status and a notification/permission state.
-- Quran reading screen at default and enlarged text sizes.
-- Settings screen for theme and language selection.
-- A representative public product/support page.
+The working status text/background pairs also exceed 4.5:1 in the token file, but status colors are proposed and must always be paired with labels/icons. WCAG contrast is a legibility baseline, not proof that the theme feels comfortable to every reader. Test long reading sessions, brightness settings and enlarged text on actual screens. See [WCAG 2.2](https://www.w3.org/TR/WCAG22/), including contrast and use-of-color criteria.
 
-Review all prototypes in light and dark, Arabic RTL and English LTR, narrow and wide layouts, with platform text scaling and accessibility options. Seek feedback from regular readers and people with low vision or color-vision differences. Ask about legibility, glare/discomfort, hierarchy and sustained reading; do not ask only which palette users like aesthetically.
+## 5. Logo draft
 
-### Step F — Approve and record
+The active vector concept uses a **framed page with a small clay reminder point**, adapting the Warm Archive concept from the submitted board. It avoids the open-book/teal mark from the conflicting Quiet Index recommendation.
 
-The owner approves the identity direction and theme tokens. Record final values, font/icon asset licenses, sample components, use restrictions and version in the design system and a decision record. Only then apply the system to production application screens.
+Current SVGs:
 
-## 5. Accessibility baseline and validation
+- `design/identity/logos/mark-warm-archive-light.svg`
+- `design/identity/logos/mark-warm-archive-dark.svg`
+- `design/identity/logos/logo-horizontal-warm-archive-light.svg`
+- `design/identity/logos/logo-horizontal-warm-archive-dark.svg`
+- `design/identity/logos/app-icon-warm-archive.svg`
 
-Use WCAG 2.2 AA as a baseline for public web contrast and as a reference for shared components:
+These are editable vector drafts. They use live text for `Tazkeer` and `تذكير` and reference Noto Sans Arabic/Inter by family name; rendering may vary if those fonts are unavailable. PNG previews are under `design/identity/mockups/`. Review Arabic shaping, small-size recognition, and visual similarity before production use. Do not imply trademark registration or legal clearance.
 
-- Normal text: at least **4.5:1** contrast against its background.
-- Large text: at least **3:1**.
-- User-interface components and meaningful graphical indicators: generally at least **3:1** against adjacent colors when the relevant criterion applies.
-- Do not use color as the sole way to convey meaning, selection, urgency or status.
-- Support text resizing and visible keyboard focus on web; validate screen reader names and platform accessibility semantics on mobile.
+## 6. Generated visual exploration
 
-Measure actual token pairs in both schemes, including disabled text, placeholders, buttons, borders, focus indicators and error states. Run automated contrast checks on tokens and manual checks on representative screens. A passing ratio does not prove that a theme is comfortable for extended reading.
+The generated [mobile exploration](../design/identity/mockups/warm-archive-light-dark-exploration.png) and [responsive website exploration](../design/identity/mockups/warm-archive-responsive-website-exploration.png) are for discussion only: they are not source UI, do not guarantee exact HEX reproduction, and must not be used as production screens or as substitutes for accessible native components. They contain abstract placeholder bars and no religious text.
 
-Reference: [W3C Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/), especially Success Criteria 1.4.3, 1.4.11 and 1.4.1. Recheck the applicable standards and platform guidance when implementation starts.
+## 7. Design requirements before production screens
 
-## 6. Acceptance gate before production UI
+- Review the framed-page mark and wordmarks in Arabic and English at small sizes and on both backgrounds.
+- Validate the four owner-selected base colors and the proposed derived tokens on actual screens; do not change the four base colors without owner approval.
+- Approve the final logo/app icon, theme default, typography, and shared web/mobile token behavior.
+- Test Arabic RTL and English LTR, mixed-script items, enlarged text, screen readers, keyboard focus on web, non-color status cues, and light/dark reading views.
+- Keep Quran and other religious content out of generated mockups. Use `TEST_TEXT_DO_NOT_SHIP` or abstract bars until cleared source content is available.
+- Recheck fonts' current licenses, trademark similarity, platform app-icon rules and contrast calculations before release.
 
-The visual-design gate is complete when:
+## 8. Next refinement sequence
 
-- The owner has approved the identity direction, logo/icon direction, theme behavior and light/dark token sets.
-- UI type choices and third-party visual assets have recorded license decisions.
-- Representative prototypes are reviewed in Arabic RTL and English LTR, both themes, and accessible text sizes.
-- Text and control contrast checks meet the agreed baseline in both schemes; color is never the only state cue.
-- Quran text rendering remains legible and canonical content is kept separate from translation, commentary and interface copy.
-- A shared design-system reference is versioned so app and website implementation can use the same approved tokens.
-
-Until this gate passes, build planning, environment audits and technical proofs can continue, but production screen implementation should not guess the identity or palette.
-
-## 7. Open decisions register entries
-
-Track the related owner decisions in `docs/06_ROADMAP_AND_VALIDATION.md`:
-
-- D-024: visual identity, logo and app icon direction.
-- D-025: coordinated light/dark palettes, theme preference behavior and accessibility acceptance criteria.
-- D-026: UI typography, fonts and shared app/web design tokens, with licensing review.
-
+1. Review the Warm Archive SVG drafts and generated light/dark exploration.
+2. Revise the frame/page mark and wordmark based on owner feedback; keep the exact selected base colors.
+3. Generate a fuller app-and-site concept board for Home, Prayer Times, Quran placeholder, Settings, and the public website, in both themes and both UI directions.
+4. Confirm semantic tokens and recalculate every meaningful color pair.
+5. Record final design decisions; only then apply the system to production screen implementation.

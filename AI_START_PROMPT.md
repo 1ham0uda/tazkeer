@@ -56,7 +56,7 @@ These are proposed choices, not irrevocably approved decisions. Verify current v
 12. Arabic and English are both required from the first public release. Build full RTL/LTR localization from the start; do not defer English or implement a partial English shell.
 13. Do not assume Egypt-specific prayer-time or Hijri settings apply globally. Design region profiles and make unvalidated results explicitly calculated/estimated.
 14. Do not claim a task or test is complete unless it was actually completed and verified.
-15. Coordinated light and dark themes are required, but no palette, logo, icon or UI font is approved yet. Do not invent these in production screens. Follow the owner-approval and contrast/accessibility gate in `docs/09_VISUAL_IDENTITY_BRIEF.md`.
+15. Coordinated light and dark themes are required. The owner selected Warm Archive with base colors `#BD9278`, `#30252D`, `#F3EDE7`, and `#503C4B`. Do not use Quiet Index assets or treat derived tokens/draft logos as approved production assets. Follow `docs/09_VISUAL_IDENTITY_BRIEF.md` and `design/identity/`.
 
 ## Your first assignment — planning only
 
@@ -132,7 +132,7 @@ Create or update only planning documents at first:
 - Update the existing `docs/07_IMPLEMENTATION_PLAN.md`; do not create a duplicate implementation-plan file.
 - `docs/OPEN_DECISIONS.md`
 - Update `docs/08_PUBLIC_WEB_PLAN.md` with verified findings and owner decisions, without configuring the domain.
-- Update `docs/09_VISUAL_IDENTITY_BRIEF.md` and record owner decisions for identity, light/dark behavior and accessibility; do not create production screens or claim a palette is approved without that review.
+- Update `docs/09_VISUAL_IDENTITY_BRIEF.md` and record owner decisions for the Warm Archive logo/icon, derived light/dark tokens and accessibility; do not claim draft assets are final production assets without review.
 
 Do not create production app code, install dependencies, change VPS configuration, import actual sacred text, or alter data until the project owner reviews and approves the plan.
 

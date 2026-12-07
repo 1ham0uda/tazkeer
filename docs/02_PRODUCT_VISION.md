@@ -266,11 +266,11 @@ Targets must be set after baseline discovery; do not invent arbitrary targets be
 
 ## 14. Visual identity and theme direction
 
-The product name Tazkeer (تذكير) is selected. The visual identity—logo/mark, typography, iconography, color palette and component language—has not yet been designed or approved. Do not infer a palette from the product category or add a visual identity during the application scaffold without an owner-approved design direction.
+The product name Tazkeer (تذكير) and the **Warm Archive / أثر دافئ** visual direction are selected by the owner. The selected foundation colors are clay `#BD9278`, deep plum `#30252D`, warm paper `#F3EDE7`, and plum `#503C4B`. The final logo/app icon, derived semantic theme tokens, typography, iconography and component language are still under review. Do not mix in assets from the conflicting Quiet Index alternative.
 
 The owner's theme requirement is two coordinated schemes: light and dark. Both should feel calm and suitable for a spiritual reading companion, remain comfortable for extended reading, and preserve a consistent identity across Arabic RTL and English LTR. “Comfortable” is a user-experience goal to validate; no color combination can be assumed comfortable for everyone.
 
-Design work before screen implementation should produce:
+Design work before screen implementation should refine and validate the selected direction, producing:
 
 - A compact identity brief: audience, qualities to communicate, visual references, differentiation, and motifs to avoid.
 - Logo/app icon directions for Arabic and Latin contexts, including small-size legibility and use on light/dark surfaces. Trademark status remains unverified.
@@ -283,4 +283,4 @@ Design work before screen implementation should produce:
 
 Use WCAG 2.2 AA contrast as a baseline for web interfaces and a reference for shared visual tokens: normal text 4.5:1, large text 3:1, and non-text controls/indicators generally 3:1 against adjacent colors where the criterion applies. Do not rely on hue alone to communicate state; pair colors with labels, shapes or icons. Verify each actual foreground/background pair in both themes, including Arabic scripture display and interactive controls. The color contrast ratios are not a guarantee of comfort and do not replace user review.
 
-This is a design and validation requirement, not approval of any specific color values. Record the selected identity and theme tokens in a design-system document/ADR before implementing production screens.
+The four base colors are owner-selected; the supporting theme colors and logo currently in `design/identity/` are implementation drafts, not owner-approved final assets. Record any approved refinements in the design-system document before implementing production screens.

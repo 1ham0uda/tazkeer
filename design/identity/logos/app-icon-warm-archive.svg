@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Tazkeer app icon concept — Warm Archive</title>
+  <desc id="desc">A warm-paper framed page with a clay point on a plum field.</desc>
+  <rect width="1024" height="1024" rx="224" fill="#503C4B"/>
+  <path d="M352 184h192l128 128v424a56 56 0 0 1-56 56H352a56 56 0 0 1-56-56V240a56 56 0 0 1 56-56Z" fill="none" stroke="#F3EDE7" stroke-width="34" stroke-linejoin="round"/>
+  <path d="M544 190v128h128" fill="none" stroke="#F3EDE7" stroke-width="34" stroke-linejoin="round"/>
+  <path d="M390 470h244M390 570h176M390 670h244" fill="none" stroke="#F3EDE7" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="624" cy="274" r="38" fill="#BD9278"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="700" height="180" viewBox="0 0 700 180" role="img" aria-labelledby="title desc">
+<title id="title">Tazkeer horizontal logo light color</title><desc id="desc">Tazkeer bilingual brand identity draft.</desc>
+<style>
+@font-face { font-family: 'Noto Sans Arabic'; src: local('Noto Sans Arabic'); }
+@font-face { font-family: 'Inter'; src: local('Inter'); }
+.ar { font-family: 'Noto Sans Arabic', 'Noto Sans', sans-serif; }
+.en { font-family: 'Inter', 'Noto Sans', sans-serif; }
+</style><g transform="translate(20 28) scale(1.12)"><g fill="none" stroke="#245C63" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 31 C18 22 24 16 34 16 H52 C61 16 66 21 66 30 V99 C52 91 39 88 27 94 C23 96 20 98 18 100 Z"/>
+      <path d="M66 30 C66 21 72 16 81 16 H94 C104 16 110 22 110 31 V100 C97 93 82 90 66 99"/>
+      <path d="M66 31 V99" stroke-width="4.5"/>
+    </g><circle cx="101" cy="17" r="7.5" fill="#A14B34"/></g>
+      <text class="ar" x="650" y="100" text-anchor="start" direction="rtl" unicode-bidi="plaintext" font-size="62" font-weight="700" fill="#172A30">تذكير</text>
+      <text class="en" x="650" y="145" text-anchor="end" font-size="27" letter-spacing="1.2" font-weight="600" fill="#172A30">Tazkeer</text></svg>

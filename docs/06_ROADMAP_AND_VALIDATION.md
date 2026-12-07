@@ -234,9 +234,9 @@ Exit criteria:
 | D-021 | External promotional campaigns | Campaigns may invite users to visit the website or install the app; no ads shown inside the product | Project owner/finance/privacy | Approved to consider; budget, platforms and tracking rules open |
 | D-022 | Website data measurement | No ad-tech pixels or worship profiling by default; assess minimal privacy-preserving measurement only if needed | Privacy/product owner | Proposed; decision deferred until a concrete need exists |
 | D-023 | Domain and website operations | Verify registrar control, DNS, TLS renewal, account recovery, hosting, support contact and incident ownership | Project owner/operations | Open; no registrar or DNS changes authorized by this plan |
-| D-024 | Visual identity | Owner-approved identity direction, logo and app icon for Tazkeer | Project owner/design | Open; no logo or palette selected |
-| D-025 | Light/dark themes | Two coordinated schemes; theme choice independent of language and region; contrast/accessibility requirements in both | Project owner/design | Requirement approved; palette, preference default and final tokens open |
-| D-026 | UI typography and design tokens | Arabic/English UI fonts and shared app/web token system; Quran font/rendering remains separately reviewed | Product/design + rights reviewer | Open; font licences and rendering QA required |
+| D-024 | Visual identity | Warm Archive / أثر دافئ; source board colors are `#BD9278`, `#30252D`, `#F3EDE7`, `#503C4B` | Project owner | Direction and base palette selected; final logo/app icon and legal similarity review remain open |
+| D-025 | Light/dark themes | Two coordinated schemes; theme choice independent of language and region; contrast/accessibility requirements in both | Project owner/design | Requirement and base palette approved; supporting tokens are drafts; default theme behavior open |
+| D-026 | UI typography and design tokens | Arabic/English UI fonts and shared app/web token system; Quran font/rendering remains separately reviewed | Product/design + rights reviewer | Candidate fonts in submitted guide; license/version and rendering QA still need verification |
 
 ## 7. Risks and mitigations
 

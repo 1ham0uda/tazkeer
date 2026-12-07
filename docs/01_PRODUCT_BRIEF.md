@@ -2,6 +2,7 @@
 
 **Product name:** Tazkeer (تذكير), selected by the project owner  
 **Public web domain:** `tazkeer.app`, reported purchased by the project owner; registrar/DNS control and deployment remain to be verified  
+**Visual direction:** Warm Archive / أثر دافئ, selected by the project owner; four base colors recorded in `docs/09_VISUAL_IDENTITY_BRIEF.md`  
 **Document status:** Concept for stakeholder discussion  
 **Prepared:** 6 December 2026
 

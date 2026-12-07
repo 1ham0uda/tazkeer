@@ -1,0 +1,50 @@
+{
+  "brand": "Tazkeer",
+  "status": "Draft for review",
+  "modes": {
+    "light": {
+      "color-bg-page": "#F6F8F7",
+      "color-bg-surface": "#FFFFFF",
+      "color-bg-subtle": "#EAF0EF",
+      "color-text-primary": "#172A30",
+      "color-text-secondary": "#52666B",
+      "color-brand-primary": "#245C63",
+      "color-on-primary": "#FFFFFF",
+      "color-link": "#185D73",
+      "color-border-subtle": "#AEBEBC",
+      "color-control-outline": "#647A80",
+      "color-focus-ring": "#A14B34",
+      "color-success": "#1F6A4A",
+      "color-success-bg": "#E5F1EB",
+      "color-warning": "#845200",
+      "color-warning-bg": "#F6ECD7",
+      "color-danger": "#A13532",
+      "color-danger-bg": "#F8E8E5",
+      "color-brand-accent": "#A14B34"
+    },
+    "dark": {
+      "color-bg-page": "#111C22",
+      "color-bg-surface": "#192A31",
+      "color-bg-subtle": "#223740",
+      "color-text-primary": "#F1F5F4",
+      "color-text-secondary": "#B7C6C7",
+      "color-brand-primary": "#8AC8C2",
+      "color-on-primary": "#10282C",
+      "color-link": "#9BD9E3",
+      "color-border-subtle": "#536971",
+      "color-control-outline": "#789096",
+      "color-focus-ring": "#F0A88F",
+      "color-success": "#8AD0A9",
+      "color-success-bg": "#1D3B31",
+      "color-warning": "#F4C478",
+      "color-warning-bg": "#44371F",
+      "color-danger": "#F0A09A",
+      "color-danger-bg": "#472927",
+      "color-brand-accent": "#F0A88F"
+    }
+  },
+  "notes": {
+    "decorative_border": "border-subtle is intended for quiet dividers only; use control-outline for meaningful control boundaries.",
+    "accent": "brand-accent is reserved for the small reminder dot and high-visibility focus states; never use it as a large text color without checking contrast."
+  }
+}

@@ -30,7 +30,7 @@ If documents are still at the repository root, read them there. Do not assume a 
 - Arabic and English are mandatory application UI languages from the first public release. Arabic must be fully RTL; English must be fully LTR. This is not optional or deferred.
 - Do not expand MVP scope without explicit approval.
 - A public website is now an approved product direction for product information, store review/support/privacy links, app discovery, and a separately gated browser experience. Its exact content scope and implementation stack remain proposed until approved.
-- Coordinated light and dark themes are required. The visual identity, palette, logo/icon and UI typography are still undecided; do not guess these in production UI. Complete the owner approval and accessibility gate in `docs/09_VISUAL_IDENTITY_BRIEF.md` before implementing production screens.
+- Coordinated light and dark themes are required. The owner selected the **Warm Archive** direction and its four base colors; supporting theme tokens and the current framed-page SVG logo are drafts, while final logo/icon, type choices and production UI approval remain open. Follow `docs/09_VISUAL_IDENTITY_BRIEF.md` and `design/identity/README.md`; do not mix in Quiet Index assets.
 - Do not publish religious content on the public website for search visibility unless that exact asset is cleared for public web display, indexing, snippets, and the applicable redistribution model, and has passed the required scholarly review. Search visibility is not a rights exception.
 
 ## 3. Religious content safety — highest priority

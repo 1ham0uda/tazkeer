@@ -1,0 +1,92 @@
+{
+  "brand": "Tazkeer",
+  "direction": "Warm Archive",
+  "status": {
+    "foundation_palette": "Owner-selected",
+    "semantic_theme_extensions": "Proposed derived values; review in product prototypes before implementation"
+  },
+  "foundation": {
+    "clay": "#BD9278",
+    "deepPlum": "#30252D",
+    "warmPaper": "#F3EDE7",
+    "plum": "#503C4B"
+  },
+  "modes": {
+    "light": {
+      "bg-page": "#F3EDE7",
+      "bg-surface": "#FFFCF8",
+      "bg-subtle": "#E8DDD4",
+      "text-primary": "#30252D",
+      "text-secondary": "#503C4B",
+      "brand-primary": "#503C4B",
+      "on-primary": "#F3EDE7",
+      "link": "#503C4B",
+      "border-subtle": "#D6C7BE",
+      "control-outline": "#503C4B",
+      "focus-ring": "#503C4B",
+      "brand-accent": "#BD9278",
+      "on-accent": "#30252D",
+      "success": "#35634A",
+      "success-bg": "#E5EFE5",
+      "warning": "#755215",
+      "warning-bg": "#F5E9CA",
+      "danger": "#9A3F3D",
+      "danger-bg": "#F5E4E1"
+    },
+    "dark": {
+      "bg-page": "#30252D",
+      "bg-surface": "#3F323C",
+      "bg-subtle": "#503C4B",
+      "text-primary": "#F3EDE7",
+      "text-secondary": "#D8CBC3",
+      "brand-primary": "#BD9278",
+      "on-primary": "#30252D",
+      "link": "#F3EDE7",
+      "border-subtle": "#6A535E",
+      "control-outline": "#BD9278",
+      "focus-ring": "#BD9278",
+      "brand-accent": "#BD9278",
+      "on-accent": "#30252D",
+      "success": "#A4D1B3",
+      "success-bg": "#293A30",
+      "warning": "#F0CA7A",
+      "warning-bg": "#483A23",
+      "danger": "#F2A39C",
+      "danger-bg": "#4B2E2B"
+    }
+  },
+  "usageNotes": {
+    "clayOnWarmPaper": "Do not use #BD9278 as small text on #F3EDE7; contrast is approximately 2.40:1. Use plum/deep-plum text on clay fills, or reserve clay for decorative accents.",
+    "darkControls": "Use clay for meaningful control outlines and focus indicators on dark surfaces. The decorative border token is not sufficient for control boundaries.",
+    "status": "Pair status colors with text and an icon/shape. Do not rely on color alone.",
+    "derivedValues": "Surface neutrals and status colors are proposed extensions, not part of the owner's four-color source palette."
+  },
+  "contrastRatios": {
+    "light": {
+      "text-primary/bg-page": 12.66,
+      "text-primary/bg-surface": 14.38,
+      "text-secondary/bg-page": 8.65,
+      "text-secondary/bg-subtle": 7.53,
+      "on-primary/brand-primary": 8.65,
+      "on-accent/brand-accent": 5.28,
+      "link/bg-page": 8.65,
+      "control-outline/bg-page": 8.65,
+      "success/success-bg": 5.87,
+      "warning/warning-bg": 5.85,
+      "danger/danger-bg": 5.41
+    },
+    "dark": {
+      "text-primary/bg-page": 12.66,
+      "text-primary/bg-surface": 10.43,
+      "text-secondary/bg-page": 9.28,
+      "text-secondary/bg-surface": 7.65,
+      "on-primary/brand-primary": 5.28,
+      "link/bg-page": 12.66,
+      "control-outline/bg-page": 5.28,
+      "control-outline/bg-surface": 4.36,
+      "success/success-bg": 7.09,
+      "warning/warning-bg": 7.05,
+      "danger/danger-bg": 6.08
+    }
+  }
+}
