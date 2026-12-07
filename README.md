@@ -20,6 +20,7 @@ It is intentionally a **decision-ready draft, not a claim that all decisions hav
 | `docs/02_PRODUCT_VISION.md` | Product scope, users, features, UX principles, success measures | Product team, designers, partners |
 | `docs/03_RELIGIOUS_DATA_SOURCES.md` | Source register, licensing status, constraints, and recommended data strategy | Product, engineering, content/legal reviewers |
 | `docs/11_OPEN_SOURCE_SOURCE_RESEARCH.md` | Dated research map from the approved feature catalogue to candidate open/free data sources and their conditions | Product, engineering, content/legal reviewers |
+| `docs/12_CONTENT_DATA_IMPORT.md` | Initial source snapshots, local PostgreSQL schema/import, validation results, and data still missing | Engineering, product, content/rights reviewers |
 | `docs/04_CONTENT_GOVERNANCE.md` | Religious-content review, provenance, versioning, release controls | Scholars/reviewers, content operations, engineering |
 | `docs/05_TECHNICAL_ARCHITECTURE.md` | Proposed mobile, backend, data, offline, and deployment architecture | Engineers and AI coding agents |
 | `docs/06_ROADMAP_AND_VALIDATION.md` | Discovery plan, interview guide, scope gates, and open decisions | Founders, partners, product lead |

@@ -9,7 +9,7 @@
 
 This document maps the sources found for the product's current target feature catalogue. It is a shortlist for source-by-source due diligence, not a claim that every item is legally open, verified, authoritative for every region, or ready to ship. “Free to access,” “downloadable,” “open-source software,” “open data,” and “permission to redistribute” are distinct conditions.
 
-No datasets were downloaded, mirrored, imported, or added to a product build as part of this research. Every religious text, translation, commentary, grading, recording, font, and religious explanation needs its own source/version, rights record, attribution, integrity controls, and required scholarly approval. Mobile use, private offline storage, VPS hosting, public web display, public caching, search indexing/snippets, and user downloads are separate uses to clear.
+No datasets were downloaded, mirrored, or imported during the research pass itself. The later initial source snapshot and local PostgreSQL import are recorded separately in `docs/12_CONTENT_DATA_IMPORT.md`. Every religious text, translation, commentary, grading, recording, font, and religious explanation still needs its own source/version, attribution, integrity controls, and any required approval. Mobile use, private offline storage, VPS hosting, public web display, public caching, search indexing/snippets, and user downloads remain distinct use conditions.
 
 The application is intended to be self-hosted on the project's VPS, and core reading/calculation should work offline. This makes terms that require a live third-party API or continuing provider sync an architectural trade-off rather than a drop-in dataset.
 
@@ -81,6 +81,8 @@ The application is intended to be self-hosted on the project's VPS, and core rea
 **Fawaz hadith API** — The GitHub repository is a convenient multi-language API and its code license is Unlicense. The repository lists diverse upstream sources and collection data, so the code license does not grant rights in each translation, edition, grading or source. Treat as a comparison/provenance lead only. Build an edition-level matrix and get rights confirmation before distribution.
 
 **Seen-Arabic and Fitrahive** — Both repositories state permissive MIT licensing for repository assets, and the data structures can expose text, translations, references, counts, virtues, notes and audio links. The exact upstream source book and rights are not uniformly proven by the repository software licence. Trace each item/field to a named source and edition; evaluate wording, counts, translations, audio and explanations independently. If that trail cannot be established, do not import it.
+
+**OpenDua** — A newer versioned source publishes its own English translation, transliteration, editorial metadata and dataset structure under CC BY 4.0, and its recordings under a separately documented CC BY 4.0 licence. Its own data licence expressly excludes the underlying Quran, hadith and supplication text. It is therefore a candidate for those licensed editorial fields and recordings only after linking each underlying Arabic text to a permitted source; the complete JSON/audio pack was not included in the initial import.
 
 ### 4.3 Audio and fonts
 
