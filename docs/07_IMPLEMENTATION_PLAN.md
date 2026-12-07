@@ -12,7 +12,7 @@
 
 | # | Task | Output | Exit condition |
 |---|---|---|---|
-| 0.1 | Complete local development environment audit and VPS audit without exposing secrets. | `docs/ENVIRONMENT_AUDIT.md` | Tooling, capacity, access gaps and risks recorded |
+| 0.1 | Complete local development environment audit and VPS audit without exposing secrets. | `docs/10_ENVIRONMENT_AND_VPS_AUDIT.md` | Tooling, capacity, access gaps and risks recorded |
 | 0.2 | Decide stack and repository layout; compare suitable web framework/rendering options and confirm backend/admin/database direction. | ADRs | PO approves implementation choices |
 | 0.3 | Build dependency/source/terms review plan for web, backend, mobile and admin candidates. | `docs/DEPENDENCY_REVIEW.md` | Licence, maintenance, terms and review date recorded per candidate |
 | 0.4 | Define shared feature catalogue, stable IDs, localization keys, content/release manifest, API contracts, error states and compatibility policy. | Shared contracts specification | Web/mobile owners can implement without divergent models |
@@ -97,7 +97,7 @@ Start once the contract and first web foundation are stable; parallel work may b
 ## Current blockers and owner/reviewer decisions
 
 1. Technical stack and monorepo/repository layout remain Proposed.
-2. VPS access and operational ownership need to be confirmed before deployment work.
+2. VPS access is confirmed. Before deployment, assess resource headroom, reverse-proxy ownership, isolated storage, backup/restore and operational responsibility.
 3. Rights and scholarly reviewers need to be named; “open source” datasets still require exact asset/edition/use review.
 4. Exact Quran, adhkar, hadith, translation, tafsir, audio, font and other source editions need per-use clearance and review.
 5. Prayer/Hijri profiles require country-by-country validation and explicit uncertainty labels.
