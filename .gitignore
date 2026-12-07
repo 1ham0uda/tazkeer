@@ -1,0 +1,26 @@
+# macOS and editor metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+
+# Dependencies and generated build output
+node_modules/
+**/build/
+**/dist/
+**/.next/
+**/.dart_tool/
+**/coverage/
+
+# Local audit artifacts and private source imports
+docs/imports/
+content/imports/
+*.local

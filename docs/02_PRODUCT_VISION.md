@@ -1,0 +1,264 @@
+# Product Vision and Feature Specification
+
+**Status:** Proposed product direction  
+**Prepared:** 6 December 2026  
+**Product name:** Tazkeer (تذكير), selected by the project owner
+**Public web domain:** `tazkeer.app` (reported purchased; DNS/deployment not yet verified)
+
+## 1. Product vision
+
+Create one dependable daily Islamic companion that makes essential worship-related tools easy to access, works reliably offline, respects user privacy, and is transparent about the source and status of every religious content item.
+
+## 2. Product outcomes
+
+The product should help users:
+
+- Know the prayer schedule for their selected location and calculation method.
+- Find the Qibla direction using their device.
+- Read the Quran and resume where they stopped.
+- Access a carefully selected set of daily adhkar.
+- Receive reminders they explicitly configure.
+- Use core content and personal progress without a constant internet connection.
+- Understand where a text comes from and whether it is a Quran text, translation, hadith, scholarly note, or app-generated interface label.
+
+## 3. Main navigation proposal
+
+A simple bottom navigation with five primary destinations:
+
+1. **Home** — next prayer, daily overview, continue reading, quick actions.
+2. **Quran** — surahs, reading, search, bookmarks, reading history.
+3. **Prayer** — daily timetable, settings, reminders, Qibla access.
+4. **Adhkar** — morning/evening/post-prayer collections and counter.
+5. **More** — calendar, preferences, sources and credits, help, privacy, future modules.
+
+Do not overpopulate the home screen. Users should be able to reach the Quran, prayer timetable, Qibla, and adhkar with one or two taps.
+
+## 4. Language and internationalization requirements
+
+Arabic and English are both required in the first public release. This is a launch requirement, not a future enhancement.
+
+- Arabic: complete RTL layouts, correct Arabic shaping and diacritics, suitable readable fonts, and correct mirroring of directional navigation elements.
+- English: complete LTR layouts, not a partially translated shell.
+- First launch: suggest the device language when it is Arabic or English, while always allowing a manual choice and later switching in Settings.
+- App language is independent of country, GPS location, prayer-time calculation profile, and calendar region. For example, an Arabic-speaking user in the United Kingdom can use Arabic UI with a UK regional profile.
+- Localize dates, numbers, time formats, accessibility labels, onboarding, settings, notifications, errors, and store-facing descriptions. Avoid hard-coded user-facing strings.
+- Any English Quran translation, adhkar translation, transliteration, tafsir translation, or hadith translation is a separate content asset. It requires its own edition metadata, rights clearance, and appropriate review. The English interface does not imply that an unlicensed English religious-content translation may be included.
+- Preserve the original Arabic Quran and other canonical source text exactly. Never create translations of religious content using an LLM or automatic translation as a substitute for an approved edition.
+
+## 5. Global country and regional support
+
+The product is intended for international distribution, not only for Egypt. Separate the user's interface language from a versioned country/region profile. The regional profile should support, where applicable and verified:
+
+- Country/region code and timezone identifier.
+- Default prayer calculation method and its parameters.
+- Asr juristic method and high-latitude adjustment rules.
+- User-adjustable calculation method and minute offsets.
+- Hijri calendar method, official local moon-sighting authority or calendar reference, and dated adjustments.
+- A validation status indicating whether the profile has been checked against a recognized local reference.
+
+Do not claim that prayer times or Hijri dates are officially accurate in a country until an appropriate local validation process has been completed. When no verified authority data is available, show the selected calculation method and label the result as calculated/estimated.
+
+## 6. Feature catalogue and priority
+
+### P0 — Must be in the first release
+
+**Prayer times**
+- Fajr, Dhuhr, Asr, Maghrib, Isha, plus sunrise as a separate event.
+- GPS-based location with explicit permission, plus manual city/coordinate selection.
+- A named calculation method and adjustable parameters where allowed.
+- Asr calculation setting (standard/Hanafi) where applicable.
+- High-latitude handling for relevant geographies.
+- Next-prayer countdown, daily table, and clear indication of the selected calculation profile.
+- Local reminders with per-prayer switches and silent/notification preferences.
+
+**Qibla**
+- Great-circle initial bearing from user coordinates to the Kaaba.
+- Compass display using device heading sensors.
+- Manual location fallback.
+- Calibration/on-screen accuracy guidance.
+- A numeric bearing display and a map/line view only if it can be built without a third-party map dependency or is explicitly treated as an optional online enhancement.
+
+**Quran reader**
+- All 114 surahs and source-matched ayah numbering.
+- Arabic text displayed without altering stored canonical content.
+- Surah and ayah navigation.
+- Reading position and bookmarks stored locally.
+- Optional reading goals only if users find them useful; avoid guilt-based streak mechanics.
+- Text size and display controls that do not alter the canonical source text.
+
+**Daily adhkar**
+- Morning and evening collections.
+- Selected post-prayer remembrances.
+- Arabic text, source/reference, count where source-supported, and translation/transliteration only when separately cleared.
+- Tap counter and reset behaviour.
+- Clear distinction between source text and explanatory note.
+
+**Offline and privacy**
+- Core text content stored locally after initial installation or download.
+- No login required for core features.
+- No precise location transmission to backend by default.
+- User bookmarks and reading activity stored locally by default.
+
+**Public web presence (launch readiness requirement; implementation scope proposed)**
+- Publish a stable, mobile-friendly public site on `tazkeer.app` with an accurate product overview, feature/scope description, app-store links when available, support/contact route, privacy policy, terms where applicable, and source/attribution information for any public content.
+- Provide Arabic and English versions for core public pages, with separate language URLs and language selection independent of location. Include accessible RTL/LTR layouts.
+- Keep an optional browser reading experience as a separately gated product scope. Select which content is available on web only after web display, public hosting, indexing/snippet, attribution, and any caching rights are verified for each exact asset. Rights to bundle content in the mobile app do not automatically grant public web rights.
+- Do not treat search traffic as evidence that a content asset may be published. Do not expose restricted provider APIs or create public copies that their terms prohibit.
+
+### P1 — First post-launch releases
+
+- Audio recitation after rights clearance, with streaming and user-initiated offline downloads.
+- Word-level or verse-level audio synchronisation where accurate timing data is licensed.
+- Tafsir and translations after edition-specific rights and scholarly review.
+- Expanded adhkar categories: sleep, waking, travel, entering/leaving home, eating, ablution, distress, and other sourced occasions.
+- Hijri calendar with official regional adjustment workflow.
+- Reading plans and khatma planner.
+- Optional encrypted cross-device backup/sync after threat modelling and privacy review.
+- App widgets and lock-screen conveniences, where permitted by each OS.
+
+### P2 — Later opportunities
+
+- Hadith library with per-collection rights and grading provenance.
+- Search across Quran and approved supporting content.
+- More reciters and translations.
+- Ramadan planner, fasting tracker, and optional qada tracking.
+- Zakat calculator with a documented, reviewed methodology and explicit assumptions.
+- Names of Allah module with careful references and reviewed meanings.
+- Prayer learning guides, children’s learning mode, and accessibility enhancements.
+- Mosque discovery only if a reliable, licensed and maintained geographic source is identified.
+- Wearables and car integrations.
+
+### Public web experience — phased scope (proposed)
+
+The public site and the browser content experience are related but separable deliverables:
+
+1. **Public product/support site:** product description, app download links, support/contact, privacy, terms, accessibility statement if adopted, project/non-profit transparency, and source/rights credits. These pages should be ready before store submission and remain available while the app is distributed.
+2. **Discoverable public content:** selected source-backed pages may be indexed only after content-specific web redistribution and indexing rights, scholarly approval, language edition metadata, correction/withdrawal workflow, and canonical text integrity checks are complete. Search result snippets and caches are part of the exposure model and must be considered in the rights review.
+3. **Browser reader/tools:** an optional web reading interface may allow browser use without installation. It needs its own offline expectations, accessibility, RTL/LTR, privacy, reliability and content update acceptance criteria. It must not expose account or location data unnecessarily.
+
+Search visibility is an intended outcome, not a guaranteed result or a reason to generate large numbers of thin or repetitive pages. Publish useful, clearly sourced pages with descriptive titles, stable URLs, accurate language metadata and crawl controls. Keep internal search results and parameter-generated duplicates out of indexing unless there is a reviewed reason to expose them. Never manipulate search or app-store ranking.
+
+## 7. Features that require special caution
+
+- **Prayer tracking:** optional and local-only by default. Do not infer missed prayers or make moral judgments.
+- **Fasting tracker:** personal data; keep local-only unless a user opts into sync.
+- **Qada calculations:** do not supply a single universal religious ruling. Any calculation must be described as a user record/calculator, not a fatwa.
+- **Zakat calculator:** requires a specific methodology, nisab basis, asset rules, currency handling, and reviewed explanatory language. Not an MVP feature.
+- **Hadith grading:** preserve the named grader/source and do not collapse differences into a single “AI verified” result.
+- **Tafsir:** always label author/work, edition, publisher/source, and translation; do not mix commentary into the Quran text layer.
+- **Prayer notifications:** device power and OS policies can delay or suppress alerts; communicate this honestly.
+
+## 8. Primary user journeys
+
+### Journey A — First launch
+
+1. App suggests Arabic or English based on the device setting, then lets the user confirm or manually choose either language.
+2. User can change the app language at any time without changing the selected country or prayer settings.
+3. App explains location use and offers “Use my location” or “Choose manually.”
+4. User chooses the region/city and a locally appropriate prayer calculation profile.
+4. App calculates today's schedule locally and explains notification permissions.
+5. User can skip account creation because no account is required for basic use.
+
+### Journey B — Read Quran offline
+
+1. User opens the Quran tab.
+2. App loads the approved locally installed Arabic text.
+3. User chooses a surah or resumes a previous position.
+4. Bookmark and reading position persist locally.
+5. App continues to work in airplane mode.
+
+### Journey C — Complete morning adhkar
+
+1. User opens the morning collection.
+2. Each item shows Arabic text, reference, and approved repeat count.
+3. User increments the local counter.
+4. Completion is stored locally.
+5. The app does not generate a new religious claim or modify the text.
+
+### Journey D — Qibla
+
+1. User selects current or manual location.
+2. App calculates the bearing to the Kaaba.
+3. Sensor heading is combined with the bearing.
+4. UI displays a calibration hint if sensor confidence is poor.
+5. Qibla still works without server connectivity.
+
+## 9. Experience and design principles
+
+- Complete Arabic RTL and English LTR interfaces from the first public release; keep language selection independent from region/location.
+- Do not use decorative Arabic calligraphy where it harms legibility of scripture.
+- Separate Quran text from translation and tafsir visually and semantically.
+- Dark mode and adjustable text size.
+- Support screen readers and adequate contrast.
+- Minimise decorative motion and distracting gamification.
+- No ads, paid subscriptions, paywalls, or commercial promotions anywhere in the app. The project is non-profit and supported by voluntary contributions for operating costs.
+- Provide clear error states: location unavailable, sensor unreliable, content update unavailable, source not loaded.
+
+## 10. Competitive landscape — initial desk scan
+
+This is a qualitative feature scan, not a complete competitive analysis or proof of market demand.
+
+| Product | What to study | Product lesson |
+|---|---|---|
+| Muslim Pro | Broad suite: Quran, prayer, Qibla, adhkar, calendar, extra discovery features | Users may expect an all-in-one set, but breadth creates complexity |
+| Muslim Pillars | Simpler worship-focused experience and reminders | A calm, focused interface can be a differentiator |
+| Quran Majeed | Quran-centred reading, translations, tafsir, audio and reading tools | Quran reader quality should be treated as a core product, not a secondary tab |
+| Salatuk | Prayer-time focus, calculation settings, Qibla | Local calculation configuration matters |
+| Ummah Library | Open-source, local-first Quran and Islamic knowledge ecosystem | Study its data attribution, local-first choices, feature taxonomy and open-source architecture; do not assume its app licence gives rights to all underlying datasets |
+
+Links for further competitor review:
+- Muslim Pro: https://www.muslimpro.com/
+- Muslim Pillars: https://muslimpillars.com/
+- Quran Majeed: https://quranmajeed.com/features/
+- Salatuk: https://play.google.com/store/apps/details?id=com.masarat.salati
+- Ummah Library: https://github.com/UmmahLibrary/ummah-library
+
+For each competitor, the discovery team should test current Android/iOS versions directly and record: onboarding, offline behaviour, app size, ads/subscriptions, notification controls, prayer calculation choices, Arabic rendering, Quran navigation, accessibility, and user complaints. Store descriptions are not sufficient evidence of actual behaviour.
+
+## 11. Product success measures
+
+Do not optimise only for installs. Proposed measures:
+
+**Trust and content quality**
+- 100% of published religious content has a recorded source, rights status, and approval state.
+- Zero known canonical Quran text mismatches in the release test corpus.
+- All unresolved content reports are acknowledged and triaged through a documented process.
+
+**Core task reliability**
+- Every first-release screen, notification, accessibility label, and error state is available in Arabic RTL and English LTR.
+- Prayer-time calculation passes an agreed benchmark corpus for each country/region profile marked as validated; unvalidated profiles are clearly labelled as calculated/estimated.
+- Qibla bearing tests pass known-coordinate test vectors.
+- Quran and adhkar reading work in airplane mode after content has been installed.
+- Notification scheduling is tested on a representative Android/iOS device matrix and documented with known limitations.
+
+**User value**
+- First-week activation for at least one core feature.
+- Repeat use of prayer, Quran, or adhkar features.
+- Qualitative satisfaction and trust ratings collected from research participants.
+- Retention and feature adoption segmented by user goal, not by sensitive religious profiling.
+
+Targets must be set after baseline discovery; do not invent arbitrary targets before testing.
+
+## 12. Open product questions
+
+- Are Arabic RTL and English LTR both complete across every first-release screen, notification, accessibility label, and error state?
+- Should the Quran MVP show verse-by-verse text only or full Madani page rendering?
+- Which Quran font/script is selected, and what are its redistribution/embedding terms?
+- Should the first release include audio, or launch text-first to avoid unresolved recording rights?
+- Which local prayer-time and Hijri references should be used to validate each initial country/region profile, and what tolerance is acceptable?
+- Should local notification sounds include full adhan recordings, and are those recordings separately licensed?
+- Which user data, if any, should be synchronised across devices?
+- What level of financial transparency would users expect from a non-profit project supported by voluntary contributions?
+- Which exact public pages are required at launch, and which web-reader capabilities are in the first release versus later?
+- Which exact religious assets have rights that permit public web display, search indexing, snippets, caching and browser use, separately from mobile-app distribution?
+- What minimal, privacy-preserving measurement (if any) is needed to understand web discovery and campaign effectiveness? No worship activity or religious search history should be profiled.
+
+## 13. Public website principles
+
+- Use Tazkeer (تذكير) consistently; do not imply trademark registration or legal clearance before it is checked.
+- Treat `tazkeer.app` as owner-reported purchased. Verify registrar control, DNS, TLS, renewal ownership, domain email, and deployment ownership before publishing; do not store registrar credentials in the repository.
+- Use public web pages to explain the real product and its limitations. Do not present the marketing site as a browser version of features it does not provide.
+- Keep app-specific utility substantial enough to stand on its own; the iOS app must not be only a repackaged website.
+- Make privacy, contact and support links easy to find and keep them functional. Store listings and website privacy statements must match actual app and web data practices.
+- Keep public content correction and takedown workflows connected to the source registry and release version.
+- External campaigns to promote the app may be considered under non-profit financial governance. No ad placements, commercial sponsorship, paid tier, or ad-tech SDK is part of the product direction.

@@ -1,0 +1,190 @@
+# Religious Data Sources and Rights Register
+
+**Status:** Research register — no blanket content clearance is granted by this document  
+**Checked:** 6 December 2026  
+**Owner:** Product owner + content rights reviewer + scholarly reviewer
+
+## 1. Core rule
+
+Do not import a dataset into production because it is available on GitHub, downloadable, labelled “open source,” or served by a free API.
+
+For every content asset, verify separately:
+
+1. **Source provenance:** where the exact text/audio/font/image came from.
+2. **Rights:** who owns or controls it and what licence/permission applies to the asset itself.
+3. **Redistribution:** whether bundling in a mobile app, storing on our VPS, serving to users, enabling offline downloads, and the project's non-profit use are permitted. Do not assume non-profit status removes copyright or redistribution restrictions.
+4. **Attribution:** required wording, links, notices, and whether notices must travel with copies.
+5. **Version:** release, date, checksum, and update process.
+6. **Scholarly review:** exactness, references, context, and any grading/translation decisions.
+
+Distribution channel is part of the rights question. Permission for mobile-app display, a private on-device copy, or a controlled provider API does not automatically permit public website display, public hosting/CDN caching, search-engine indexing, search-result snippets, browser downloads, or reuse in a browser reader. Record each intended use independently. Do not use indexing controls as a workaround for missing hosting/display permission.
+
+A software repository licence does not necessarily cover the religious text, translation, audio, font, or book data inside it.
+
+## 2. Status definitions
+
+- **Candidate — likely usable subject to checks:** useful starting point, but the project must preserve licence conditions and validate the asset.
+- **Restricted — use only under provider terms:** can be considered only with a documented integration and ongoing compliance process.
+- **Blocked pending written permission:** do not bundle, rehost, or distribute until rights are confirmed.
+- **Reference/benchmark only:** use to compare or verify, not as a production data feed without permission.
+- **Not approved:** do not ship.
+
+## 3. Source register
+
+| Content | Candidate source | Current assessment | Proposed use | Required next action |
+|---|---|---|---|---|
+| Quran Arabic Uthmani text | Tanzil Project — https://tanzil.net | Candidate — likely usable verbatim under stated terms | Primary candidate for Arabic text in the offline reader | Preserve exact text; include required notice and Tanzil link; subscribe/check updates; record file version and hash; test no transformations |
+| Quran structure metadata | Tanzil download resources — https://tanzil.net/download/ | Candidate — verify terms and keep notices | Surah/ayah metadata and navigation where included in downloaded package | Confirm each selected file is covered by the applicable notice; keep source metadata |
+| Quran translations | Edition-specific publishers/authors; possible catalogue mirrors such as https://github.com/fawazahmed0/quran-api | Not approved as a blanket source; rights vary per translation | Add only named editions after rights review | Contact rights holder or verify explicit redistribution licence for each edition; preserve author/publisher attribution; get scholarly review |
+| Quran Foundation API/content | https://api-docs.quran.foundation/ and https://api-docs.quran.com/legal/developer-terms/ | Restricted — provider terms apply; terms last updated 20 Nov 2026 | Optional integration for resources not otherwise licensed | Obtain developer access; use Content Sync for eligible offline copies; meet at-least-every-7-days sync when connectivity permits; obey storage, display, attribution, and audio conditions; do not treat API content as a freely redistributable data dump |
+| Quran tafsir | Named work/publisher/edition; Quran Foundation may provide resources under its terms | Blocked until edition rights and scholarly scope are clear | Later phase only | Identify exact work, editor, translation, publisher and permitted digital redistribution; review content context and presentation |
+| Morning/evening adhkar | Seen-Arabic/Morning-And-Evening-Adhkar-DB — https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB | Candidate — repository states MIT; content cites Hisn al-Muslim and related references | Starting dataset for a small reviewed collection | Verify exact upstream text/translation/audio rights; preserve MIT notice; check Arabic against trusted printed edition; scholar reviews every item and repeat count |
+| Other daily adhkar/dua | fitrahive/dua-dhikr — https://github.com/fitrahive/dua-dhikr | Candidate — repository states MIT; derived content provenance still needs scrutiny | Candidate source for post-prayer and daily occasion categories | Inspect dataset files and commit; check each entry's source; verify the source book and translation rights; review Arabic, count and grading |
+| Combined attribution map | Ummah Library dataset attribution — https://github.com/UmmahLibrary/ummah-library/blob/main/packages/data/ATTRIBUTION.md | Useful secondary audit reference, not our licence grant | Use as a research checklist to identify per-dataset provenance and known exclusions | Independently verify every underlying source. Do not copy Ummah Library code or data without checking AGPL and data-specific terms |
+| Hadith collections | fawazahmed0/hadith-api — https://github.com/fawazahmed0/hadith-api | Not approved as a blanket dataset. Repository software is public-domain/Unlicense, but collection/edition/translation rights vary | Candidate research source only | Build a per-edition rights matrix for Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasa'i, Ibn Majah etc.; distinguish Arabic base text from translations; verify source, edition, numbering and grading; obtain permissions where needed |
+| Hadith source and grading reference | Sunnah.com — https://sunnah.com | Reference candidate; do not assume unrestricted scraping or redistribution | Human research and cross-checking only until rights confirmed | Review current terms/API conditions and edition-level notices; contact rights holders if necessary; preserve named graders and differences |
+| Quran recitations | EveryAyah — https://everyayah.com; Quran Foundation audio resources | Blocked pending recording-specific rights | Later phase; prefer direct licence agreements with reciters/rightsholders | Identify reciter, recording owner, source file, terms, territory, commercial use, streaming, offline downloads, rehosting and attribution permissions |
+| Quran fonts | KFGQPC Uthmanic Hafs; Amiri Quran or another explicitly licensed font | Blocked until exact font licence is reviewed | Select the font only after page-rendering tests and rights review | Archive exact font and licence; verify app embedding, redistribution, modification, naming and commercial conditions; do not assume all fonts from a repository share one licence |
+| Hijri date | Local calendar library plus official national sighting authority where relevant | Calculated dates are estimates; regional official dates may differ | Display calculated date with an explicit setting/label; support admin-published regional adjustment | For Egypt, use Dar al-Ifta announcements for official moon-sighting outcomes; define a controlled publishing process and keep prior dates auditable |
+| Egypt prayer-time benchmark | Egyptian General Authority of Survey — https://www.esa.gov.eg/praytimes.aspx | Official reference page; no bulk API/redistribution permission established in this review | Validation benchmark for Egyptian cities/dates | Capture a controlled sample manually for QA or request written permission for automated/bulk use; do not scrape at scale or republish their tables without permission |
+| Prayer-time calculation library | batoulapps/Adhan — https://github.com/batoulapps/Adhan; Dart port https://pub.dev/packages/adhan_dart | MIT library; Dart port is a separate implementation that must be audited | Candidate local calculator | Pin exact version; review source and licence; validate Egyptian method and test data against official/reference schedules before release |
+| Prayer-time alternatives | PrayTimes — https://praytimes.org/docs/manual | Useful algorithm and method reference | Cross-check calculations and understand configurable angles/madhabs | Verify current code licence before copying implementation; use only as an independent calculation reference until licence is established |
+
+## 4. High-priority legal and operational findings
+
+### 4.1 Tanzil Quran text
+
+Tanzil's download terms permit copying and distribution of verbatim copies of the text, but do not permit changing the text. Use in an application requires clear source attribution and a link to Tanzil so users can follow updates.
+
+Required controls:
+
+- Keep the original downloaded file unchanged as the source artefact.
+- Store a SHA-256 checksum and the exact download date/version.
+- Do not normalise, strip, substitute, recompose, or silently repair characters in the canonical source file.
+- Any display-specific processing must be reversible and tested against the original text; preserve an exact canonical layer.
+- Include the required Tanzil notice and a user-accessible link to https://tanzil.net.
+- Check the official updates channel before each content release.
+
+Primary source: https://tanzil.net/pub/download/index.php?agree=true
+
+### 4.2 Quran Foundation API
+
+The current Developer Terms were last updated 20 November 2026. They allow display of provider content within the application under conditions, but content is not a general-purpose redistributable dataset. A developer-controlled backend may serve content inside the app under the terms; separately offering raw content as a dataset, API, feed, content pack, or download is not permitted.
+
+For resources available through Content Sync:
+
+- Content Sync is the permitted method for maintaining offline copies.
+- Perform the next sync at least every seven days when connectivity permits and apply all changes.
+- Backend and device copies are subject to the sync requirements.
+- Do not create offline copies from ordinary API responses when a Content Sync resource exists.
+- Do not use provider content to train, fine-tune, evaluate, or otherwise develop AI/ML models.
+- Audio files have distinct rules: user-requested downloads may remain in the app's private storage on the end user's device under the terms, but files hosted on the developer's server are subject to a one-week limit and must not be rehosted as a permanent recording library.
+- A Content Sync snapshot does not automatically grant permission to distribute a prepackaged app data bundle.
+
+This is not compatible with the assumption that every Quran Foundation response can be permanently mirrored as an independent, redistributable VPS dataset. Use it only if the team is comfortable with the continuing terms and sync dependency.
+
+Primary sources:
+- https://api-docs.quran.com/legal/developer-terms/
+- https://api-docs.quran.com/docs/tutorials/content-sync/getting-started/
+- https://api-docs.quran.com/docs/tutorials/faq/
+
+### 4.3 Hadith data
+
+The fawazahmed0/hadith-api repository's Unlicense applies to the repository software, but that does not automatically resolve copyright or redistribution rights for each underlying collection, translation, editorial apparatus, or edition. A secondary attribution register in Ummah Library explicitly treats hadith data as per-collection and translation-specific.
+
+Required controls:
+
+- Track each collection and each language/edition independently. Arabic originals and English translations are separate assets with separate rights and review records.
+- The English UI must not be treated as permission to use an English translation of Quran, hadith, tafsir, or adhkar. Clear every translation edition independently.
+- Preserve exact source book, chapter, number, narrator (where relevant), edition and translator.
+- Keep the grading source explicit; do not flatten contradictory scholarly gradings into one value.
+- No AI-generated grading or automatic “authenticity” labels.
+- Do not expose a dataset publicly or bundle it in the app until rights are confirmed.
+
+References:
+- https://github.com/fawazahmed0/hadith-api
+- https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE
+- https://github.com/UmmahLibrary/ummah-library/blob/main/packages/data/ATTRIBUTION.md
+
+### 4.4 Adhkar data
+
+The candidate repositories state MIT licences, but the underlying book/source, translations, audio files and explanatory material may have separate rights. A permissive software/data repository licence is not a substitute for confirming the chain of rights.
+
+A practical starting point is to inspect the Arabic-only or bilingual files from:
+- https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB
+- https://github.com/fitrahive/dua-dhikr
+
+The content must be independently checked against an identified edition of Hisn al-Muslim or another approved source. Confirm exact Arabic, references, repeat counts and any stated virtue before publication.
+
+### 4.5 Egypt Hijri calendar
+
+Egypt's Dar Al-Ifta describes its lunar-month determination process as a country-wide moon-sighting process involving committees and an official announcement. A calculated Hijri date must therefore be labelled as calculated/estimated and must not be represented as Egypt's official date when the announcement is not yet available.
+
+Reference: https://www.dar-alifta.org/en/service/lunar-months-moon-sighting
+
+### 4.6 Egypt prayer times
+
+The Egyptian General Authority of Survey states that its geodesy/calculation department is responsible for calculating the five daily prayer times. Its public page shows selected city/date schedules. It is appropriate as a QA reference, but no public bulk API or data-reuse licence was established in this review.
+
+Reference: https://www.esa.gov.eg/praytimes.aspx
+
+## 5. Required internal source registry schema
+
+Every imported asset or dataset must have a record with at least:
+
+```json
+{
+  "asset_id": "stable-id",
+  "content_type": "quran_text | translation | tafsir | hadith | dhikr | dua | recitation | font | image | calendar_data",
+  "title": "Human-readable asset name",
+  "source_name": "Original provider or publisher",
+  "source_url": "https://...",
+  "source_version": "version, edition, commit, or publication date",
+  "retrieved_at": "ISO-8601 timestamp",
+  "sha256": "hex checksum",
+  "rights_holder": "Known rights holder or unknown",
+  "licence_name": "Exact licence or agreement name",
+  "licence_url": "URL to the exact licence/terms",
+  "commercial_use": "allowed | disallowed | unclear | contract_required",
+  "redistribution": "allowed | disallowed | conditional | unclear",
+  "offline_bundle": "allowed | disallowed | conditional | unclear",
+  "public_web_display": "allowed | disallowed | conditional | unclear",
+  "public_web_hosting_and_caching": "allowed | disallowed | conditional | unclear",
+  "search_indexing_and_snippets": "allowed | disallowed | conditional | unclear",
+  "browser_download_or_local_storage": "allowed | disallowed | conditional | unclear",
+  "server_hosting": "allowed | disallowed | conditional | unclear",
+  "attribution_text": "Required notice",
+  "scholarly_review_status": "not_started | in_review | approved | rejected",
+  "rights_review_status": "not_started | in_review | cleared | blocked",
+  "notes": "Constraints and reviewer comments"
+}
+```
+
+## 6. Release gates
+
+A content asset must not be included in a production build unless:
+
+- Rights review is `cleared` for the exact distribution model.
+- Where the website or browser reader is in scope, web display, hosting/caching, search indexing/snippets and browser download permissions are separately recorded and cleared for the exact use.
+- Attribution and notice requirements are implemented.
+- Scholarly review is `approved` where the content makes or conveys a religious claim.
+- Source version and checksum are recorded.
+- Automated integrity checks pass.
+- The release package includes the relevant notices and attribution file.
+
+If rights or provenance are unclear, the safe default is **do not ship**.
+
+## 7. Source links
+
+- Tanzil download/terms: https://tanzil.net/download/
+- Quran Foundation Developer Terms: https://api-docs.quran.com/legal/developer-terms/
+- Quran Foundation Content Sync: https://api-docs.quran.com/docs/tutorials/content-sync/getting-started/
+- Egypt Survey Authority prayer times: https://www.esa.gov.eg/praytimes.aspx
+- Egypt Dar Al-Ifta moon-sighting process: https://www.dar-alifta.org/en/service/lunar-months-moon-sighting
+- Adhan reference library: https://github.com/batoulapps/Adhan
+- Adhan Dart port: https://pub.dev/packages/adhan_dart
+- Seen Arabic adhkar database: https://github.com/Seen-Arabic/Morning-And-Evening-Adhkar-DB
+- Dua & Dhikr database: https://github.com/fitrahive/dua-dhikr
+- Hadith API candidate: https://github.com/fawazahmed0/hadith-api
+- Ummah Library attribution register: https://github.com/UmmahLibrary/ummah-library/blob/main/packages/data/ATTRIBUTION.md
+- EveryAyah (research candidate only): https://everyayah.com/
