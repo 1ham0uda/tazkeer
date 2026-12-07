@@ -81,6 +81,7 @@ Deliverables:
 - Global distribution objective and initial list of validated country/region profiles.
 - Arabic and English confirmed as mandatory first-release UI languages, with RTL/LTR acceptance criteria.
 - Draft value proposition and revised MVP.
+- Owner-approved visual identity direction and coordinated light/dark theme tokens before production screen design; include Arabic RTL and English LTR prototypes and contrast/accessibility review.
 
 Exit criteria:
 - Clear evidence of a real unmet problem.
@@ -88,6 +89,7 @@ Exit criteria:
 - Agreement that Arabic and English ship together in the first public release.
 - Agreement on who the first users are and the first product promise.
 - Agreement on the public site's minimum page inventory and whether the first release includes a browser reader, separately from the mobile application.
+- Owner approval of the visual direction and light/dark theme behavior, with accessible Arabic/English prototypes reviewed before production UI work.
 
 ### Gate 1 — Religious data and rights readiness
 
@@ -104,7 +106,7 @@ Exit criteria:
 ### Gate 2 — Technical proof of feasibility
 
 Deliverables:
-- Flutter shell with complete Arabic RTL and English LTR localization, including an independent language selector and region profile selector.
+- Flutter shell with complete Arabic RTL and English LTR localization, independent language/region selectors, and owner-approved light/dark themes.
 - Local database proof of concept.
 - Prayer calculation benchmark harness.
 - Qibla compass proof of concept on representative devices.
@@ -168,6 +170,9 @@ Exit criteria:
 - [ ] Define the completeness checklist for both locales and audit every screen, notification and accessibility string.
 - [ ] Confirm MVP scope and non-goals.
 - [ ] Decide whether first Quran reader is verse-based or page-based.
+- [ ] Complete the visual identity brief, review mood-board directions and prototype light/dark themes before production UI implementation.
+- [ ] Approve logo/app icon direction, licensed Arabic/English UI typography, and reusable app/web design tokens.
+- [ ] Validate readability and accessibility in both themes, both UI languages, and enlarged text sizes.
 
 ### Religious content
 - [ ] Obtain exact Tanzil text version and preserve its required notice.
@@ -229,6 +234,9 @@ Exit criteria:
 | D-021 | External promotional campaigns | Campaigns may invite users to visit the website or install the app; no ads shown inside the product | Project owner/finance/privacy | Approved to consider; budget, platforms and tracking rules open |
 | D-022 | Website data measurement | No ad-tech pixels or worship profiling by default; assess minimal privacy-preserving measurement only if needed | Privacy/product owner | Proposed; decision deferred until a concrete need exists |
 | D-023 | Domain and website operations | Verify registrar control, DNS, TLS renewal, account recovery, hosting, support contact and incident ownership | Project owner/operations | Open; no registrar or DNS changes authorized by this plan |
+| D-024 | Visual identity | Owner-approved identity direction, logo and app icon for Tazkeer | Project owner/design | Open; no logo or palette selected |
+| D-025 | Light/dark themes | Two coordinated schemes; theme choice independent of language and region; contrast/accessibility requirements in both | Project owner/design | Requirement approved; palette, preference default and final tokens open |
+| D-026 | UI typography and design tokens | Arabic/English UI fonts and shared app/web token system; Quran font/rendering remains separately reviewed | Product/design + rights reviewer | Open; font licences and rendering QA required |
 
 ## 7. Risks and mitigations
 

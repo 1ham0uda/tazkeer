@@ -75,6 +75,7 @@ The MVP should prove that the app can provide a reliable daily foundation—not 
 | Calendar | Gregorian date and clearly labelled calculated Hijri date; local offset control | Do not present a calculated date as an official moon-sighting announcement |
 | Offline mode | Core Quran/adhkar content and user progress available locally | Fresh install, airplane-mode, restore, and content-update tests pass |
 | Localization and settings | Complete Arabic and English UI, manual language switch, RTL/LTR, localized date/number formatting, location method, regional profile, calculation method, Asr option and accessibility controls | Every MVP screen and flow is tested in both languages and both layout directions |
+| Visual identity and themes | Owner-approved Tazkeer identity and coordinated light/dark themes, with readable text scaling and theme choice independent of locale/location | Both themes reviewed in Arabic RTL and English LTR; actual text/control contrast checked and representative reading screens reviewed before production UI approval |
 
 ### Deliberately outside the first MVP
 

@@ -19,11 +19,12 @@
 | 0.2 | Audit VPS: CPU/RAM/disk, OS, firewall, backup capacity (owner supplies access). | Audit section | Capacity vs. needs stated |
 | 0.3 | Dependency/licence check plan: for each package record licence, last release, maintenance, terms, date. | `docs/DEPENDENCY_REVIEW.md` | Template + first candidates (adhan_dart, drift, riverpod, go_router, notifications, sensors) |
 | 0.4 | Decide monorepo vs multi-repo (ADR). | `docs/decisions/ADR-001` | Status Proposed → PO decides |
-| 0.5 | ADR template + decision register mirroring D-001..D-023. | `docs/decisions/` and `docs/OPEN_DECISIONS.md` | Present and consistent with roadmap |
-| 0.6 | Initialise git, `.gitignore`, secret-scanning rule, no restricted data in repo. | Repo | Clean first commit (only on user request) |
+| 0.5 | Create an ADR template + decision register mirroring D-001..D-026. | `docs/decisions/` and `docs/OPEN_DECISIONS.md` | Templates/register created and consistent with roadmap (not present yet) |
+| 0.6 | Initialise git, `.gitignore`, secret-scanning rule, no restricted data in repo. | Repo | GitHub repo is private; local `main` tracks `origin/main` and the foundation docs were pushed in the initial commit. Automated secret scanning is still pending. |
 | 0.7 | Confirm operational ownership of `tazkeer.app`: registrar control, DNS, TLS, renewals, contact and hosting responsibilities. Do not print or commit credentials. | `docs/DOMAIN_OPERATIONS.md` (proposed) | Owner confirms control and records safe operational procedure |
 | 0.8 | Decide whether the initial public website is product/support pages only or includes a browser reader/tools; define page inventory and support owner. | Web scope decision / ADR | PO approves scope and acceptance criteria |
 | 0.9 | Define website privacy and measurement approach, including logs, search terms and any future campaign attribution. No ad pixels by default. | Privacy decision | PO/privacy owner approves before analytics or campaign integrations |
+| 0.10 | Complete the identity brief, create a small set of visual directions, and prototype coordinated light/dark themes for representative flows. No production screens or final palette before owner review. | `docs/09_VISUAL_IDENTITY_BRIEF.md` and design artifacts | Owner approves identity direction, theme behavior and accessible tokens; Arabic/English layouts reviewed |
 
 ## Phase 1 — Governance skeleton (before any sacred content)
 **Gate 1 prerequisites.** **Approval:** RR + SR named by PO.
@@ -43,6 +44,7 @@
 ### 2A. Flutter shell + localisation
 - Arabic RTL and English LTR, independent language switch, device-language suggestion.
 - Separate region/profile selector (language ≠ country ≠ GPS).
+- Apply only the owner-approved design tokens and light/dark themes; support manual theme choice and proposed System/Automatic behavior if approved.
 - Tests: golden/layout tests in both directions for every screen; pseudo-localisation; missing-string check.
 
 ### 2B. Local database (Drift/SQLite)
@@ -95,7 +97,7 @@ Order (arch. §16, steps 7–11):
 | 3.11 | Optional browser reader/content pages | Separate PO scope decision; per-asset web rights and scholarly approval, indexing/caching/correction plan, integrity and accessibility tests |
 | 3.12 | External campaign readiness | Only if separately approved; campaign budget/platform, privacy-safe attribution and non-profit financial review. No in-product advertising |
 
-**Not in MVP without PO approval:** hadith, tafsir, translations, audio, accounts, cloud sync, remote push, analytics.
+**Not in MVP without PO approval:** hadith, tafsir, translations, audio, accounts, cloud sync, remote push, analytics, and any browser religious-content catalogue beyond the approved website scope.
 
 ## Phase 4 — Closed beta (Gate 4)
 TestFlight + internal Android; device/offline/notification matrix; reviewer sign-off on the exact released content; bug triage.
@@ -115,9 +117,10 @@ Plan → check religious/rights/location/notification/auth/data impact → imple
 4. Egypt benchmark: permitted sample or written permission.
 5. Initial additional country profiles and Hijri policy per region.
 6. Name/domain are selected/reported by the owner; verify name/legal status and registrar/DNS/deployment control before launch (D-001/D-002/D-023).
-7. Website browser-reader scope and exact publishable/indexable assets remain open (D-019/D-020).
-8. Funding/legal set-up before any contributions are collected; external campaign budget and platforms need separate governance (D-016/D-021).
-9. VPS access for the audit.
+7. Visual identity, logo/icon, palette, light/dark tokens and UI typography need owner decisions before production screen work (D-024/D-025/D-026).
+8. Website browser-reader scope and exact publishable/indexable assets remain open (D-019/D-020).
+9. Funding/legal set-up before any contributions are collected; external campaign budget and platforms need separate governance (D-016/D-021).
+10. VPS access for the audit.
 
 ## Proposed immediate next step
-Phase 0, tasks 0.1–0.5 only (audit, registers, ADRs). No Flutter scaffold, no religious data, until PO approval.
+Phase 0 tasks include environment/repository/dependency planning, domain operations review, public-site scope and visual identity planning. No Flutter production scaffold or religious data until the relevant owner, rights and scholarly gates pass.

@@ -24,6 +24,7 @@ It is intentionally a **decision-ready draft, not a claim that all decisions hav
 | `docs/06_ROADMAP_AND_VALIDATION.md` | Discovery plan, interview guide, scope gates, and open decisions | Founders, partners, product lead |
 | `docs/07_IMPLEMENTATION_PLAN.md` | Proposed phase-by-phase technical implementation plan | Project owner, product and engineering |
 | `docs/08_PUBLIC_WEB_PLAN.md` | Public website purpose, content boundaries, discovery, store-support requirements, and delivery gates | Product, engineering, content/rights, privacy and operations |
+| `docs/09_VISUAL_IDENTITY_BRIEF.md` | Owner decisions and design gate for Tazkeer's visual identity and light/dark themes | Project owner, design, accessibility and engineering |
 | `AGENTS.md` | Persistent rules for AI coding agents working in this repository | AI coding agents and developers |
 | `AI_START_PROMPT.md` | Copy/paste prompt for the first AI-assisted project session | Project owner / AI coding agent |
 
@@ -41,6 +42,7 @@ It is intentionally a **decision-ready draft, not a claim that all decisions hav
 - Do not use generative AI to create, rewrite, grade, or silently correct religious content.
 - The product is non-profit: no advertising inventory or placements inside the app or website, paid subscriptions, paywalls, commercial sponsorships, or paid feature tiers. External campaigns to encourage visits or installs may be considered under privacy and non-profit financial governance. Voluntary individual contributions are intended to fund documented operating and maintenance costs; fundraising governance and legal setup must be reviewed before collection.
 - The project owner has selected **Tazkeer (تذكير)** and reports that **tazkeer.app** has been purchased. The site is planned as a public product and support presence, an app discovery/download destination, and a possible browser experience for a separately approved subset of content. Confirm registrar/DNS control and legal/trademark status before launch; do not make infrastructure changes based on the purchase statement alone.
+- Coordinated light and dark themes are required. The color palette, logo/icon, visual identity and UI fonts are not yet selected; use `docs/09_VISUAL_IDENTITY_BRIEF.md` as the pre-build design gate.
 - External promotional campaigns to encourage website visits and app installs may be considered under the non-profit's governance. The product will not show advertising inventory, paid placements, commercial sponsorships, subscriptions, paywalls, or paid feature tiers. Campaign tracking must follow the project's privacy rules.
 
 ## Important distinction

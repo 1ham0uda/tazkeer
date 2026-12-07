@@ -189,6 +189,7 @@ Search visibility is an intended outcome, not a guaranteed result or a reason to
 - Do not use decorative Arabic calligraphy where it harms legibility of scripture.
 - Separate Quran text from translation and tafsir visually and semantically.
 - Dark mode and adjustable text size.
+- Provide coordinated light and dark themes from the first public release. The user can choose either theme; following the operating-system setting is a proposed default/third preference.
 - Support screen readers and adequate contrast.
 - Minimise decorative motion and distracting gamification.
 - No ads, paid subscriptions, paywalls, or commercial promotions anywhere in the app. The project is non-profit and supported by voluntary contributions for operating costs.
@@ -262,3 +263,24 @@ Targets must be set after baseline discovery; do not invent arbitrary targets be
 - Make privacy, contact and support links easy to find and keep them functional. Store listings and website privacy statements must match actual app and web data practices.
 - Keep public content correction and takedown workflows connected to the source registry and release version.
 - External campaigns to promote the app may be considered under non-profit financial governance. No ad placements, commercial sponsorship, paid tier, or ad-tech SDK is part of the product direction.
+
+## 14. Visual identity and theme direction
+
+The product name Tazkeer (تذكير) is selected. The visual identity—logo/mark, typography, iconography, color palette and component language—has not yet been designed or approved. Do not infer a palette from the product category or add a visual identity during the application scaffold without an owner-approved design direction.
+
+The owner's theme requirement is two coordinated schemes: light and dark. Both should feel calm and suitable for a spiritual reading companion, remain comfortable for extended reading, and preserve a consistent identity across Arabic RTL and English LTR. “Comfortable” is a user-experience goal to validate; no color combination can be assumed comfortable for everyone.
+
+Design work before screen implementation should produce:
+
+- A compact identity brief: audience, qualities to communicate, visual references, differentiation, and motifs to avoid.
+- Logo/app icon directions for Arabic and Latin contexts, including small-size legibility and use on light/dark surfaces. Trademark status remains unverified.
+- UI typography and font fallback decisions for Arabic and English, with font licensing recorded. Quran type/rendering assets remain separately governed and must not be treated as ordinary brand fonts.
+- Semantic design tokens for brand accents, backgrounds/surfaces, primary and secondary text, borders, controls, focus, links, and status states.
+- Matched light and dark palettes with tested text, icon, control, selected, disabled, error, warning and success states; the dark theme must be designed deliberately rather than produced by mechanically inverting the light theme.
+- A theme preference proposal: Light, Dark, and optionally System/Automatic. The theme must not depend on language, country or location.
+- Representative prototypes for home/prayer, Quran reading and settings, checked in both themes, Arabic and English, small and large text, and common accessibility settings.
+- Contrast and accessibility results, plus review feedback from users who read for longer periods and users with low vision or color-vision differences.
+
+Use WCAG 2.2 AA contrast as a baseline for web interfaces and a reference for shared visual tokens: normal text 4.5:1, large text 3:1, and non-text controls/indicators generally 3:1 against adjacent colors where the criterion applies. Do not rely on hue alone to communicate state; pair colors with labels, shapes or icons. Verify each actual foreground/background pair in both themes, including Arabic scripture display and interactive controls. The color contrast ratios are not a guarantee of comfort and do not replace user review.
+
+This is a design and validation requirement, not approval of any specific color values. Record the selected identity and theme tokens in a design-system document/ADR before implementing production screens.
