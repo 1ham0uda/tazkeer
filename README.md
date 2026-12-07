@@ -19,6 +19,7 @@ It is intentionally a **decision-ready draft, not a claim that all decisions hav
 | `docs/01_PRODUCT_BRIEF.md` | Concise concept and partner discussion brief | Potential partners, advisors, reviewers |
 | `docs/02_PRODUCT_VISION.md` | Product scope, users, features, UX principles, success measures | Product team, designers, partners |
 | `docs/03_RELIGIOUS_DATA_SOURCES.md` | Source register, licensing status, constraints, and recommended data strategy | Product, engineering, content/legal reviewers |
+| `docs/11_OPEN_SOURCE_SOURCE_RESEARCH.md` | Dated research map from the approved feature catalogue to candidate open/free data sources and their conditions | Product, engineering, content/legal reviewers |
 | `docs/04_CONTENT_GOVERNANCE.md` | Religious-content review, provenance, versioning, release controls | Scholars/reviewers, content operations, engineering |
 | `docs/05_TECHNICAL_ARCHITECTURE.md` | Proposed mobile, backend, data, offline, and deployment architecture | Engineers and AI coding agents |
 | `docs/06_ROADMAP_AND_VALIDATION.md` | Discovery plan, interview guide, scope gates, and open decisions | Founders, partners, product lead |
@@ -67,4 +68,4 @@ It is intentionally a **decision-ready draft, not a claim that all decisions hav
 
 ## Source currency
 
-The source register was checked on 6 December 2026. Provider terms, repositories, package versions, and app-store rules can change. Re-check primary sources before release and preserve a dated copy or commit hash of every approved licence and source record.
+The initial source register was checked on 6 December 2026; the expanded open-data research map was checked on 8 December 2026. Provider terms, repositories, package versions, and app-store rules can change. Re-check primary sources before release and preserve a dated copy or commit hash of every approved licence and source record.
