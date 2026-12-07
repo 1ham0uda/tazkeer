@@ -1,9 +1,9 @@
 # Tazkeer Public Website and Browser Experience Plan
 
-**Status:** Product direction approved by owner; scope and implementation decisions proposed  
+**Status:** Web-first delivery and full feature-catalogue direction approved by owner; implementation details proposed
 **Product:** Tazkeer (تذكير)  
 **Domain:** `tazkeer.app` (owner reports purchase; domain and DNS control not independently verified)  
-**Prepared:** 7 December 2026
+**Prepared:** 8 December 2026
 
 ## 1. Purpose
 
@@ -12,11 +12,11 @@ The public website is part of the product, not just a temporary landing page. It
 1. **Public product identity:** explain what Tazkeer does, who it serves, what is and is not included, and how it treats privacy and religious content.
 2. **App-store and user support:** provide stable privacy, contact, support, source/credit and other applicable legal pages; link to the official App Store and Google Play listings when they exist.
 3. **Discovery:** make useful product and approved content pages accessible to people searching the web. Search indexing can help users discover the project but cannot be guaranteed and does not replace user research or app quality.
-4. **Browser access:** allow some users to read or use selected features without installing the mobile app, if that is approved as product scope and the exact content rights permit it.
+4. **Browser access:** provide browser counterparts for the approved Islamic feature catalogue so users can read and use Tazkeer without installing the mobile app. Delivery is staged, and browser/device capability differences are disclosed feature by feature.
 
 The product owner clarified that the project may run external campaigns encouraging people to visit the site or install the application. The site and application will not contain ad placements, commercial sponsorships, paid tiers, subscriptions, paywalls or other profit-oriented advertising inventory.
 
-These jobs have different requirements. Store/legal pages can be required for launch readiness while the browser reader and public religious-content catalogue remain separately gated.
+These jobs have different requirements. Store/legal pages and browser tools can ship in staged increments. The owner-approved target scope is the full P0–P2 feature catalogue in `docs/02_PRODUCT_VISION.md`; each religious asset and methodology still has independent rights, scholarly and regional-validation gates.
 
 ## 2. Product boundaries
 
@@ -36,15 +36,15 @@ The initial public site should be a small, complete, maintained product surface.
 
 Do not publish fake availability badges, placeholder links, unsupported product promises, incomplete policy text, or claims that users can rely on a feature that is not live.
 
-### Browser experience
+### Browser product experience
 
-The browser reader/tools are a separate capability, not implied by the product site. Candidate web features include a selected Quran reading interface, selected adhkar pages, and possibly privacy-preserving prayer/Qibla tools. These remain **Proposed** until the product owner approves the first browser scope. Each feature needs a defined user journey, content source, rights model, accessibility bar, maintenance owner and release criteria.
+The browser client is a core product surface, not an optional marketing add-on. Its target catalogue includes prayer times, Qibla, Quran, adhkar, and the other modules listed in `docs/02_PRODUCT_VISION.md`. Implement the catalogue by vertical slices, with a capability matrix for browsers, iOS and Android. Each feature needs a user journey, verified source/method, rights model, accessibility bar, maintenance owner and release criteria.
 
-Do not simply expose the app database or admin API to browsers. The mobile app and browser experience may share stable content IDs and approved content release manifests, but each client needs a supported presentation and update path.
+Do not simply expose the app database or admin API to browsers. The mobile app and browser client should share stable feature definitions, content IDs, approved release manifests and API contracts, while each has a supported presentation and update path. Prayer calculations and Qibla bearing should run locally where possible; precise coordinates and worship activity are not sent to the VPS by default.
 
 ## 3. Content and religious-safety gates
 
-Every religious asset needs a separate record for web use. Existing app clearance does not imply that the material may be published as a public web page or indexed by search engines.
+Every religious asset needs a separate record for web use. Existing app clearance does not imply that the material may be published as a public web page or indexed by search engines. An “open source” label is not enough: verify the exact source, edition/version, licence, provenance, attribution, public display, hosting/cache, indexing/snippet and browser/offline redistribution terms.
 
 For each Quran, hadith, adhkar, translation, tafsir, image, font or recording, record whether permission covers:
 
@@ -128,21 +128,21 @@ No registrar, DNS, email or hosting mutation is authorized by this planning docu
 
 ## 9. Proposed delivery sequence and gates
 
-### Web Gate A — Product scope and ownership
+### Web Gate A — Architecture and ownership
 
-Agree on audiences, page inventory, first supported languages, support owner, website/browser split, and whether a browser reader is in the first public release. Confirm the name and domain operationally without exposing credentials.
+Agree on audiences, page inventory, first supported languages, feature acceptance criteria, support owner, web/mobile contracts and release order. The full catalogue is approved target scope; the first increment is selected by dependency/readiness. Confirm the name and domain operationally without exposing credentials.
 
 ### Web Gate B — Legal, privacy and content readiness
 
 Review privacy/terms/support information with the relevant owner; complete per-asset web rights and scholarly review for every religious item to be published; define correction/takedown and cache/search withdrawal steps; decide measurement policy.
 
-### Web Gate C — Public product site
+### Web Gate C — Public site and first browser increment
 
-Build and operate product/support pages, Arabic/English navigation, accessible layouts, functional contact/privacy/store links, deployment security, monitoring and content update ownership. Avoid placeholder pages and keep the browser reader out unless separately approved.
+Build and operate product/support pages plus the first accepted browser feature slices, Arabic/English navigation, accessible layouts, functional contact/privacy/store links, deployment security, monitoring and content update ownership. Do not display content until its exact web-use gates pass.
 
-### Web Gate D — Optional browser content
+### Web Gate D — Catalogue completion
 
-Only after Gates A–C and asset-specific approval: deliver selected reader/tool workflows, source-linked content, integrity checks, indexing rules, offline/network behavior, accessibility tests, update rollback and withdrawal handling.
+Continue the approved catalogue after Gates A–C through staged feature releases. For each slice, verify exact rights and scholarly approvals, source-linked content, integrity checks, indexing rules, offline/network behavior, accessibility, update rollback and withdrawal handling. Coordinate mobile work against shared contracts.
 
 ### Web Gate E — Discovery and campaigns
 
@@ -162,7 +162,7 @@ After pages and content are accurate and stable: configure search-engine verific
 
 ## 11. Open decisions
 
-1. Is the first website release a product/support site only, or does it include a browser Quran/adhkar reader or tools?
+1. Which web features form the first increment, based on dependencies and available reviewers? The target feature catalogue is approved.
 2. Which exact assets may be publicly displayed and indexed, including snippets and caching?
 3. Which framework, rendering model and hosting arrangement best fit the actual team and update cadence?
 4. Who owns domain administration, security updates, support requests, content reports and public-page maintenance?

@@ -1,126 +1,109 @@
-# Detailed Implementation Plan (Proposed)
+# Web-First Implementation Plan
 
-**Status:** Proposed — not approved by the project owner. No scaffold or religious content is created by this plan.
-**Derived from:** `AGENTS.md`, docs 01–06 (gates 0–5, section 16 of the architecture, open decisions D-001..D-023), and `docs/08_PUBLIC_WEB_PLAN.md`.
-**Rule:** Every phase ends at a gate. Work does not cross a gate without the named approvals.
+**Status:** Web-first direction and target feature scope approved by project owner; technical stack and detailed release gates remain Proposed. No production scaffold or religious content is created by this plan.
+**Derived from:** `AGENTS.md`, docs 01–06, `docs/08_PUBLIC_WEB_PLAN.md`, and decisions D-001..D-028.
+**Scope rule:** The complete P0–P2 catalogue in `docs/02_PRODUCT_VISION.md` is the target MVP across web and mobile. Delivery is sequenced; features are not silently removed. Every feature and content asset still needs its relevant technical, regional, rights, scholarly, privacy and accessibility checks before release.
 
 ## Approval legend
 - **PO** = project owner (scope/technology). **RR** = rights reviewer (licences). **SR** = scholarly reviewer (religious content).
 - An engineer or AI agent cannot grant PO, RR or SR approvals.
 
----
+## Phase 0 — Readiness and architecture decisions (no production feature code)
 
-## Phase 0 — Environment audit and repository foundation (no feature code)
-**Gate:** precondition to Gate 2. **Approval:** PO approves the stack (D-005 and related) and repo layout.
-
-| # | Task | Output | Done when |
+| # | Task | Output | Exit condition |
 |---|---|---|---|
-| 0.1 | Audit local machine: Flutter/Dart, Android Studio/Xcode, Node, Docker, devices/simulators. No secrets printed. | `docs/ENVIRONMENT_AUDIT.md` | Versions and gaps listed |
-| 0.2 | Audit VPS: CPU/RAM/disk, OS, firewall, backup capacity (owner supplies access). | Audit section | Capacity vs. needs stated |
-| 0.3 | Dependency/licence check plan: for each package record licence, last release, maintenance, terms, date. | `docs/DEPENDENCY_REVIEW.md` | Template + first candidates (adhan_dart, drift, riverpod, go_router, notifications, sensors) |
-| 0.4 | Decide monorepo vs multi-repo (ADR). | `docs/decisions/ADR-001` | Status Proposed → PO decides |
-| 0.5 | Create an ADR template + decision register mirroring D-001..D-026. | `docs/decisions/` and `docs/OPEN_DECISIONS.md` | Templates/register created and consistent with roadmap (not present yet) |
-| 0.6 | Initialise git, `.gitignore`, secret-scanning rule, no restricted data in repo. | Repo | GitHub repo is private; local `main` tracks `origin/main` and the foundation docs were pushed in the initial commit. Automated secret scanning is still pending. |
-| 0.7 | Confirm operational ownership of `tazkeer.app`: registrar control, DNS, TLS, renewals, contact and hosting responsibilities. Do not print or commit credentials. | `docs/DOMAIN_OPERATIONS.md` (proposed) | Owner confirms control and records safe operational procedure |
-| 0.8 | Decide whether the initial public website is product/support pages only or includes a browser reader/tools; define page inventory and support owner. | Web scope decision / ADR | PO approves scope and acceptance criteria |
-| 0.9 | Define website privacy and measurement approach, including logs, search terms and any future campaign attribution. No ad pixels by default. | Privacy decision | PO/privacy owner approves before analytics or campaign integrations |
-| 0.10 | Refine the owner-selected Warm Archive direction, validate derived light/dark tokens, and prototype representative flows. Do not replace the four selected base colors without owner approval. | `docs/09_VISUAL_IDENTITY_BRIEF.md` and `design/identity/` | Owner reviews draft logo/icon, supporting tokens, Arabic/English layouts and accessibility before production screens |
+| 0.1 | Complete local development environment audit and VPS audit without exposing secrets. | `docs/ENVIRONMENT_AUDIT.md` | Tooling, capacity, access gaps and risks recorded |
+| 0.2 | Decide stack and repository layout; compare suitable web framework/rendering options and confirm backend/admin/database direction. | ADRs | PO approves implementation choices |
+| 0.3 | Build dependency/source/terms review plan for web, backend, mobile and admin candidates. | `docs/DEPENDENCY_REVIEW.md` | Licence, maintenance, terms and review date recorded per candidate |
+| 0.4 | Define shared feature catalogue, stable IDs, localization keys, content/release manifest, API contracts, error states and compatibility policy. | Shared contracts specification | Web/mobile owners can implement without divergent models |
+| 0.5 | Confirm `tazkeer.app` registrar/DNS/TLS/hosting/support ownership and safe deployment procedure. | Operations record | Owners and recovery path are known; no credentials in docs |
+| 0.6 | Finalize public page inventory, user journeys and staged web release acceptance criteria. | Web decision/ADR | PO accepts the first increment and full target catalogue |
+| 0.7 | Review Warm Archive identity, logo/icon direction, type candidates and accessible Arabic/English light/dark prototypes. | Updated identity guide/ADR | Production UI approval recorded |
+| 0.8 | Name RR and SR; agree correction, takedown and release workflow. | Governance record | Named reviewers and responsibilities |
 
-## Phase 1 — Governance skeleton (before any sacred content)
-**Gate 1 prerequisites.** **Approval:** RR + SR named by PO.
+## Phase 1 — Rights, content governance and regional evidence
 
-1. Source registry schema (doc 03 §5): asset id, source URL, licence text copy, version/hash, attribution, rights status, review status, reviewer, dates.
-2. Content lifecycle states (draft → rights-cleared → scholar-approved → released → withdrawn) with audit trail.
-3. Integrity tooling design: checksum manifest, verbatim-compare tests, no normalisation steps.
-4. Synthetic fixtures only (`TEST_TEXT_DO_NOT_SHIP`).
-5. Rights outreach list: Tanzil terms check, adhkar upstream books/editions, font candidates, Egypt Survey permission request.
-6. Release checklist and correction/takedown process (doc 04 §10, §13).
-7. Add distinct per-asset web permissions for public display, hosting/CDN caching, indexing/snippets and browser downloads; do not inherit app bundle permission.
+1. Create an asset registry with exact work/edition/version, source URL, provenance, licence text, checksum, attribution, intended use, rights state, review state and reviewer/date.
+2. Record separate permissions for mobile bundle, VPS hosting, public web display, search indexing/snippets, caching/CDNs, browser downloads/offline use, audio streaming and redistribution.
+3. Treat “open source” as a candidate signal, not clearance. Verify the exact licence and edition. Exclude an asset from a use when rights are unclear; do not scrape or substitute a convenient mirror.
+4. Keep rights approval separate from scholarly approval. Preserve all canonical text verbatim; use integrity checks that do not normalize or rewrite stored source text.
+5. Define content lifecycle: candidate → rights-cleared → scholar-approved → released → withdrawn, with immutable release history, correction and rollback.
+6. Define prayer calculation and Hijri regional profiles with validation state. Use permitted references; do not bulk scrape official Egyptian schedules.
 
-**Exit:** registry + workflow exist; MVP content list has no unclear licences (or the item is excluded).
+**Exit:** named reviewers and workflows exist; each planned first-release content item has a verified source and exact use rights or is visibly blocked from release.
 
-## Phase 2 — Gate 2 proof of concept (small, throwaway-quality but tested)
+## Phase 2 — Shared technical proof of feasibility
 
-### 2A. Flutter shell + localisation
-- Arabic RTL and English LTR, independent language switch, device-language suggestion.
-- Separate region/profile selector (language ≠ country ≠ GPS).
-- Apply only the owner-approved design tokens and light/dark themes; support manual theme choice and proposed System/Automatic behavior if approved.
-- Tests: golden/layout tests in both directions for every screen; pseudo-localisation; missing-string check.
+### 2A. Web shell and localization
+- Prototype Arabic RTL and English LTR, independent locale/region settings, Warm Archive light/dark themes, responsive layouts and accessibility.
+- Compare static rendering, server rendering and hybrid options for product pages and versioned feature content.
+- Verify stable locale URLs, canonical/hreflang behavior, metadata, sitemap/robots controls and safe error states.
 
-### 2B. Local database (Drift/SQLite)
-- Migrations from day one; schema for `QuranEdition/Surah/Ayah/Bookmark/ReadingProgress`, settings, content manifest.
-- Idempotent, checksum-verified import using **synthetic** data.
-- Tests: migration up, corrupt-file detection, import twice = same state.
+### 2B. Shared contracts and backend/VPS proof
+- Prototype content manifests and APIs with synthetic records only; stable IDs, versions, checksums, deprecation and rollback behavior.
+- Deploy a minimal self-hosted VPS proof of concept after stack approval; HTTPS, private database/admin boundary, backups and a tested restore.
+- No Firebase, hosted database, third-party content API or SaaS storage by default.
 
-### 2C. Prayer-time calculator + benchmark harness
-- Project-owned adapter interface over candidate Adhan Dart; pinned version; source/test audit.
-- Country/region profile registry (method, Asr, high-latitude rule, timezone, Hijri policy, validation status, version).
-- Fixture format: source URL, city, coordinates, date, timezone, method, profile version, result.
-- Egypt benchmark: small manually captured sample or written permission — **no bulk scraping**.
-- Include high-latitude and DST edge cases. Label unvalidated profiles in the UI.
-- Tests: deterministic fixtures, tolerance per profile agreed with reviewers.
+### 2C. Local domain logic
+- Prayer calculation adapter, versioned country profiles, named methods, daylight-saving/high-latitude cases and benchmark format.
+- Qibla bearing computed locally with a numeric/manual fallback; test browser sensor support separately from native sensors.
+- Browser geolocation is optional, permission-gated and local to the calculation path by default; manual city/coordinate entry remains available.
 
-### 2D. Qibla
-- Versioned Kaaba constants with source; great-circle bearing function with unit tests against known reference points.
-- Compass prototype on real Android + iOS devices; numeric bearing fallback; manual city/coordinates.
+### 2D. Offline content and reader feasibility
+- Use synthetic fixtures to prove versioned install, checksum verification, offline read, corruption handling, update and rollback flows.
+- Test exact text rendering and font licensing with approved sample material only; do not put real religious datasets in proof-of-concept fixtures.
 
-### 2E. Offline manifest prototype
-- Manifest schema (id, version, checksum, size, licence ref), download/verify/rollback logic using synthetic content.
-- App opens installed content with the backend unreachable.
+### 2E. Capability matrix
+- Document each feature across browser, iOS and Android: permissions, hardware, offline behavior, notification support, degraded mode and support burden.
+- Browser compass heading and notifications vary with browser/OS/hardware and permissions. Do not promise delivery; design manual/numeric fallbacks. Native mobile is the stronger surface for OS integrations.
 
-### 2F. VPS proof of concept
-- Docker Compose: NestJS + PostgreSQL behind Caddy with HTTPS; health endpoint; backup + **tested restore**.
+**Exit:** contracts are approved, local calculations work without backend access, capability fallbacks are defined, and no critical security or data-integrity issue remains.
 
-### 2G. Public web technical spike (no public religious content)
-- Compare static generation, server rendering and hybrid delivery for Arabic/English, content update cadence, accessibility, deployment and team ownership.
-- Prototype locale routing, metadata/canonical handling, sitemap/robots controls and a synthetic non-religious page.
-- Keep public site credentials/deployment boundary separate from the internal admin dashboard.
-- Do not connect a public page to production religious assets until web-specific rights and scholarly gates are satisfied.
+## Phase 3 — Public website and first usable browser increments
 
-**Gate 2 exit:** calculation differences accepted by reviewers; core flows work offline; no critical security/integrity issues.
+Build in vertical slices, each with UI, domain behavior, privacy, accessibility, content provenance and acceptance criteria:
 
-## Phase 3 — MVP build (Gate 3), only after Gates 1 and 2
-Order (arch. §16, steps 7–11):
+1. Public identity, product/features, support/contact, privacy, applicable terms, sources/credits and download pages. No fake links, placeholder legal claims or unsupported feature promises.
+2. Prayer times with manual location first, optional browser geolocation, locally computed results, named/unvalidated regional profiles and transparent calculation settings.
+3. Qibla bearing with a numeric/manual fallback; compass only where the browser/device supports it and permission is granted.
+4. Quran reader with licensed/reviewed exact text, source notice, integrity verification, navigation and local reading position/bookmarks.
+5. Adhkar and counter with per-item source/reference/repeat-count review and clear separation of canonical source text and explanatory UI.
+6. Search, audio, translations/tafsir, hadith, Hijri/calendar, reading plans, Ramadan/fasting/qada, zakat, names, learning, mosque discovery, accessibility and other catalogue modules in dependency order. Each is included in target scope, but cannot ship before its exact content/method/data source and review gates pass.
 
-| Step | Module | Dependencies / approvals |
-|---|---|---|
-| 3.1 | Quran reader, verse-by-verse (D-007) with approved Tanzil text, notice and link, integrity tests | RR clears Tanzil use; SR approves; font cleared separately |
-| 3.2 | First adhkar collection (small, item-by-item reviewed, counts included) | RR on upstream text; SR per item |
-| 3.3 | Prayer home + settings + manual location | Phase 2C profiles |
-| 3.4 | Local notifications (reschedule on date/timezone/location/settings change, reboot, app upgrade, permission change) | Device matrix tests; no delivery guarantees in copy |
-| 3.5 | Sources/attribution screens | Registry data |
-| 3.6 | Backend: content catalogue, manifests, admin auth/roles, audit log, release + rollback | Doc 05 §9–10 |
-| 3.7 | Admin dashboard (Next.js): import, review, approve, release | Doc 04 §11 |
-| 3.8 | Privacy: no mandatory account, no coordinates/history to server, privacy policy draft | Legal review |
-| 3.9 | Full offline end-to-end tests | — |
-| 3.10 | Public product/support website: product pages, store links when live, privacy, support/contact and sources/credits; Arabic/English core pages | Web Gates A–C in doc 08; owner-approved copy and policy review |
-| 3.11 | Optional browser reader/content pages | Separate PO scope decision; per-asset web rights and scholarly approval, indexing/caching/correction plan, integrity and accessibility tests |
-| 3.12 | External campaign readiness | Only if separately approved; campaign budget/platform, privacy-safe attribution and non-profit financial review. No in-product advertising |
+SEO pages are useful and source-backed, not generated at scale. Index only assets with explicit web/index/snippet rights and scholarly approval. Search visibility never substitutes for source or review.
 
-**Not in MVP without PO approval:** hadith, tafsir, translations, audio, accounts, cloud sync, remote push, analytics, and any browser religious-content catalogue beyond the approved website scope.
+**Exit:** first web increment is usable in Arabic/English, privacy/capability disclosures match behavior, and each released asset has provenance, attribution, integrity and approval records.
 
-## Phase 4 — Closed beta (Gate 4)
-TestFlight + internal Android; device/offline/notification matrix; reviewer sign-off on the exact released content; bug triage.
+## Phase 4 — Mobile client against the shared contracts
 
-## Phase 5 — Launch readiness (Gate 5)
-Store materials, privacy policy, monitoring, backups with restore drill, correction workflow, rollback/incident process, archived rights and scholarly sign-offs, named operational owner.
+Start once the contract and first web foundation are stable; parallel work may begin earlier on contract tests, design tokens and non-conflicting modules.
 
----
+- Implement Flutter only after the proposed stack is approved. Use local SQLite/Drift for installed content, bookmarks and reading progress; no account required for core use.
+- Add native local notifications and sensor integrations with explicit permissions and honest delivery limits.
+- Reuse feature definitions, content IDs, manifests, localization resources and domain test vectors, while using platform-appropriate UI.
+- Never transmit precise coordinates or worship activity by default. Web/server services are not required to open previously installed mobile content.
 
-## Cross-cutting rules per task (AGENTS §6)
-Plan → check religious/rights/location/notification/auth/data impact → implement smallest change → tests → formatter + static analysis + tests → report exactly what ran → update docs/ADRs. Never claim iOS/Android works from one-platform compilation.
+**Exit:** shared contract conformance passes; Arabic/English, offline, privacy and device capability checks pass on representative iOS and Android devices.
 
-## Unresolved blockers and required human decisions
-1. PO approval of stack and monorepo decision.
-2. Named RR and SR.
-3. Exact Tanzil version/terms confirmation; adhkar book edition; Quran font licence.
-4. Egypt benchmark: permitted sample or written permission.
-5. Initial additional country profiles and Hijri policy per region.
-6. Name/domain are selected/reported by the owner; verify name/legal status and registrar/DNS/deployment control before launch (D-001/D-002/D-023).
-7. Warm Archive and its base palette are selected; review the framed-page logo/icon drafts, derived theme tokens and typography before production screen work (D-024/D-025/D-026).
-8. Website browser-reader scope and exact publishable/indexable assets remain open (D-019/D-020).
-9. Funding/legal set-up before any contributions are collected; external campaign budget and platforms need separate governance (D-016/D-021).
-10. VPS access for the audit.
+## Phase 5 — Feature completion, review and launch readiness
 
-## Proposed immediate next step
-Phase 0 tasks include environment/repository/dependency planning, domain operations review, public-site scope and visual identity planning. No Flutter production scaffold or religious data until the relevant owner, rights and scholarly gates pass.
+- Complete the approved catalogue in both clients in dependency-aware releases; maintain a visible parity/capability matrix.
+- Add admin content import/review/release/rollback only after the governance workflow and roles are approved.
+- Run formatter, static analysis, unit/integration/device checks required by the repository workflow; record exactly what ran and the platforms covered.
+- Complete privacy/terms/support, incident response, backups/restore, monitoring, content correction/takedown and store listing checks.
+- Archive exact rights and scholarly approvals for each released content version. Confirm site, app and store descriptions reflect actual capability.
+- Consider external promotional campaigns only under separate budget/privacy/financial review; no ads, sponsorships, subscriptions, paywalls or ad-tech inside the product.
+
+## Current blockers and owner/reviewer decisions
+
+1. Technical stack and monorepo/repository layout remain Proposed.
+2. VPS access and operational ownership need to be confirmed before deployment work.
+3. Rights and scholarly reviewers need to be named; “open source” datasets still require exact asset/edition/use review.
+4. Exact Quran, adhkar, hadith, translation, tafsir, audio, font and other source editions need per-use clearance and review.
+5. Prayer/Hijri profiles require country-by-country validation and explicit uncertainty labels.
+6. Web/mobile API contracts, first web increment, accessibility bar and feature acceptance criteria need design before implementation.
+7. Warm Archive base palette is selected; logo/icon, typography and production tokens still need review.
+
+## Immediate next step
+
+Complete Phase 0 decisions and environment/VPS/dependency audits, then approve the contracts and web proof of concept. Do not import real religious data or create the production application scaffold before the applicable stack, rights and review gates are satisfied.

@@ -60,7 +60,13 @@ Do not claim that prayer times or Hijri dates are officially accurate in a count
 
 ## 6. Feature catalogue and priority
 
-### P0 — Must be in the first release
+### Target MVP scope — owner-approved feature catalogue, delivered in gated stages
+
+The project owner has approved the complete P0, P1 and P2 Islamic feature catalogue below as the **target MVP scope**. “MVP” here means the full initial product ambition across web and mobile, not a promise that every feature or content collection ships on the same date. Work may be staged by dependency and readiness, but features are not excluded merely because they were listed under P1/P2. For each feature, implementation and release remain subject to rights clearance, scholarly approval where applicable, regional validation, privacy/security review, browser/device feasibility, and acceptance criteria. A blocked asset or method may delay that item; it does not authorize replacing it with generated or uncleared material.
+
+The web client is the first implementation surface. Mobile follows against shared feature definitions and data/content contracts. Both clients aim for the same feature catalogue; browser and OS capability differences must be stated feature by feature. Native mobile provides the stronger path for reliable local reminders and device integrations. This is sequencing, not a reduction of the approved feature scope.
+
+### P0 — Core foundation and first usable release
 
 **Prayer times**
 - Fajr, Dhuhr, Asr, Maghrib, Isha, plus sunrise as a separate event.
@@ -99,13 +105,14 @@ Do not claim that prayer times or Hijri dates are officially accurate in a count
 - No precise location transmission to backend by default.
 - User bookmarks and reading activity stored locally by default.
 
-**Public web presence (launch readiness requirement; implementation scope proposed)**
+**Public website and browser client (web-first implementation)**
 - Publish a stable, mobile-friendly public site on `tazkeer.app` with an accurate product overview, feature/scope description, app-store links when available, support/contact route, privacy policy, terms where applicable, and source/attribution information for any public content.
 - Provide Arabic and English versions for core public pages, with separate language URLs and language selection independent of location. Include accessible RTL/LTR layouts.
-- Keep an optional browser reading experience as a separately gated product scope. Select which content is available on web only after web display, public hosting, indexing/snippet, attribution, and any caching rights are verified for each exact asset. Rights to bundle content in the mobile app do not automatically grant public web rights.
+- Implement browser counterparts for the approved product features, including prayer times, Qibla bearing/compass where browser sensors permit, Quran, adhkar and the remaining catalogue. Mark browser capability limits clearly and offer manual alternatives where sensors or notifications are unavailable.
+- The web client may display/index/cache/download only the exact content editions whose rights permit those web uses. “Open source” is not sufficient by itself: verify the asset's exact licence, provenance, edition, attribution, hosting, indexing/snippet, caching and offline redistribution terms. Mobile rights do not imply web rights.
 - Do not treat search traffic as evidence that a content asset may be published. Do not expose restricted provider APIs or create public copies that their terms prohibit.
 
-### P1 — First post-launch releases
+### P1 — Target MVP features delivered after core foundation or prerequisites
 
 - Audio recitation after rights clearance, with streaming and user-initiated offline downloads.
 - Word-level or verse-level audio synchronisation where accurate timing data is licensed.
@@ -116,7 +123,7 @@ Do not claim that prayer times or Hijri dates are officially accurate in a count
 - Optional encrypted cross-device backup/sync after threat modelling and privacy review.
 - App widgets and lock-screen conveniences, where permitted by each OS.
 
-### P2 — Later opportunities
+### P2 — Target MVP features delivered after their prerequisites
 
 - Hadith library with per-collection rights and grading provenance.
 - Search across Quran and approved supporting content.
@@ -128,13 +135,13 @@ Do not claim that prayer times or Hijri dates are officially accurate in a count
 - Mosque discovery only if a reliable, licensed and maintained geographic source is identified.
 - Wearables and car integrations.
 
-### Public web experience — phased scope (proposed)
+### Public web experience — approved product direction, phased delivery
 
-The public site and the browser content experience are related but separable deliverables:
+The public website is both the public information surface and a full browser client. Delivery is phased so that trust/legal pages and the first usable tools can ship before every catalogue module, but the target is parity with the approved feature catalogue, subject to the platform-specific limits recorded above.
 
 1. **Public product/support site:** product description, app download links, support/contact, privacy, terms, accessibility statement if adopted, project/non-profit transparency, and source/rights credits. These pages should be ready before store submission and remain available while the app is distributed.
 2. **Discoverable public content:** selected source-backed pages may be indexed only after content-specific web redistribution and indexing rights, scholarly approval, language edition metadata, correction/withdrawal workflow, and canonical text integrity checks are complete. Search result snippets and caches are part of the exposure model and must be considered in the rights review.
-3. **Browser reader/tools:** an optional web reading interface may allow browser use without installation. It needs its own offline expectations, accessibility, RTL/LTR, privacy, reliability and content update acceptance criteria. It must not expose account or location data unnecessarily.
+3. **Browser product features:** deliver the web counterparts in staged increments. Define offline expectations, accessibility, RTL/LTR, privacy, reliability, sensor/notification fallbacks and content update acceptance criteria for each. It must not expose account or location data unnecessarily.
 
 Search visibility is an intended outcome, not a guaranteed result or a reason to generate large numbers of thin or repetitive pages. Publish useful, clearly sourced pages with descriptive titles, stable URLs, accurate language metadata and crawl controls. Keep internal search results and parameter-generated duplicates out of indexing unless there is a reviewed reason to expose them. Never manipulate search or app-store ranking.
 
@@ -143,7 +150,7 @@ Search visibility is an intended outcome, not a guaranteed result or a reason to
 - **Prayer tracking:** optional and local-only by default. Do not infer missed prayers or make moral judgments.
 - **Fasting tracker:** personal data; keep local-only unless a user opts into sync.
 - **Qada calculations:** do not supply a single universal religious ruling. Any calculation must be described as a user record/calculator, not a fatwa.
-- **Zakat calculator:** requires a specific methodology, nisab basis, asset rules, currency handling, and reviewed explanatory language. Not an MVP feature.
+- **Zakat calculator:** included in the target MVP catalogue, but release is blocked until its methodology, nisab basis, asset rules, currency handling, jurisdiction scope, and explanatory language are documented and reviewed.
 - **Hadith grading:** preserve the named grader/source and do not collapse differences into a single “AI verified” result.
 - **Tafsir:** always label author/work, edition, publisher/source, and translation; do not mix commentary into the Quran text layer.
 - **Prayer notifications:** device power and OS policies can delay or suppress alerts; communicate this honestly.
@@ -243,14 +250,14 @@ Targets must be set after baseline discovery; do not invent arbitrary targets be
 ## 12. Open product questions
 
 - Are Arabic RTL and English LTR both complete across every first-release screen, notification, accessibility label, and error state?
-- Should the Quran MVP show verse-by-verse text only or full Madani page rendering?
+- Should the first Quran implementation show verse-by-verse text only or full Madani page rendering?
 - Which Quran font/script is selected, and what are its redistribution/embedding terms?
-- Should the first release include audio, or launch text-first to avoid unresolved recording rights?
+- Which audio editions/recordings can be cleared for the intended web and mobile uses, and in what implementation sequence?
 - Which local prayer-time and Hijri references should be used to validate each initial country/region profile, and what tolerance is acceptable?
 - Should local notification sounds include full adhan recordings, and are those recordings separately licensed?
 - Which user data, if any, should be synchronised across devices?
 - What level of financial transparency would users expect from a non-profit project supported by voluntary contributions?
-- Which exact public pages are required at launch, and which web-reader capabilities are in the first release versus later?
+- Which web feature slices should be implemented first, based on user value, shared contracts, reviewer capacity and readiness?
 - Which exact religious assets have rights that permit public web display, search indexing, snippets, caching and browser use, separately from mobile-app distribution?
 - What minimal, privacy-preserving measurement (if any) is needed to understand web discovery and campaign effectiveness? No worship activity or religious search history should be profiled.
 
@@ -258,7 +265,7 @@ Targets must be set after baseline discovery; do not invent arbitrary targets be
 
 - Use Tazkeer (تذكير) consistently; do not imply trademark registration or legal clearance before it is checked.
 - Treat `tazkeer.app` as owner-reported purchased. Verify registrar control, DNS, TLS, renewal ownership, domain email, and deployment ownership before publishing; do not store registrar credentials in the repository.
-- Use public web pages to explain the real product and its limitations. Do not present the marketing site as a browser version of features it does not provide.
+- Describe browser and native capabilities accurately as each feature ships; do not imply that a browser can provide an OS capability that the active browser/device does not support.
 - Keep app-specific utility substantial enough to stand on its own; the iOS app must not be only a repackaged website.
 - Make privacy, contact and support links easy to find and keep them functional. Store listings and website privacy statements must match actual app and web data practices.
 - Keep public content correction and takedown workflows connected to the source registry and release version.

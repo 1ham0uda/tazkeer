@@ -33,7 +33,7 @@ These are hypotheses, not established market facts. The discovery process must t
 
 ## 3. Proposed solution
 
-A mobile-first app with:
+A cross-platform Islamic daily companion, beginning with the public web client and followed by the mobile app, with:
 
 - Daily prayer schedule, next-prayer countdown, calculation settings, and user-controlled local reminders.
 - Qibla compass calculated on the device from the user's location and device sensors.
@@ -41,9 +41,9 @@ A mobile-first app with:
 - A curated starter collection of daily adhkar with references and repeat counts where supported by the source.
 - Hijri/Gregorian date display, with explicit local adjustment and official sighting updates where applicable.
 - An offline-first foundation so that previously installed content and saved user progress remain available without internet access.
-- A public website at `tazkeer.app` for product information, app-store links, support and required legal/privacy pages, plus a separately gated browser experience for selected content if its rights and review status permit web publication and search indexing.
+- A full public web client at `tazkeer.app` with browser counterparts for the Islamic feature catalogue, alongside product information, app-store links, support and required legal/privacy pages. Feature delivery is staged and browser capabilities may differ from native mobile.
 
-The website has two distinct jobs: (1) a reliable public product/support presence that helps users and app-store reviewers understand and contact the project, and (2) an optional browser-accessible content experience that can help users discover and use selected material without installing the app. These roles have different content, privacy, availability and licensing requirements. The website is not a substitute for app functionality; the mobile app must provide useful integrated offline/device features of its own.
+The website has two connected jobs: (1) a reliable public product/support presence that helps users and app-store reviewers understand and contact the project, and (2) a complete browser-accessible product that lets people use the Islamic feature catalogue without installing the app. Web and mobile target the same feature scope, with native mobile better suited to OS-level notifications and some device integrations. Their requirements differ for content rights, privacy, availability, offline use and hardware. The project owner approved the complete existing P0–P2 catalogue in `docs/02_PRODUCT_VISION.md` as target MVP scope across both clients, delivered in stages.
 
 ## 4. Global availability, languages, and regional support
 
@@ -62,9 +62,11 @@ Potential user groups to interview across Arabic- and English-speaking regions i
 5. Islamic studies teachers, qualified scholars, or content reviewers who can assess sourcing and review workflows.
 6. Accessibility-focused users and older users who may have specific reading and navigation needs.
 
-## 5. Proposed MVP
+## 5. Approved target MVP scope and staged delivery
 
-The MVP should prove that the app can provide a reliable daily foundation—not attempt to ship every possible Islamic feature.
+The owner-approved target MVP is the complete P0–P2 Islamic feature catalogue in `docs/02_PRODUCT_VISION.md`, implemented first on the public web and then on mobile against shared contracts. P0/P1/P2 labels describe sequencing and prerequisites, not exclusion from the target MVP. This includes the catalogue's Quran, adhkar, prayer and Qibla functions and the later-listed audio, translations/tafsir, hadith, search, calendar, learning, planning/calculation and integration modules. Every feature remains subject to its own content-rights, scholarly, regional, technical, privacy and accessibility release gates. A source described as open source must still be verified for the exact edition and intended distribution/use.
+
+The table below summarizes the foundation and initial usable increment; it does not replace or narrow the full target catalogue in `docs/02_PRODUCT_VISION.md`.
 
 | Area | MVP scope | Release condition |
 |---|---|---|
@@ -78,16 +80,12 @@ The MVP should prove that the app can provide a reliable daily foundation—not 
 | Localization and settings | Complete Arabic and English UI, manual language switch, RTL/LTR, localized date/number formatting, location method, regional profile, calculation method, Asr option and accessibility controls | Every MVP screen and flow is tested in both languages and both layout directions |
 | Visual identity and themes | Owner-approved Tazkeer identity and coordinated light/dark themes, with readable text scaling and theme choice independent of locale/location | Both themes reviewed in Arabic RTL and English LTR; actual text/control contrast checked and representative reading screens reviewed before production UI approval |
 
-### Deliberately outside the first MVP
+### Not approved as scope additions / implementation constraints
 
-- Full hadith library and hadith grading browser.
-- Multiple tafsir libraries and large translation catalogue.
-- Broad reciter catalogue or rehosting third-party recordings without explicit rights.
 - AI fatwas, AI-authored tafsir, AI hadith grading, or AI rewriting of Quran/adhkar text.
 - Social network, public profiles, leaderboards, or public worship tracking.
-- Nearby mosque directory unless a lawful and maintainable dataset is selected.
-- Zakat/fidyah/estate calculations until a reviewed methodology and jurisdiction scope are agreed.
-- Wearable integrations and advanced family/children modes.
+- Features outside the approved catalogue in `docs/02_PRODUCT_VISION.md` require separate owner approval before scope is added.
+- Catalogue features such as mosque discovery or zakat calculation remain in the target, but cannot ship until the required data source or methodology is lawful, maintainable and reviewed.
 
 ## 6. Product principles
 
@@ -151,10 +149,10 @@ We are looking for feedback and possible collaboration in these areas:
 6. Which adhkar collection can be licensed and independently reviewed?
 7. Do users value a no-account product, and what would make optional sync worthwhile?
 8. What regional validation, localization, and transparent contribution governance are required for a global non-profit release?
-9. Which features are truly required for launch, and which can wait?
-10. Which website pages are required for the first app-store submission, and which browser content (if any) is approved for public access and search indexing?
+9. Which approved feature slices should be implemented first, based on user needs, dependency order, and reviewer/source readiness?
+10. Which website pages are required for the first app-store submission, and which exact content assets have cleared browser display, hosting and search-indexing rights for each release increment?
 11. What evidence and review are needed before any religious text can be displayed or indexed on the website?
 
 ## 12. Proposed next step
 
-Run 12–15 structured interviews with users and 3–5 expert/reviewer conversations. Do not treat polite interest as validation. Record actual current behaviour, frequency of use, problems encountered, app switching, trust concerns, willingness to try the app, and expectations for transparent voluntary contributions. Use the outcomes to approve or revise the MVP before development.
+Run 12–15 structured interviews with users and 3–5 expert/reviewer conversations. Do not treat polite interest as validation. Record actual current behaviour, frequency of use, problems encountered, app switching, trust concerns, willingness to try the app, and expectations for transparent voluntary contributions. Use the outcomes to prioritize the first delivery slices and refine acceptance criteria; the target feature catalogue is already owner-approved.

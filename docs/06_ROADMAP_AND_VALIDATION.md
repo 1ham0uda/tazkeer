@@ -73,14 +73,14 @@ Do not copy the competitor's content, code, design assets, or database. The purp
 
 ## 4. Delivery roadmap and approval gates
 
-### Gate 0 — Concept validation
+### Gate 0 — Product and delivery alignment
 
 Deliverables:
 - Stakeholder interviews and research summary.
 - Initial user segments and top validated pain points.
 - Global distribution objective and initial list of validated country/region profiles.
 - Arabic and English confirmed as mandatory first-release UI languages, with RTL/LTR acceptance criteria.
-- Draft value proposition and revised MVP.
+- Confirmed web-first sequence and the complete P0–P2 feature catalogue as target MVP scope, delivered in stages.
 - Owner-approved visual identity direction and coordinated light/dark theme tokens before production screen design; include Arabic RTL and English LTR prototypes and contrast/accessibility review.
 
 Exit criteria:
@@ -88,7 +88,7 @@ Exit criteria:
 - Agreement on global availability as the product direction and the first countries/regions to validate.
 - Agreement that Arabic and English ship together in the first public release.
 - Agreement on who the first users are and the first product promise.
-- Agreement on the public site's minimum page inventory and whether the first release includes a browser reader, separately from the mobile application.
+- Agreement on browser/mobile capability differences and the shared contracts required before parallel client implementation.
 - Owner approval of the visual direction and light/dark theme behavior, with accessible Arabic/English prototypes reviewed before production UI work.
 
 ### Gate 1 — Religious data and rights readiness
@@ -106,7 +106,7 @@ Exit criteria:
 ### Gate 2 — Technical proof of feasibility
 
 Deliverables:
-- Flutter shell with complete Arabic RTL and English LTR localization, independent language/region selectors, and owner-approved light/dark themes.
+- Web and mobile proof of concept for shared localization/design/content contracts; web is the first production client. Flutter remains proposed pending stack approval.
 - Local database proof of concept.
 - Prayer calculation benchmark harness.
 - Qibla compass proof of concept on representative devices.
@@ -118,11 +118,12 @@ Exit criteria:
 - Core flows operate without a server after content installation.
 - No critical security or data-integrity issue remains open.
 
-### Gate 3 — MVP build
+### Gate 3 — Web-first target MVP build
 
 Deliverables:
-- Home/prayer/Qibla/Quran/adhkar/settings modules.
-- Local notifications.
+- Public product/support pages and staged browser counterparts for the full approved feature catalogue.
+- Browser prayer calculation and Qibla bearing locally, with explicit sensor/notification fallback behavior.
+- Mobile implementation begins against shared contracts once those contracts and the web foundation are stable; native notifications and device integrations are mobile-specific strengths.
 - Content source/attribution screens.
 - Admin content import, review and release tooling.
 - QA test suite and privacy documents.
@@ -131,7 +132,7 @@ Exit criteria:
 - All release checklists pass.
 - No unapproved content is present in the production bundle.
 
-### Gate 4 — Closed beta
+### Gate 4 — Web and mobile closed beta
 
 Deliverables:
 - Testflight/internal Android build.
@@ -168,9 +169,10 @@ Exit criteria:
 - [ ] Test current competitor apps hands-on.
 - [x] First-release languages: Arabic and English.
 - [ ] Define the completeness checklist for both locales and audit every screen, notification and accessibility string.
-- [ ] Confirm MVP scope and non-goals.
+- [x] Confirm target MVP scope: complete P0–P2 catalogue, with staged delivery; do not add features outside it without approval.
+- [ ] Define operational non-goals and boundaries for the first delivery increment.
 - [ ] Decide whether first Quran reader is verse-based or page-based.
-- [ ] Complete the visual identity brief, review mood-board directions and prototype light/dark themes before production UI implementation.
+- [x] Select the Warm Archive direction and prepare initial light/dark identity prototypes; final logo/icon, typography, accessibility review and production token approval remain open.
 - [ ] Approve logo/app icon direction, licensed Arabic/English UI typography, and reusable app/web design tokens.
 - [ ] Validate readability and accessibility in both themes, both UI languages, and enlarged text sizes.
 
@@ -219,8 +221,8 @@ Exit criteria:
 | D-006 | Quran source | Tanzil Uthmani text candidate, verbatim with attribution | Content/rights | Candidate — verify |
 | D-007 | Quran reader layout | Verse-by-verse MVP | Product/engineering | Proposed |
 | D-008 | Adhkar dataset | Seen-Arabic + fitrahive candidates | Content/rights | Candidate — verify |
-| D-009 | Hadith library | Defer until per-edition rights/review | Content/rights | Deferred |
-| D-010 | Audio recitations | Defer until recording rights are documented | Content/rights | Deferred |
+| D-009 | Hadith library | Included in target MVP catalogue; implement after exact per-collection/edition rights, grading provenance and scholarly review | Content/rights | Scope Approved; release gated |
+| D-010 | Audio recitations | Included in target MVP catalogue; implement after exact recording, streaming and offline-use rights are documented | Content/rights | Scope Approved; release gated |
 | D-011 | Prayer calculation | Adhan-based candidate; benchmark for Egypt | Engineering/reviewer | Candidate — verify |
 | D-012 | Egypt prayer benchmark | Egyptian Survey Authority schedules | Product/reviewer | Proposed; permission for bulk reuse unresolved |
 | D-013 | Hijri date | Calculated locally plus regional official adjustments | Product/content | Proposed |
@@ -229,7 +231,7 @@ Exit criteria:
 | D-016 | Funding model | Non-profit; no ads, subscriptions, paywalls or commercial sponsorships. Voluntary individual contributions support documented operating costs | Founder/partners | Approved direction; legal/financial setup to verify |
 | D-017 | Object storage | Local filesystem first; evaluate S3-compatible storage later | Engineering | Deferred |
 | D-018 | Remote push | Not needed for core local prayer reminders | Engineering | Deferred |
-| D-019 | Public website | Public product/support site at `tazkeer.app`; optional browser reader/content as a separate capability | Project owner/product | Approved; page inventory, stack and first-release scope open |
+| D-019 | Public website | Web-first full browser client for the approved feature catalogue plus product/support pages at `tazkeer.app`; stage feature delivery and document browser capability limits | Project owner/product | Direction and target scope Approved; stack and first feature-slice order open |
 | D-020 | Web religious content and indexing | Per-asset review for public display, hosting, search indexing/snippets, caching and correction/withdrawal | Rights reviewer + scholarly reviewer | Blocked per asset until exact permissions and approvals are recorded |
 | D-021 | External promotional campaigns | Campaigns may invite users to visit the website or install the app; no ads shown inside the product | Project owner/finance/privacy | Approved to consider; budget, platforms and tracking rules open |
 | D-022 | Website data measurement | No ad-tech pixels or worship profiling by default; assess minimal privacy-preserving measurement only if needed | Privacy/product owner | Proposed; decision deferred until a concrete need exists |
@@ -237,6 +239,8 @@ Exit criteria:
 | D-024 | Visual identity | Warm Archive / أثر دافئ; source board colors are `#BD9278`, `#30252D`, `#F3EDE7`, `#503C4B` | Project owner | Direction and base palette selected; final logo/app icon and legal similarity review remain open |
 | D-025 | Light/dark themes | Two coordinated schemes; theme choice independent of language and region; contrast/accessibility requirements in both | Project owner/design | Requirement and base palette approved; supporting tokens are drafts; default theme behavior open |
 | D-026 | UI typography and design tokens | Arabic/English UI fonts and shared app/web token system; Quran font/rendering remains separately reviewed | Product/design + rights reviewer | Candidate fonts in submitted guide; license/version and rendering QA still need verification |
+| D-027 | Target MVP feature scope | Existing P0–P2 feature catalogue in `docs/02_PRODUCT_VISION.md` is the target MVP across web and mobile; sequence by dependencies and readiness | Project owner | Approved; per-feature acceptance and readiness gates remain |
+| D-028 | Web-first and shared client contracts | Build public web first; mobile follows/works in parallel after shared feature, content and API contracts are established | Project owner/engineering | Direction Approved; stack and contract designs remain Proposed |
 
 ## 7. Risks and mitigations
 
@@ -255,7 +259,7 @@ Exit criteria:
 ## 8. Partner meeting agenda
 
 1. Explain the concept and intended user problem.
-2. Show the MVP and explicitly list what is not in scope.
+2. Show the complete approved target MVP catalogue and explicitly distinguish staged delivery, blocked assets/methods, and out-of-scope additions.
 3. Discuss content accuracy and rights as first-class requirements.
 4. Review self-hosted/offline-first architecture and cost/maintenance implications.
 5. Ask which assumptions are weak or missing.

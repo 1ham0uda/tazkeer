@@ -33,7 +33,7 @@
 | Backend API | NestJS / TypeScript | Content catalogue, manifests, admin APIs, optional accounts/sync later | Proposed |
 | Main database | PostgreSQL | Content metadata, source register, review workflow, release manifests, admin data | Proposed |
 | Admin dashboard | Next.js / TypeScript | Content operations and internal administration | Proposed |
-| Public website / optional browser reader | Framework and hosting pattern not selected; evaluate static generation/SSR against Arabic/English, accessibility, content freshness, security and operational capacity | Public product/support pages, app links, and only separately cleared browser content | Required direction; scope/stack Proposed |
+| Public website / browser client | Framework and hosting pattern not selected; evaluate rendering against Arabic/English, accessibility, content freshness, security and operational capacity | Full browser client for the approved catalogue, plus product/support pages; content served only under per-asset clearance | Web-first direction and catalogue scope Approved; stack Proposed |
 | Reverse proxy | Caddy | HTTPS termination and reverse proxy | Proposed |
 | Deployment | Docker Compose | Initial VPS deployment | Proposed |
 | Media storage | Local filesystem initially; S3-compatible abstraction later | Approved audio/images only | Defer object-store selection |
@@ -74,7 +74,9 @@ Do not pin “latest” dependency versions in implementation instructions. Chec
 
 The mobile app should not need the server to calculate today's prayer times, determine Qibla, open already installed Quran/adhkar content, increment a counter, or read bookmarks.
 
-The public web surface is separate from the admin dashboard. It may share approved content APIs and design/localization resources, but it must not share admin routes, credentials, or authorization boundaries. Treat it as two deployable capabilities: (a) public product/support/legal pages and (b) a browser reader/content experience that remains out of scope until its asset rights and acceptance criteria are approved. A public website must not turn the private admin interface or raw source registry into public endpoints.
+The public web client is separate from the admin dashboard. It shares approved feature definitions, stable content IDs, release manifests, design/localization resources and supported APIs with mobile, but it must not share admin routes, credentials, or authorization boundaries. The approved target is the full feature catalogue in `docs/02_PRODUCT_VISION.md`; implement it in stages and gate each content asset/method independently. A public website must not turn the private admin interface or raw source registry into public endpoints.
+
+Web-first sequencing does not change execution boundaries: browser calculations that can run locally (prayer times and Qibla bearing) should do so; precise coordinates and worship activity are not sent to the VPS by default. The VPS hosts public web delivery, APIs, administration and permitted content releases, while installed mobile content and core calculations remain usable without a server. Build shared contracts before parallel web/mobile feature work.
 
 ## 4. Mobile application structure
 
@@ -308,18 +310,24 @@ Required areas:
 
 The dashboard must not allow a single administrator to change and publish canonical Quran text without source comparison and independent approval.
 
-## 10A. Public website and browser content surface
+## 10A. Public website and browser product surface
 
 ### Responsibilities and boundaries
 
 - Public product pages: product explanation, supported features and known limitations, app-store links, support/contact, privacy policy, terms where applicable, and project/source credits.
-- Optional browser experience: selected, versioned, rights-cleared content for people who prefer not to install the app. This is a separately approved product feature, not a default mirror of the mobile database or provider API.
+- Browser product experience: staged web counterparts for the approved feature catalogue, using selected, versioned, rights-cleared content. This is an approved product direction, not a default mirror of the mobile database or provider API.
 - Store-review readiness: stable, publicly accessible legal/support pages, working links, accurate ownership/contact information, and no placeholder or under-construction pages at submission time.
 - Discovery: make useful, accurate pages understandable to search engines. Search placement is not guaranteed; do not create doorway pages, keyword-stuffed content, auto-generated religious pages, or pages whose main purpose is to manipulate rankings.
 
 ### Content and rights boundary
 
 Each asset needs an explicit web-use determination in addition to mobile bundle, VPS hosting, offline sync, and attribution permissions. Record whether rights cover: public web display, public caching/CDNs, search crawling and indexing, search snippets, translation editions, and user/browser downloads. If a provider does not grant the required model, exclude the asset from that web feature or keep it non-indexable only when the provider's terms permit that use; do not treat `noindex` as a substitute for permission to display or host.
+
+“Open source” is a lead for review, not a blanket clearance. Verify the exact edition/version, provenance, licence, redistribution and attribution terms, plus permission for the intended web display, indexing/snippets, hosting/cache and offline/browser use. Rights clearance and scholarly approval remain distinct gates.
+
+Browser capability matrix must be maintained per feature. Prayer calculations and Qibla bearing should run locally; compass heading and browser notifications depend on the browser, OS, permissions and hardware and may be unavailable or delayed. Provide manual location and numeric bearing alternatives, explain permission requests at point of need, and do not promise guaranteed web notification delivery. Native mobile may provide stronger OS integrations, while sharing feature definitions and content contracts with web.
+
+As checked 8 December 2026, MDN documents browser notifications as HTTPS-only and not available in all widely used browsers; device-orientation permission/compass APIs also have limited availability and may require a user gesture; geolocation requires HTTPS and explicit user permission. Re-check the target browser/OS compatibility tables when implementing: [Notifications API](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API), [DeviceOrientationEvent permission](https://developer.mozilla.org/en-US/docs/Web/API/DeviceOrientationEvent/requestPermission_static), [Geolocation](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition).
 
 Canonical religious text remains immutable. Public rendering, pagination, search indexes, and metadata must point back to the exact source version and stable verse/item ID. Search indexes must be separately generated and must never overwrite canonical text. Public feedback/reporting should identify item and content release, route to qualified review, and support timely disable/withdrawal without silently editing text.
 
