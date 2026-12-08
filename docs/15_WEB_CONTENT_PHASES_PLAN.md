@@ -4,7 +4,19 @@
 
 **Scope note:** The web version does not need offline support (no PWA, service worker or offline caching). This is the owner's decision of 8 December 2026. Offline-first applies to the mobile app only.
 
-## Where we are
+## Progress (8 December 2026)
+
+| Phase | State |
+|---|---|
+| 0. Owner decisions | Approved; recorded in ADR 0009 |
+| 1. Content export | Done: `scripts/export_web_sections.py` |
+| 2. Adhkar | Live. Morning and evening have separate pages; waking, sleep and after-prayer (per prayer) are tracked |
+| 3. Hadith | Live: browse, "read" marks, go to number, search |
+| 4. Names of Allah | Live |
+| 5. Tracker | Live. Rebuilt page; the record follows the account (ADR 0008 update) |
+| 6. Remaining web items | Hijri calendar and CSP live. Off-server backups and password reset wait for owner choices |
+
+## Where we were before this plan
 
 Live on tazkeer.app (commit `3e0b9e4`):
 
