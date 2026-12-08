@@ -40,9 +40,14 @@ function save(next: Doc) {
   listeners.forEach((l) => l());
 }
 
+// Changes made while signed in before the first sync of this page load; merged, not overwritten.
+let syncedOnce = false;
+let changedBeforeSync = false;
+
 let timer: ReturnType<typeof setTimeout> | null = null;
 function schedulePush() {
-  if (!hasAuthHint()) return;
+  // Before the first sync, the sync itself merges and saves.
+  if (!hasAuthHint() || !syncedOnce) return;
   if (timer) clearTimeout(timer);
   timer = setTimeout(async () => {
     timer = null;
@@ -54,6 +59,7 @@ function schedulePush() {
 }
 
 function update(items: Tasbih[]) {
+  if (!syncedOnce && hasAuthHint()) changedBeforeSync = true;
   save({ items, updatedAt: Date.now(), guest: get().guest || !hasAuthHint() });
   schedulePush();
 }
@@ -68,23 +74,27 @@ export function mergeLists(account: Tasbih[], local: Tasbih[]): Tasbih[] {
   return out.slice(0, 50);
 }
 
-let syncing = false;
-export async function syncTasbih(): Promise<void> {
-  if (syncing || !hasAuthHint()) return;
-  syncing = true;
-  try {
-    const local = get();
+let inFlight: Promise<void> | null = null;
+/** Brings the list in line with the account; concurrent calls share one request. */
+export function syncTasbih(): Promise<void> {
+  if (!hasAuthHint()) return Promise.resolve();
+  inFlight ??= (async () => {
     const remote = await fetchState<Tasbih[]>("tasbih");
     if (!remote) return;
     const remoteItems = (remote.data && parseTasbih(remote.data)) || [];
-    if (local.guest) {
-      save({ items: mergeLists(remoteItems, local.items), updatedAt: Date.now(), guest: false });
+    const now = get();
+    const merge = now.guest || changedBeforeSync;
+    syncedOnce = true;
+    changedBeforeSync = false;
+    if (merge) {
+      save({ items: mergeLists(remoteItems, now.items), updatedAt: Date.now(), guest: false });
       schedulePush();
-    } else if (remote.updatedAt > local.updatedAt) save({ items: remoteItems, updatedAt: remote.updatedAt, guest: false });
-    else if (local.updatedAt > remote.updatedAt) schedulePush();
-  } finally {
-    syncing = false;
-  }
+    } else if (remote.updatedAt > now.updatedAt) save({ items: remoteItems, updatedAt: remote.updatedAt, guest: false });
+    else if (now.updatedAt > remote.updatedAt) schedulePush();
+  })().finally(() => {
+    inFlight = null;
+  });
+  return inFlight;
 }
 
 let watching = false;

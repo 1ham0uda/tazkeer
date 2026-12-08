@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icon";
 import { hasAuthHint } from "@/features/account/client";
 import { resetKeys, tap, useAdhkarProgress } from "@/features/adhkar/progress";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { addCounter, addToTotal, editCounter, ensureDefault, removeCounter, useTasbihList } from "./store";
+import { addCounter, addToTotal, editCounter, ensureDefault, removeCounter, syncTasbih, useTasbihList } from "./store";
 
 type T = Dictionary["tasbih"];
 const TARGETS = [33, 100, 1000] as const;
@@ -24,7 +24,8 @@ export function Tasbih({ t, locale }: { t: T; locale: string }) {
     setSignedIn(hasAuthHint());
   }, []);
   useEffect(() => {
-    if (ready) ensureDefault(t.defaultLabel);
+    // Only after the account's list has arrived, so a new device never overwrites it with an empty default.
+    if (ready) void syncTasbih().then(() => ensureDefault(t.defaultLabel));
   }, [ready, t.defaultLabel]);
 
   const current = items.find((x) => x.id === selected) ?? items[0];

@@ -62,9 +62,14 @@ function save(next: Progress) {
   listeners.forEach((l) => l());
 }
 
+// Taps made while signed in before the first sync of this page load; merged, not overwritten.
+let syncedOnce = false;
+let tappedBeforeSync = false;
+
 let timer: ReturnType<typeof setTimeout> | null = null;
 function schedulePush() {
-  if (!hasAuthHint()) return;
+  // Before the first sync, the sync itself merges and saves.
+  if (!hasAuthHint() || !syncedOnce) return;
   if (timer) clearTimeout(timer);
   timer = setTimeout(async () => {
     timer = null;
@@ -76,29 +81,35 @@ function schedulePush() {
 }
 
 function write(counts: Counts) {
+  if (!syncedOnce && hasAuthHint()) tappedBeforeSync = true;
   save({ date: localDate(), counts, updatedAt: Date.now(), guest: get().guest || !hasAuthHint() });
   schedulePush();
 }
 
-let syncing = false;
+let inFlight: Promise<void> | null = null;
+
 /** Brings today's counts in line with the account (on load and when the tab returns). */
-export async function syncProgress(): Promise<void> {
-  if (syncing || !hasAuthHint()) return;
-  syncing = true;
-  try {
+export function syncProgress(): Promise<void> {
+  if (!hasAuthHint()) return Promise.resolve();
+  inFlight ??= (async () => {
     const local = get();
     const remote = await fetchState<Counts>(countsName(local.date));
     if (!remote) return;
     const remoteCounts = (remote.data && parseCounts(remote.data)) || {};
-    if (local.guest) {
-      // Counted before signing in: add to the account's copy.
-      save({ ...local, counts: maxMerge(remoteCounts, local.counts), updatedAt: Date.now(), guest: false });
+    const now = get();
+    const merge = now.guest || tappedBeforeSync;
+    syncedOnce = true;
+    tappedBeforeSync = false;
+    if (merge) {
+      // Counted before signing in, or before this page heard from the account: add to the account's copy.
+      save({ ...now, counts: maxMerge(remoteCounts, now.counts), updatedAt: Date.now(), guest: false });
       schedulePush();
-    } else if (remote.updatedAt > local.updatedAt) save({ ...local, counts: remoteCounts, updatedAt: remote.updatedAt });
-    else if (local.updatedAt > remote.updatedAt) schedulePush();
-  } finally {
-    syncing = false;
-  }
+    } else if (remote.updatedAt > now.updatedAt) save({ ...now, counts: remoteCounts, updatedAt: remote.updatedAt });
+    else if (now.updatedAt > remote.updatedAt) schedulePush();
+  })().finally(() => {
+    inFlight = null;
+  });
+  return inFlight;
 }
 
 let watching = false;
