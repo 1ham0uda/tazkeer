@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { LocationChooser, countryName, fill } from "@/features/location/LocationChooser";
 import { usePrayerPrefs } from "@/features/location/usePrayerPrefs";
@@ -119,7 +120,7 @@ function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOf
           </div>
           {hijri && (
             <p className="hijri-label">
-              {formatHijri(hijri, h.months, h.format, locale)} <span className="muted">· {h.calendar}</span>
+              <Link href={`/${locale}/hijri`}>{formatHijri(hijri, h.months, h.format, locale)}</Link> <span className="muted">· {h.calendar}</span>
             </p>
           )}
           {dayOffset !== 0 && (

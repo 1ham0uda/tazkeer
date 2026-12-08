@@ -65,3 +65,29 @@ describe("Qibla", () => {
     expect(angleDelta(180, 0)).toBe(180);
   });
 });
+
+describe("Hijri month grid", async () => {
+  const { epochDayToDate, hijriMonth, shiftHijriMonth, toHijri } = await import("@/features/hijri/hijri");
+
+  it("agrees with toHijri on every day of sample months", () => {
+    for (const [y, m] of [[1447, 9], [1448, 1], [1448, 12], [1400, 6]]) {
+      const info = hijriMonth(y, m)!;
+      expect(info.length === 29 || info.length === 30).toBe(true);
+      for (let i = 0; i < info.length; i++) {
+        const d = epochDayToDate(info.startEpochDay + i);
+        expect(toHijri({ year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() })).toEqual({ year: y, month: m, day: i + 1 });
+      }
+    }
+  });
+
+  it("steps across years and stops outside the table", () => {
+    expect(shiftHijriMonth(1447, 12, 1)).toEqual({ year: 1448, month: 1 });
+    expect(shiftHijriMonth(1448, 1, -1)).toEqual({ year: 1447, month: 12 });
+    expect(hijriMonth(1342, 12)).toBeNull();
+    expect(hijriMonth(1501, 1)).toBeNull();
+  });
+
+  it("names the weekday header correctly (epoch day 0 was a Thursday)", () => {
+    for (let w = 0; w < 7; w++) expect(epochDayToDate((w - 4 + 14) % 7).getUTCDay()).toBe(w);
+  });
+});

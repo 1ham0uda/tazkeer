@@ -214,7 +214,19 @@
     ],
     "format": "{day} {month} {year} AH",
     "calendar": "Umm al-Qura calendar",
-    "note": "Hijri date from the Umm al-Qura calendar (hijridate data, MIT licence). The start of a month in your country may differ, depending on moon sighting or official announcement."
+    "note": "Hijri date from the Umm al-Qura calendar (hijridate data, MIT licence). The start of a month in your country may differ, depending on moon sighting or official announcement.",
+    "page": {
+      "title": "Hijri calendar",
+      "lead": "The Hijri month day by day, per the Umm al-Qura calendar, with each day's Gregorian date.",
+      "prev": "Previous month",
+      "next": "Next month",
+      "today": "Today",
+      "backToday": "Back to this month",
+      "days": "{n} days",
+      "outOfRange": "This month is outside the available calendar table.",
+      "regional": "The start of the month in your country may differ by a day or more, depending on moon sighting or official announcement. This calendar is a guide, not an official announcement.",
+      "open": "Open the Hijri calendar"
+    }
   },
   "qibla": {
     "title": "Qibla direction",
@@ -461,7 +473,6 @@
       "morning": "morning adhkar",
       "evening": "evening adhkar"
     },
-    "openAdhkar": "Open adhkar",
     "todayPrayers": "{n} of 5",
     "todayPages": "Pages read",
     "todayHadith": "Hadiths read",
@@ -483,7 +494,11 @@
     "importDone": "Added {n} records from the file.",
     "importNone": "Every record in the file is already here.",
     "importSkipped": "Skipped {n} invalid records.",
-    "importBad": "This file is not a Tazkeer tracker copy."
+    "importBad": "This file is not a Tazkeer tracker copy.",
+    "openSession": {
+      "morning": "Open morning adhkar",
+      "evening": "Open evening adhkar"
+    }
   },
   "adhkar": {
     "title": "Adhkar",
@@ -496,9 +511,6 @@
     "itemCount": "{n} adhkar",
     "itemCountOne": "1 dhikr",
     "back": "All chapters",
-    "morning": "Morning",
-    "evening": "Evening",
-    "sessionLabel": "Adhkar",
     "progress": "{done} of {total} done",
     "allDone": "You have completed this chapter today.",
     "allDoneTracked": "You completed the {session} today; it is recorded in your tracker.",
@@ -520,7 +532,12 @@
     "afterPrayerLink": "Adhkar after the prayer",
     "source": "Source: {book} by {author}, as published on {site} (version {version}).",
     "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete. If you find an error, please contact us.",
-    "noTakhrij": "The source does not give a reference (takhrij) for each item."
+    "noTakhrij": "The source does not give a reference (takhrij) for each item.",
+    "fromChapter": "From the chapter “{chapter}” in Hisn al-Muslim",
+    "sessionTitle": {
+      "morning": "Morning adhkar",
+      "evening": "Evening adhkar"
+    }
   },
   "hadith": {
     "title": "Hadith",

@@ -135,7 +135,11 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
           </span>
         </div>
         <p className="fine-print tracker-links">
-          <Link href={`/${locale}/adhkar/27`}>{t.openAdhkar}</Link>
+          {ADHKAR.map((a) => (
+            <Link key={a} href={`/${locale}/adhkar/${a}`}>
+              {t.openSession[a]}
+            </Link>
+          ))}
           <span>
             {t.prayerHint} <Link href={`/${locale}/prayer-times`}>{t.prayerTimesLink}</Link>
           </span>

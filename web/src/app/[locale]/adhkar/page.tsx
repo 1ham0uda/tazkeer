@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icon";
 import { AdhkarIndex } from "@/features/adhkar/AdhkarIndex";
 import { AdhkarSource } from "@/features/adhkar/AdhkarSource";
 import { countLabel } from "@/features/adhkar/labels";
-import { FEATURED, adhkarAvailable, loadAdhkarManifest, loadCategories } from "@/features/adhkar/content";
+import { FEATURED_AFTER_SESSIONS, MORNING_EVENING, SESSIONS, adhkarAvailable, loadAdhkarManifest, loadCategories } from "@/features/adhkar/content";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -23,7 +23,15 @@ export default async function AdhkarIndexPage({ params }: { params: Params }) {
   const t = getDictionary(locale);
   const nf = new Intl.NumberFormat(locale);
   const categories = loadCategories();
-  const featured = FEATURED.map((id) => categories.find((c) => c.id === id)!);
+  const featured = FEATURED_AFTER_SESSIONS.map((id) => categories.find((c) => c.id === id)!);
+  const sessionChapter = categories.find((c) => c.id === MORNING_EVENING)!;
+  const sessionCount = countLabel(t.adhkar, sessionChapter.items.length, nf);
+  // The source's single morning-and-evening chapter is listed as two pages.
+  const entries = categories.flatMap((c) =>
+    c.id === MORNING_EVENING
+      ? SESSIONS.map((s) => ({ id: s, ar: getDictionary("ar").adhkar.sessionTitle[s], en: getDictionary("en").adhkar.sessionTitle[s], count: sessionCount }))
+      : [{ id: String(c.id), ar: c.ar, en: c.en, count: countLabel(t.adhkar, c.items.length, nf) }],
+  );
 
   return (
     <section className="section">
@@ -33,6 +41,20 @@ export default async function AdhkarIndexPage({ params }: { params: Params }) {
 
         <h2 className="index-heading">{t.adhkar.featured}</h2>
         <ul className="featured-grid">
+          {SESSIONS.map((s) => (
+            <li key={s}>
+              <Link href={`/${locale}/adhkar/${s}`} className={`featured-card session-card is-${s}`}>
+                <span className="session-icon" aria-hidden="true">
+                  <Icon name={s === "morning" ? "sun" : "moon"} size={24} />
+                </span>
+                <span className="featured-title">{t.adhkar.sessionTitle[s]}</span>
+                <span className="featured-meta">
+                  {sessionCount}
+                  <Icon name="arrow-end" size={16} />
+                </span>
+              </Link>
+            </li>
+          ))}
           {featured.map((c) => (
             <li key={c.id}>
               <Link href={`/${locale}/adhkar/${c.id}`} className="featured-card">
@@ -53,7 +75,7 @@ export default async function AdhkarIndexPage({ params }: { params: Params }) {
         <AdhkarIndex
           locale={locale}
           labels={t.adhkar}
-          entries={categories.map((c) => ({ id: c.id, ar: c.ar, en: c.en, count: countLabel(t.adhkar, c.items.length, nf) }))}
+          entries={entries}
         />
         <AdhkarSource t={t.adhkar} manifest={loadAdhkarManifest()} locale={locale} />
       </div>

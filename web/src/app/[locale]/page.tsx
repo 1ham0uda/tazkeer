@@ -12,7 +12,7 @@ const featureOrder = ["prayer", "qibla", "quran", "adhkar", "hadith", "names", "
 const liveFeatures: Partial<Record<(typeof featureOrder)[number], string>> = {
   prayer: "prayer-times",
   qibla: "qibla",
-  hijri: "prayer-times",
+  hijri: "hijri",
   quran: "quran",
   adhkar: "adhkar",
   hadith: "hadith",

@@ -28,3 +28,17 @@ export function formatHijri(h: HijriDate, monthNames: readonly string[], templat
   const n = new Intl.NumberFormat(locale, { useGrouping: false });
   return template.replace("{day}", n.format(h.day)).replace("{month}", monthNames[h.month - 1]).replace("{year}", n.format(h.year));
 }
+
+/** First Gregorian day (UTC epoch day) and length of a Hijri month, from the table; null outside it. */
+export function hijriMonth(year: number, month: number): { startEpochDay: number; length: number } | null {
+  const i = (year - table.firstYear) * 12 + (month - 1);
+  if (!Number.isInteger(i) || i < 0 || i + 1 >= starts.length) return null;
+  return { startEpochDay: starts[i], length: starts[i + 1] - starts[i] };
+}
+
+export const shiftHijriMonth = (year: number, month: number, by: number) => {
+  const i = year * 12 + (month - 1) + by;
+  return { year: Math.floor(i / 12), month: (i % 12) + 1 };
+};
+
+export const epochDayToDate = (epochDay: number) => new Date(epochDay * DAY_MS);

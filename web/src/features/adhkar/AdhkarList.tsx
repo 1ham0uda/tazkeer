@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { localDate } from "@/features/tracker/definitions";
 import { isDone, mark, useTracker } from "@/features/tracker/store";
@@ -9,26 +8,26 @@ import { TrackCheck } from "@/features/tracker/TrackCheck";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Dhikr } from "./content";
 import { repeatLabel } from "./labels";
-import { countKey, defaultSession, resetKeys, tap, useAdhkarProgress, type Session } from "./progress";
+import { countKey, resetKeys, tap, useAdhkarProgress, type Session } from "./progress";
 
 type T = Dictionary["adhkar"];
 
 /**
- * The adhkar of one chapter with a tap counter on each item. In the morning
- * and evening chapter the reader picks the session; completing every item
- * records that session for today in the tracker.
+ * The adhkar of one chapter with a tap counter on each item. The morning and
+ * evening chapter is shown once per session (its own page for each);
+ * completing every item records that session for today in the tracker.
  */
 export function AdhkarList({
   category,
   items,
-  morningEvening,
+  session: fixedSession,
   locale,
   t,
   sessionNames,
 }: {
   category: number;
   items: Dhikr[];
-  morningEvening: boolean;
+  session?: "morning" | "evening";
   locale: string;
   t: T;
   sessionNames: { morning: string; evening: string };
@@ -36,8 +35,7 @@ export function AdhkarList({
   const nf = new Intl.NumberFormat(locale);
   const { counts, ready } = useAdhkarProgress();
   const tracker = useTracker();
-  const [chosen, setChosen] = useState<Exclude<Session, ""> | null>(null);
-  const session: Session = morningEvening ? (chosen ?? (ready ? defaultSession(new Date().getHours()) : "morning")) : "";
+  const session: Session = fixedSession ?? "";
   const keyOf = (d: Dhikr) => countKey(category, session, d.id);
   const countOf = (d: Dhikr) => (ready ? Math.min(counts[keyOf(d)] ?? 0, d.repeat) : 0);
   const doneCount = items.filter((d) => countOf(d) >= d.repeat).length;
@@ -55,16 +53,6 @@ export function AdhkarList({
   return (
     <div className="adhkar">
       <div className="adhkar-bar">
-        {morningEvening && (
-          <div className="segmented" role="group" aria-label={t.sessionLabel}>
-            {(["morning", "evening"] as const).map((s) => (
-              <button key={s} type="button" aria-pressed={session === s} onClick={() => setChosen(s)}>
-                <Icon name={s === "morning" ? "sun" : "moon"} size={17} />
-                {t[s]}
-              </button>
-            ))}
-          </div>
-        )}
         <div className="adhkar-progress" aria-live="polite">
           <span>{t.progress.replace("{done}", nf.format(doneCount)).replace("{total}", nf.format(items.length))}</span>
           <span className="meter" aria-hidden="true">

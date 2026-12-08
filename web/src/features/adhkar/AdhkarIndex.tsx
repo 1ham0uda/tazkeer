@@ -5,7 +5,8 @@ import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { matches } from "@/lib/search-fold";
 
-export type IndexEntry = { id: number; ar: string; en: string; count: string };
+/** `id` is the URL segment: a chapter number, or "morning"/"evening". */
+export type IndexEntry = { id: string; ar: string; en: string; count: string };
 
 /** All chapters with a title filter. */
 export function AdhkarIndex({ entries, locale, labels }: { entries: IndexEntry[]; locale: string; labels: { filterLabel: string; filterPlaceholder: string; noMatch: string } }) {

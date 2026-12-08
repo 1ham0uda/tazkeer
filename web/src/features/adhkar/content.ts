@@ -18,7 +18,10 @@ export type AdhkarManifest = {
 /** The morning and evening chapter, and other chapters shown first on the index. */
 export const MORNING_EVENING = 27;
 export const AFTER_PRAYER = 25;
-export const FEATURED = [MORNING_EVENING, AFTER_PRAYER, 28, 1] as const;
+/** Morning and evening are one chapter in the source; the site gives each its own page. */
+export const SESSIONS = ["morning", "evening"] as const;
+export type SessionSlug = (typeof SESSIONS)[number];
+export const FEATURED_AFTER_SESSIONS = [AFTER_PRAYER, 28, 1] as const;
 
 const dir = path.join(process.cwd(), "content", "adhkar");
 
