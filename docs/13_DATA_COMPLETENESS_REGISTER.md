@@ -278,6 +278,36 @@ All 250 are `calculated_estimate`, with authority `not_researched`. Asr and pola
 
 **Drafts for owner decision:** `docs/14_SOURCES_AND_CREDITS_DRAFT.md`, ADR 0004 (website framework, Proposed), ADR 0005 (first web release scope and gates, Proposed).
 
+### 7.11 Hisn al-Muslim reference candidates (8 December 2026)
+
+This implements ADR 0005, decision 2: *Hisn al-Muslim* is the base, and missing references are proposed from HadeethEnc, or from the Quran for ﴿ ﴾ passages.
+
+**Method.** `scripts/match_hisn_references.py` (method `char4gram_idf_containment`, version 2) compares a derived, letters-only form of each text, never stored. Hadith matching scores how much of the dhikr's rarity-weighted character 4-grams appear in a HadeethEnc entry. Rarity weighting stops shared boilerplate from creating false matches. Quran matching anchors ayahs that the passage quotes fully or partly, joins neighbouring ayahs, and tolerates Uthmani vs standard spelling. Results go to `content.adhkar_reference_candidates` (migration 004), all with `status = 'proposed'`. Only reviewer-confirmed rows appear in `v_hisn_confirmed_references`, which currently returns 0 rows.
+
+**Results (267 items, 312 candidate rows):**
+
+| Best candidate per item | Items |
+|---|---:|
+| Strong (≥ 0.90) | 108 |
+| Partial (0.70–0.89) | 58 |
+| Weak (0.50–0.69) | 27 |
+| None | 74 |
+
+- **Post-prayer chapter (25), 8 items:** 3 strong, 3 partial, 1 weak, 1 none.
+- **Morning/evening chapter (27), 24 items:** 5 strong, 8 partial, 2 weak, 9 none.
+- **Quran passages:** 20 of 22 ﴿ ﴾ passages in 16 items matched, e.g. 2:255, 2:285–286, 3:190–200, 112–114, 43:13–14 and 2:201. The two unmatched passages are 3 and 22 letters long.
+
+**Spot-check quality (engineering, not scholarly):**
+
+- Sampled strong and partial matches were the expected hadith.
+- About half the weak matches were wrong, for example a long narrative hadith matched only through common phrases.
+
+Weak rows are therefore low-confidence prompts for the reviewer, not references.
+
+**Review sheet:** `content/imports/tazkeer-owner-override-dev-2026-12-08/processed/hisn-reference-review-sheet.csv` (git-ignored, UTF-8 with BOM). Chapters 25 and 27 come first. It has one row per item × candidate, plus blank decision and note columns.
+
+**Not done by design:** no reference is shown, written into Hisn text, or marked confirmed without the scholarly reviewer. Items with no confirmed candidate display with no reference rather than an inferred one. Tests: `tests/test_hisn_matching.py` (synthetic text only). The full suite runs 16 tests, all passing.
+
 ## 8. Research sources checked on 8 December 2026
 
 - [Quranpedia versioned dumps and removals](https://api.quranpedia.net/dumps?lang=en) and [API usage policy](https://quranpedia.net/api-docs#usage-policy)
