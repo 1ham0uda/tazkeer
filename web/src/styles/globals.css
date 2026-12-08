@@ -447,17 +447,53 @@ a {
   color: var(--color-warning);
 }
 
-.chevron {
-  display: block;
+/* Icons (components/Icon.tsx) */
+
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -0.2em;
 }
 
-[dir="rtl"] .chevron,
-.chevron-back {
+.icon-flip:dir(rtl) {
   transform: scaleX(-1);
 }
 
-[dir="rtl"] .chevron-back {
-  transform: none;
+/* Disclosure: a drawn chevron instead of the browser's triangle. */
+summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  content: "";
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.15s;
+}
+
+summary:dir(rtl)::before {
+  transform: scaleX(-1);
+}
+
+details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  summary::before {
+    transition: none;
+  }
 }
 
 /* Prayer times */

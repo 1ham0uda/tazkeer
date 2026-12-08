@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -74,14 +75,14 @@ export default async function SurahPage({ params }: { params: Params }) {
         <nav className="surah-nav" aria-label={t.quran.surahNav}>
           {prev ? (
             <Link href={`/${locale}/quran/${prev.n}`} rel="prev">
-              {locale === "ar" ? "→" : "←"} {locale === "ar" ? prev.ar : prev.tr}
+              <Icon name="arrow-start" /> {locale === "ar" ? prev.ar : prev.tr}
             </Link>
           ) : (
             <span />
           )}
           {next && (
             <Link href={`/${locale}/quran/${next.n}`} rel="next">
-              {locale === "ar" ? next.ar : next.tr} {locale === "ar" ? "←" : "→"}
+              {locale === "ar" ? next.ar : next.tr} <Icon name="arrow-end" />
             </Link>
           )}
         </nav>

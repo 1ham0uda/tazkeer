@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Icon } from "@/components/Icon";
 
 const KEY = "tazkeer-quran-size-v2";
 // rem sizes, smallest first. 2rem was the old default; phones now start smaller.
@@ -42,10 +43,10 @@ export function QuranTextSize({ smaller, larger, label }: { smaller: string; lar
   return (
     <div className="size-control" role="group" aria-label={label}>
       <button type="button" className="icon-button" onClick={() => choose(Math.max(0, i - 1))} disabled={i === 0} aria-label={smaller} title={smaller}>
-        <span aria-hidden="true">أ−</span>
+        <Icon name="text-smaller" size={20} />
       </button>
       <button type="button" className="icon-button" onClick={() => choose(Math.min(SIZES.length - 1, i + 1))} disabled={i === SIZES.length - 1} aria-label={larger} title={larger}>
-        <span aria-hidden="true">أ+</span>
+        <Icon name="text-larger" size={22} />
       </button>
     </div>
   );

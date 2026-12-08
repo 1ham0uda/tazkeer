@@ -11,6 +11,7 @@ import { countryDefault } from "./defaults";
 import { highLatitudeKeys, methodKeys, prayerKeys, type HighLatitudeKey, type MadhabKey, type MethodKey } from "./methods";
 import type { PrayerPrefs } from "./storage";
 import { Countdown } from "./Countdown";
+import { Icon } from "@/components/Icon";
 import { TrackCheck } from "@/features/tracker/TrackCheck";
 import { PRAYERS } from "@/features/tracker/definitions";
 
@@ -104,13 +105,13 @@ function TimesView({ t, h, track, locale, prefs, now, refresh, dayOffset, setDay
           </p>
           <div className="day-nav">
             <button type="button" className="icon-button" onClick={() => setDayOffset(dayOffset - 1)} aria-label={t.prevDay} title={t.prevDay}>
-              <Chevron back />
+              <Icon name="chevron-start" />
             </button>
             <p className="date-label">
               {dayOffset === 0 && <span className="badge">{t.today}</span>} {formatDate(dateInstant, loc.timeZone, locale)}
             </p>
             <button type="button" className="icon-button" onClick={() => setDayOffset(dayOffset + 1)} aria-label={t.nextDay} title={t.nextDay}>
-              <Chevron />
+              <Icon name="chevron-end" />
             </button>
           </div>
           {hijri && (
@@ -228,14 +229,5 @@ function SelectField({ label, value, onChange, options }: { label: string; value
         ))}
       </select>
     </div>
-  );
-}
-
-/** Points to the inline end (mirrors automatically in RTL via CSS). */
-function Chevron({ back = false }: { back?: boolean }) {
-  return (
-    <svg className={back ? "chevron chevron-back" : "chevron"} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-      <path d="m9 6 6 6-6 6" />
-    </svg>
   );
 }

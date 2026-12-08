@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Icon } from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import { hasAuthHint } from "@/features/account/client";
 import { readLastPlace, type LastPlace } from "@/features/quran/lastPlace";
@@ -80,10 +81,10 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames }: Props) 
           <h2 id="tr-day">{day === today ? t.today : dayLabel}</h2>
           <div className="day-nav">
             <button type="button" className="icon-button" onClick={() => setDay(addDaysTo(day, -1))} aria-label={t.prevDay} title={t.prevDay}>
-              <span aria-hidden="true">{locale === "ar" ? "→" : "←"}</span>
+              <Icon name="chevron-start" />
             </button>
             <button type="button" className="icon-button" onClick={() => setDay(addDaysTo(day, 1))} disabled={day >= today} aria-label={t.nextDay} title={t.nextDay}>
-              <span aria-hidden="true">{locale === "ar" ? "←" : "→"}</span>
+              <Icon name="chevron-end" />
             </button>
           </div>
         </div>
@@ -170,11 +171,11 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames }: Props) 
         {period === "month" ? (
           <div className="day-nav month-nav">
             <button type="button" className="icon-button" onClick={() => setMonth(shiftMonth(month.year, month.month, -1))} aria-label={t.prevMonth} title={t.prevMonth}>
-              <span aria-hidden="true">{locale === "ar" ? "→" : "←"}</span>
+              <Icon name="chevron-start" />
             </button>
             <p className="date-label">{periodTitle}</p>
             <button type="button" className="icon-button" onClick={() => setMonth(shiftMonth(month.year, month.month, 1))} disabled={thisMonth} aria-label={t.nextMonth} title={t.nextMonth}>
-              <span aria-hidden="true">{locale === "ar" ? "←" : "→"}</span>
+              <Icon name="chevron-end" />
             </button>
           </div>
         ) : (

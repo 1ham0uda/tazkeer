@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -53,7 +54,7 @@ export default async function MushafPage({ params }: { params: Params }) {
       {/* The Mushaf turns right to left: the next page sits on the left. */}
       {next ? (
         <Link href={next} rel="next" className="button">
-          <span aria-hidden="true">←</span> <span dir="auto">{t.quran.nextPage}</span>
+          <Icon name="arrow-left" /> <span dir="auto">{t.quran.nextPage}</span>
         </Link>
       ) : (
         <span />
@@ -61,7 +62,7 @@ export default async function MushafPage({ params }: { params: Params }) {
       <span className="page-nav-count" dir="auto">{t.quran.pageOf.replace("{n}", num.format(p)).replace("{total}", num.format(PAGE_COUNT))}</span>
       {prev ? (
         <Link href={prev} rel="prev" className="button">
-          <span dir="auto">{t.quran.prevPage}</span> <span aria-hidden="true">→</span>
+          <span dir="auto">{t.quran.prevPage}</span> <Icon name="arrow-right" />
         </Link>
       ) : (
         <span />

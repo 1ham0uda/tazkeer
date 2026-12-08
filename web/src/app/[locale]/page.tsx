@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -58,7 +59,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <p>{t.features[key].body}</p>
                 {key in liveFeatures && (
                   <Link className="card-link" href={`/${locale}/${liveFeatures[key]}`}>
-                    {t.home.open} {locale === "ar" ? "←" : "→"}
+                    {t.home.open} <Icon name="arrow-end" size={16} />
                   </Link>
                 )}
               </li>
