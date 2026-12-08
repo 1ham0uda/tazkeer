@@ -448,7 +448,56 @@ def export_notes() -> None:
     print("notes: verified 6236 translation rows and 6236 tafsir rows against the QuranEnc files")
 
 
-SECTIONS = {"adhkar": export_adhkar, "hadith": export_hadith, "names": export_names, "notes": export_notes}
+# ---------------------------------------------------------------- Quran search index
+
+SIMPLE_XML = SOURCE_PACK / "raw/tanzil-simple-clean/quran-simple-clean.xml"
+
+
+def export_quran_search() -> None:
+    import re as _re
+    import xml.etree.ElementTree as ET
+
+    if not (QURAN / "manifest.json").exists() or not (OUT / "quran-notes/manifest.json").exists():
+        sys.exit("Run scripts/export_web_content.py and export_web_sections.py notes first")
+    raw = SIMPLE_XML.read_text(encoding="utf-8")
+    notice = _re.search(r"<!--\n(.*?)-->", raw, _re.S)
+    problems = []
+    if not notice or "CHANGING IT IS NOT ALLOWED" not in notice.group(1) or "Simple Clean" not in notice.group(1):
+        problems.append("Tanzil simple-clean notice missing")
+    simple = {}
+    for sura in ET.fromstring(raw).iter("sura"):
+        for aya in sura.iter("aya"):
+            simple[(int(sura.get("index")), int(aya.get("index")))] = aya.get("text")
+    order = []
+    for n in range(1, 115):
+        order += [(n, a["n"]) for a in json.loads((QURAN / f"surah/{n:03d}.json").read_text(encoding="utf-8"))["ayahs"]]
+    if len(order) != 6236 or set(simple) != set(order):
+        problems.append("simple-clean ayahs do not match the 6,236 ayahs of the Uthmani export")
+    en = {}
+    for n in range(1, 115):
+        for a in json.loads((OUT / f"quran-notes/surah/{n:03d}.json").read_text(encoding="utf-8"))["ayahs"]:
+            en[(n, a["n"])] = a["en"]
+    if set(en) != set(order):
+        problems.append("translation rows do not match the Quran export")
+    stop("quran-search", problems)
+
+    w = Writer("quran-search")
+    # Line i is the i-th ayah in Mushaf order (global ayah number i + 1).
+    w.write_text("ar.txt", "\n".join(fold_for_search(simple[k]) for k in order) + "\n")
+    w.write_text("en.txt", "\n".join(fold_for_search(en[k]) for k in order) + "\n")
+    w.write_text("TANZIL-NOTICE.txt", notice.group(1))
+    manifest = base_manifest()
+    manifest["decision"] = "Tanzil simple-clean is used only as a search index (docs/03); results show the Uthmani text."
+    manifest["search"] = {
+        "arabicSource": {"name": "Tanzil Quran Text (Simple Clean, Version 1.1)", "url": "https://tanzil.net", "licence": "CC BY 3.0", "sha256": sha256(SIMPLE_XML.read_bytes())},
+        "englishSource": "quran-notes (QuranEnc Rowwad 1.0.21)",
+        "ayahCount": len(order),
+    }
+    w.finish(manifest)
+    print("quran-search: wrote folded search lines for 6236 ayahs (Arabic from Tanzil simple-clean, English from the translation)")
+
+
+SECTIONS = {"adhkar": export_adhkar, "hadith": export_hadith, "names": export_names, "notes": export_notes, "quran-search": export_quran_search}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(SECTIONS)

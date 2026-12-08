@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
 import { PAGE_COUNT, juzStartPages, loadPages } from "@/features/quran/content";
 import counts from "@/features/quran/ayah-counts.json";
 
@@ -84,5 +86,29 @@ describe.skipIf(!present || !notesPresent)("exported translation and tafsir", ()
     }
     expect(total).toBe(6236);
     expect(manifest.decision).toContain("0011");
+  });
+});
+
+const searchDir = new URL("../content/quran-search/", import.meta.url);
+describe.skipIf(!present || !notesPresent || !existsSync(new URL("manifest.json", searchDir)))("Quran search", () => {
+  it("indexes every ayah once and folds English exactly as the site does", async () => {
+    const { foldForSearch } = await import("@/lib/search-fold");
+    const ar = readFileSync(new URL("ar.txt", searchDir), "utf8").split("\n");
+    const en = readFileSync(new URL("en.txt", searchDir), "utf8").split("\n");
+    expect(ar.length).toBe(6237); // trailing newline
+    let i = 0;
+    for (let n = 1; n <= 114; n++)
+      for (const a of JSON.parse(readFileSync(new URL(`surah/${String(n).padStart(3, "0")}.json`, notesDir), "utf8")).ayahs) expect(en[i++], `${n}:${a.n}`).toBe(foldForSearch(a.en));
+    expect(readFileSync(new URL("TANZIL-NOTICE.txt", searchDir), "utf8")).toContain("CHANGING IT IS NOT ALLOWED");
+  });
+
+  it("finds ayahs by typed Arabic despite Uthmani spelling, and shows the Uthmani text", async () => {
+    const { searchQuran } = await import("@/features/quran/search");
+    const r = searchQuran("الصلاة", { english: false, page: 0 });
+    expect(r.total).toBeGreaterThan(50);
+    const first = r.hits[0];
+    expect(first.text).toBe(JSON.parse(readFileSync(new URL(`surah/${String(first.s).padStart(3, "0")}.json`, dir), "utf8")).ayahs[first.a - 1].text);
+    expect(searchQuran("الحمد لله رب العالمين", { english: false, page: 0 }).hits[0]).toMatchObject({ s: 1, a: 2 });
+    expect(searchQuran("x", { english: true, page: 0 }).total).toBe(0);
   });
 });

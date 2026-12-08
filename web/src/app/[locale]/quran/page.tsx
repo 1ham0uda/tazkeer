@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Icon } from "@/components/Icon";
 import { GoToPage } from "@/features/quran/GoToPage";
+import { quranSearchAvailable } from "@/features/quran/search";
 import { PAGE_COUNT, juzStartPages, loadSurahList, quranAvailable } from "@/features/quran/content";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -31,6 +33,12 @@ export default async function QuranIndexPage({ params }: { params: Params }) {
             {t.quran.startReading}
           </Link>
           <GoToPage locale={locale} max={PAGE_COUNT} labels={t.quran.goTo} />
+          {quranSearchAvailable() && (
+            <Link className="button" href={`/${locale}/quran/search`}>
+              <Icon name="search" size={17} />
+              {t.quran.search.open}
+            </Link>
+          )}
         </div>
         <details className="juz-list">
           <summary>{t.quran.byJuz}</summary>

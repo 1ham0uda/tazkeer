@@ -347,6 +347,25 @@
       "source": "English translation: Rowwad Translation Center, version {tv}. Tafsir al-Muyassar, version {fv}. Both from {site}, unchanged. Arabic text from the Tanzil project.",
       "translationNote": "A translation conveys the meanings; it is not a substitute for the Arabic text.",
       "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete."
+    },
+    "search": {
+      "title": "Search the Quran",
+      "open": "Search the Quran",
+      "label": "Search words",
+      "placeholder": "e.g. patience, or الصابرين",
+      "allSurahs": "All surahs",
+      "surahLabel": "Surah",
+      "submit": "Search",
+      "total": "{n} ayahs",
+      "none": "No ayah contains all of these words.",
+      "tooShort": "Type at least two letters.",
+      "more": "More",
+      "error": "Search failed. Please try again.",
+      "rate": "Too many searches in a short time. Wait a minute and try again.",
+      "loading": "Searching…",
+      "note": "Searches the Arabic text (ignoring diacritics and spelling, via Tanzil's simple edition) and the English translation; results show the Uthmani text. We do not keep what you search for.",
+      "ayahRef": "Surah {surah}, ayah {ayah}",
+      "inTranslation": "in the English translation"
     }
   },
   "account": {

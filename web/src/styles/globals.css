@@ -3277,3 +3277,9 @@ a.chip-stat:hover {
   color: var(--color-success);
   margin: 0;
 }
+
+.search-ayah {
+  font-size: 1.45rem;
+  line-height: 2.1;
+  text-align: start;
+}

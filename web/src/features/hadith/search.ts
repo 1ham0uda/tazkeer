@@ -1,7 +1,7 @@
 import "server-only";
-import { readFileSync } from "node:fs";
 import path from "node:path";
 import { excerpt, foldForSearch, locateInOriginal } from "@/lib/search-fold";
+import { loadLineIndex, matchingLines, type LineIndex } from "@/server/line-index";
 import { PART_SIZE, loadBooks, loadChapter } from "./content";
 
 /**
@@ -11,47 +11,16 @@ import { PART_SIZE, loadBooks, loadChapter } from "./content";
  * changed); results quote a verbatim excerpt of the original. The files are
  * held as byte buffers, outside the JS heap. Queries are not logged or stored.
  */
-type Index = { buf: Buffer; starts: Int32Array };
-const indexes = new Map<string, Index>();
+const indexes = new Map<string, LineIndex>();
 
-function index(slug: string, lang: "ar" | "en"): Index {
+function index(slug: string, lang: "ar" | "en"): LineIndex {
   const key = `${slug}.${lang}`;
   let idx = indexes.get(key);
   if (!idx) {
-    const buf = readFileSync(path.join(process.cwd(), "content", "hadith", "search", `${key}.txt`));
-    const starts: number[] = [0];
-    for (let i = buf.indexOf(10); i !== -1 && i + 1 < buf.length; i = buf.indexOf(10, i + 1)) starts.push(i + 1);
-    idx = { buf, starts: Int32Array.from(starts) };
+    idx = loadLineIndex(path.join(process.cwd(), "content", "hadith", "search", `${key}.txt`));
     indexes.set(key, idx);
   }
   return idx;
-}
-
-/** Line (0-based) that contains byte offset `pos`. */
-function lineOf(starts: Int32Array, pos: number): number {
-  let lo = 0;
-  let hi = starts.length - 1;
-  while (lo < hi) {
-    const mid = (lo + hi + 1) >> 1;
-    if (starts[mid] <= pos) lo = mid;
-    else hi = mid - 1;
-  }
-  return lo;
-}
-
-/** Lines that contain every word, in order. */
-function matchingLines({ buf, starts }: Index, words: Buffer[]): number[] {
-  const [first, ...rest] = [...words].sort((a, b) => b.length - a.length);
-  const lines: number[] = [];
-  let pos = buf.indexOf(first);
-  while (pos !== -1) {
-    const line = lineOf(starts, pos);
-    const end = line + 1 < starts.length ? starts[line + 1] - 1 : buf.length;
-    const row = buf.subarray(starts[line], end);
-    if (rest.every((w) => row.includes(w))) lines.push(line);
-    pos = buf.indexOf(first, end);
-  }
-  return lines;
 }
 
 export const MIN_QUERY = 2;
