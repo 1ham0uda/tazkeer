@@ -31,3 +31,7 @@ Node 24 or newer.
 - No analytics, ad pixels or third-party scripts.
 - Fonts: system stacks for now. Noto Sans Arabic and Inter are proposed but not yet licence-checked or bundled.
 - Content-Security-Policy is still to be added (it needs a nonce for the theme boot script).
+
+## Publishing
+
+`scripts/deploy-web.sh` (from the repo root) publishes `web/` to the VPS. Details, rollback and removal are in `docs/10_ENVIRONMENT_AND_VPS_AUDIT.md`.

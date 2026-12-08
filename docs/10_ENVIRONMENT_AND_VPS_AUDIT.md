@@ -43,3 +43,23 @@ This initial audit did not read service environment variables, secrets, private 
 2. Inspect sanitized resource/volume allocation and backup capacity for a proposed isolated Tazkeer deployment.
 3. Record ownership for deploys, updates, monitoring, restore operations and incidents.
 4. Recheck local web/mobile build tools and select the stack before creating production scaffolds.
+
+## Website deployment (8 December 2026, owner-requested)
+
+The owner asked to publish the website on the VPS and the `tazkeer.app` domain, with every update published.
+
+| Item | Value |
+|---|---|
+| Compose project | `tazkeer` in `~/apps/tazkeer/web` (`web/deploy/compose.yaml`), its own network, no database |
+| Container | `tazkeer-web-1`, image `tazkeer-web:<git sha>`, non-root, read-only filesystem, all capabilities dropped, 512 MiB / 1 CPU limit, health check on `/ar` |
+| Port | `127.0.0.1:13050` only (not public) |
+| Reverse proxy | Host Caddy 2.11. Site file `/etc/caddy/tazkeer.caddy` (source: `web/deploy/tazkeer.caddy`), imported at the end of `/etc/caddy/Caddyfile`. Backup taken first as `Caddyfile.pre-tazkeer-<UTC timestamp>`; config validated before a graceful reload. Other sites were checked after reload. |
+| Hostnames | `tazkeer.app` (HTTPS, HSTS), `www.tazkeer.app` → apex redirect, preview `tazkeer.148-113-201-16.sslip.io` |
+| Access logs | Not enabled for Tazkeer in Caddy; container logs are capped at 3 × 10 MB |
+| Publish | `scripts/deploy-web.sh`: runs tests, type check and lint locally, uploads `web/`, builds on the VPS, waits for health, keeps the three newest images for rollback |
+| Rollback | `cd ~/apps/tazkeer/web && TAZKEER_WEB_TAG=<older sha> docker compose -f deploy/compose.yaml up -d --no-build` |
+| Remove | Delete the `import /etc/caddy/tazkeer.caddy` line and the file, reload Caddy, then `docker compose -p tazkeer down` |
+
+**DNS (pending, owner action):** on 8 December 2026 `tazkeer.app` resolved to Spaceship parking addresses (nameservers `launch1/launch2.spaceship.net`). The agent has no registrar access. Caddy obtains the certificate automatically once `A @` and `A www` point to `148.113.201.16`.
+
+The site stays `noindex` with `robots.txt` blocking crawlers until the web gates in `docs/08_PUBLIC_WEB_PLAN.md` pass.

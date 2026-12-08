@@ -1,0 +1,28 @@
+# Isolated Compose project "tazkeer" (docs/10_ENVIRONMENT_AND_VPS_AUDIT.md).
+# Bound to localhost only; the host Caddy proxies tazkeer.app to it.
+name: tazkeer
+services:
+  web:
+    build: ..
+    image: tazkeer-web:${TAZKEER_WEB_TAG:-local}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:13050:3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:uid=1000,gid=1000
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/ar"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

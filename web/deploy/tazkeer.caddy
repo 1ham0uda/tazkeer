@@ -1,0 +1,17 @@
+# Installed as /etc/caddy/tazkeer.caddy and imported from /etc/caddy/Caddyfile.
+# Access logs are not enabled (docs/08 §7: minimise logs).
+tazkeer.app {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	reverse_proxy 127.0.0.1:13050
+}
+
+www.tazkeer.app {
+	redir https://tazkeer.app{uri} permanent
+}
+
+# Preview hostname that works before DNS for tazkeer.app points here.
+tazkeer.148-113-201-16.sslip.io {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:13050
+}
