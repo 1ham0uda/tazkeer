@@ -21,14 +21,15 @@
   "nav": {
     "home": "Home",
     "prayer": "Prayer times",
-    "credits": "Sources"
+    "credits": "Sources",
+    "qibla": "Qibla"
   },
   "home": {
     "eyebrow": "In development",
     "heading": "A quiet daily companion",
     "lead": "Tazkeer is a non-profit website and app for prayer times, Qibla, the Quran and adhkar. It works in Arabic and English, and calculates prayer times on your device without sending your location.",
     "featuresHeading": "Planned sections",
-    "featuresNote": "Prayer times are now available as a preview. The other sections will appear once their review is complete.",
+    "featuresNote": "Prayer times, Qibla and the Hijri date are now available as a preview. The other sections will appear once their review is complete.",
     "status": {
       "planned": "In preparation",
       "preview": "Preview"
@@ -92,6 +93,13 @@
         "MIT",
         "https://github.com/batoulapps/adhan-js",
         "/licenses/adhan-js-LICENSE.txt"
+      ],
+      [
+        "hijridate (dralshehri/hijridate), commit f6f0f4f",
+        "Umm al-Qura calendar table (1343–1500 AH)",
+        "MIT",
+        "https://github.com/dralshehri/hijridate",
+        "/licenses/hijridate-LICENSE.txt"
       ],
       [
         "GeoNames",
@@ -175,5 +183,60 @@
     },
     "credit": "Times are calculated with the Adhan library (MIT licence). City data from GeoNames (CC BY 4.0).",
     "loadingTool": "Loading…"
+  },
+  "hijri": {
+    "months": [
+      "Muharram",
+      "Safar",
+      "Rabi' al-Awwal",
+      "Rabi' al-Thani",
+      "Jumada al-Ula",
+      "Jumada al-Akhirah",
+      "Rajab",
+      "Sha'ban",
+      "Ramadan",
+      "Shawwal",
+      "Dhu al-Qa'dah",
+      "Dhu al-Hijjah"
+    ],
+    "format": "{day} {month} {year} AH",
+    "calendar": "Umm al-Qura calendar",
+    "note": "Hijri date from the Umm al-Qura calendar (hijridate data, MIT licence). The start of a month in your country may differ, depending on moon sighting or official announcement."
+  },
+  "qibla": {
+    "title": "Qibla direction",
+    "lead": "The Qibla direction from where you are, calculated on your device.",
+    "bearing": "{deg}° from true north",
+    "direction": "Roughly: {point}",
+    "points": [
+      "north",
+      "north-east",
+      "east",
+      "south-east",
+      "south",
+      "south-west",
+      "west",
+      "north-west"
+    ],
+    "cardinals": [
+      "N",
+      "E",
+      "S",
+      "W"
+    ],
+    "dialLabel": "Compass showing the Qibla at {deg}° from north",
+    "distance": "Distance to Makkah: about {km} km",
+    "compassStart": "Use the device compass",
+    "compassStop": "Stop the compass",
+    "compassHint": "Hold the phone flat, away from metal and electrical devices. If the direction drifts, move the phone in a figure 8 to calibrate the compass.",
+    "facing": "You are facing the Qibla",
+    "turn": "Turn {deg}° {dir}",
+    "right": "to the right",
+    "left": "to the left",
+    "compassUnavailable": "No compass is available on this device or browser. Use the degrees shown with any compass.",
+    "compassDenied": "Compass access was not allowed. You can use the degrees shown with any compass.",
+    "manual": "Without the phone compass: face north using any compass, then turn clockwise by {deg}°.",
+    "accuracy": "Phone compasses usually point to magnetic north, which can differ from true north by several degrees in some places, and nearby metal affects them. The degrees shown are from true north.",
+    "method": "The direction is the shortest path over the Earth's surface (great circle), calculated with the Adhan library."
   }
 }

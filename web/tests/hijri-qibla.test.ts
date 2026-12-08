@@ -1,0 +1,67 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { formatHijri, toHijri } from "@/features/hijri/hijri";
+import table from "@/features/hijri/ummalqura.json";
+import { angleDelta, compassPoint, distanceToKaabaKm, qiblaBearing } from "@/features/qibla/qibla";
+
+const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
+const months = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12"];
+
+describe("Umm al-Qura conversion", () => {
+  const src = read("../../data/test-vectors/ummalqura-month-starts-1343-1500.json");
+
+  it("uses a table identical to the reviewed vectors", () => {
+    const epoch = Date.UTC(1970, 0, 1);
+    expect(table.monthStartsEpochDays.length).toBe(src.vectors.length);
+    src.vectors.forEach((v: { gregorian_start: string }, i: number) => {
+      expect(table.monthStartsEpochDays[i]).toBe((Date.parse(v.gregorian_start) - epoch) / 86_400_000);
+    });
+  });
+
+  it("maps every month start to day 1 and the day before to the previous month's last day", () => {
+    src.vectors.slice(1, -1).forEach((v: { hijri_year: number; hijri_month: number; gregorian_start: string }) => {
+      const [y, m, d] = v.gregorian_start.split("-").map(Number);
+      expect(toHijri({ year: y, month: m, day: d })).toEqual({ year: v.hijri_year, month: v.hijri_month, day: 1 });
+      const prev = new Date(Date.UTC(y, m - 1, d - 1));
+      const h = toHijri({ year: prev.getUTCFullYear(), month: prev.getUTCMonth() + 1, day: prev.getUTCDate() })!;
+      expect(h.day).toBeGreaterThanOrEqual(28);
+      expect(h.day).toBeLessThanOrEqual(31);
+    });
+  });
+
+  it("gives 28 Jumada al-Akhirah 1448 for 8 December 2026", () => {
+    expect(toHijri({ year: 2026, month: 12, day: 8 })).toEqual({ year: 1448, month: 6, day: 28 });
+  });
+
+  it("returns null outside the table", () => {
+    expect(toHijri({ year: 1924, month: 7, day: 31 })).toBeNull();
+    expect(toHijri({ year: 2077, month: 10, day: 18 })).toBeNull();
+    expect(toHijri({ year: 1924, month: 8, day: 1 })).toEqual({ year: 1343, month: 1, day: 1 });
+  });
+
+  it("formats with the given template and names", () => {
+    expect(formatHijri({ year: 1448, month: 6, day: 28 }, months, "{day} {month} {year}", "en")).toBe("28 M6 1448");
+  });
+});
+
+describe("Qibla", () => {
+  const src = read("../../data/test-vectors/qibla-v1.json");
+
+  type Vector = { city: string; lat: number; lon: number; adhan_bearing: number; wgs84_bearing: number; distance_km: number };
+  it.each((src.vectors as Vector[]).map((v) => [v.city, v] as const))("%s matches the reviewed bearing", (_city, c) => {
+    const b = qiblaBearing(c.lat, c.lon);
+    expect(Math.abs(b - c.adhan_bearing)).toBeLessThan(src.tolerance_deg.vs_adhan_bearing);
+    expect(Math.abs(angleDelta(b, c.wgs84_bearing))).toBeLessThan(src.tolerance_deg.vs_wgs84_bearing);
+    expect(Math.abs(distanceToKaabaKm(c.lat, c.lon) - c.distance_km) / c.distance_km).toBeLessThan(0.01);
+  });
+
+  it("names compass points", () => {
+    expect([0, 44, 46, 136, 180, 270, 337, 359].map(compassPoint)).toEqual([0, 1, 1, 3, 4, 6, 7, 0]);
+  });
+
+  it("takes the shortest turn", () => {
+    expect(angleDelta(10, 350)).toBe(20);
+    expect(angleDelta(350, 10)).toBe(-20);
+    expect(angleDelta(180, 0)).toBe(180);
+  });
+});

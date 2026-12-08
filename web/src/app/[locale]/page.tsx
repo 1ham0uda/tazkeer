@@ -8,7 +8,7 @@ import { images } from "@/lib/images";
 const featureOrder = ["prayer", "qibla", "quran", "adhkar", "hadith", "names", "hijri"] as const satisfies readonly (keyof Dictionary["features"])[];
 
 // Sections with a working browser preview, and their route.
-const liveFeatures = { prayer: "prayer-times" } as const;
+const liveFeatures = { prayer: "prayer-times", qibla: "qibla", hijri: "prayer-times" } as const;
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

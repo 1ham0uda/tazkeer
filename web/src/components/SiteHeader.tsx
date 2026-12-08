@@ -20,6 +20,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
           items={[
             { href: `/${locale}`, label: t.nav.home },
             { href: `/${locale}/prayer-times`, label: t.nav.prayer },
+            { href: `/${locale}/qibla`, label: t.nav.qibla },
           ]}
         />
         <div className="header-tools">

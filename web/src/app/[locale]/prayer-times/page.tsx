@@ -22,7 +22,7 @@ export default async function PrayerTimesPage({ params }: { params: Params }) {
       <div className="container narrow">
         <h1>{t.prayer.title}</h1>
         <p className="lead">{t.prayer.lead}</p>
-        <PrayerTimesTool t={t.prayer} locale={locale} />
+        <PrayerTimesTool t={t.prayer} h={t.hijri} locale={locale} />
       </div>
     </section>
   );

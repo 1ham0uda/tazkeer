@@ -1,26 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
+import { LocationChooser, countryName, fill } from "@/features/location/LocationChooser";
+import { usePrayerPrefs } from "@/features/location/usePrayerPrefs";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { formatHijri, toHijri } from "@/features/hijri/hijri";
 import { addDays, computeDay, dateInZone, formatTime, nextPrayer, type YMD } from "./calc";
-import { loadCities, nearestCity, searchCities, type City, type CityData } from "./cities";
 import { countryDefault } from "./defaults";
 import { highLatitudeKeys, methodKeys, prayerKeys, type HighLatitudeKey, type MadhabKey, type MethodKey } from "./methods";
-import { PRAYER_STORAGE_KEY, emptyPrefs, parsePrefs, type PrayerPrefs, type SavedLocation } from "./storage";
+import type { PrayerPrefs } from "./storage";
 
 type T = Dictionary["prayer"];
+type H = Dictionary["hijri"];
 
-const fill = (template: string, values: Record<string, string>) =>
-  template.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? "");
-
-function countryName(code: string, locale: Locale): string {
-  try {
-    return new Intl.DisplayNames([locale], { type: "region" }).of(code) ?? code;
-  } catch {
-    return code;
-  }
-}
 
 function formatDuration(ms: number, locale: Locale): string {
   const total = Math.max(0, Math.round(ms / 60_000));
@@ -40,41 +33,9 @@ function formatDate(instant: Date, timeZone: string, locale: Locale): string {
   return new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone, calendar: "gregory" }).format(instant);
 }
 
-const round3 = (n: number) => Math.round(n * 1000) / 1000;
-
-export function PrayerTimesTool({ t, locale }: { t: T; locale: Locale }) {
-  const [ready, setReady] = useState(false);
-  const [prefs, setPrefs] = useState<PrayerPrefs>(emptyPrefs);
-  const [now, setNow] = useState(() => new Date());
+export function PrayerTimesTool({ t, h, locale }: { t: T; h: H; locale: Locale }) {
+  const { ready, prefs, update, now } = usePrayerPrefs();
   const [dayOffset, setDayOffset] = useState(0);
-
-  useEffect(() => {
-    let stored: string | null = null;
-    try {
-      stored = window.localStorage.getItem(PRAYER_STORAGE_KEY);
-    } catch {
-      // Storage unavailable: start empty.
-    }
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- read saved choice after hydration
-    setPrefs(parsePrefs(stored));
-    setReady(true);
-    const tick = () => setNow(new Date());
-    const timer = window.setInterval(tick, 30_000);
-    document.addEventListener("visibilitychange", tick);
-    return () => {
-      window.clearInterval(timer);
-      document.removeEventListener("visibilitychange", tick);
-    };
-  }, []);
-
-  const update = useCallback((next: PrayerPrefs) => {
-    setPrefs(next);
-    try {
-      window.localStorage.setItem(PRAYER_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Not saved; still used for this visit.
-    }
-  }, []);
 
   if (!ready) return <p className="muted">{t.loadingTool}</p>;
   if (!prefs.location)
@@ -83,6 +44,7 @@ export function PrayerTimesTool({ t, locale }: { t: T; locale: Locale }) {
   return (
     <TimesView
       t={t}
+      h={h}
       locale={locale}
       prefs={prefs}
       now={now}
@@ -93,125 +55,9 @@ export function PrayerTimesTool({ t, locale }: { t: T; locale: Locale }) {
   );
 }
 
-function LocationChooser({ t, locale, onChoose }: { t: T; locale: Locale; onChoose: (l: SavedLocation) => void }) {
-  const [query, setQuery] = useState("");
-  const [data, setData] = useState<CityData | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [locating, setLocating] = useState(false);
-  const inputId = useId();
-  const hintId = useId();
-
-  const ensureCities = useCallback(async () => {
-    try {
-      const d = await loadCities();
-      setData(d);
-      setError(null);
-      return d;
-    } catch {
-      setError(t.errors.cities);
-      return null;
-    }
-  }, [t.errors.cities]);
-
-  const results = useMemo(() => (data ? searchCities(data, query) : []), [data, query]);
-
-  function chooseCity(city: City) {
-    onChoose({ source: "city", name: city.name, countryCode: city.countryCode, lat: city.lat, lon: city.lon, timeZone: city.timeZone });
-  }
-
-  function useGps() {
-    if (!("geolocation" in navigator)) {
-      setError(t.errors.unsupported);
-      return;
-    }
-    setLocating(true);
-    setError(null);
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        const d = await ensureCities();
-        setLocating(false);
-        if (!d) return;
-        const lat = round3(pos.coords.latitude);
-        const lon = round3(pos.coords.longitude);
-        const near = nearestCity(d, lat, lon);
-        if (!near) return;
-        onChoose({
-          source: "gps",
-          name: near.city.name,
-          countryCode: near.city.countryCode,
-          lat,
-          lon,
-          timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || near.city.timeZone,
-        });
-      },
-      (err) => {
-        setLocating(false);
-        setError(err.code === err.PERMISSION_DENIED ? t.errors.denied : t.errors.unavailable);
-      },
-      { enableHighAccuracy: false, timeout: 15_000, maximumAge: 600_000 },
-    );
-  }
-
-  return (
-    <section className="panel" aria-labelledby="choose-heading">
-      <h2 id="choose-heading">{t.chooseHeading}</h2>
-      <p className="muted">{t.privacy}</p>
-      <button type="button" className="button button-primary" onClick={useGps} disabled={locating}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <circle cx="12" cy="12" r="3.5" />
-          <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-          <circle cx="12" cy="12" r="7.5" />
-        </svg>
-        {locating ? t.locating : t.useLocation}
-      </button>
-      <div className="field">
-        <label htmlFor={inputId}>{t.searchLabel}</label>
-        <input
-          id={inputId}
-          type="search"
-          autoComplete="off"
-          placeholder={t.searchPlaceholder}
-          aria-describedby={hintId}
-          value={query}
-          onFocus={() => void ensureCities()}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            if (!data) void ensureCities();
-          }}
-        />
-        <p id={hintId} className="hint">
-          {t.searchHint}
-        </p>
-      </div>
-      {error && (
-        <p className="alert" role="alert">
-          {error}
-        </p>
-      )}
-      {query.trim().length >= 2 && (
-        <div aria-live="polite">
-          {!data && !error && <p className="muted">{t.loadingCities}</p>}
-          {data && results.length === 0 && <p className="muted">{t.noResults}</p>}
-          {results.length > 0 && (
-            <ul className="city-results">
-              {results.map((c) => (
-                <li key={`${c.name}-${c.lat}-${c.lon}`}>
-                  <button type="button" onClick={() => chooseCity(c)}>
-                    <span dir="auto">{c.name}</span>
-                    <span className="muted">{countryName(c.countryCode, locale)}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
-    </section>
-  );
-}
-
 type ViewProps = {
   t: T;
+  h: H;
   locale: Locale;
   prefs: PrayerPrefs;
   now: Date;
@@ -220,7 +66,7 @@ type ViewProps = {
   onChange: (p: PrayerPrefs) => void;
 };
 
-function TimesView({ t, locale, prefs, now, dayOffset, setDayOffset, onChange }: ViewProps) {
+function TimesView({ t, h, locale, prefs, now, dayOffset, setDayOffset, onChange }: ViewProps) {
   const loc = prefs.location!;
   const defaults = countryDefault(loc.countryCode);
   const method: MethodKey = prefs.method ?? defaults.method;
@@ -236,6 +82,7 @@ function TimesView({ t, locale, prefs, now, dayOffset, setDayOffset, onChange }:
   const country = countryName(loc.countryCode, locale);
   const anyMissing = prayerKeys.some((k) => times[k] === null);
   const dateInstant = times.dhuhr ?? new Date(Date.UTC(ymd.year, ymd.month - 1, ymd.day, 12));
+  const hijri = toHijri(ymd);
 
   return (
     <div className="prayer-view">
@@ -256,6 +103,11 @@ function TimesView({ t, locale, prefs, now, dayOffset, setDayOffset, onChange }:
               <Chevron />
             </button>
           </div>
+          {hijri && (
+            <p className="hijri-label">
+              {formatHijri(hijri, h.months, h.format, locale)} <span className="muted">· {h.calendar}</span>
+            </p>
+          )}
           {dayOffset !== 0 && (
             <button type="button" className="link-button" onClick={() => setDayOffset(0)}>
               {t.backToToday}
@@ -334,6 +186,8 @@ function TimesView({ t, locale, prefs, now, dayOffset, setDayOffset, onChange }:
 
       <p className="fine-print">
         {fill(t.timeZone, { tz: loc.timeZone })}
+        <br />
+        {h.note}
         <br />
         {t.credit}
       </p>

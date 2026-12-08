@@ -629,6 +629,97 @@ a {
   color: var(--color-muted);
 }
 
+/* Hijri and Qibla */
+
+.hijri-label {
+  margin: var(--space-2) 0 0;
+}
+
+.qibla-card {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--space-2);
+}
+
+.qibla-card p {
+  margin: 0;
+}
+
+.qibla-dial {
+  inline-size: min(100%, 17rem);
+  block-size: auto;
+  margin-block-end: var(--space-2);
+}
+
+.dial-ring {
+  fill: var(--color-bg);
+  stroke: var(--color-border-subtle);
+  stroke-width: 2;
+}
+
+.is-facing .dial-ring {
+  stroke: var(--color-brand-accent);
+  stroke-width: 4;
+}
+
+.dial-tick {
+  stroke: var(--color-muted);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.dial-tick.major {
+  stroke-width: 2;
+  opacity: 1;
+}
+
+.dial-letter {
+  fill: var(--color-muted);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dial-letter.north {
+  fill: var(--color-text);
+}
+
+.dial-needle {
+  stroke: var(--color-brand-accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.dial-head {
+  fill: var(--color-brand-accent);
+}
+
+.dial-kaaba {
+  fill: var(--color-text);
+}
+
+.dial-hub {
+  fill: var(--color-text);
+}
+
+.dial-top {
+  fill: var(--color-muted);
+}
+
+.qibla-bearing {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.compass-status:empty {
+  display: none;
+}
+
+.facing {
+  font-weight: 700;
+  color: var(--color-success);
+}
+
 /* Credits */
 
 .prose {
