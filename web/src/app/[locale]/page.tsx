@@ -1,0 +1,64 @@
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { isLocale } from "@/i18n/config";
+import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
+import { images } from "@/lib/images";
+
+const featureOrder = ["prayer", "qibla", "quran", "adhkar", "hadith", "names", "hijri"] as const satisfies readonly (keyof Dictionary["features"])[];
+
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const t = getDictionary(locale);
+
+  return (
+    <>
+      <section className="hero">
+        {/* Decorative photo; credited on the credits page. */}
+        <Image className="hero-image" src={images.hero} alt="" priority sizes="100vw" placeholder="blur" />
+        <div className="hero-overlay" aria-hidden="true" />
+        <div className="container hero-inner">
+          <p className="eyebrow">{t.home.eyebrow}</p>
+          <h1>{t.home.heading}</h1>
+          <p className="lead">{t.home.lead}</p>
+        </div>
+      </section>
+
+      <section id="features" className="section" aria-labelledby="features-heading">
+        <div className="container">
+          <h2 id="features-heading">{t.home.featuresHeading}</h2>
+          <p className="muted">{t.home.featuresNote}</p>
+          <ul className="card-grid">
+            {featureOrder.map((key) => (
+              <li key={key} className="card">
+                <Image
+                  className="card-image"
+                  src={images[key]}
+                  alt=""
+                  sizes="(min-width: 72rem) 17rem, (min-width: 40rem) 45vw, 92vw"
+                  placeholder="blur"
+                />
+                <div className="card-head">
+                  <h3>{t.features[key].title}</h3>
+                  <span className="badge">{t.home.status.planned}</span>
+                </div>
+                <p>{t.features[key].body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section-subtle" aria-labelledby="principles-heading">
+        <div className="container">
+          <h2 id="principles-heading">{t.home.principlesHeading}</h2>
+          <ul className="principles">
+            <li>{t.home.principles.privacy}</li>
+            <li>{t.home.principles.sources}</li>
+            <li>{t.home.principles.offline}</li>
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}

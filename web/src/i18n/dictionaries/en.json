@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "siteName": "Tazkeer",
+    "title": "Tazkeer — a quiet daily companion",
+    "description": "Tazkeer: prayer times, Qibla, the Quran and adhkar, in Arabic and English, with offline use. The site is under development."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main navigation",
+    "themeGroup": "Site appearance",
+    "languageSwitch": "العربية"
+  },
+  "theme": {
+    "system": "Auto",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "nav": {
+    "home": "Home",
+    "features": "Sections",
+    "sources": "Sources"
+  },
+  "home": {
+    "eyebrow": "In development",
+    "heading": "A quiet daily companion",
+    "lead": "Tazkeer is a non-profit website and app for prayer times, Qibla, the Quran and adhkar. It works in Arabic and English, and calculates prayer times on your device without sending your location.",
+    "featuresHeading": "Planned sections",
+    "featuresNote": "No section has launched yet. Sections will appear here once their review is complete.",
+    "status": {
+      "planned": "In preparation"
+    },
+    "principlesHeading": "Our principles",
+    "principles": {
+      "privacy": "No ads and no tracking. Your location stays on your device.",
+      "sources": "Every religious text comes verbatim from a documented source, with credit.",
+      "offline": "Calculations run on your device, even offline."
+    }
+  },
+  "features": {
+    "prayer": {
+      "title": "Prayer times",
+      "body": "Calculated on your device using your country's method, which you can change."
+    },
+    "qibla": {
+      "title": "Qibla",
+      "body": "The Qibla direction from where you are, with a manual option when no compass is available."
+    },
+    "quran": {
+      "title": "The Quran",
+      "body": "Read the Mushaf in the Tanzil text, unchanged, with translation and tafsir."
+    },
+    "adhkar": {
+      "title": "Adhkar",
+      "body": "Morning, evening and after-prayer adhkar, with a counter."
+    },
+    "hadith": {
+      "title": "Hadith",
+      "body": "The six canonical collections, with the source shown for each hadith."
+    },
+    "names": {
+      "title": "Names of Allah",
+      "body": "The names, shown with their source."
+    },
+    "hijri": {
+      "title": "Hijri calendar",
+      "body": "The Hijri date from the Umm al-Qura calendar, noting that month starts differ between countries."
+    }
+  },
+  "footer": {
+    "notice": "This site is under development and has not launched. What you see now is a preview.",
+    "nonProfit": "A non-profit project, with no ads.",
+    "credits": "Image credits"
+  },
+  "credits": {
+    "title": "Image credits",
+    "intro": "Photos on this site come from Wikimedia Commons and are used under their licences. Select a title to open its original page.",
+    "by": "Photo by",
+    "license": "Licence",
+    "changes": "Changes",
+    "changesValue": "Resized and cropped for display."
+  }
+}

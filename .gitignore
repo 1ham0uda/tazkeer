@@ -28,3 +28,7 @@ content/imports/
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Next.js generated files
+*.tsbuildinfo
+web/next-env.d.ts

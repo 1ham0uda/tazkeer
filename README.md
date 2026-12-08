@@ -23,6 +23,7 @@ It is intentionally a **decision-ready draft, not a claim that all decisions hav
 | `docs/12_CONTENT_DATA_IMPORT.md` | Initial source snapshots, local PostgreSQL schema/import, validation results, and data still missing | Engineering, product, content/rights reviewers |
 | `docs/13_DATA_COMPLETENESS_REGISTER.md` | Feature-by-feature inventory of loaded data, gaps, source/API options, and completeness decisions | Product, engineering, content/rights reviewers |
 | `docs/14_SOURCES_AND_CREDITS_DRAFT.md` | Draft Arabic/English content for the public sources and credits page | Product owner, rights reviewer |
+| `web/` | Public website (Next.js, Arabic/English, light/dark). Pre-launch preview; see `web/README.md` | Engineering, product owner |
 | `docs/decisions/` | Short ADRs for material technical choices (status: Proposed until owner approval) | Product owner, engineering |
 | `docs/04_CONTENT_GOVERNANCE.md` | Religious-content review, provenance, versioning, release controls | Scholars/reviewers, content operations, engineering |
 | `docs/05_TECHNICAL_ARCHITECTURE.md` | Proposed mobile, backend, data, offline, and deployment architecture | Engineers and AI coding agents |

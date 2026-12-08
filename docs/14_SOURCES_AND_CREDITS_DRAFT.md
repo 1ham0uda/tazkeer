@@ -77,6 +77,25 @@ Recorded conditions: no modification, addition or deletion; credit HadeethEnc.co
 | Umm al-Qura month table | “Umm al-Qura calendar data from hijridate by Mohammed Alshehri.” | MIT. Include the licence text. |
 | Quran font (if Amiri Quran is approved) | “Quran font: Amiri Quran, by The Amiri Project Authors.” | SIL Open Font License 1.1. Ship `OFL.txt` with the font. |
 
+### 2.6 Website photographs
+
+The website's decorative photos come from Wikimedia Commons. Each one is recorded with title, author, licence, source page and checksums in `web/src/assets/images/credits.json`, and credited on the live page `/ar/credits` and `/en/credits`. The test `web/tests/images.test.ts` fails if a photo is added without a record.
+
+| Use | Photo | Author | Licence |
+|---|---|---|---|
+| Home hero | Silhouette of Badshahi Mosque at sunset | Siraj Ul Hassan | CC BY-SA 3.0 |
+| Prayer times card | Silhouette of the New Mosque in Istanbul | Vladimir Pankratov | CC BY-SA 4.0 |
+| Qibla card | Duna en Sossusvlei, Namibia, 2018-08-06, DD 002 | Diego Delso | CC BY-SA 4.0 |
+| Quran card | Great Mosque of Kairouan - arches of the north portico of the courtyard | James Sharp | CC BY-SA 2.0 |
+| Hadith card | Egypt, Cairo, The courtyard of Al-Azhar | Vyacheslav Argenberg | CC BY 4.0 |
+| Adhkar card | Misbaha 00 (12) | لا روسا | CC BY-SA 4.0 |
+| Names of Allah card | The Ramadan Crescent Shining in the Sky with a Lantern | Montzr 1 | CC BY-SA 4.0 |
+| Hijri card | Waxing crescent moon setting over Tuntorp 1 | W.carter | CC BY-SA 4.0 |
+
+Selection rules applied: no identifiable people in close view, no readable calligraphy or Quran/hadith text in the photo, and calm, warm images that fit Warm Archive. Changes: resized by the Wikimedia thumbnailer and cropped on display; this is stated on the credits page, as CC BY-SA requires.
+
+Pexels (licence and Terms of Service last updated 20 October 2026, checked 8 December 2026) is also acceptable: no attribution is required, but its terms forbid scraping and bulk copying, so selection must go through the official Pexels API with a key kept in `web/.env.local`, or by hand. Record each Pexels photo in the same manifest with licence `Pexels License`.
+
 ## 3. Owner-override content (ADR 0003): describe accurately
 
 The register records **no rights-holder permission** for these items (ADR 0003). Neutral credit lines follow. The owner decides whether and how to display this content, but the credit must not state or imply that permission was granted.
