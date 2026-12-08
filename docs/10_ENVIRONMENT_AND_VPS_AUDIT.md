@@ -60,6 +60,6 @@ The owner asked to publish the website on the VPS and the `tazkeer.app` domain, 
 | Rollback | `cd ~/apps/tazkeer/web && TAZKEER_WEB_TAG=<older sha> docker compose -f deploy/compose.yaml up -d --no-build` |
 | Remove | Delete the `import /etc/caddy/tazkeer.caddy` line and the file, reload Caddy, then `docker compose -p tazkeer down` |
 
-**DNS (pending, owner action):** on 8 December 2026 `tazkeer.app` resolved to Spaceship parking addresses (nameservers `launch1/launch2.spaceship.net`). The agent has no registrar access. Caddy obtains the certificate automatically once `A @` and `A www` point to `148.113.201.16`.
+**DNS (done 8 December 2026 by the owner in Spaceship):** `A @` and `A www` → `148.113.201.16`, TTL 30 min, on Spaceship nameservers. Caddy obtained Let's Encrypt certificates for `tazkeer.app` and `www.tazkeer.app` (valid to 8 March 2027, renewed automatically). Verified: `https://tazkeer.app/ar` returns 200 with HSTS, `www` redirects 301 to the apex, pages carry `noindex`.
 
 The site stays `noindex` with `robots.txt` blocking crawlers until the web gates in `docs/08_PUBLIC_WEB_PLAN.md` pass.
