@@ -86,7 +86,8 @@
     "nonProfit": "A non-profit project, with no ads.",
     "credits": "Sources and credits",
     "privacy": "Privacy",
-    "terms": "Terms of use"
+    "terms": "Terms of use",
+    "contact": "Contact us"
   },
   "credits": {
     "title": "Sources",
@@ -454,7 +455,12 @@
     "newPassword": "New password",
     "changePassword": "Change password",
     "passwordChanged": "Password changed. You have been logged out on your other devices.",
-    "wrongCurrent": "The current password is not correct."
+    "wrongCurrent": "The current password is not correct.",
+    "messagesTitle": "My messages",
+    "messagesBody": "Your messages to us and our replies.",
+    "messagesLink": "Open my messages",
+    "unreadReplies": "New replies: {n}",
+    "adminLink": "Inbox (administrator)"
   },
   "privacy": {
     "title": "Privacy",
@@ -490,11 +496,16 @@
         "You can delete your account from the My account page. It is deleted with all its bookmarks immediately and leaves the backups within 14 days."
       ],
       [
+        "Contact messages",
+        "When you send a message from the Contact us page we store its type and text, the link of the page you are writing about, your email and name if you give them, and your account if you are signed in. We do not store your IP address or device or browser details; to prevent abuse we count messages from each address in server memory, and the count is cleared within an hour.",
+        "Only the site's administrators read the messages, and we use your email only to answer your message. A message and its replies are deleted one year after it is closed, and at once when you delete your account if it is linked to it. You can ask us to delete your message at any time."
+      ],
+      [
         "Not available yet",
         "There is no email confirmation or password reset yet, because we do not send email. If you forget your password we cannot recover it."
       ]
     ],
-    "updated": "Last updated: 8 December 2026"
+    "updated": "Last updated: 9 December 2026"
   },
   "tracker": {
     "title": "Tracker",
@@ -876,5 +887,112 @@
     "chapterMatch": "Chapter",
     "moreHere": "More in this section: {n}",
     "inTranslation": "In the English translation"
+  },
+  "contact": {
+    "title": "Contact us",
+    "lead": "Tell us about a mistake you found, a problem with the site, or a suggestion. We read every message.",
+    "kind": "What is it about?",
+    "kinds": {
+      "content": "A mistake in religious content (ayah, hadith, dhikr, translation…)",
+      "bug": "A problem with the site",
+      "suggestion": "A suggestion",
+      "question": "A question about the site",
+      "other": "Something else"
+    },
+    "body": "Your message",
+    "bodyHint": "If the mistake is in a particular text, say exactly where: surah and ayah, collection and hadith number, or the name of the dhikr. We do not answer requests for religious rulings.",
+    "page": "The page you are writing about",
+    "removePage": "Remove",
+    "name": "Your name (optional)",
+    "email": "Your email (optional)",
+    "emailHint": "Add it if you would like a reply. We use it only to answer this message.",
+    "signedIn": "You are signed in, so our reply will appear under My messages on your account page.",
+    "send": "Send",
+    "sending": "Sending…",
+    "sent": "Your message has arrived. Thank you.",
+    "sentAccount": "Follow the reply under My messages in your account.",
+    "sentEmail": "We will reply by email if the message needs an answer.",
+    "another": "Send another message",
+    "privacyNote": "We do not store your IP address or device details with the message.",
+    "privacyLink": "Privacy details",
+    "report": "Report a mistake",
+    "errors": {
+      "invalid": "The message could not be sent.",
+      "invalid_kind": "Choose what the message is about.",
+      "invalid_body": "Write your message (up to 5,000 characters).",
+      "invalid_email": "Enter a valid email address, or leave it empty.",
+      "rate_limited": "You have sent many messages. Try again in an hour.",
+      "busy": "We cannot take messages right now. Please try later.",
+      "not_found": "We could not find this message.",
+      "invalid_status": "Invalid status.",
+      "network": "Could not connect. Check your internet connection.",
+      "server": "Something went wrong on the server. Please try later.",
+      "origin": "Request not allowed."
+    },
+    "mine": {
+      "title": "My messages",
+      "lead": "Your messages to us and our replies.",
+      "empty": "You have not sent any messages yet.",
+      "newMessage": "New message",
+      "statuses": {
+        "new": "Received",
+        "open": "In progress",
+        "closed": "Closed"
+      },
+      "team": "Tazkeer team",
+      "you": "You",
+      "newReply": "New reply",
+      "reply": "Your reply",
+      "sendReply": "Send reply",
+      "reopenNote": "Replying to a closed message opens it again.",
+      "aboutPage": "About the page:",
+      "loading": "Loading…",
+      "error": "Could not load your messages."
+    }
+  },
+  "admin": {
+    "title": "Inbox",
+    "lead": "Messages from the contact page. Only administrators can see them.",
+    "all": "All",
+    "statuses": {
+      "new": "New",
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "empty": "No messages.",
+    "refresh": "Refresh",
+    "loading": "Loading…",
+    "account": "Account: {name}",
+    "email": "Email:",
+    "name": "Name:",
+    "noContact": "Left no way to reply.",
+    "page": "Page:",
+    "replyEmail": "Reply by email",
+    "mailSubject": "Tazkeer — reply to your message",
+    "reply": "Reply",
+    "replyHintAccount": "The reply will appear in their account.",
+    "replyHintEmail": "This reply will not reach them automatically; send it by email. It is kept here as a record.",
+    "sendReply": "Send reply",
+    "markOpen": "In progress",
+    "close": "Close",
+    "reopen": "Reopen",
+    "delete": "Delete",
+    "confirmDelete": "Press again to delete for good",
+    "retention": "Closed messages are deleted automatically 365 days after they are closed.",
+    "team": "Team",
+    "sender": "Sender",
+    "errors": {
+      "invalid": "The message could not be sent.",
+      "invalid_kind": "Choose what the message is about.",
+      "invalid_body": "Write your message (up to 5,000 characters).",
+      "invalid_email": "Enter a valid email address, or leave it empty.",
+      "rate_limited": "You have sent many messages. Try again in an hour.",
+      "busy": "We cannot take messages right now. Please try later.",
+      "not_found": "We could not find this message.",
+      "invalid_status": "Invalid status.",
+      "network": "Could not connect. Check your internet connection.",
+      "server": "Something went wrong on the server. Please try later.",
+      "origin": "Request not allowed."
+    }
   }
 }

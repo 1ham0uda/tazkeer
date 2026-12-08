@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { NamesManifest } from "./content";
+import { ReportLink } from "@/features/contact/ReportLink";
 
 /** Source and review status, shown on every Names of Allah page (ADR 0009). */
 export function NamesSource({ t, manifest }: { t: Dictionary["names"]; manifest: NamesManifest }) {
@@ -18,7 +19,9 @@ export function NamesSource({ t, manifest }: { t: Dictionary["names"]; manifest:
         </a>
         {after}
       </p>
-      <p className="review-note">{t.reviewNote}</p>
+      <p className="review-note">
+        {t.reviewNote} <ReportLink />
+      </p>
     </footer>
   );
 }

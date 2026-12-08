@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { AdhkarManifest } from "./content";
+import { ReportLink } from "@/features/contact/ReportLink";
 
 /** Source and review status, shown on every adhkar page (ADR 0009). */
 export function AdhkarSource({ t, manifest, locale }: { t: Dictionary["adhkar"]; manifest: AdhkarManifest; locale: string }) {
@@ -19,7 +20,9 @@ export function AdhkarSource({ t, manifest, locale }: { t: Dictionary["adhkar"];
         {after}
       </p>
       <p>{t.repeatNote} {t.noTakhrij}</p>
-      <p className="review-note">{t.reviewNote}</p>
+      <p className="review-note">
+        {t.reviewNote} <ReportLink />
+      </p>
     </footer>
   );
 }

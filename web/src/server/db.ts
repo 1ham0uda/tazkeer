@@ -85,6 +85,37 @@ const MIGRATIONS: { id: string; sql: string }[] = [
         check (name ~ '^(counts:[0-9]{4}-[0-9]{2}-[0-9]{2}|tasbih|fasting)$');
     `,
   },
+  {
+    // Contact form and support tickets (ADR 0013). No IP address or user agent is stored.
+    id: "005_contact",
+    sql: `
+      create table contact_messages (
+        id uuid primary key default gen_random_uuid(),
+        user_id uuid references users(id) on delete cascade,
+        kind text not null check (kind in ('content', 'bug', 'suggestion', 'question', 'other')),
+        email text check (email is null or (email = lower(email) and length(email) <= 254)),
+        name text check (name is null or length(name) between 1 and 80),
+        body text not null check (length(body) between 1 and 5000),
+        page text check (page is null or length(page) <= 300),
+        locale text not null check (locale in ('ar', 'en')),
+        status text not null default 'new' check (status in ('new', 'open', 'closed')),
+        user_unread boolean not null default false,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now(),
+        closed_at timestamptz
+      );
+      create index contact_messages_status_idx on contact_messages(status, updated_at desc);
+      create index contact_messages_user_idx on contact_messages(user_id);
+      create table contact_replies (
+        id uuid primary key default gen_random_uuid(),
+        message_id uuid not null references contact_messages(id) on delete cascade,
+        author text not null check (author in ('team', 'user')),
+        body text not null check (length(body) between 1 and 5000),
+        created_at timestamptz not null default now()
+      );
+      create index contact_replies_message_idx on contact_replies(message_id, created_at);
+    `,
+  },
 ];
 
 function getPool(): Pool {

@@ -121,6 +121,20 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
         </Link>
       </section>
 
+      <section className="panel" aria-labelledby={`${id}-messages`}>
+        <h2 id={`${id}-messages`}>{t.messagesTitle}</h2>
+        <p className="muted">{t.messagesBody}</p>
+        {me.unreadReplies > 0 && <p className="badge">{t.unreadReplies.replace("{n}", num.format(me.unreadReplies))}</p>}
+        <Link className="button" href={`/${locale}/account/messages`}>
+          {t.messagesLink}
+        </Link>
+        {me.admin && (
+          <p>
+            <Link href={`/${locale}/admin`}>{t.adminLink}</Link>
+          </p>
+        )}
+      </section>
+
       <section className="panel" aria-labelledby={`${id}-marks`}>
         <h2 id={`${id}-marks`}>{t.bookmarksTitle}</h2>
         {bookmarks.length === 0 ? (

@@ -18,8 +18,8 @@
 | 7. Owner additions | Live: adhkar counts and tasbih saved to the account (ADR 0010); upcoming seasonal dates; tafsir al-Muyassar and the English translation (ADR 0011); account settings; terms page; Quran search; khatma plans; fasting and qada |
 | 8. Accessibility pass | Automated check of 24 pages: every control named, every input labelled, no duplicate IDs, one h1, lang and dir set. Text contrast is at least 4.5:1, except the accent on dark surfaces (4.4:1), which is used only for large text and icons |
 | 9. Recitation audio | Built (ADR 0012): six reciters, one file per ayah, copied to the server. A listening section (by reciter, by surah, surah with its text). Playback in the Mushaf: from any ayah, whole surah or page, highlighting and page turning, repeating an ayah or a passage, speed. A player bar that keeps playing across pages. Runbook for adding reciters: `docs/recitations/README.md` |
-| 10. Owner requests, 9 December | Prayer times and Qibla follow a GPS location to a new city; all religious content sources on the credits page; a local Hijri date adjustment (±2 days) applied site-wide; one search across the Quran, hadith, adhkar and Names of Allah |
-| Later | Contact form and support tickets with the admin page; email service (password reset, verification, reminders); off-server backups; opening search indexing for the whole site; more reciters once the server has more storage; mosque locations (paused) |
+| 10. Owner requests, 9 December | Prayer times and Qibla follow a GPS location to a new city; all religious content sources on the credits page; a local Hijri date adjustment (±2 days) applied site-wide; one search across the Quran, hadith, adhkar and Names of Allah; contact form and support tickets with an admin inbox (ADR 0013), with a "report a mistake" link on every review note |
+| Later | Email service (password reset, verification, reminders); off-server backups; opening search indexing for the whole site; more reciters once the server has more storage; mosque locations (paused) |
 
 ## Where we were before this plan
 

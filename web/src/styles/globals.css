@@ -3757,3 +3757,168 @@ body.has-audio-dock .reader-bar {
   font-family: "Amiri", var(--font-ui-ar);
   font-size: 1.35rem;
 }
+
+/* Contact and support tickets (ADR 0013) */
+
+.field textarea {
+  font: inherit;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--color-outline);
+  background: var(--color-bg);
+  color: var(--color-text);
+  inline-size: 100%;
+  resize: vertical;
+}
+
+.field-label {
+  font-weight: 600;
+}
+
+.contact-page {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-sent .lead {
+  margin-block-start: 0;
+}
+
+/* Honeypot: off-screen, not display:none, so simple bots still see it. */
+.hp {
+  position: absolute;
+  inset-inline-start: -10000px;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+}
+
+.report-link {
+  font-weight: 600;
+  color: inherit;
+}
+
+.ticket-list {
+  list-style: none;
+  margin: var(--space-4) 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ticket-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-weight: 600;
+}
+
+.ticket-status {
+  font-size: 0.85rem;
+  padding: 0.1rem var(--space-2);
+  border-radius: 999px;
+  border: 1px solid var(--color-outline);
+}
+
+.ticket-status.is-new {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: transparent;
+}
+
+.ticket-status.is-open {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: transparent;
+}
+
+.ticket-sender {
+  margin: var(--space-3) 0 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.ticket-sender div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ticket-sender dt {
+  font-weight: 600;
+}
+
+.ticket-sender dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.thread {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.thread-item {
+  padding: var(--space-2) var(--space-3);
+  border-radius: 10px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-outline);
+}
+
+.thread-item.is-team {
+  border-inline-start: 4px solid var(--color-brand-accent);
+}
+
+.thread-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.thread-body {
+  margin: var(--space-1) 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ticket-reply {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-start: var(--space-3);
+}
+
+.ticket-reply label {
+  font-weight: 600;
+}
+
+.ticket-reply textarea {
+  font: inherit;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--color-outline);
+  background: var(--color-bg);
+  color: var(--color-text);
+  inline-size: 100%;
+  resize: vertical;
+}
+
+.ticket-actions {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.inbox-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.inbox-filters .chip-button[aria-pressed="true"] {
+  background: var(--color-brand-primary);
+  color: var(--color-on-primary);
+}

@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { NotesManifest } from "./notes";
+import { ReportLink } from "@/features/contact/ReportLink";
 
 /** Source and review notes for the translation and tafsir (ADR 0011). */
 export function NotesSource({ t, manifest }: { t: Dictionary["quran"]; manifest: NotesManifest }) {
@@ -15,7 +16,9 @@ export function NotesSource({ t, manifest }: { t: Dictionary["quran"]; manifest:
         {after}
       </p>
       <p>{t.notes.translationNote}</p>
-      <p className="review-note">{t.notes.reviewNote}</p>
+      <p className="review-note">
+        {t.notes.reviewNote} <ReportLink />
+      </p>
     </footer>
   );
 }

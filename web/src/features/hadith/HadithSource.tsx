@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { HadithManifest } from "./content";
+import { ReportLink } from "@/features/contact/ReportLink";
 
 /** Source, numbering, grading and review notes, shown on every hadith page (ADR 0009). */
 export function HadithSource({ t, manifest }: { t: Dictionary["hadith"]; manifest: HadithManifest }) {
@@ -25,7 +26,9 @@ export function HadithSource({ t, manifest }: { t: Dictionary["hadith"]; manifes
       <p>
         {t.numberNote} {t.noGrading}
       </p>
-      <p className="review-note">{t.reviewNote}</p>
+      <p className="review-note">
+        {t.reviewNote} <ReportLink />
+      </p>
     </footer>
   );
 }
