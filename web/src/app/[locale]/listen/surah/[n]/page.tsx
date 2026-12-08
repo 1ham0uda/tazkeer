@@ -45,7 +45,7 @@ export default async function ListenSurahPage({ params }: { params: Params }) {
         <p className="muted">
           <Link href={`/${locale}/listen`}>{a.title}</Link>
         </p>
-        <h1>{title}</h1>
+        <h1 className={locale === "ar" ? "surah-title" : undefined}>{title}</h1>
         <p className="lead">
           {info.type === "Meccan" ? t.quran.meccan : t.quran.medinan} · {t.quran.ayahCount.replace("{n}", num.format(info.ayahs))}
         </p>

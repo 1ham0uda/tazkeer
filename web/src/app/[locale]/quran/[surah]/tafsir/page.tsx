@@ -55,7 +55,7 @@ export default async function TafsirPage({ params }: { params: Params }) {
               <Icon name="arrow-start" size={16} /> {t.notes.backToSurah}
             </Link>
           </p>
-          <h1 lang="ar" dir="rtl">
+          <h1 className="surah-title" lang="ar" dir="rtl">
             {t.surahAr} {info.ar}
           </h1>
           <p className="muted">{t.notes.title}</p>

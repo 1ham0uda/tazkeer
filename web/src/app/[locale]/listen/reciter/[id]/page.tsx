@@ -57,7 +57,9 @@ export default async function ReciterPage({ params }: { params: Params }) {
                 <span className="listen-num">{num.format(s.n)}</span>
                 <span className="listen-row-main">
                   <Link href={`/${locale}/listen/reciter/${r.id}/${s.n}`}>
-                    {t.quran.surah} {locale === "ar" ? s.ar : s.tr}
+                    <span className={locale === "ar" ? "surah-name" : undefined}>
+                      {t.quran.surah} {locale === "ar" ? s.ar : s.tr}
+                    </span>
                   </Link>
                   <span className="muted">
                     {t.quran.ayahCount.replace("{n}", num.format(s.ayahs))}

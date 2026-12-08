@@ -66,7 +66,7 @@ export default async function ListenPage({ params }: { params: Params }) {
                 <li key={s.n}>
                   <Link href={`/${locale}/listen/surah/${s.n}`}>
                     <span className="listen-num">{num.format(s.n)}</span>
-                    <span>{names[s.n - 1]}</span>
+                    <span className={locale === "ar" ? "surah-name" : undefined}>{names[s.n - 1]}</span>
                   </Link>
                 </li>
               ))}

@@ -59,7 +59,7 @@ export default async function ListenSurahWithReciter({ params }: { params: Param
             {" · "}
             <Link href={`/${locale}/listen/reciter/${r.id}`}>{name(r)}</Link>
           </p>
-          <h1 lang="ar" dir="rtl">
+          <h1 className="surah-title" lang="ar" dir="rtl">
             {t.quran.surahAr} {info.ar}
           </h1>
           <p className="muted">

@@ -871,9 +871,27 @@ details[open] > summary::before {
   display: grid;
 }
 
+/* Arabic surah names use the Mushaf font (display only; names come from the Tanzil metadata). */
+.surah-ar,
+.surah-name,
+.surah-title {
+  font-family: "Amiri Quran", serif;
+  font-weight: 400;
+}
+
 .surah-ar {
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.9;
+}
+
+.surah-name {
+  font-size: 1.25rem;
+  line-height: 1.8;
+}
+
+.surah-title {
+  font-size: clamp(2.4rem, 9vw, 3.4rem);
+  line-height: 1.6;
 }
 
 .surah-en {

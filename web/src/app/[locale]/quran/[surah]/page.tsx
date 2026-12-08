@@ -54,7 +54,7 @@ export default async function SurahPage({ params }: { params: Params }) {
           <p className="muted">
             <Link href={`/${locale}/quran`}>{t.quran.title}</Link>
           </p>
-          <h1 lang="ar" dir="rtl">
+          <h1 className="surah-title" lang="ar" dir="rtl">
             {t.quran.surahAr} {info.ar}
           </h1>
           {locale === "en" && <p className="surah-en">{`${info.tr} · ${info.en}`}</p>}
