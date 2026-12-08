@@ -10,5 +10,5 @@ export function GET() {
     riwayaReviewed: r.riwayaReviewed,
     missing: r.missing,
   }));
-  return Response.json({ reciters }, { headers: { "Cache-Control": "public, max-age=300" } });
+  return Response.json({ reciters }, { headers: { "Cache-Control": "no-cache" } });
 }

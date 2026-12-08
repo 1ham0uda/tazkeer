@@ -9,6 +9,7 @@ import {
   RATES,
   getServerState,
   getState,
+  loadReciters,
   nextAyah,
   play,
   previous,
@@ -186,7 +187,10 @@ export function AudioDock({ locale, t, surahNames }: { locale: string; t: Labels
           )}
         </div>
         <div className="audio-controls">
-          <button type="button" className="icon-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={panelId} aria-label={t.settings}>
+          <button type="button" className="icon-button" onClick={() => {
+              if (!open) void loadReciters({ fresh: true });
+              setOpen(!open);
+            }} aria-expanded={open} aria-controls={panelId} aria-label={t.settings}>
             <Icon name="sliders" />
           </button>
           <button

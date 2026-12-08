@@ -157,21 +157,30 @@ function advance() {
 // --- reciters & preferences -----------------------------------------------
 
 let loadingReciters: Promise<ReciterInfo[]> | null = null;
+let loadedAt = 0;
+const RECITERS_MAX_AGE = 2 * 60_000;
 
-export function loadReciters(): Promise<ReciterInfo[]> {
-  if (state.reciters) return Promise.resolve(state.reciters);
-  loadingReciters ??= fetch("/api/audio/reciters")
+/**
+ * The reciters on the server. Reciters are added while the site runs (ADR 0012),
+ * so the list is fetched again when it is older than two minutes, or on request.
+ */
+export function loadReciters(opts: { fresh?: boolean } = {}): Promise<ReciterInfo[]> {
+  const stale = opts.fresh || Date.now() - loadedAt > RECITERS_MAX_AGE;
+  if (state.reciters && !stale) return Promise.resolve(state.reciters);
+  if (loadingReciters) return loadingReciters;
+  loadingReciters = fetch("/api/audio/reciters", { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : { reciters: [] }))
     .then((d: { reciters: ReciterInfo[] }) => {
       const list = Array.isArray(d.reciters) ? d.reciters : [];
       const prefs = readPrefs();
       const reciter = list.find((r) => r.id === (state.reciter ?? prefs.reciter))?.id ?? list[0]?.id ?? null;
+      loadedAt = Date.now();
       set({ reciters: list, reciter });
       return list;
     })
-    .catch(() => {
+    .catch(() => state.reciters ?? [])
+    .finally(() => {
       loadingReciters = null;
-      return [];
     });
   return loadingReciters;
 }
@@ -220,7 +229,9 @@ function applyPrefs() {
 export async function play(opts: { surah: number; ayah?: number; reciter?: string; settings?: Partial<Settings> }) {
   applyPrefs();
   ensureElements();
-  const list = await loadReciters();
+  let list = await loadReciters();
+  // A reciter added on the server since the list was loaded.
+  if (opts.reciter && !list.some((r) => r.id === opts.reciter)) list = await loadReciters({ fresh: true });
   if (!list.length) {
     set({ error: "unavailable", active: true });
     return;
