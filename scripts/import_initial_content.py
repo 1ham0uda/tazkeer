@@ -96,7 +96,7 @@ def require_sources():
         RAW / "hadeethenc/en.sqlite",
         RAW / "hadeethenc/arabic.sqlite.zip",
         RAW / "hadeethenc/english.sqlite.zip",
-        RAW / "geonames/cities5000.zip",
+        RAW / "geonames/cities1000.zip",
         RAW / "geonames/countryInfo.txt",
     ]
     missing = [str(path.relative_to(ROOT)) for path in required if not path.is_file()]
@@ -134,8 +134,8 @@ def source_metadata(retrieved_at: str):
          "https://hadeethenc.com/downloads/sqlite/ar.sqlite.zip", "https://hadeethenc.com/en/home/developers", "checked_conditional", "Keep provider fields/versions; update latest; no text modifications."),
         ("hadeethenc-en-snapshot-20261208", "hadeethenc", "hadith", "en", "HadeethEnc English", "snapshot-2026-12-08", "en.sqlite",
          "https://hadeethenc.com/downloads/sqlite/en.sqlite.zip", "https://hadeethenc.com/en/home/developers", "checked_conditional", "Keep provider fields/versions; update latest; no text modifications."),
-        ("geonames-cities5000-20261208", "geonames", "geographic", "mul", "GeoNames populated places (population threshold 5,000)", "2026-12-07", "cities5000.zip",
-         "https://download.geonames.org/export/dump/cities5000.zip", "https://api.geonames.org/searchJSON", "checked_open", "CC BY 4.0; include GeoNames credit; source is provided as-is."),
+        ("geonames-cities1000-20261208", "geonames", "geographic", "mul", "GeoNames populated places (population threshold 1,000 / administrative seats)", "2026-12-08", "cities1000.zip",
+         "https://download.geonames.org/export/dump/cities1000.zip", "https://api.geonames.org/searchJSON", "checked_open", "CC BY 4.0; include GeoNames credit; source is provided as-is."),
     ]
     source_rows = []
     for source_id, name, url, licence, licence_url, attribution, api, sync in sources:
@@ -239,8 +239,8 @@ def parse_geonames():
                           langs or None, int(geoid) if geoid else None, neighbours or None, fips or None))
 
     places = []
-    with zipfile.ZipFile(RAW / "geonames/cities5000.zip") as archive:
-        with archive.open("cities5000.txt") as stream:
+    with zipfile.ZipFile(RAW / "geonames/cities1000.zip") as archive:
+        with archive.open("cities1000.txt") as stream:
             for line_number, raw_line in enumerate(stream, 1):
                 values = raw_line.decode("utf-8").rstrip("\r\n").split("\t")
                 if len(values) != 19:
@@ -346,8 +346,8 @@ def release_rows(stats: dict, retrieved_at: str):
          [RAW / "hadeethenc/arabic.sqlite.zip", RAW / "hadeethenc/ar.sqlite"]),
         ("hadeethenc-en-snapshot-20261208", "hadeethenc-en-2026-12-08", "snapshot-2026-12-08", "english.sqlite.zip", 2328,
          [RAW / "hadeethenc/english.sqlite.zip", RAW / "hadeethenc/en.sqlite"]),
-        ("geonames-cities5000-20261208", "geonames-cities5000-2026-12-07", "2026-12-07", "cities5000.zip", stats["places"],
-         [RAW / "geonames/cities5000.zip", RAW / "geonames/countryInfo.txt"]),
+        ("geonames-cities1000-20261208", "geonames-cities1000-2026-12-08", "2026-12-08", "cities1000.zip", stats["places"],
+         [RAW / "geonames/cities1000.zip", RAW / "geonames/countryInfo.txt"]),
     ]
     releases, artifacts = [], []
     for edition_id, release_id, version, label, count, paths in specs:
@@ -372,7 +372,7 @@ def source_url_for_path(path: pathlib.Path) -> str:
         "english.sqlite.zip": "https://hadeethenc.com/downloads/sqlite/en.sqlite.zip",
         "ar.sqlite": "https://hadeethenc.com/downloads/sqlite/ar.sqlite.zip (archive member)",
         "en.sqlite": "https://hadeethenc.com/downloads/sqlite/en.sqlite.zip (archive member)",
-        "cities5000.zip": "https://download.geonames.org/export/dump/cities5000.zip",
+        "cities1000.zip": "https://download.geonames.org/export/dump/cities1000.zip",
         "countryInfo.txt": "https://download.geonames.org/export/dump/countryInfo.txt",
     }
     if name.startswith("surah-") and name.endswith(".json"):
@@ -407,9 +407,9 @@ def artifact_record_count(path: pathlib.Path):
             connection.close()
     if name.startswith("surah-") and name.endswith(".json"):
         return len(json.loads(path.read_text(encoding="utf-8"))["result"])
-    if name == "cities5000.zip":
+    if name == "cities1000.zip":
         with zipfile.ZipFile(path) as archive:
-            return sum(1 for _ in archive.open("cities5000.txt"))
+            return sum(1 for _ in archive.open("cities1000.txt"))
     return None
 
 

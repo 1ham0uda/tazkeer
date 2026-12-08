@@ -17,7 +17,7 @@ The first source pack is stored in the local PostgreSQL development database. Th
 | Arabic tafsir | QuranEnc, At-Tafsir Al-Muyassar v1.0.1 | 6,236 ayah tafsir records | Retrieved using the documented per-surah QuranEnc API; only the tafsir, footnotes, and identifiers were retained from each response |
 | Arabic hadith / supplication encyclopedia | HadeethEnc Arabic snapshot, retrieved 8 Dec 2026 | 3,582 entries, 493 categories, 4,896 category links | Provider API exists; imported official SQLite download. Terms require retaining version details and updating to the latest release |
 | English hadith / supplication encyclopedia | HadeethEnc English snapshot, retrieved 8 Dec 2026 | 2,328 entries, 452 categories, 3,160 category links | Provider API exists; imported official SQLite download. Terms require retaining version details and updating to the latest release |
-| Global city selector data | GeoNames `cities5000`, source extract dated 7 Dec 2026 | 252 country records, 70,200 populated-place records | Daily download or GeoNames API exists; this import uses the self-hostable CC BY 4.0 extract |
+| Global city selector data | GeoNames `cities1000`, source extract dated 8 Dec 2026 | 252 GeoNames country/territory records, 172,351 populated-place records | Daily download or GeoNames API exists; this import uses the self-hostable CC BY 4.0 extract |
 
 The HadeethEnc category bridge marks the source's morning/evening, general, home, bathroom, mosque, hardship, and other-occasion remembrance categories as `adhkar`. Its “dhikr during prayer” category remains mapped to `prayer_learning`, not to post-prayer remembrances. Category names and source classifications are preserved.
 
@@ -47,7 +47,7 @@ The source data remains tagged `development_staging`. Scholarly status is `not_s
 - Quran source count is 114 surahs and 6,236 ayahs; translation and tafsir each contain 6,236 records.
 - Imported Quran, translation, and tafsir string fields exactly matched the source fields selected for import. All verse keys align; no Quran verse is missing either selected translation or selected tafsir record.
 - HadeethEnc contains 3,582 Arabic and 2,328 English records, with no orphaned category links in PostgreSQL.
-- GeoNames contains 70,200 place records and 252 country records; all place country references resolve.
+- GeoNames contains 172,351 place records and 252 country/territory records; all place country references resolve. This extract includes places above the source's population/administrative-seat threshold, not every village or address, and its country-code set is not a product-defined list of sovereign countries.
 - PostgreSQL foreign-key and table constraints accepted the import. The full count and key checks are recorded in `content/imports/tazkeer-source-pack-2026-12-08/import-report.json`.
 
 These checks establish file/database structure and preservation of selected source fields. They do not prove every religious reference, interpretation, translation choice, or regional calculation has been independently verified.
