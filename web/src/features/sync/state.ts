@@ -13,12 +13,14 @@ export const KEEP_COUNT_DAYS = 400;
 
 export type Counts = Record<string, number>;
 export type Tasbih = { id: string; label: string; target: number | null; total: number };
+/** Qada days the user owes, as they enter it, and the date they set it (fasts on or after it count against it). */
+export type Fasting = { qadaOwed: number; since: string };
 
 export const countsName = (day: string) => `counts:${day}`;
 
 export function isStateName(name: unknown): name is string {
   if (typeof name !== "string") return false;
-  if (name === "tasbih") return true;
+  if (name === "tasbih" || name === "fasting") return true;
   return name.startsWith("counts:") && isDate(name.slice(7));
 }
 
@@ -52,8 +54,14 @@ export function parseTasbih(value: unknown): Tasbih[] | null {
   return out;
 }
 
+export function parseFasting(value: unknown): Fasting | null {
+  const { qadaOwed, since } = (value ?? {}) as Record<string, unknown>;
+  if (!Number.isInteger(qadaOwed) || (qadaOwed as number) < 0 || (qadaOwed as number) > 10_000 || !isDate(since)) return null;
+  return { qadaOwed: qadaOwed as number, since: since as string };
+}
+
 export function parseState(name: string, data: unknown): unknown | null {
-  return name === "tasbih" ? parseTasbih(data) : parseCounts(data);
+  return name === "tasbih" ? parseTasbih(data) : name === "fasting" ? parseFasting(data) : parseCounts(data);
 }
 
 /** Merges two count maps by taking the larger value per key (used once, when a guest signs in). */

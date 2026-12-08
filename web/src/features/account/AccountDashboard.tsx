@@ -3,6 +3,7 @@
 import { AccountSettings } from "./AccountSettings";
 import { clearProgress } from "@/features/adhkar/progress";
 import { clearTasbih } from "@/features/tasbih/store";
+import { clearFasting } from "@/features/fasting/store";
 import { clearLocal, flush } from "@/features/tracker/store";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
@@ -63,6 +64,7 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
     clearLocal();
     clearProgress();
     clearTasbih();
+    clearFasting();
     // Full reload so the header drops the signed-in state.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign(`/${locale}`);
@@ -76,6 +78,7 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
       clearLocal();
       clearProgress();
       clearTasbih();
+      clearFasting();
     }
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload resets the header
     if (r.ok) window.location.assign(`/${locale}`);

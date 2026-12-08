@@ -73,6 +73,18 @@ const MIGRATIONS: { id: string; sql: string }[] = [
       );
     `,
   },
+  {
+    // Fasting in the tracker, and the qada count document (owner request, 8 December 2026).
+    id: "004_fasting",
+    sql: `
+      alter table tracker_entries drop constraint tracker_entries_kind_check;
+      alter table tracker_entries add constraint tracker_entries_kind_check
+        check (kind in ('prayer', 'adhkar', 'quran_page', 'khatma', 'hadith', 'fast'));
+      alter table user_state drop constraint user_state_name_check;
+      alter table user_state add constraint user_state_name_check
+        check (name ~ '^(counts:[0-9]{4}-[0-9]{2}-[0-9]{2}|tasbih|fasting)$');
+    `,
+  },
 ];
 
 function getPool(): Pool {

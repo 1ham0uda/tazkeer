@@ -19,6 +19,7 @@ export type Summary = {
   adhkarPossible: number;
   quranPages: number;
   hadith: number;
+  fasts: number;
   daysWithAll5: number;
 };
 
@@ -36,6 +37,7 @@ export function summarize(list: Entry[], from: string, to: string): Summary {
     adhkarPossible: days * ADHKAR.length,
     quranPages: inRange.filter((e) => e.kind === "quran_page").length,
     hadith: inRange.filter((e) => e.kind === "hadith").length,
+    fasts: inRange.filter((e) => e.kind === "fast").length,
     daysWithAll5: [...perDay.values()].filter((n) => n === PRAYERS.length).length,
   };
 }
@@ -120,3 +122,52 @@ export function hadithByBook(list: Entry[]): Map<string, number> {
     }
   return out;
 }
+
+export type KhatmaPlan = { days: number; setOn: string; endOn: string; daysLeft: number; todayTarget: number; readToday: number; nextPage: number | null; done: boolean };
+
+/**
+ * The current khatma's reading plan, if any (the latest "plan-<days>" entry).
+ * Today's portion is the pages left at the start of today spread evenly over
+ * the days left; a missed day simply spreads the rest again.
+ */
+export function khatmaPlan(list: Entry[], k: Khatma, today: string): KhatmaPlan | null {
+  const plans = list.filter((e) => e.kind === "khatma" && e.ref.startsWith("plan-") && e.period === `k${k.current}`).sort((a, b) => (a.on < b.on ? 1 : -1));
+  if (!plans.length) return null;
+  const days = Number(plans[0].ref.slice(5));
+  const setOn = plans[0].on;
+  const endOn = addDaysTo(setOn, days - 1);
+  const readToday = list.filter((e) => e.kind === "quran_page" && e.period === `k${k.current}` && e.on === today).length;
+  const leftAtDayStart = QURAN_PAGES - (k.pagesRead - readToday);
+  const daysLeft = Math.max(1, Math.round((Date.parse(endOn) - Date.parse(today)) / 86_400_000) + 1);
+  return {
+    days,
+    setOn,
+    endOn,
+    daysLeft: Math.max(0, Math.round((Date.parse(endOn) - Date.parse(today)) / 86_400_000) + 1),
+    todayTarget: Math.ceil(leftAtDayStart / daysLeft),
+    readToday,
+    nextPage: nextUnreadPage(k),
+    done: k.pagesRead >= QURAN_PAGES,
+  };
+}
+
+export type RamadanSummary = { hijriYear: number; fasted: number; days: number; elapsed: number; ongoing: boolean };
+
+/** Fasts marked in the current Ramadan, or the most recent one before today (Umm al-Qura dates). */
+export function ramadanSummary(list: Entry[], today: string, hijri: { toHijri: (d: { year: number; month: number; day: number }) => { year: number; month: number } | null; month: (y: number, m: number) => { startEpochDay: number; length: number } | null }): RamadanSummary | null {
+  const [y, m, d] = today.split("-").map(Number);
+  const h = hijri.toHijri({ year: y, month: m, day: d });
+  if (!h) return null;
+  const year = h.month >= 9 ? h.year : h.year - 1;
+  const r = hijri.month(year, 9);
+  if (!r) return null;
+  const todayEpoch = Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
+  const from = new Date(r.startEpochDay * 86_400_000).toISOString().slice(0, 10);
+  const to = new Date((r.startEpochDay + r.length - 1) * 86_400_000).toISOString().slice(0, 10);
+  const fasted = list.filter((e) => e.kind === "fast" && e.ref === "ramadan" && e.period >= from && e.period <= to).length;
+  const ongoing = todayEpoch <= r.startEpochDay + r.length - 1;
+  return { hijriYear: year, fasted, days: r.length, elapsed: ongoing ? todayEpoch - r.startEpochDay + 1 : r.length, ongoing };
+}
+
+/** Qada fasts marked on or after `since`. */
+export const qadaDone = (list: Entry[], since: string) => list.filter((e) => e.kind === "fast" && e.ref === "qada" && e.period >= since).length;

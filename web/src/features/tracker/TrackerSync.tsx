@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { syncProgress } from "@/features/adhkar/progress";
+import { syncFasting } from "@/features/fasting/store";
 import { syncTasbih } from "@/features/tasbih/store";
 import { pull } from "./store";
 
@@ -15,6 +16,7 @@ export function TrackerSync() {
     void pull();
     void syncProgress();
     void syncTasbih();
+    void syncFasting();
   }, []);
   return null;
 }

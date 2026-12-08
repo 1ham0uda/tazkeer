@@ -7,7 +7,13 @@ import { hasAuthHint } from "@/features/account/client";
 import { useAdhkarProgress } from "@/features/adhkar/progress";
 import { readLastPlace, type LastPlace } from "@/features/quran/lastPlace";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { DAILY_ADHKAR, PRAYERS, QURAN_PAGES, addDaysTo, localDate } from "./definitions";
+import { DAILY_ADHKAR, FASTS, PRAYERS, QURAN_PAGES, addDaysTo, localDate } from "./definitions";
+
+/** Whether a date falls in Ramadan on the Umm al-Qura calendar (the Ramadan fast mark shows then only). */
+function inRamadan(date: string): boolean {
+  const [y, m, d] = date.split("-").map(Number);
+  return toHijri({ year: y, month: m, day: d })?.month === 9;
+}
 
 // Adhkar pages linked from the day panel (chapter numbers from Hisn al-Muslim).
 const ADHKAR_PAGES = [
@@ -18,6 +24,9 @@ const ADHKAR_PAGES = [
   ["after", "25"],
 ] as const;
 import { dailyCounts, hadithByBook, khatma, monthRange, nextUnreadPage, prayersByDay, rollingRanges, shiftMonth, summarize, toList, type Summary } from "./stats";
+import { FastingCard } from "./FastingCard";
+import { KhatmaPlanBox } from "./KhatmaPlanBox";
+import { toHijri } from "@/features/hijri/hijri";
 import { TrackCheck } from "./TrackCheck";
 import { clearLocal, isDone, mark, useTracker } from "./store";
 
@@ -87,6 +96,7 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
     { label: t.stats.adhkar, value: current.adhkar, prev: previous.adhkar },
     { label: t.stats.quranPages, value: current.quranPages, prev: previous.quranPages },
     { label: t.stats.hadith, value: current.hadith, prev: previous.hadith },
+    { label: t.stats.fasts, value: current.fasts, prev: previous.fasts },
   ];
   // Prayers are counted on the day they belong to (period), as in the calendar.
   const days = dailyCounts(
@@ -143,6 +153,14 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
           {PRAYERS.map((p) => (
             <li key={p}>
               <TrackCheck entry={{ kind: "adhkar", ref: `after_${p}`, period: day, on: day }} label={prayerNames[p]} showLabel />
+            </li>
+          ))}
+        </ul>
+        <h3 className="tracker-sub">{t.fastTitle}</h3>
+        <ul className="check-grid">
+          {FASTS.filter((f) => f !== "ramadan" || inRamadan(day)).map((f) => (
+            <li key={f}>
+              <TrackCheck entry={{ kind: "fast", ref: f, period: day, on: day }} label={t.fast[f]} showLabel />
             </li>
           ))}
         </ul>
@@ -209,6 +227,7 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
               </Link>
             )}
           </div>
+          <KhatmaPlanBox t={t} locale={locale} list={list} k={k} today={today} />
           <p className="fine-print">{t.quranHint}</p>
           {k.pagesRead > 0 && <NewKhatma t={t} onConfirm={() => mark({ kind: "khatma", ref: "start", period: `k${k.current + 1}`, on: today }, true)} />}
         </section>
@@ -243,6 +262,10 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
             </p>
           )}
         </section>
+      </div>
+
+      <div className="tracker-cards">
+        <FastingCard t={t} locale={locale} list={list} today={today} />
       </div>
 
       {/* Over time */}

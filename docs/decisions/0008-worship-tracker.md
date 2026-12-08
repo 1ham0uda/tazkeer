@@ -61,3 +61,10 @@ Content sections:
 
 - **Adhkar refs:** `morning`, `evening`, `waking`, `sleep`, and `after_<prayer>` for each obligatory prayer. Finishing every item on a chapter page records that ref for the day: the morning and evening pages, chapter 1 (waking), 28 (sleep), and 25 (after the prayer, with the prayer chosen on the page). Per-item tap counts are not tracker entries. They stay in the browser (`tazkeer-adhkar-progress-v1`) and reset daily.
 - **Hadith:** the "read" toggle records `hadith|<book>:<number>|`, where the number is the edition's own (ADR 0009).
+
+## Update, 8 December 2026: khatma plans and fasting
+
+- **Khatma plans:** `khatma|plan-<days>|k<n>`, with 1 to 365 days. The latest plan for the current khatma counts. Today's portion is the pages left at the start of today, divided by the days left. A missed day just spreads the rest again, with no penalty wording.
+- **Fasting:** a new kind, `fast`, with ref `ramadan`, `qada` or `voluntary`, recorded per day. Migration `004_fasting` widens the database check. The Ramadan mark is offered only on Umm al-Qura Ramadan days.
+- **Qada count:** the number of days the user enters is the per-user document `fasting` (ADR 0010). Qada fasts marked on or after the day it was set count towards it.
+

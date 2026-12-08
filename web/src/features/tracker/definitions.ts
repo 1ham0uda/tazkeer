@@ -8,8 +8,9 @@
  *   adhkar      daily    morning | evening | waking | sleep  YYYY-MM-DD
  *                        | after_<prayer> (fajr..isha)
  *   quran_page  khatma   "1".."604" (Madani page)            k<n>
- *   khatma      khatma   "start"                             k<n>
+ *   khatma      khatma   "start" | "plan-<days>" (1..365)    k<n>
  *   hadith      once     stable content ID                   ""
+ *   fast        daily    ramadan | qada | voluntary          YYYY-MM-DD
  */
 export const TRACKER_VERSION = 1;
 
@@ -22,7 +23,8 @@ export const ADHKAR = [...DAILY_ADHKAR, ...AFTER_PRAYER_ADHKAR] as const;
 export type AdhkarRef = (typeof ADHKAR)[number];
 export const QURAN_PAGES = 604;
 
-export type TrackerKind = "prayer" | "adhkar" | "quran_page" | "khatma" | "hadith";
+export const FASTS = ["ramadan", "qada", "voluntary"] as const;
+export type TrackerKind = "prayer" | "adhkar" | "quran_page" | "khatma" | "hadith" | "fast";
 export type Entry = { kind: TrackerKind; ref: string; period: string; on: string };
 
 export const MAX_ENTRIES = 50_000;
@@ -30,6 +32,8 @@ export const MAX_BATCH = 1_000;
 
 const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const KHATMA = /^k[1-9]\d{0,3}$/;
+/** A reading plan for a khatma: finish it in this many days (owner request, 8 December 2026). */
+const PLAN = /^plan-(36[0-5]|3[0-5]\d|[12]\d\d|[1-9]\d?)$/;
 const CONTENT_ID = /^[a-z0-9][a-z0-9:._-]{0,79}$/;
 
 export function isDate(value: unknown): value is string {
@@ -70,7 +74,9 @@ export function parseEntry(value: unknown): Entry | null {
       return Number.isInteger(n) && n >= 1 && n <= QURAN_PAGES && String(n) === ref && KHATMA.test(period) ? { kind, ref, period, on } : null;
     }
     case "khatma":
-      return ref === "start" && KHATMA.test(period) ? { kind, ref, period, on } : null;
+      return (ref === "start" || PLAN.test(ref)) && KHATMA.test(period) ? { kind, ref, period, on } : null;
+    case "fast":
+      return (FASTS as readonly string[]).includes(ref) && period === on ? { kind, ref, period, on } : null;
     case "hadith":
       return CONTENT_ID.test(ref) && period === "" ? { kind, ref, period, on } : null;
     default:

@@ -138,3 +138,66 @@ describe("timed adhkar and the change queue", async () => {
     expect(compact([{ put: e }, { put: other }, { put: e }])).toEqual([{ put: other }, { put: e }]);
   });
 });
+
+describe("khatma plan", async () => {
+  const { khatma, khatmaPlan } = await import("@/features/tracker/stats");
+  const page = (p: number, on: string): Entry => ({ kind: "quran_page", ref: String(p), period: "k1", on });
+
+  it("accepts plan refs from 1 to 365 days only", () => {
+    for (const ref of ["plan-1", "plan-30", "plan-365"]) expect(parseEntry({ kind: "khatma", ref, period: "k1", on: "2026-12-08" }), ref).not.toBeNull();
+    for (const ref of ["plan-0", "plan-366", "plan-030", "plan-", "plan-x"]) expect(parseEntry({ kind: "khatma", ref, period: "k1", on: "2026-12-08" }), ref).toBeNull();
+  });
+
+  it("spreads the pages left over the days left, counting today's reading", () => {
+    const list: Entry[] = [{ kind: "khatma", ref: "plan-30", period: "k1", on: "2026-12-01" }];
+    for (let p = 1; p <= 140; p++) list.push(page(p, "2026-12-07"));
+    for (let p = 141; p <= 150; p++) list.push(page(p, "2026-12-08"));
+    const plan = khatmaPlan(list, khatma(list), "2026-12-08")!;
+    expect(plan.endOn).toBe("2026-12-30");
+    expect(plan.daysLeft).toBe(23);
+    expect(plan.readToday).toBe(10);
+    expect(plan.todayTarget).toBe(Math.ceil((604 - 140) / 23));
+    expect(plan.nextPage).toBe(151);
+  });
+
+  it("uses the latest plan and has none without one", () => {
+    const list: Entry[] = [
+      { kind: "khatma", ref: "plan-30", period: "k1", on: "2026-12-01" },
+      { kind: "khatma", ref: "plan-10", period: "k1", on: "2026-12-05" },
+    ];
+    expect(khatmaPlan(list, khatma(list), "2026-12-08")!.days).toBe(10);
+    expect(khatmaPlan([], khatma([]), "2026-12-08")).toBeNull();
+  });
+});
+
+describe("fasting", async () => {
+  const { ramadanSummary, qadaDone } = await import("@/features/tracker/stats");
+  const { hijriMonth, toHijri, epochDayToDate } = await import("@/features/hijri/hijri");
+  const { parseFasting, isStateName } = await import("@/features/sync/state");
+  const iso = (epochDay: number) => epochDayToDate(epochDay).toISOString().slice(0, 10);
+
+  it("accepts fast entries for a day", () => {
+    for (const ref of ["ramadan", "qada", "voluntary"]) expect(parseEntry({ kind: "fast", ref, period: "2026-12-08", on: "2026-12-08" })).not.toBeNull();
+    expect(parseEntry({ kind: "fast", ref: "other", period: "2026-12-08", on: "2026-12-08" })).toBeNull();
+    expect(parseEntry({ kind: "fast", ref: "qada", period: "2026-12-07", on: "2026-12-08" })).toBeNull();
+  });
+
+  it("counts Ramadan fasts in the current or most recent Ramadan", () => {
+    const r = hijriMonth(1448, 9)!;
+    const list: Entry[] = [0, 1, 2, 5].map((i) => ({ kind: "fast", ref: "ramadan", period: iso(r.startEpochDay + i), on: iso(r.startEpochDay + i) }));
+    const during = ramadanSummary(list, iso(r.startEpochDay + 9), { toHijri, month: hijriMonth })!;
+    expect(during).toMatchObject({ hijriYear: 1448, fasted: 4, elapsed: 10, ongoing: true, days: r.length });
+    const after = ramadanSummary(list, iso(r.startEpochDay + r.length + 40), { toHijri, month: hijriMonth })!;
+    expect(after).toMatchObject({ hijriYear: 1448, fasted: 4, ongoing: false });
+    // Before Ramadan 1448 the most recent one is 1447, with nothing marked.
+    expect(ramadanSummary(list, "2026-12-08", { toHijri, month: hijriMonth })).toMatchObject({ hijriYear: 1447, fasted: 0 });
+  });
+
+  it("counts qada fasts from the date the number was set, and validates the document", () => {
+    const list: Entry[] = ["2026-11-30", "2026-12-02", "2026-12-05"].map((d) => ({ kind: "fast", ref: "qada", period: d, on: d }));
+    expect(qadaDone(list, "2026-12-01")).toBe(2);
+    expect(isStateName("fasting")).toBe(true);
+    expect(parseFasting({ qadaOwed: 5, since: "2026-12-01" })).toEqual({ qadaOwed: 5, since: "2026-12-01" });
+    for (const bad of [{ qadaOwed: -1, since: "2026-12-01" }, { qadaOwed: 1.5, since: "2026-12-01" }, { qadaOwed: 1, since: "x" }, null]) expect(parseFasting(bad)).toBeNull();
+  });
+});
