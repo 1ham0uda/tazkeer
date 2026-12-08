@@ -227,6 +227,27 @@
       "outOfRange": "This month is outside the available calendar table.",
       "regional": "The start of the month in your country may differ by a day or more, depending on moon sighting or official announcement. This calendar is a guide, not an official announcement.",
       "open": "Open the Hijri calendar"
+    },
+    "events": {
+      "title": "Upcoming",
+      "names": {
+        "ramadan": "Ramadan",
+        "lastTen": "Last ten days of Ramadan",
+        "eidFitr": "Eid al-Fitr",
+        "dhulHijjahTen": "First ten days of Dhul-Hijjah",
+        "arafah": "Day of Arafah",
+        "eidAdha": "Eid al-Adha",
+        "newYear": "Islamic New Year",
+        "ashura": "Ashura"
+      },
+      "daysLeft": "in {n} days",
+      "oneDay": "tomorrow",
+      "twoDays": "in 2 days",
+      "today": "today",
+      "ongoing": "day {n}",
+      "note": "Per the Umm al-Qura calendar. The day in your country may differ by sighting or official announcement.",
+      "all": "Hijri calendar",
+      "daysUnit": "days"
     }
   },
   "qibla": {

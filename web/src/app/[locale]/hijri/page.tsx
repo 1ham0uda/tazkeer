@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HijriCalendar } from "@/features/hijri/HijriCalendar";
+import { UpcomingEvents } from "@/features/hijri/UpcomingEvents";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -21,6 +22,7 @@ export default async function HijriPage({ params }: { params: Params }) {
         <h1>{h.page.title}</h1>
         <p className="lead">{h.page.lead}</p>
         <HijriCalendar h={h} locale={locale} />
+        <UpcomingEvents h={h} locale={locale} />
         <aside className="callout">
           <p>{h.page.regional}</p>
         </aside>

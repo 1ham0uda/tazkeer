@@ -1,4 +1,5 @@
 import { Icon } from "@/components/Icon";
+import { UpcomingEvents } from "@/features/hijri/UpcomingEvents";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -34,6 +35,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p className="eyebrow">{t.home.eyebrow}</p>
           <h1>{t.home.heading}</h1>
           <p className="lead">{t.home.lead}</p>
+        </div>
+      </section>
+
+      <section className="section section-tight">
+        <div className="container">
+          <UpcomingEvents h={t.hijri} locale={locale} limit={4} link />
         </div>
       </section>
 

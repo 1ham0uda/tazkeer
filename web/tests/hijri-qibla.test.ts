@@ -91,3 +91,33 @@ describe("Hijri month grid", async () => {
     for (let w = 0; w < 7; w++) expect(epochDayToDate((w - 4 + 14) % 7).getUTCDay()).toBe(w);
   });
 });
+
+describe("upcoming events", async () => {
+  const { upcomingEvents } = await import("@/features/hijri/events");
+  const { hijriMonth } = await import("@/features/hijri/hijri");
+  const epoch = (y: number, m: number, d: number) => Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
+
+  it("counts days to each event from the Umm al-Qura table", () => {
+    const today = epoch(2026, 12, 8); // 28 Jumada al-Akhirah 1448
+    const ev = upcomingEvents(today);
+    const ramadan = ev.find((e) => e.key === "ramadan")!;
+    expect(ramadan.hijriYear).toBe(1448);
+    expect(ramadan.startEpochDay).toBe(hijriMonth(1448, 9)!.startEpochDay);
+    expect(ramadan.daysLeft).toBe(ramadan.startEpochDay - today);
+    expect(ramadan.ongoing).toBe(false);
+    const arafah = ev.find((e) => e.key === "arafah")!;
+    expect(arafah.startEpochDay).toBe(hijriMonth(1448, 12)!.startEpochDay + 8);
+    // Sorted soonest first; Muharram events have passed for 1448, so they are 1449.
+    expect(ev.find((e) => e.key === "newYear")!.hijriYear).toBe(1449);
+    for (let i = 1; i < ev.length; i++) expect(ev[i].startEpochDay).toBeGreaterThanOrEqual(ev[i - 1].startEpochDay);
+  });
+
+  it("marks a range as ongoing with the day number inside it", () => {
+    const r = hijriMonth(1448, 9)!;
+    const ev = upcomingEvents(r.startEpochDay + 24); // 25 Ramadan
+    const ramadan = ev.find((e) => e.key === "ramadan")!;
+    expect(ramadan).toMatchObject({ ongoing: true, dayOf: 25, daysLeft: 0 });
+    expect(ev.find((e) => e.key === "lastTen")).toMatchObject({ ongoing: true, dayOf: 5 });
+    expect(ev.find((e) => e.key === "eidFitr")!.daysLeft).toBe(r.length - 24);
+  });
+});
