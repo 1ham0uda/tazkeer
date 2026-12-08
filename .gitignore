@@ -24,3 +24,7 @@ node_modules/
 docs/imports/
 content/imports/
 *.local
+
+# Python bytecode
+__pycache__/
+*.pyc

@@ -33,7 +33,7 @@
 | Backend API | NestJS / TypeScript | Content catalogue, manifests, admin APIs, optional accounts/sync later | Proposed |
 | Main database | PostgreSQL | Content metadata, source register, review workflow, release manifests, admin data | Proposed |
 | Admin dashboard | Next.js / TypeScript | Content operations and internal administration | Proposed |
-| Public website / browser client | Framework and hosting pattern not selected; evaluate rendering against Arabic/English, accessibility, content freshness, security and operational capacity | Full browser client for the approved catalogue, plus product/support pages; content served only under per-asset clearance | Web-first direction and catalogue scope Approved; stack Proposed |
+| Public website / browser client | **Next.js / TypeScript, self-hosted on the VPS — Approved 8 Dec 2026 (ADR 0004).** Hosting layout and deployment are still to be decided; the original note follows: evaluate rendering against Arabic/English, accessibility, content freshness, security and operational capacity | Full browser client for the approved catalogue, plus product/support pages; content served only under per-asset clearance | Web-first direction and catalogue scope Approved; stack Proposed |
 | Reverse proxy | Caddy | HTTPS termination and reverse proxy | Proposed |
 | Deployment | Docker Compose | Initial VPS deployment | Proposed |
 | Media storage | Local filesystem initially; S3-compatible abstraction later | Approved audio/images only | Defer object-store selection |

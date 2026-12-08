@@ -1,0 +1,190 @@
+{
+ "dataset": "tazkeer-qibla-test-vectors",
+ "version": "1",
+ "generated": "2026-12-08",
+ "kaaba": {
+  "lat": 21.4225241,
+  "lon": 39.8261818,
+  "source": "adhan-js v4.4.6 src/Qibla.ts constant",
+  "cross_check": {
+   "source": "OpenStreetMap way 103914569 (Nominatim, 2026-12-08), \u00a9 OpenStreetMap contributors, ODbL",
+   "lat": 21.4225079,
+   "lon": 39.826189,
+   "distance_m": 1.94,
+   "max_bearing_effect_deg": 4e-05
+  }
+ },
+ "method": "Great-circle initial bearing (spherical), as adhan-js Qibla(); wgs84_bearing is an independent ellipsoidal cross-check (GeographicLib 2.1)",
+ "tolerance_deg": {
+  "vs_adhan_bearing": 0.001,
+  "vs_wgs84_bearing": 0.3
+ },
+ "city_coordinates_attribution": "GeoNames cities1000 (2026-12-08), CC BY 4.0",
+ "vectors": [
+  {
+   "city": "Anchorage",
+   "cc": "US",
+   "geonameid": "5879400",
+   "lat": 61.21806,
+   "lon": -149.90028,
+   "adhan_bearing": 350.883094,
+   "wgs84_bearing": 350.8993,
+   "spherical_minus_wgs84": -0.0162,
+   "distance_km": 10802.8
+  },
+  {
+   "city": "Cairo",
+   "cc": "EG",
+   "geonameid": "360630",
+   "lat": 30.06263,
+   "lon": 31.24967,
+   "adhan_bearing": 136.248446,
+   "wgs84_bearing": 136.0936,
+   "spherical_minus_wgs84": 0.1548,
+   "distance_km": 1286.1
+  },
+  {
+   "city": "Cape Town",
+   "cc": "ZA",
+   "geonameid": "3369157",
+   "lat": -33.92584,
+   "lon": 18.42322,
+   "adhan_bearing": 23.353184,
+   "wgs84_bearing": 23.4679,
+   "spherical_minus_wgs84": -0.1147,
+   "distance_km": 6532.2
+  },
+  {
+   "city": "Honolulu",
+   "cc": "US",
+   "geonameid": "5856195",
+   "lat": 21.30694,
+   "lon": -157.85833,
+   "adhan_bearing": 336.88641,
+   "wgs84_bearing": 337.0209,
+   "spherical_minus_wgs84": -0.1345,
+   "distance_km": 14905.6
+  },
+  {
+   "city": "Istanbul",
+   "cc": "TR",
+   "geonameid": "745044",
+   "lat": 41.01384,
+   "lon": 28.94966,
+   "adhan_bearing": 151.560425,
+   "wgs84_bearing": 151.4535,
+   "spherical_minus_wgs84": 0.107,
+   "distance_km": 2402.0
+  },
+  {
+   "city": "Jakarta",
+   "cc": "ID",
+   "geonameid": "1642911",
+   "lat": -6.21462,
+   "lon": 106.84513,
+   "adhan_bearing": 295.153665,
+   "wgs84_bearing": 295.0266,
+   "spherical_minus_wgs84": 0.1271,
+   "distance_km": 7922.5
+  },
+  {
+   "city": "Karachi",
+   "cc": "PK",
+   "geonameid": "1174872",
+   "lat": 24.8608,
+   "lon": 67.0104,
+   "adhan_bearing": 267.745464,
+   "wgs84_bearing": 267.7897,
+   "spherical_minus_wgs84": -0.0442,
+   "distance_km": 2805.3
+  },
+  {
+   "city": "Lima",
+   "cc": "PE",
+   "geonameid": "3936456",
+   "lat": -12.04318,
+   "lon": -77.02824,
+   "adhan_bearing": 72.024251,
+   "wgs84_bearing": 72.0927,
+   "spherical_minus_wgs84": -0.0685,
+   "distance_km": 13261.0
+  },
+  {
+   "city": "London",
+   "cc": "GB",
+   "geonameid": "2643743",
+   "lat": 51.50853,
+   "lon": -0.12574,
+   "adhan_bearing": 118.990551,
+   "wgs84_bearing": 118.8717,
+   "spherical_minus_wgs84": 0.1188,
+   "distance_km": 4794.7
+  },
+  {
+   "city": "Moscow",
+   "cc": "RU",
+   "geonameid": "524901",
+   "lat": 55.75204,
+   "lon": 37.61781,
+   "adhan_bearing": 176.356774,
+   "wgs84_bearing": 176.3461,
+   "spherical_minus_wgs84": 0.0107,
+   "distance_km": 3815.5
+  },
+  {
+   "city": "New York City",
+   "cc": "US",
+   "geonameid": "5128581",
+   "lat": 40.71427,
+   "lon": -74.00597,
+   "adhan_bearing": 58.481658,
+   "wgs84_bearing": 58.396,
+   "spherical_minus_wgs84": 0.0857,
+   "distance_km": 10323.8
+  },
+  {
+   "city": "Reykjavik",
+   "cc": "IS",
+   "geonameid": "3413829",
+   "lat": 64.13548,
+   "lon": -21.89541,
+   "adhan_bearing": 106.157082,
+   "wgs84_bearing": 106.0669,
+   "spherical_minus_wgs84": 0.0902,
+   "distance_km": 6520.2
+  },
+  {
+   "city": "Sydney",
+   "cc": "AU",
+   "geonameid": "2147714",
+   "lat": -33.86785,
+   "lon": 151.20732,
+   "adhan_bearing": 277.501112,
+   "wgs84_bearing": 277.3204,
+   "spherical_minus_wgs84": 0.1808,
+   "distance_km": 13236.8
+  },
+  {
+   "city": "Tokyo",
+   "cc": "JP",
+   "geonameid": "1850147",
+   "lat": 35.6895,
+   "lon": 139.69171,
+   "adhan_bearing": 293.02073,
+   "wgs84_bearing": 293.0942,
+   "spherical_minus_wgs84": -0.0734,
+   "distance_km": 9490.8
+  },
+  {
+   "city": "Wellington",
+   "cc": "NZ",
+   "geonameid": "2179537",
+   "lat": -41.28664,
+   "lon": 174.77557,
+   "adhan_bearing": 256.390902,
+   "wgs84_bearing": 256.1285,
+   "spherical_minus_wgs84": 0.2624,
+   "distance_km": 15271.8
+  }
+ ]
+}

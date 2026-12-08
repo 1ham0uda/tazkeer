@@ -75,3 +75,20 @@ python3 scripts/import_initial_content.py \
 ```
 
 The database schema is a starting implementation for the proposed PostgreSQL backend. VPS deployment, backups, restore testing and the NestJS read APIs remain separate steps.
+
+## Supplemental staged sources (8 December 2026)
+
+Three supplemental sources were staged in the same ignored source pack: the DigitalKhatt fonts (two repositories), the hijridate Umm al-Qura table, and the quran-align timing data. They are pinned to exact commits or releases, and checksums and verification results are in `supplemental-sources-manifest.json`. They were **not** imported into PostgreSQL, because the current schema has no font, timing or calendar tables. Rights review and scholarly review are not started. For results and dispositions see `docs/13_DATA_COMPLETENESS_REGISTER.md` §7.7. No audio, hadith, adhkar or other religious text was added.
+
+## Owner-override development import (8 December 2026)
+
+The owner approved a full download and **local development import** of three datasets the source register marks Blocked, at the owner's responsibility: `docs/decisions/0002-owner-local-import-blocked-datasets.md`. This is scope-limited: local PostgreSQL only, `development_staging`, rights `blocked`, scholarly `not_started`. Nothing went to Git, the VPS, the API or the website.
+
+| Piece | Path |
+|---|---|
+| Source pack (git-ignored) | `content/imports/tazkeer-owner-override-dev-2026-12-08/` (raw downloads, extracted files, `owner-override-manifest.json`, `import-report.json`) |
+| Schema migration | `database/postgres/migrations/002_owner_override_dev_import.sql` |
+| Import + verification script | `scripts/import_owner_override_content.py` |
+| Hisn API fetcher (already run) | `scripts/fetch_hisnmuslim_api.py` |
+
+Imported into `tazkeer_content`: Kutub al-Sittah (6 books, 336 chapters, 34,178 hadiths), Hisn al-Muslim Arabic and English (132 categories / 267 items each), and the Names-of-Allah explanation (99 names, 619 evidence rows). The script is idempotent, deletes only its own edition rows, compares every imported text field against the source files chunk by chunk, and fails on any mismatch; the final run passed all comparisons (34,178 + 534 + 99 + 619 rows). Provider defects (the `en/126.json` JSON syntax error, the `Text` key variant, missing English translations, the fractional chapter id 35.2) are recorded in the report and in `source_defect` columns — stored religious text is never normalized or repaired. Full findings: `docs/13_DATA_COMPLETENESS_REGISTER.md` §7.9.
