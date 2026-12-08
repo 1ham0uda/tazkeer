@@ -1,5 +1,6 @@
 "use client";
 
+import { AccountSettings } from "./AccountSettings";
 import { clearProgress } from "@/features/adhkar/progress";
 import { clearTasbih } from "@/features/tasbih/store";
 import { clearLocal, flush } from "@/features/tracker/store";
@@ -143,6 +144,10 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
         <button type="button" className="button" onClick={logout}>
           {t.logOut}
         </button>
+        <details className="settings-zone">
+          <summary>{t.settingsTitle}</summary>
+          <AccountSettings t={t} name={me.displayName} onName={(displayName) => setState({ ...state, me: { ...me, displayName } })} />
+        </details>
         <details className="danger-zone">
           <summary>{t.deleteTitle}</summary>
           <p className="fine-print">{t.deleteExplain}</p>

@@ -84,7 +84,8 @@
     "notice": "The site is under development, and some sections are not finished yet.",
     "nonProfit": "A non-profit project, with no ads.",
     "credits": "Sources and credits",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "terms": "Terms of use"
   },
   "credits": {
     "title": "Sources",
@@ -395,7 +396,17 @@
     },
     "trackerLink": "Open the tracker",
     "trackerTitle": "Tracker",
-    "trackerBody": "Your prayers, reading and adhkar, day by day and month by month."
+    "trackerBody": "Your prayers, reading and adhkar, day by day and month by month.",
+    "settingsTitle": "Settings",
+    "nameTitle": "Name",
+    "saveName": "Save name",
+    "nameSaved": "Name saved.",
+    "passwordTitle": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "changePassword": "Change password",
+    "passwordChanged": "Password changed. You have been logged out on your other devices.",
+    "wrongCurrent": "The current password is not correct."
   },
   "privacy": {
     "title": "Privacy",
@@ -671,5 +682,40 @@
     "keyboard": "You can also press the space bar to count.",
     "open": "Open the tasbih",
     "roundsLabel": "Rounds"
+  },
+  "terms": {
+    "title": "Terms of use",
+    "lead": "Tazkeer is a non-profit project. By using the site you agree to these terms.",
+    "sections": [
+      [
+        "The service",
+        "Tazkeer is a free site with no ads, offering prayer times, Qibla, the Quran, adhkar, hadith and personal tracking tools. We may add, change or stop sections at any time."
+      ],
+      [
+        "Prayer times, Qibla and the calendar",
+        "Prayer times, the Qibla direction and the Hijri date are calculated on your device and are estimates. Where they differ, follow your mosque or the official authority in your country; the start of a Hijri month, for example, may differ by sighting."
+      ],
+      [
+        "Religious texts",
+        "Every religious text is taken from its source unchanged, and the source is named on its page and on the sources page. We do not generate or alter religious texts or grade hadith. Some sections were published before their scholarly review was complete, as their pages state. A translation conveys the meanings and is no substitute for the Arabic text."
+      ],
+      [
+        "Your account",
+        "An account is optional. You are responsible for keeping your password safe, and you can change it or delete your account at any time from \"My account\". What we store and how is explained on the privacy page."
+      ],
+      [
+        "Acceptable use",
+        "Do not use the site in ways that harm it or others, such as heavy automated requests or trying to reach other people's accounts. We may limit requests or suspend abusive accounts."
+      ],
+      [
+        "No warranty",
+        "We work to keep the content accurate and the site running, but it is provided as is, without warranty. If you find an error, tell us so we can correct it."
+      ],
+      [
+        "Changes",
+        "We may update these terms; the date of the last update is shown at the bottom of this page."
+      ]
+    ],
+    "updated": "Last updated: 8 December 2026"
   }
 }

@@ -50,3 +50,9 @@ export async function endSession(): Promise<void> {
   jar.delete(SESSION_COOKIE);
   jar.delete(AUTH_HINT_COOKIE);
 }
+
+/** Ends every session of the user except the one making this request (after a password change). */
+export async function endOtherSessions(userId: string): Promise<void> {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value ?? "";
+  await (await db()).query("delete from sessions where user_id = $1 and token_hash <> $2", [userId, hashToken(token)]);
+}

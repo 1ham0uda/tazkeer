@@ -3252,3 +3252,28 @@ a.chip-stat:hover {
 .hadith {
   scroll-margin-block-start: 5.5rem;
 }
+
+.settings-zone {
+  margin-block-start: var(--space-4);
+}
+
+.settings-zone summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.settings-forms {
+  display: grid;
+  gap: var(--space-4);
+  margin-block-start: var(--space-3);
+}
+
+.settings-forms h3 {
+  font-size: 1.05rem;
+  margin: 0 0 var(--space-2);
+}
+
+.form-ok {
+  color: var(--color-success);
+  margin: 0;
+}

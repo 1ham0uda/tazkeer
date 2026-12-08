@@ -1,0 +1,89 @@
+"use client";
+
+import { useId, useState } from "react";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { api } from "./client";
+
+type T = Dictionary["account"];
+type Msg = { ok: boolean; text: string } | null;
+
+/** Change the display name and the password (other devices are signed out on a password change). */
+export function AccountSettings({ t, name, onName }: { t: T; name: string; onName: (n: string) => void }) {
+  const id = useId();
+  const [nameMsg, setNameMsg] = useState<Msg>(null);
+  const [pwMsg, setPwMsg] = useState<Msg>(null);
+  const [busy, setBusy] = useState(false);
+  const err = (code: string) => (code === "invalid_credentials" ? t.wrongCurrent : (t.errors[code as keyof typeof t.errors] ?? t.errors.server));
+
+  async function saveName(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setBusy(true);
+    const r = await api<{ displayName: string }>("/api/account", { method: "PATCH", body: { name: new FormData(e.currentTarget).get("name") } });
+    setBusy(false);
+    if (r.ok) {
+      onName(r.data.displayName);
+      setNameMsg({ ok: true, text: t.nameSaved });
+    } else setNameMsg({ ok: false, text: err(r.error) });
+  }
+
+  async function changePassword(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    if (f.get("next") !== f.get("confirm")) return setPwMsg({ ok: false, text: t.errors.mismatch });
+    setBusy(true);
+    const r = await api("/api/account/password", { method: "POST", body: { current: f.get("current"), next: f.get("next") } });
+    setBusy(false);
+    if (r.ok) {
+      form.reset();
+      setPwMsg({ ok: true, text: t.passwordChanged });
+    } else setPwMsg({ ok: false, text: err(r.error) });
+  }
+
+  const message = (m: Msg) =>
+    m && (
+      <p className={m.ok ? "form-ok" : "field-error"} role={m.ok ? "status" : "alert"}>
+        {m.text}
+      </p>
+    );
+
+  return (
+    <div className="settings-forms">
+      <form onSubmit={saveName}>
+        <h3>{t.nameTitle}</h3>
+        <div className="field">
+          <label htmlFor={`${id}-name`}>{t.name}</label>
+          <input id={`${id}-name`} name="name" defaultValue={name} maxLength={80} required autoComplete="name" />
+        </div>
+        {message(nameMsg)}
+        <div className="form-actions">
+          <button type="submit" className="button" disabled={busy}>
+            {t.saveName}
+          </button>
+        </div>
+      </form>
+      <form onSubmit={changePassword}>
+        <h3>{t.passwordTitle}</h3>
+        <div className="field">
+          <label htmlFor={`${id}-cur`}>{t.currentPassword}</label>
+          <input id={`${id}-cur`} name="current" type="password" autoComplete="current-password" required dir="ltr" />
+        </div>
+        <div className="field">
+          <label htmlFor={`${id}-new`}>{t.newPassword}</label>
+          <input id={`${id}-new`} name="next" type="password" autoComplete="new-password" minLength={8} required dir="ltr" />
+        </div>
+        <div className="field">
+          <label htmlFor={`${id}-conf`}>{t.confirmPassword}</label>
+          <input id={`${id}-conf`} name="confirm" type="password" autoComplete="new-password" minLength={8} required dir="ltr" />
+        </div>
+        <p className="fine-print">{t.passwordHint}</p>
+        {message(pwMsg)}
+        <div className="form-actions">
+          <button type="submit" className="button" disabled={busy}>
+            {t.changePassword}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
