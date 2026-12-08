@@ -61,7 +61,7 @@ export default async function ListenPage({ params }: { params: Params }) {
         {reciters.length > 0 && (
           <>
             <h2>{a.surahs}</h2>
-            <ul className="surah-grid">
+            <ul className="listen-surah-grid">
               {surahs.map((s) => (
                 <li key={s.n}>
                   <Link href={`/${locale}/listen/surah/${s.n}`}>

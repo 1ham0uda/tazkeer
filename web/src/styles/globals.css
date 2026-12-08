@@ -3612,7 +3612,7 @@ body.has-audio-dock .reader-bar {
   font-size: 0.9rem;
 }
 
-.surah-grid {
+.listen-surah-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
   gap: var(--space-2);
@@ -3621,7 +3621,7 @@ body.has-audio-dock .reader-bar {
   list-style: none;
 }
 
-.surah-grid a {
+.listen-surah-grid a {
   display: flex;
   gap: var(--space-2);
   align-items: baseline;
@@ -3633,11 +3633,11 @@ body.has-audio-dock .reader-bar {
   text-decoration: none;
 }
 
-.surah-grid a:hover {
+.listen-surah-grid a:hover {
   border-color: var(--color-outline);
 }
 
-.surah-grid .listen-num {
+.listen-surah-grid .listen-num {
   inline-size: auto;
   min-inline-size: 1.75rem;
 }
