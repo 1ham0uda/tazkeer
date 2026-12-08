@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { api, hasAuthHint } from "@/features/account/client";
-import { MAX_BATCH, entryKey, keyToEntry, parseEntry, type Entry } from "./definitions";
+import { MAX_BATCH, MAX_ENTRIES, entryKey, keyToEntry, parseEntry, type Entry } from "./definitions";
 import type { Entries } from "./stats";
 
 /**
@@ -141,4 +141,25 @@ export async function disableSync(deleteRemote: boolean): Promise<boolean> {
 /** Removes all tracker data from this browser. */
 export function clearLocal() {
   set({ entries: {}, pending: [] });
+}
+
+/**
+ * Adds entries from a backup file. Existing entries are kept; with sync on,
+ * the new ones are queued for the account like any other change.
+ */
+export function importEntries(list: Entry[]): { added: number } {
+  const entries = { ...get().entries };
+  const added: Entry[] = [];
+  let size = Object.keys(entries).length;
+  for (const e of list) {
+    const k = entryKey(e);
+    if (k in entries || size >= MAX_ENTRIES) continue;
+    entries[k] = e.on;
+    added.push(e);
+    size++;
+  }
+  const pending = get().sync ? [...get().pending, ...added.map((put) => ({ put }))] : get().pending;
+  set({ entries, pending });
+  void flush();
+  return { added: added.length };
 }

@@ -94,3 +94,38 @@ describe("tracker statistics", () => {
     expect(entryKey(p("fajr", "2026-12-08"))).toBe("prayer|fajr|2026-12-08");
   });
 });
+
+describe("tracker charts and backup files", async () => {
+  const { dailyCounts, hadithByBook, exportFile, parseExportFile } = await import("@/features/tracker/stats");
+  const list: Entry[] = [
+    { kind: "prayer", ref: "fajr", period: "2026-12-07", on: "2026-12-07" },
+    { kind: "prayer", ref: "isha", period: "2026-12-07", on: "2026-12-07" },
+    { kind: "prayer", ref: "fajr", period: "2026-12-08", on: "2026-12-08" },
+    { kind: "hadith", ref: "bukhari:1", period: "", on: "2026-12-08" },
+    { kind: "hadith", ref: "bukhari:2", period: "", on: "2026-12-08" },
+    { kind: "hadith", ref: "muslim:9", period: "", on: "2026-12-01" },
+  ];
+
+  it("counts per day, including empty days", () => {
+    expect(dailyCounts(list, "prayer", "2026-12-06", "2026-12-08")).toEqual([
+      { date: "2026-12-06", n: 0 },
+      { date: "2026-12-07", n: 2 },
+      { date: "2026-12-08", n: 1 },
+    ]);
+  });
+
+  it("groups hadiths by collection", () => {
+    expect(Object.fromEntries(hadithByBook(list))).toEqual({ bukhari: 2, muslim: 1 });
+  });
+
+  it("round-trips a backup file and skips invalid entries", () => {
+    const text = exportFile(list, new Date("2026-12-08T10:00:00Z"));
+    expect(parseExportFile(text)).toEqual({ entries: list, skipped: 0 });
+    const tampered = JSON.parse(text);
+    tampered.entries.push({ kind: "prayer", ref: "sunrise", period: "2026-12-08", on: "2026-12-08" }, "x");
+    expect(parseExportFile(JSON.stringify(tampered))!.skipped).toBe(2);
+    expect(parseExportFile("{}")).toBeNull();
+    expect(parseExportFile("not json")).toBeNull();
+    expect(parseExportFile(JSON.stringify({ kind: "other", entries: [] }))).toBeNull();
+  });
+});

@@ -2436,3 +2436,271 @@ button.ayah-num.is-bookmarked {
 .name-header .name-num {
   margin-block: var(--space-2) var(--space-3);
 }
+
+/* Tracker, second layout */
+
+.tracker-page {
+  max-inline-size: 62rem;
+}
+
+.tracker-today .tracker-day-head p {
+  margin: 0;
+}
+
+.today-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.today-prayers {
+  flex: 1 1 20rem;
+}
+
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+}
+
+.ring-track {
+  stroke: var(--color-surface-subtle);
+}
+
+.ring-value {
+  stroke: var(--color-brand-accent);
+  transition: stroke-dasharray 0.3s;
+}
+
+[data-theme="light"] .ring-value {
+  stroke: #8A5F47;
+}
+
+.ring-text {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ring-text strong {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ring-text span {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.today-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-3) var(--space-2);
+}
+
+.chip-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--color-surface-subtle);
+  font-size: 0.9rem;
+}
+
+.chip-stat strong {
+  font-size: 1.05rem;
+}
+
+.tracker-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+.tracker-heading {
+  margin: var(--space-2) 0 calc(-1 * var(--space-2));
+  font-size: 1.3rem;
+}
+
+.tracker-cards {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+.panel-title {
+  margin: 0 0 var(--space-3);
+  font-size: 1.15rem;
+}
+
+.quran-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block-end: var(--space-3);
+}
+
+.quran-progress p {
+  margin: 0 0 var(--space-1);
+}
+
+.quran-progress .ring-text strong {
+  font-size: 1.5rem;
+}
+
+.book-bars {
+  list-style: none;
+  margin: var(--space-2) 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.book-bars a {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.book-bars a:hover .book-bar-head > :first-child {
+  text-decoration: underline;
+}
+
+.book-bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.9rem;
+}
+
+.book-bar-head .muted {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stat-tiles {
+  list-style: none;
+  margin: var(--space-3) 0 var(--space-2);
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+}
+
+.stat-tiles li {
+  display: grid;
+  gap: 0.15rem;
+  padding: var(--space-3);
+  border-radius: 12px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.stat-value {
+  font-size: 1.7rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-prev {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.day-bars {
+  margin: 0 0 var(--space-3);
+}
+
+.day-bars svg {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  block-size: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.day-bars .grid-line {
+  stroke: var(--color-border-subtle);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.day-bars .base-line {
+  stroke: var(--color-muted);
+  stroke-width: 1;
+}
+
+.day-bars .bar {
+  fill: var(--color-brand-accent);
+}
+
+[data-theme="light"] .day-bars .bar {
+  fill: #8A5F47;
+}
+
+.day-bars .bar-hit {
+  fill: transparent;
+}
+
+.day-bars .bar-group:hover .bar {
+  opacity: 0.8;
+}
+
+.day-bars .bar-group:hover .bar-hit {
+  fill: color-mix(in srgb, var(--color-surface-subtle) 60%, transparent);
+}
+
+.day-bars .bar-value,
+.day-bars .bar-label {
+  font-size: 11px;
+  fill: var(--color-muted);
+  font-family: inherit;
+}
+
+.day-bars .bar-value {
+  fill: var(--color-text);
+  font-weight: 700;
+}
+
+.day-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.day-title .ring-text strong {
+  font-size: 1.05rem;
+}
+
+.day-title .ring-text span {
+  font-size: 0.65rem;
+}
+
+.stat-tiles {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
+}
+
+@media (max-width: 40rem) {
+  .stat-value {
+    font-size: 1.4rem;
+  }
+}

@@ -45,3 +45,11 @@ The tracker should be the base for the hadith and adhkar content added later.
 - Which adhkar and hadith IDs exist. They come with the content releases, after rights and scholarly review.
 - Mobile reminders (native app) and any web notifications.
 - Export or download of tracker data (proposed for later).
+
+## Update, 8 December 2026: content sections and backup files
+
+- Adhkar: finishing every item of the morning or evening chapter on `/adhkar/27` records `adhkar|morning` or `adhkar|evening` for that day. The per-item tap counts are not tracker entries. They stay in the browser under `tazkeer-adhkar-progress-v1` and reset daily.
+- Hadith: the "read" toggle records `hadith|<book>:<number>|`, where the number is the edition's own (ADR 0009). The tracker shows progress per collection.
+- No new kinds were added to the contract.
+- Backup file: the tracker page downloads `{kind: "tazkeer-tracker", version: 1, exportedAt, entries}` with IDs and dates only. Restoring validates every entry with `parseEntry`, adds only the new ones, keeps the 50k cap, and queues them for the account when sync is on.
+

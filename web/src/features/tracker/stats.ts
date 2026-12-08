@@ -1,4 +1,4 @@
-import { ADHKAR, PRAYERS, QURAN_PAGES, addDaysTo, keyToEntry, type Entry } from "./definitions";
+import { ADHKAR, PRAYERS, QURAN_PAGES, addDaysTo, keyToEntry, parseEntry, type Entry } from "./definitions";
 
 export type Entries = Record<string, string>; // entryKey -> on (YYYY-MM-DD)
 
@@ -99,4 +99,51 @@ export function prayersByDay(list: Entry[], from: string, to: string): Map<strin
       out.get(e.period)!.add(e.ref);
     }
   return out;
+}
+
+/** Entries of one kind completed on each day of [from, to]: date -> count (days with none are 0). */
+export function dailyCounts(list: Entry[], kind: Entry["kind"], from: string, to: string): { date: string; n: number }[] {
+  const counts = new Map<string, number>();
+  for (const e of list) if (e.kind === kind && e.on >= from && e.on <= to) counts.set(e.on, (counts.get(e.on) ?? 0) + 1);
+  const out: { date: string; n: number }[] = [];
+  for (let d = from; d <= to; d = addDaysTo(d, 1)) out.push({ date: d, n: counts.get(d) ?? 0 });
+  return out;
+}
+
+/** Hadiths marked read, per collection slug (IDs are `<slug>:<number>`). */
+export function hadithByBook(list: Entry[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const e of list)
+    if (e.kind === "hadith") {
+      const slug = e.ref.split(":")[0];
+      out.set(slug, (out.get(slug) ?? 0) + 1);
+    }
+  return out;
+}
+
+export const EXPORT_KIND = "tazkeer-tracker";
+
+/** The user's own tracker data as a downloadable file (IDs and dates only, no religious text). */
+export function exportFile(list: Entry[], now: Date): string {
+  return JSON.stringify({ kind: EXPORT_KIND, version: 1, exportedAt: now.toISOString(), entries: list }, null, 1);
+}
+
+/** Reads a file made by exportFile; every entry is validated, unknown ones are skipped. */
+export function parseExportFile(text: string): { entries: Entry[]; skipped: number } | null {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  const value = data as { kind?: unknown; entries?: unknown };
+  if (!value || value.kind !== EXPORT_KIND || !Array.isArray(value.entries)) return null;
+  const entries: Entry[] = [];
+  let skipped = 0;
+  for (const raw of value.entries) {
+    const e = parseEntry(raw);
+    if (e) entries.push(e);
+    else skipped++;
+  }
+  return { entries, skipped };
 }

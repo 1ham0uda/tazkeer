@@ -2,19 +2,20 @@
 
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { hasAuthHint } from "@/features/account/client";
 import { readLastPlace, type LastPlace } from "@/features/quran/lastPlace";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { ADHKAR, PRAYERS, QURAN_PAGES, addDaysTo, localDate } from "./definitions";
-import { khatma, monthRange, nextUnreadPage, prayersByDay, rollingRanges, shiftMonth, summarize, toList, type Summary } from "./stats";
+import { ADHKAR, PRAYERS, QURAN_PAGES, addDaysTo, localDate, type Entry } from "./definitions";
+import { dailyCounts, exportFile, hadithByBook, khatma, monthRange, nextUnreadPage, parseExportFile, prayersByDay, rollingRanges, shiftMonth, summarize, toList, type Summary } from "./stats";
 import { TrackCheck } from "./TrackCheck";
-import { clearLocal, disableSync, enableSync, mark, pull, useTracker } from "./store";
+import { clearLocal, disableSync, enableSync, importEntries, isDone, mark, pull, useTracker } from "./store";
 
 type T = Dictionary["tracker"];
-type Props = { locale: string; t: T; prayerNames: Record<string, string>; surahNames: string[] };
+export type BookTotal = { slug: string; title: string; count: number };
+type Props = { locale: string; t: T; prayerNames: Record<string, string>; surahNames: string[]; books: BookTotal[] };
 
-export function TrackerDashboard({ locale, t, prayerNames, surahNames }: Props) {
+export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: Props) {
   const tracker = useTracker();
   const { entries, ready } = tracker;
   const [signedIn, setSignedIn] = useState(false);
@@ -38,6 +39,7 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames }: Props) 
 
   const list = useMemo(() => toList(entries), [entries]);
   const k = useMemo(() => khatma(list), [list]);
+  const byBook = useMemo(() => hadithByBook(list), [list]);
   const num = new Intl.NumberFormat(locale);
   const pct = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
 
@@ -45,40 +47,60 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames }: Props) 
 
   const dayLabel = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(day + "T00:00:00Z"));
   const continuePage = nextUnreadPage(k);
+  const prayersOnDay = PRAYERS.filter((p) => isDone(entries, { kind: "prayer", ref: p, period: day })).length;
+  const pagesOnDay = list.filter((e) => e.kind === "quran_page" && e.on === day).length;
+  const hadithOnDay = list.filter((e) => e.kind === "hadith" && e.on === day).length;
+  const hadithTotal = list.filter((e) => e.kind === "hadith").length;
 
   // Period comparison
-  let current: Summary, previous: Summary, periodTitle: string;
+  let range: { from: string; to: string }, current: Summary, previous: Summary, periodTitle: string;
   if (period === "week") {
     const r = rollingRanges(today, 7);
+    range = r.current;
     current = summarize(list, r.current.from, r.current.to);
     previous = summarize(list, r.previous.from, r.previous.to);
     periodTitle = t.last7;
   } else {
-    const r = monthRange(month.year, month.month);
+    range = monthRange(month.year, month.month);
     const p = shiftMonth(month.year, month.month, -1);
     const pr = monthRange(p.year, p.month);
-    current = summarize(list, r.from, r.to);
+    current = summarize(list, range.from, range.to);
     previous = summarize(list, pr.from, pr.to);
-    periodTitle = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(r.from + "T00:00:00Z"));
+    periodTitle = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(range.from + "T00:00:00Z"));
   }
   const thisMonth = month.year === Number(today.slice(0, 4)) && month.month === Number(today.slice(5, 7));
-
-  const rows: { label: string; value: number; of?: number; prev: number }[] = [
-    { label: t.stats.prayers, value: current.prayers, of: period === "month" && thisMonth ? undefined : current.prayersPossible, prev: previous.prayers },
+  const tiles: { label: string; value: number; prev: number }[] = [
+    { label: t.stats.prayers, value: current.prayers, prev: previous.prayers },
     { label: t.stats.fullDays, value: current.daysWithAll5, prev: previous.daysWithAll5 },
     { label: t.stats.adhkar, value: current.adhkar, prev: previous.adhkar },
     { label: t.stats.quranPages, value: current.quranPages, prev: previous.quranPages },
     { label: t.stats.hadith, value: current.hadith, prev: previous.hadith },
   ];
+  // Prayers are counted on the day they belong to (period), as in the calendar.
+  const days = dailyCounts(
+    list.filter((e) => e.kind === "prayer").map((e) => ({ ...e, on: e.period })),
+    "prayer",
+    range.from,
+    range.to > today ? today : range.to,
+  );
 
   return (
     <div className="tracker">
       <SyncPanel t={t} locale={locale} signedIn={signedIn} sync={tracker.sync} syncing={tracker.syncing} syncError={tracker.syncError} pending={tracker.pending.length} />
 
-      {/* Day: prayers and adhkar */}
-      <section className="panel" aria-labelledby="tr-day">
+      {/* Day */}
+      <section className="panel tracker-today" aria-labelledby="tr-day">
         <div className="tracker-day-head">
-          <h2 id="tr-day">{day === today ? t.today : dayLabel}</h2>
+          <div className="day-title">
+            <Ring value={prayersOnDay} max={PRAYERS.length} size={64} label={t.todayPrayers.replace("{n}", num.format(prayersOnDay))}>
+              <strong>{num.format(prayersOnDay)}</strong>
+              <span>/ {num.format(PRAYERS.length)}</span>
+            </Ring>
+            <div>
+              <h2 id="tr-day">{day === today ? t.today : dayLabel}</h2>
+              {day === today && <p className="fine-print">{dayLabel}</p>}
+            </div>
+          </div>
           <div className="day-nav">
             <button type="button" className="icon-button" onClick={() => setDay(addDaysTo(day, -1))} aria-label={t.prevDay} title={t.prevDay}>
               <Icon name="chevron-start" />
@@ -88,7 +110,6 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames }: Props) 
             </button>
           </div>
         </div>
-        {day === today && <p className="fine-print">{dayLabel}</p>}
         <h3 className="tracker-sub">{t.prayersTitle}</h3>
         <ul className="check-grid">
           {PRAYERS.map((p) => (
@@ -105,60 +126,97 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames }: Props) 
             </li>
           ))}
         </ul>
-        <p className="fine-print">
+        <div className="today-chips">
+          <span className="chip-stat">
+            <strong>{num.format(pagesOnDay)}</strong> {t.todayPages}
+          </span>
+          <span className="chip-stat">
+            <strong>{num.format(hadithOnDay)}</strong> {t.todayHadith}
+          </span>
+        </div>
+        <p className="fine-print tracker-links">
           <Link href={`/${locale}/adhkar/27`}>{t.openAdhkar}</Link>
-        </p>
-        <p className="fine-print">
-          {t.prayerHint}{" "}
-          <Link href={`/${locale}/prayer-times`}>{t.prayerTimesLink}</Link>
+          <span>
+            {t.prayerHint} <Link href={`/${locale}/prayer-times`}>{t.prayerTimesLink}</Link>
+          </span>
         </p>
       </section>
 
-      {/* Quran */}
-      <section className="panel" aria-labelledby="tr-quran">
-        <h2 id="tr-quran">{t.quranTitle}</h2>
-        <p className="khatma-line">
-          {t.khatmaN.replace("{n}", num.format(k.current))}
-          {k.completed > 0 && <span className="badge">{t.completedKhatmas.replace("{n}", num.format(k.completed))}</span>}
-        </p>
-        <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={QURAN_PAGES} aria-valuenow={k.pagesRead} aria-label={t.quranTitle}>
-          <span style={{ inlineSize: `${(k.pagesRead / QURAN_PAGES) * 100}%` }} />
-        </div>
-        <p>
-          <strong>{pct.format(k.percent)}%</strong> · {t.pagesOf.replace("{n}", num.format(k.pagesRead)).replace("{total}", num.format(QURAN_PAGES))}
-        </p>
-        {last && (
-          <p className="muted">
-            {t.lastPlace
-              .replace("{surah}", surahNames[last.surah - 1] ?? num.format(last.surah))
-              .replace("{ayah}", num.format(last.ayah))
-              .replace("{page}", num.format(last.page))}
-          </p>
-        )}
-        <div className="form-actions">
-          {last && (
-            <Link className="button button-primary" href={`/${locale}/quran/page/${last.page}#a${last.surah}-${last.ayah}`}>
-              {t.continueLast}
-            </Link>
+      {/* Progress */}
+      <h2 className="tracker-heading">{t.progressTitle}</h2>
+      <div className="tracker-cards">
+        <section className="panel" aria-labelledby="tr-quran">
+          <h3 id="tr-quran" className="panel-title">{t.quranTitle}</h3>
+          <div className="quran-progress">
+            <Ring value={k.pagesRead} max={QURAN_PAGES} size={132} label={`${pct.format(k.percent)}% ${t.quranRing}`}>
+              <strong>{pct.format(k.percent)}%</strong>
+              <span>{t.quranRing}</span>
+            </Ring>
+            <div>
+              <p className="khatma-line">
+                {t.khatmaN.replace("{n}", num.format(k.current))}
+                {k.completed > 0 && <span className="badge">{t.completedKhatmas.replace("{n}", num.format(k.completed))}</span>}
+              </p>
+              <p>{t.pagesOf.replace("{n}", num.format(k.pagesRead)).replace("{total}", num.format(QURAN_PAGES))}</p>
+              {last && (
+                <p className="muted">
+                  {t.lastPlace
+                    .replace("{surah}", surahNames[last.surah - 1] ?? num.format(last.surah))
+                    .replace("{ayah}", num.format(last.ayah))
+                    .replace("{page}", num.format(last.page))}
+                </p>
+              )}
+            </div>
+          </div>
+          <div className="form-actions">
+            {last && (
+              <Link className="button button-primary" href={`/${locale}/quran/page/${last.page}#a${last.surah}-${last.ayah}`}>
+                {t.continueLast}
+              </Link>
+            )}
+            {continuePage && (
+              <Link className="button" href={`/${locale}/quran/page/${continuePage}`}>
+                {t.firstUnread.replace("{n}", num.format(continuePage))}
+              </Link>
+            )}
+          </div>
+          <p className="fine-print">{t.quranHint}</p>
+          {k.pagesRead > 0 && <NewKhatma t={t} onConfirm={() => mark({ kind: "khatma", ref: "start", period: `k${k.current + 1}`, on: today }, true)} />}
+        </section>
+
+        <section className="panel" aria-labelledby="tr-hadith">
+          <h3 id="tr-hadith" className="panel-title">{t.hadithTitle}</h3>
+          <p>{t.hadithCount.replace("{n}", num.format(hadithTotal))}</p>
+          {books.length > 0 && (
+            <ul className="book-bars" aria-label={t.hadithBooks}>
+              {books.map((b) => {
+                const n = byBook.get(b.slug) ?? 0;
+                return (
+                  <li key={b.slug}>
+                    <Link href={`/${locale}/hadith/${b.slug}`}>
+                      <span className="book-bar-head">
+                        <span>{b.title}</span>
+                        <span className="muted">{t.bookRead.replace("{n}", num.format(n)).replace("{total}", num.format(b.count))}</span>
+                      </span>
+                      <span className="meter" aria-hidden="true">
+                        <span style={{ inlineSize: n ? `${Math.max(1.5, (n / b.count) * 100)}%` : 0 }} />
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           )}
-          {continuePage && (
-            <Link className="button" href={`/${locale}/quran/page/${continuePage}`}>
-              {t.firstUnread.replace("{n}", num.format(continuePage))}
-            </Link>
+          {hadithTotal === 0 && <p className="fine-print">{t.hadithNone}</p>}
+          {books.length > 0 && (
+            <p className="fine-print">
+              <Link href={`/${locale}/hadith`}>{t.hadithOpen}</Link>
+            </p>
           )}
-        </div>
-        <p className="fine-print">{t.quranHint}</p>
-        {k.pagesRead > 0 && <NewKhatma t={t} onConfirm={() => mark({ kind: "khatma", ref: "start", period: `k${k.current + 1}`, on: today }, true)} />}
-      </section>
+        </section>
+      </div>
 
-      {/* Hadith */}
-      <section className="panel" aria-labelledby="tr-hadith">
-        <h2 id="tr-hadith">{t.hadithTitle}</h2>
-        <p>{t.hadithCount.replace("{n}", num.format(list.filter((e) => e.kind === "hadith").length))}</p>
-        <p className="fine-print">{t.hadithSoon}</p>
-      </section>
-
-      {/* Progress over time */}
+      {/* Over time */}
       <section className="panel" aria-labelledby="tr-period">
         <div className="tracker-day-head">
           <h2 id="tr-period">{t.overTime}</h2>
@@ -184,34 +242,164 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames }: Props) 
         ) : (
           <p className="date-label">{periodTitle}</p>
         )}
-        <table className="stats-table">
-          <thead>
-            <tr>
-              <th scope="col" />
-              <th scope="col">{period === "week" ? t.thisPeriod : t.thisMonth}</th>
-              <th scope="col">{period === "week" ? t.prevPeriod : t.prevMonthCol}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.label}>
-                <th scope="row">{r.label}</th>
-                <td>
-                  <strong>{num.format(r.value)}</strong>
-                  {r.of !== undefined && <span className="muted"> / {num.format(r.of)}</span>}
-                </td>
-                <td className="muted">{num.format(r.prev)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ul className="stat-tiles">
+          {tiles.map((s) => (
+            <li key={s.label}>
+              <span className="stat-label">{s.label}</span>
+              <strong className="stat-value">{num.format(s.value)}</strong>
+              <span className="stat-prev">{t.before.replace("{n}", num.format(s.prev))}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="fine-print">{period === "week" ? `${t.thisPeriod} · ${t.prevPeriod}` : `${t.thisMonth} · ${t.prevMonthCol}`}</p>
         {period === "month" && thisMonth && <p className="fine-print">{t.monthInProgress}</p>}
-        {period === "month" && <PrayerCalendar list={list} year={month.year} month={month.month} today={today} locale={locale} t={t} />}
+        <h3 className="tracker-sub">{t.chartPrayers}</h3>
+        {period === "week" ? <DayBars days={days} locale={locale} t={t} /> : <PrayerCalendar list={list} year={month.year} month={month.month} today={today} locale={locale} t={t} />}
         <p className="fine-print">{t.gentle}</p>
       </section>
 
-      {!tracker.sync && Object.keys(entries).length > 0 && <ClearLocal t={t} />}
+      <DataPanel t={t} list={list} sync={tracker.sync} hasEntries={Object.keys(entries).length > 0} />
     </div>
+  );
+}
+
+/** A progress ring (one series, brand accent). The label carries the value for screen readers. */
+function Ring({ value, max, size = 96, label, children }: { value: number; max: number; size?: number; label: string; children: React.ReactNode }) {
+  const stroke = size < 80 ? 6 : 9;
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const frac = max ? Math.min(1, value / max) : 0;
+  return (
+    <div className="ring" style={{ inlineSize: size, blockSize: size }} role="img" aria-label={label}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+        <circle cx={size / 2} cy={size / 2} r={r} className="ring-track" strokeWidth={stroke} fill="none" />
+        {frac > 0 && (
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={r}
+            className="ring-value"
+            strokeWidth={stroke}
+            fill="none"
+            strokeLinecap="round"
+            strokeDasharray={`${Math.max(frac * c, 0.01)} ${c}`}
+            transform={`rotate(-90 ${size / 2} ${size / 2})`}
+          />
+        )}
+      </svg>
+      <span className="ring-text" aria-hidden="true">
+        {children}
+      </span>
+    </div>
+  );
+}
+
+/** Prayers recorded per day for the last seven days: one series, 0–5, with a hover title per bar. */
+function DayBars({ days, locale, t }: { days: { date: string; n: number }[]; locale: string; t: T }) {
+  const num = new Intl.NumberFormat(locale);
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
+  const long = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  const W = 44;
+  const H = 120;
+  const width = days.length * W;
+  return (
+    <figure className="day-bars">
+      <svg viewBox={`0 -20 ${width} ${H + 48}`} role="img" aria-label={t.chartPrayers}>
+        {[1, 2, 3, 4, 5].map((g) => (
+          <line key={g} x1={0} x2={width} y1={H - (g / 5) * H} y2={H - (g / 5) * H} className="grid-line" />
+        ))}
+        <line x1={0} x2={width} y1={H} y2={H} className="base-line" />
+        {days.map((d, i) => {
+          // Time runs in the reading direction: right to left in Arabic.
+          const slot = locale === "ar" ? days.length - 1 - i : i;
+          const h = (d.n / 5) * H;
+          const x = slot * W + 12;
+          const date = new Date(d.date + "T00:00:00Z");
+          const tip = t.chartDay.replace("{day}", long.format(date)).replace("{n}", num.format(d.n));
+          return (
+            <g key={d.date} className="bar-group">
+              <title>{tip}</title>
+              <rect x={slot * W} y={0} width={W} height={H + 28} className="bar-hit" />
+              {d.n > 0 && <path className="bar" d={`M${x},${H} V${H - h + 4} q0,-4 4,-4 h12 q4,0 4,4 V${H} Z`} />}
+              {d.n > 0 && (
+                <text x={x + 10} y={H - h - 6} className="bar-value" textAnchor="middle">
+                  {num.format(d.n)}
+                </text>
+              )}
+              <text x={x + 10} y={H + 18} className="bar-label" textAnchor="middle">
+                {weekday.format(date)}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <table className="visually-hidden">
+        <caption>{t.chartPrayers}</caption>
+        <tbody>
+          {days.map((d) => (
+            <tr key={d.date}>
+              <th scope="row">{long.format(new Date(d.date + "T00:00:00Z"))}</th>
+              <td>{num.format(d.n)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
+  );
+}
+
+function DataPanel({ t, list, sync, hasEntries }: { t: T; list: Entry[]; sync: boolean; hasEntries: boolean }) {
+  const [message, setMessage] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const num = new Intl.NumberFormat();
+
+  function download() {
+    const blob = new Blob([exportFile(list, new Date())], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `tazkeer-tracker-${localDate()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function restore(file: File) {
+    const parsed = file.size <= 10_000_000 ? parseExportFile(await file.text()) : null;
+    if (!parsed) return setMessage(t.importBad);
+    const { added } = importEntries(parsed.entries);
+    setMessage([added ? t.importDone.replace("{n}", num.format(added)) : t.importNone, parsed.skipped ? t.importSkipped.replace("{n}", num.format(parsed.skipped)) : ""].filter(Boolean).join(" "));
+  }
+
+  return (
+    <section className="panel" aria-labelledby="tr-data">
+      <h2 id="tr-data">{t.dataTitle}</h2>
+      <p className="muted">{t.dataLead}</p>
+      <div className="form-actions">
+        <button type="button" className="button" onClick={download} disabled={!hasEntries}>
+          {t.export}
+        </button>
+        <button type="button" className="button" onClick={() => fileRef.current?.click()}>
+          {t.import}
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept="application/json,.json"
+          hidden
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            e.target.value = "";
+            if (f) void restore(f);
+          }}
+        />
+      </div>
+      {message && (
+        <p className="fine-print" role="status">
+          {message}
+        </p>
+      )}
+      {!sync && hasEntries && <ClearLocal t={t} />}
+    </section>
   );
 }
 
