@@ -142,7 +142,7 @@ Build and operate product/support pages plus the first accepted browser feature 
 
 ### Web Gate D — Catalogue completion
 
-Continue the approved catalogue after Gates A–C through staged feature releases. For each slice, verify exact rights and scholarly approvals, source-linked content, integrity checks, indexing rules, offline/network behavior, accessibility, update rollback and withdrawal handling. Coordinate mobile work against shared contracts.
+Continue the approved catalogue after Gates A–C through staged feature releases. For each slice, verify exact rights and scholarly approvals, source-linked content, integrity checks, indexing rules, network behavior, accessibility, update rollback and withdrawal handling. Coordinate mobile work against shared contracts.
 
 ### Web Gate E — Discovery and campaigns
 
@@ -169,3 +169,7 @@ After pages and content are accurate and stable: configure search-engine verific
 5. What are the privacy policy, terms, contact identity and non-profit transparency disclosures for the legal entity that will publish the site and app?
 6. What minimal measurement, if any, is worth the privacy and operational cost?
 7. What external campaign budget, platform and approval process may be used, and how will results be measured without sensitive profiling?
+
+## Offline support on the web
+
+Owner decision, 8 December 2026: the website does not need offline support. That means no PWA install, no service worker and no offline content caching. Offline-first remains a requirement of the mobile app. Web pages may still keep user state such as bookmarks, tracker entries and counters in the browser.

@@ -1620,3 +1620,393 @@ button.ayah-num.is-bookmarked {
   opacity: 0.35;
   cursor: default;
 }
+
+/* Adhkar, hadith and names text (ADR 0009) */
+
+@font-face {
+  font-family: "Amiri";
+  src: url("/content/fonts/Amiri-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+.button-quiet {
+  min-block-size: 2.25rem;
+  padding-inline: 0.85rem;
+  border-color: var(--color-border-subtle);
+  font-size: 0.9rem;
+}
+
+.button-quiet:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.review-note {
+  margin-block-start: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 10px;
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.chapter-header {
+  display: grid;
+  gap: var(--space-1);
+  text-align: center;
+  justify-items: center;
+}
+
+.chapter-header h1,
+.chapter-header p {
+  margin: 0;
+}
+
+.chapter-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.chapter-en {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.featured-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+.featured-card {
+  display: grid;
+  gap: var(--space-1);
+  align-content: space-between;
+  min-block-size: 7.5rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-subtle);
+  border-block-start: 4px solid var(--color-brand-accent);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.featured-card:hover {
+  border-color: var(--color-outline);
+  border-block-start-color: var(--color-brand-accent);
+}
+
+.featured-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.featured-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-inline-size: 28rem;
+  padding-inline: var(--space-3);
+  margin-block-end: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+
+.search-field:focus-within {
+  border-color: var(--color-outline);
+}
+
+.search-field input {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  outline: none;
+}
+
+.chapter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1) var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+}
+
+.chapter-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.65rem var(--space-3);
+  border-radius: 10px;
+  color: var(--color-text);
+  text-decoration: none;
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.chapter-list a:hover {
+  background: var(--color-surface);
+}
+
+.chapter-title {
+  display: grid;
+}
+
+.chapter-count {
+  flex-shrink: 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.adhkar-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-block: var(--space-4) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-subtle);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.adhkar-bar .segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.adhkar-progress {
+  flex: 1;
+  min-inline-size: 10rem;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.meter {
+  display: block;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--color-surface-subtle);
+  overflow: hidden;
+}
+
+.meter > span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--color-brand-accent);
+  transition: inline-size 0.25s;
+}
+
+.dhikr-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.dhikr {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) clamp(1rem, 3vw, 1.75rem) var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.dhikr.is-done {
+  border-color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success-bg) 55%, var(--color-surface));
+}
+
+.dhikr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.dhikr-num {
+  display: grid;
+  place-items: center;
+  min-inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.dhikr-repeat {
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.dhikr-text {
+  margin: 0;
+  font-family: "Amiri", var(--font-ui-ar);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+  line-height: 2.1;
+  text-align: start;
+  color: var(--color-text);
+}
+
+.dhikr-translation {
+  display: grid;
+  gap: var(--space-1);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px dashed var(--color-border-subtle);
+  font-size: 0.95rem;
+}
+
+.dhikr-translation p {
+  margin: 0;
+}
+
+.dhikr-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.dhikr-label span {
+  font-weight: 400;
+}
+
+.dhikr-tl {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.dhikr-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-inline-size: 9rem;
+  min-block-size: 3rem;
+  padding-inline: 1.1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 0.08s, background-color 0.15s;
+}
+
+.counter:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.counter:disabled {
+  cursor: default;
+}
+
+.dhikr.is-done .counter {
+  background: transparent;
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.counter-n {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-n small {
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.counter-hint {
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.adhkar-done {
+  margin-block: var(--space-4) 0;
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  font-weight: 600;
+  text-align: center;
+}
+
+.adhkar-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+}
+
+.adhkar-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-block-start: var(--space-3);
+}
+
+.adhkar-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.chapter-title > [dir="rtl"],
+.featured-title {
+  justify-self: start;
+}
+
+.lead + .index-heading,
+.featured-grid + .index-heading {
+  margin-block-start: var(--space-5);
+}

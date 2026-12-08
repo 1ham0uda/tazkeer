@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { Icon } from "@/components/Icon";
+import { AFTER_PRAYER, MORNING_EVENING, adhkarAvailable } from "@/features/adhkar/content";
 import { PrayerTimesTool } from "@/features/prayer/PrayerTimesTool";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -22,7 +25,24 @@ export default async function PrayerTimesPage({ params }: { params: Params }) {
       <div className="container narrow">
         <h1>{t.prayer.title}</h1>
         <p className="lead">{t.prayer.lead}</p>
-        <PrayerTimesTool t={t.prayer} h={t.hijri} locale={locale} track={t.tracker} />
+        <PrayerTimesTool
+          t={t.prayer}
+          h={t.hijri}
+          locale={locale}
+          track={t.tracker}
+          afterTimes={
+            adhkarAvailable() && (
+              <p className="adhkar-links">
+                <Link href={`/${locale}/adhkar/${AFTER_PRAYER}`}>
+                  {t.adhkar.afterPrayerLink} <Icon name="arrow-end" size={16} />
+                </Link>
+                <Link href={`/${locale}/adhkar/${MORNING_EVENING}`}>
+                  {t.tracker.adhkar.morning} · {t.tracker.adhkar.evening} <Icon name="arrow-end" size={16} />
+                </Link>
+              </p>
+            )
+          }
+        />
       </div>
     </section>
   );

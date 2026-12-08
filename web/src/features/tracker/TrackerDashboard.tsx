@@ -106,6 +106,9 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames }: Props) 
           ))}
         </ul>
         <p className="fine-print">
+          <Link href={`/${locale}/adhkar/27`}>{t.openAdhkar}</Link>
+        </p>
+        <p className="fine-print">
           {t.prayerHint}{" "}
           <Link href={`/${locale}/prayer-times`}>{t.prayerTimesLink}</Link>
         </p>

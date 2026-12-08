@@ -1,6 +1,6 @@
 # Web content phases plan: adhkar, hadith, Names of Allah, tracker
 
-**Status:** Proposed, 8 December 2026. Waiting for the owner to approve step 0 before any work starts.
+**Status:** Approved by the owner on 8 December 2026, with the step 0 choices as listed (recorded in ADR 0009). In progress.
 
 **Scope note:** The web version does not need offline support (no PWA, service worker or offline caching). This is the owner's decision of 8 December 2026. Offline-first applies to the mobile app only.
 

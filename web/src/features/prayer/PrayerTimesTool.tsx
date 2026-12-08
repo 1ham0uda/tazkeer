@@ -39,7 +39,8 @@ function formatDate(instant: Date, timeZone: string, locale: Locale): string {
 
 type TrackLabels = { markPrayed: string; notYet: string };
 
-export function PrayerTimesTool({ t, h, locale, track }: { t: T; h: H; locale: Locale; track: TrackLabels }) {
+/** `afterTimes` is shown under the prayer list (links to related pages). */
+export function PrayerTimesTool({ t, h, locale, track, afterTimes }: { t: T; h: H; locale: Locale; track: TrackLabels; afterTimes?: React.ReactNode }) {
   const { ready, prefs, update, now, refresh } = usePrayerPrefs();
   const [dayOffset, setDayOffset] = useState(0);
 
@@ -52,6 +53,7 @@ export function PrayerTimesTool({ t, h, locale, track }: { t: T; h: H; locale: L
       t={t}
       h={h}
       track={track}
+      afterTimes={afterTimes}
       locale={locale}
       prefs={prefs}
       now={now}
@@ -67,6 +69,7 @@ type ViewProps = {
   t: T;
   h: H;
   track: TrackLabels;
+  afterTimes?: React.ReactNode;
   locale: Locale;
   prefs: PrayerPrefs;
   now: Date;
@@ -76,7 +79,7 @@ type ViewProps = {
   onChange: (p: PrayerPrefs) => void;
 };
 
-function TimesView({ t, h, track, locale, prefs, now, refresh, dayOffset, setDayOffset, onChange }: ViewProps) {
+function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOffset, setDayOffset, onChange }: ViewProps) {
   const loc = prefs.location!;
   const defaults = countryDefault(loc.countryCode);
   const method: MethodKey = prefs.method ?? defaults.method;
@@ -163,6 +166,7 @@ function TimesView({ t, h, track, locale, prefs, now, refresh, dayOffset, setDay
         })}
       </ol>
       {anyMissing && <p className="muted">{t.polarNote}</p>}
+      {afterTimes}
 
       <aside className="callout" aria-labelledby="estimate-title">
         <p id="estimate-title" className="callout-title">

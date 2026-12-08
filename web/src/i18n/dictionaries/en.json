@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "Tazkeer",
     "title": "Tazkeer — a quiet daily companion",
-    "description": "Tazkeer: prayer times, Qibla, the Quran and adhkar, in Arabic and English, with offline use. The site is under development."
+    "description": "Tazkeer: prayer times, Qibla, the Quran and adhkar, in Arabic and English. The site is under development."
   },
   "a11y": {
     "skipToContent": "Skip to content",
@@ -26,7 +26,8 @@
     "quran": "Quran",
     "account": "My account",
     "login": "Log in",
-    "tracker": "Tracker"
+    "tracker": "Tracker",
+    "adhkar": "Adhkar"
   },
   "home": {
     "eyebrow": "In development",
@@ -42,7 +43,7 @@
     "principles": {
       "privacy": "No ads and no tracking. Your location stays on your device.",
       "sources": "Every religious text comes verbatim from a documented source, with credit.",
-      "offline": "Calculations run on your device, even offline."
+      "offline": "Calculations run on your device; the mobile app will also work offline."
     },
     "open": "Open"
   },
@@ -449,6 +450,48 @@
     "calendarDay": "Day {day}: {n} of 5",
     "gentle": "These numbers only reflect what you recorded. They are a reminder for you, not a judgement of your worship.",
     "clear": "Delete tracker records from this device",
-    "clearConfirm": "Everything you recorded in this browser will be deleted permanently."
+    "clearConfirm": "Everything you recorded in this browser will be deleted permanently.",
+    "adhkarSession": {
+      "morning": "morning adhkar",
+      "evening": "evening adhkar"
+    },
+    "openAdhkar": "Open adhkar"
+  },
+  "adhkar": {
+    "title": "Adhkar",
+    "lead": "Daily remembrances from Hisn al-Muslim, with a counter that keeps today's progress on this device.",
+    "featured": "Most used",
+    "allChapters": "All chapters",
+    "filterLabel": "Search chapter titles",
+    "filterPlaceholder": "e.g. travel, sleep, rain",
+    "noMatch": "No chapter matches that title.",
+    "itemCount": "{n} adhkar",
+    "itemCountOne": "1 dhikr",
+    "back": "All chapters",
+    "morning": "Morning",
+    "evening": "Evening",
+    "sessionLabel": "Adhkar",
+    "progress": "{done} of {total} done",
+    "allDone": "You have completed this chapter today.",
+    "allDoneTracked": "You completed the {session} today; it is recorded in your tracker.",
+    "resetAll": "Start over",
+    "resetItem": "Reset this count",
+    "tap": "Tap to count",
+    "tapLabel": "Count dhikr {n}: {count} of {total}",
+    "done": "Done",
+    "repeat": "{n} times",
+    "repeatOnce": "Once",
+    "repeatTwice": "Twice",
+    "markTracker": "I completed the {session} today",
+    "trackerLink": "Tracker",
+    "countsNote": "Counts stay on this device only and start again each day.",
+    "repeatNote": "Repeat counts follow the source's repeat field; the text is shown unchanged.",
+    "translation": "English translation",
+    "transliteration": "Transliteration",
+    "translatorUnknown": "translator not identified",
+    "afterPrayerLink": "Adhkar after the prayer",
+    "source": "Source: {book} by {author}, as published on {site} (version {version}).",
+    "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete. If you find an error, please contact us.",
+    "noTakhrij": "The source does not give a reference (takhrij) for each item."
   }
 }

@@ -3,7 +3,7 @@
 
 Writes only to git-ignored folders:
   web/content/quran/            manifest.json, surahs.json, surah/001.json ... 114.json
-  web/public/content/fonts/     AmiriQuran.ttf, OFL.txt
+  web/public/content/fonts/     AmiriQuran.ttf, Amiri-Regular.ttf (adhkar, hadith and names text), OFL.txt
 
 Rules (AGENTS.md section 3):
   - Quran text is copied verbatim from the database (Tanzil Uthmani 1.1).
@@ -165,12 +165,14 @@ def main() -> None:
             "verifiedAgainstTanzilXml": True,
         },
         "font": {"file": "AmiriQuran.ttf", "version": "Amiri 1.003", "licence": "SIL Open Font License 1.1", "sha256": sha256((AMIRI_DIR / "AmiriQuran.ttf").read_bytes())},
+        "textFont": {"file": "Amiri-Regular.ttf", "version": "Amiri 1.003", "licence": "SIL Open Font License 1.1", "sha256": sha256((AMIRI_DIR / "Amiri-Regular.ttf").read_bytes())},
         "files": files,
     }
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     FONT_OUT.mkdir(parents=True, exist_ok=True)
     shutil.copy2(AMIRI_DIR / "AmiriQuran.ttf", FONT_OUT / "AmiriQuran.ttf")
+    shutil.copy2(AMIRI_DIR / "Amiri-Regular.ttf", FONT_OUT / "Amiri-Regular.ttf")
     shutil.copy2(AMIRI_DIR / "OFL.txt", FONT_OUT / "AmiriQuran-OFL.txt")
     print(f"Verified {len(ayahs)} ayahs against Tanzil XML; wrote {len(files)} files to {OUT.relative_to(ROOT)}")
     print(f"text sha256 {text_digest}")

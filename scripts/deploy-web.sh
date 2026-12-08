@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Publish the website to the project VPS.
-#   public copy  -> tazkeer.app, with the published Quran export (ADR 0006)
-#                   from scripts/export_web_content.py; nothing else from content/
+#   public copy  -> tazkeer.app, with the published content exports only:
+#                   Quran (ADR 0006, scripts/export_web_content.py) and the
+#                   sections in PUBLISHED (ADR 0009, scripts/export_web_sections.py)
 #   review copy  -> password-protected preview, built only if review-only
 #                   content exists under web/content/review
 #   db           -> account database (ADR 0007), secrets created on the server
@@ -20,6 +21,13 @@ if [[ -z "${ALLOW_DIRTY:-}" && -n "$(git status --porcelain -- web)" ]]; then
 fi
 TAG="$(git rev-parse --short HEAD)"
 [[ -f web/content/quran/manifest.json ]] || { echo "Quran export missing: run scripts/export_web_content.py" >&2; exit 1; }
+# Sections published so far (ADR 0009); each is added when its phase ships.
+PUBLISHED=(adhkar)
+CONTENT_INCLUDES=(--include /content/ --include '/content/quran/***')
+for section in "${PUBLISHED[@]}"; do
+  [[ -f "web/content/$section/manifest.json" ]] || { echo "$section export missing: run scripts/export_web_sections.py $section" >&2; exit 1; }
+  CONTENT_INCLUDES+=(--include "/content/$section/***")
+done
 REVIEW=0
 [[ -d web/content/review ]] && REVIEW=1
 
@@ -44,7 +52,7 @@ ssh "$HOST" 'set -e; d=$HOME/'"$APP_DIR"'/secrets; mkdir -p "$d"; chmod 700 "$d"
 echo "==> Upload public copy ($TAG)"
 ssh "$HOST" "mkdir -p $APP_DIR/web $APP_DIR/web-review"
 rsync -az --delete --delete-excluded "${COMMON_EXCLUDES[@]}" \
-  --include /content/ --include '/content/quran/***' --exclude '/content/*' \
+  "${CONTENT_INCLUDES[@]}" --exclude '/content/*' \
   --include /public/content/ --include '/public/content/fonts/***' --exclude '/public/content/*' \
   web/ "$HOST:$APP_DIR/web/"
 
@@ -59,7 +67,7 @@ echo "==> Build"
 ssh "$HOST" "cd $APP_DIR/web && TAZKEER_WEB_TAG=$TAG docker compose -f deploy/compose.yaml build ${SERVICES#db }"
 
 echo "==> Check the public image: published Quran present, nothing review-only"
-ssh "$HOST" "docker run --rm --entrypoint sh tazkeer-web:$TAG -c 'test \"\$TAZKEER_EDITION\" = public && test ! -e /app/content/review && test -z \"\$(ls /app/public/content | grep -vx fonts)\" && test -f /app/public/content/fonts/AmiriQuran.ttf && grep -rqs \"CHANGING IT IS NOT ALLOWED\" /app/.next/server/app/ar/quran/page'" \
+ssh "$HOST" "docker run --rm --entrypoint sh tazkeer-web:$TAG -c 'test \"\$TAZKEER_EDITION\" = public && test ! -e /app/content/review && test -z \"\$(ls /app/public/content | grep -vx fonts)\" && test -f /app/public/content/fonts/AmiriQuran.ttf && test -f /app/public/content/fonts/Amiri-Regular.ttf && test -f /app/.next/server/app/ar/adhkar/27.html && grep -rqs \"CHANGING IT IS NOT ALLOWED\" /app/.next/server/app/ar/quran/page'" \
   || { echo "Public image check failed; not starting it" >&2; exit 1; }
 
 echo "==> Start"

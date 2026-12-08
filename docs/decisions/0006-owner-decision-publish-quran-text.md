@@ -18,7 +18,7 @@ Scope: the Tanzil Uthmani 1.1 text (`tanzil-ar-uthmani-v11`), Tanzil metadata (s
 
 ## Still review-only
 
-Translations, tafsir, adhkar, hadith and Names of Allah remain in the private review copy until a separate decision.
+Translations and tafsir remain in the private review copy until a separate decision. Adhkar, hadith and Names of Allah were approved for publication in ADR 0009.
 
 ## Consequences
 
