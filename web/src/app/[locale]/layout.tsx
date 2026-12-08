@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { LanguageSwitch } from "@/components/LanguageSwitch";
-import { LogoMark } from "@/components/Logo";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { SiteHeader } from "@/components/SiteHeader";
 import { isLocale, localeDirection, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { themeBootScript } from "@/lib/theme";
@@ -42,7 +40,6 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
-  const other = locale === "ar" ? "en" : "ar";
 
   return (
     <html lang={locale} dir={localeDirection[locale]} suppressHydrationWarning>
@@ -53,21 +50,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <a className="skip-link" href="#main">
           {t.a11y.skipToContent}
         </a>
-        <header className="site-header">
-          <div className="container header-inner">
-            <a className="brand" href={`/${locale}`}>
-              <LogoMark size={30} />
-              <span>{t.meta.siteName}</span>
-            </a>
-            <nav aria-label={t.a11y.mainNav} className="header-nav">
-              <a href={`/${locale}#features`}>{t.nav.features}</a>
-            </nav>
-            <div className="header-tools">
-              <ThemeToggle labels={t.theme} groupLabel={t.a11y.themeGroup} />
-              <LanguageSwitch target={other} label={t.a11y.languageSwitch} />
-            </div>
-          </div>
-        </header>
+        <SiteHeader locale={locale} t={t} />
         <main id="main" tabIndex={-1}>
           {children}
         </main>

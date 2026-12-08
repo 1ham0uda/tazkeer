@@ -1,0 +1,29 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PrayerTimesTool } from "@/features/prayer/PrayerTimesTool";
+import { isLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+
+type Params = Promise<{ locale: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const t = getDictionary(locale);
+  return { title: t.prayer.title, description: t.prayer.lead };
+}
+
+export default async function PrayerTimesPage({ params }: { params: Params }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const t = getDictionary(locale);
+  return (
+    <section className="section">
+      <div className="container narrow">
+        <h1>{t.prayer.title}</h1>
+        <p className="lead">{t.prayer.lead}</p>
+        <PrayerTimesTool t={t.prayer} locale={locale} />
+      </div>
+    </section>
+  );
+}

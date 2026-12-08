@@ -1,0 +1,32 @@
+import Link from "next/link";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { LanguageSwitch } from "./LanguageSwitch";
+import { LogoMark } from "./Logo";
+import { NavLinks } from "./NavLinks";
+import { ThemeButton } from "./ThemeButton";
+
+export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
+  const other: Locale = locale === "ar" ? "en" : "ar";
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <Link className="brand" href={`/${locale}`}>
+          <LogoMark size={30} />
+          <span className="brand-name">{t.meta.siteName}</span>
+        </Link>
+        <NavLinks
+          label={t.a11y.mainNav}
+          items={[
+            { href: `/${locale}`, label: t.nav.home },
+            { href: `/${locale}/prayer-times`, label: t.nav.prayer },
+          ]}
+        />
+        <div className="header-tools">
+          <LanguageSwitch target={other} short={t.a11y.languageSwitchShort} label={t.a11y.languageSwitchLabel} />
+          <ThemeButton labels={t.theme} template={t.a11y.themeButton} />
+        </div>
+      </div>
+    </header>
+  );
+}

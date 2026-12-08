@@ -21,6 +21,33 @@ export default async function CreditsPage({ params }: { params: Params }) {
     <section className="section">
       <div className="container prose">
         <h1>{t.credits.title}</h1>
+        <h2>{t.credits.softwareHeading}</h2>
+        <ul className="credit-list">
+          {t.credits.software.map(([name, use, licence, url, licenceFile]) => (
+            <li key={name}>
+              <a href={url} dir="ltr" rel="noopener noreferrer">
+                {name}
+              </a>
+              <dl>
+                <div>
+                  <dt>{use}</dt>
+                  <dd dir="ltr">
+                    {licence}
+                    {licenceFile && (
+                      <>
+                        {" · "}
+                        <a href={licenceFile} lang={locale}>
+                          {t.credits.licenseText}
+                        </a>
+                      </>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <h2>{t.credits.imagesHeading}</h2>
         <p className="muted">{t.credits.intro}</p>
         <ul className="credit-list">
           {imageCredits.map((c) => (

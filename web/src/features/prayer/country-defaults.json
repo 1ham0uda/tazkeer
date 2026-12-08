@@ -1,0 +1,1507 @@
+{
+ "dataset": "tazkeer-prayer-method-defaults",
+ "version": "0",
+ "status": "Proposed draft — not owner-approved, not locally validated",
+ "entries": {
+  "AD": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AE": {
+   "method": "Dubai",
+   "madhab": "Shafi",
+   "basis": "library_doc_region",
+   "validation": "calculated_estimate"
+  },
+  "AF": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AG": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AI": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AL": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AO": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AQ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AR": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AS": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AT": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AU": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AW": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AX": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "AZ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BA": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BB": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BD": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BE": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BF": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BG": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BH": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BI": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BJ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BL": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BN": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BO": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BQ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BR": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BS": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BT": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BV": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BW": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BY": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "BZ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CA": {
+   "method": "MoonsightingCommittee",
+   "madhab": "Shafi",
+   "basis": "library_doc_region",
+   "validation": "calculated_estimate"
+  },
+  "CC": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CD": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CF": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CG": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CH": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CI": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CK": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CL": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CN": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CO": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CR": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CU": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CV": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CW": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CX": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CY": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "CZ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "DE": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "DJ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "DK": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "DM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "DO": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "DZ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "EC": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "EE": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "EG": {
+   "method": "Egyptian",
+   "madhab": "Shafi",
+   "basis": "library_preset_named_authority",
+   "validation": "calculated_estimate"
+  },
+  "EH": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "ER": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "ES": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "ET": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "FI": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "FJ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "FK": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "FM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "FO": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "FR": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GA": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GB": {
+   "method": "MoonsightingCommittee",
+   "madhab": "Shafi",
+   "basis": "library_doc_region",
+   "validation": "calculated_estimate"
+  },
+  "GD": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GE": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GF": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GG": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GH": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GI": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GL": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GN": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GP": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GQ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GR": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GS": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GT": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GU": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GW": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "GY": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "HK": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "HM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "HN": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "HR": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "HT": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "HU": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "ID": {
+   "method": "Singapore",
+   "madhab": "Shafi",
+   "basis": "library_doc_region",
+   "validation": "calculated_estimate"
+  },
+  "IE": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "IL": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "IM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "IN": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "IO": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "IQ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "IR": {
+   "method": "Tehran",
+   "madhab": "Shafi",
+   "basis": "library_preset_named_authority",
+   "validation": "calculated_estimate"
+  },
+  "IS": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "IT": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "JE": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "JM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "JO": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "JP": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "KE": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "KG": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "KH": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "KI": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "KM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "KN": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "KP": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "KR": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "KW": {
+   "method": "Kuwait",
+   "madhab": "Shafi",
+   "basis": "library_preset_named_authority",
+   "validation": "calculated_estimate"
+  },
+  "KY": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "KZ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "LA": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "LB": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "LC": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "LI": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "LK": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "LR": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "LS": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "LT": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "LU": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "LV": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "LY": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MA": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MC": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MD": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "ME": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MF": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MG": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MH": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MK": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "ML": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MN": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MO": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MP": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MQ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MR": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MS": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MT": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MU": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MV": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MW": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MX": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "MY": {
+   "method": "Singapore",
+   "madhab": "Shafi",
+   "basis": "library_doc_region",
+   "validation": "calculated_estimate"
+  },
+  "MZ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "NA": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "NC": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "NE": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "NF": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "NG": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "NI": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "NL": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "NO": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "NP": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "NR": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "NU": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "NZ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "OM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "PA": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "PE": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "PF": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "PG": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "PH": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "PK": {
+   "method": "Karachi",
+   "madhab": "Shafi",
+   "basis": "library_preset_named_authority",
+   "validation": "calculated_estimate"
+  },
+  "PL": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "PM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "PN": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "PR": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "PS": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "PT": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "PW": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "PY": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "QA": {
+   "method": "Qatar",
+   "madhab": "Shafi",
+   "basis": "library_preset_named_authority",
+   "validation": "calculated_estimate"
+  },
+  "RE": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "RO": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "RS": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "RU": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "RW": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SA": {
+   "method": "UmmAlQura",
+   "madhab": "Shafi",
+   "basis": "library_preset_named_authority",
+   "validation": "calculated_estimate"
+  },
+  "SB": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SC": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SD": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SE": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SG": {
+   "method": "Singapore",
+   "madhab": "Shafi",
+   "basis": "library_doc_region",
+   "validation": "calculated_estimate"
+  },
+  "SH": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SI": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SJ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SK": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SL": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SN": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SO": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SR": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SS": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "ST": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SV": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SX": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SY": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "SZ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TC": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TD": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TF": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TG": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TH": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TJ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TK": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TL": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TN": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TO": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TR": {
+   "method": "Turkey",
+   "madhab": "Shafi",
+   "basis": "library_preset_named_authority",
+   "validation": "calculated_estimate"
+  },
+  "TT": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TV": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TW": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "TZ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "UA": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "UG": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "UM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "US": {
+   "method": "MoonsightingCommittee",
+   "madhab": "Shafi",
+   "basis": "library_doc_region",
+   "validation": "calculated_estimate"
+  },
+  "UY": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "UZ": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "VA": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "VC": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "VE": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "VG": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "VI": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "VN": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "VU": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "WF": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "WS": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "XK": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "YE": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "YT": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "ZA": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "ZM": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  },
+  "ZW": {
+   "method": "MuslimWorldLeague",
+   "madhab": "Shafi",
+   "basis": "global_fallback",
+   "validation": "calculated_estimate"
+  }
+ }
+}

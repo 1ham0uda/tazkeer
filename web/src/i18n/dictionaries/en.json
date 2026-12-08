@@ -8,7 +8,10 @@
     "skipToContent": "Skip to content",
     "mainNav": "Main navigation",
     "themeGroup": "Site appearance",
-    "languageSwitch": "العربية"
+    "languageSwitch": "العربية",
+    "themeButton": "Appearance: {current}. Select to switch to {next}",
+    "languageSwitchShort": "ع",
+    "languageSwitchLabel": "التبديل إلى العربية"
   },
   "theme": {
     "system": "Auto",
@@ -17,24 +20,26 @@
   },
   "nav": {
     "home": "Home",
-    "features": "Sections",
-    "sources": "Sources"
+    "prayer": "Prayer times",
+    "credits": "Sources"
   },
   "home": {
     "eyebrow": "In development",
     "heading": "A quiet daily companion",
     "lead": "Tazkeer is a non-profit website and app for prayer times, Qibla, the Quran and adhkar. It works in Arabic and English, and calculates prayer times on your device without sending your location.",
     "featuresHeading": "Planned sections",
-    "featuresNote": "No section has launched yet. Sections will appear here once their review is complete.",
+    "featuresNote": "Prayer times are now available as a preview. The other sections will appear once their review is complete.",
     "status": {
-      "planned": "In preparation"
+      "planned": "In preparation",
+      "preview": "Preview"
     },
     "principlesHeading": "Our principles",
     "principles": {
       "privacy": "No ads and no tracking. Your location stays on your device.",
       "sources": "Every religious text comes verbatim from a documented source, with credit.",
       "offline": "Calculations run on your device, even offline."
-    }
+    },
+    "open": "Open"
   },
   "features": {
     "prayer": {
@@ -69,14 +74,106 @@
   "footer": {
     "notice": "This site is under development and has not launched. What you see now is a preview.",
     "nonProfit": "A non-profit project, with no ads.",
-    "credits": "Image credits"
+    "credits": "Sources and credits"
   },
   "credits": {
-    "title": "Image credits",
+    "title": "Sources",
     "intro": "Photos on this site come from Wikimedia Commons and are used under their licences. Select a title to open its original page.",
     "by": "Photo by",
     "license": "Licence",
     "changes": "Changes",
-    "changesValue": "Resized and cropped for display."
+    "changesValue": "Resized and cropped for display.",
+    "softwareHeading": "Software and data",
+    "imagesHeading": "Photos",
+    "software": [
+      [
+        "Adhan (batoulapps/adhan-js) 4.4.6",
+        "Prayer-time calculation",
+        "MIT",
+        "https://github.com/batoulapps/adhan-js",
+        "/licenses/adhan-js-LICENSE.txt"
+      ],
+      [
+        "GeoNames",
+        "City and country data",
+        "CC BY 4.0",
+        "https://www.geonames.org/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    ],
+    "licenseText": "Licence text"
+  },
+  "prayer": {
+    "title": "Prayer times",
+    "lead": "Today's times for your city, calculated on your device.",
+    "chooseHeading": "Choose your location",
+    "privacy": "Your location is used on this device only to calculate the times and is never sent to a server. Your choice is saved in this browser.",
+    "useLocation": "Use my current location",
+    "locating": "Finding your location…",
+    "searchLabel": "Or search for a city",
+    "searchPlaceholder": "e.g. Cairo, London, Jakarta",
+    "searchHint": "Type at least two letters. Names are in English; Arabic works for many cities.",
+    "noResults": "No city with that name is in the list.",
+    "loadingCities": "Loading the city list…",
+    "errors": {
+      "denied": "Location access was not allowed. You can search for your city instead.",
+      "unavailable": "Your location could not be found on this device. Search for your city instead.",
+      "unsupported": "This browser cannot share your location. Search for your city.",
+      "cities": "The city list could not be loaded. Check your connection and try again."
+    },
+    "change": "Change location",
+    "nearLabel": "Near {city}",
+    "today": "Today",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "backToToday": "Back to today",
+    "next": "Next prayer",
+    "inTime": "in {duration}",
+    "names": {
+      "fajr": "Fajr",
+      "sunrise": "Sunrise",
+      "dhuhr": "Dhuhr",
+      "asr": "Asr",
+      "maghrib": "Maghrib",
+      "isha": "Isha"
+    },
+    "unavailableTime": "Not available",
+    "polarNote": "Some times do not occur at this latitude on this date.",
+    "timeZone": "Time zone: {tz}",
+    "estimateTitle": "Estimated times",
+    "estimate": "Calculated with the {method} method. We have not yet checked them against the official times in {country}. If they differ, follow your mosque's timetable or your country's official authority.",
+    "settings": "Calculation settings",
+    "method": "Calculation method",
+    "countryDefault": "Default for {country}: {method}",
+    "madhab": "Asr calculation",
+    "madhabs": {
+      "default": "Your country's default",
+      "shafi": "Standard (Shafi'i, Maliki, Hanbali)",
+      "hanafi": "Hanafi"
+    },
+    "highLatitude": "High latitudes",
+    "highLatitudes": {
+      "auto": "Automatic (recommended)",
+      "middleofthenight": "Middle of the night",
+      "seventhofthenight": "Seventh of the night",
+      "twilightangle": "Twilight angle"
+    },
+    "reset": "Restore defaults",
+    "methods": {
+      "MuslimWorldLeague": "Muslim World League",
+      "Egyptian": "Egyptian General Authority of Survey",
+      "Karachi": "University of Islamic Sciences, Karachi",
+      "UmmAlQura": "Umm al-Qura University, Makkah",
+      "Dubai": "Dubai",
+      "MoonsightingCommittee": "Moonsighting Committee",
+      "NorthAmerica": "Islamic Society of North America (ISNA)",
+      "Kuwait": "Kuwait",
+      "Qatar": "Qatar",
+      "Singapore": "Singapore",
+      "Tehran": "Institute of Geophysics, University of Tehran",
+      "Turkey": "Turkey (approximation)"
+    },
+    "credit": "Times are calculated with the Adhan library (MIT licence). City data from GeoNames (CC BY 4.0).",
+    "loadingTool": "Loading…"
   }
 }
