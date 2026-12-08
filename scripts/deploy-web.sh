@@ -22,7 +22,7 @@ fi
 TAG="$(git rev-parse --short HEAD)"
 [[ -f web/content/quran/manifest.json ]] || { echo "Quran export missing: run scripts/export_web_content.py" >&2; exit 1; }
 # Sections published so far (ADR 0009); each is added when its phase ships.
-PUBLISHED=(adhkar hadith)
+PUBLISHED=(adhkar hadith names)
 CONTENT_INCLUDES=(--include /content/ --include '/content/quran/***')
 for section in "${PUBLISHED[@]}"; do
   [[ -f "web/content/$section/manifest.json" ]] || { echo "$section export missing: run scripts/export_web_sections.py $section" >&2; exit 1; }
@@ -67,7 +67,7 @@ echo "==> Build"
 ssh "$HOST" "cd $APP_DIR/web && TAZKEER_WEB_TAG=$TAG docker compose -f deploy/compose.yaml build ${SERVICES#db }"
 
 echo "==> Check the public image: published Quran present, nothing review-only"
-ssh "$HOST" "docker run --rm --entrypoint sh tazkeer-web:$TAG -c 'test \"\$TAZKEER_EDITION\" = public && test ! -e /app/content/review && test -z \"\$(ls /app/public/content | grep -vx fonts)\" && test -f /app/public/content/fonts/AmiriQuran.ttf && test -f /app/public/content/fonts/Amiri-Regular.ttf && test -f /app/.next/server/app/ar/adhkar/27.html && test -f /app/content/hadith/bukhari/1.json && test -f /app/content/hadith/search/bukhari.ar.txt && test -f /app/.next/server/app/ar/hadith/bukhari.html && grep -rqs \"CHANGING IT IS NOT ALLOWED\" /app/.next/server/app/ar/quran/page'" \
+ssh "$HOST" "docker run --rm --entrypoint sh tazkeer-web:$TAG -c 'test \"\$TAZKEER_EDITION\" = public && test ! -e /app/content/review && test -z \"\$(ls /app/public/content | grep -vx fonts)\" && test -f /app/public/content/fonts/AmiriQuran.ttf && test -f /app/public/content/fonts/Amiri-Regular.ttf && test -f /app/.next/server/app/ar/adhkar/27.html && test -f /app/content/hadith/bukhari/1.json && test -f /app/content/hadith/search/bukhari.ar.txt && test -f /app/.next/server/app/ar/hadith/bukhari.html && test -f /app/.next/server/app/ar/names/99.html && grep -rqs \"CHANGING IT IS NOT ALLOWED\" /app/.next/server/app/ar/quran/page'" \
   || { echo "Public image check failed; not starting it" >&2; exit 1; }
 
 echo "==> Start"

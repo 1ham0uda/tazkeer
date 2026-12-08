@@ -28,14 +28,15 @@
     "login": "Log in",
     "tracker": "Tracker",
     "adhkar": "Adhkar",
-    "hadith": "Hadith"
+    "hadith": "Hadith",
+    "names": "Names of Allah"
   },
   "home": {
     "eyebrow": "In development",
     "heading": "A quiet daily companion",
     "lead": "Tazkeer is a non-profit website and app for prayer times, Qibla, the Quran and adhkar. It works in Arabic and English, and calculates prayer times on your device without sending your location.",
-    "featuresHeading": "Planned sections",
-    "featuresNote": "Prayer times, Qibla and the Hijri date are now available as a preview. The other sections will appear once their review is complete.",
+    "featuresHeading": "Sections",
+    "featuresNote": "Every section below is available now as a preview. The adhkar, hadith and Names of Allah texts were published before their scholarly review was complete, and every page names its source.",
     "status": {
       "planned": "In preparation",
       "preview": "Preview"
@@ -550,5 +551,29 @@
       "loading": "Searching…",
       "inEnglish": "in the English translation"
     }
+  },
+  "names": {
+    "title": "Names of Allah",
+    "lead": "The ninety-nine names with their meanings, explanation and evidence, from Sharh Asma' Allah al-Husna by al-Qahtani.",
+    "arabicOnly": "This book is available in Arabic only; there is no English translation of it.",
+    "meaning": "Meaning",
+    "explanation": "The book's explanation",
+    "quran": "From the Quran",
+    "hadith": "From the Sunnah",
+    "statements": "From the scholars",
+    "sources": "The book's references",
+    "related": "Related names",
+    "ayahRef": "Surah {surah}, ayah {ayah}",
+    "ayahRange": "Surah {surah}, ayahs {from}–{to}",
+    "openInQuran": "Open in the Quran",
+    "refOnly": "We could not resolve this reference to an ayah, so only the book's reference is shown.",
+    "bookRef": "In the book: {chapter}, page {page}",
+    "bookLink": "The book's page on al-Maktaba al-Shamela",
+    "prev": "Previous name",
+    "next": "Next name",
+    "back": "All names",
+    "source": "Source: {book} by {author}, via the {repo} repository (version {version}). Ayahs under \"From the Quran\" are the Tanzil text, as on the site's Quran pages.",
+    "explanationNote": "The explanation is quoted from the book unchanged, including ayahs in the book's own spelling.",
+    "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete. If you find an error, please contact us."
   }
 }

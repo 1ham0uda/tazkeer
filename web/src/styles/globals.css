@@ -2265,3 +2265,174 @@ button.ayah-num.is-bookmarked {
   border-radius: 4px;
   padding-inline: 2px;
 }
+
+/* Names of Allah */
+
+.names-grid {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+}
+
+.name-card {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  justify-items: center;
+  block-size: 100%;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.name-card:hover {
+  border-color: var(--color-outline);
+}
+
+.name-card .name-num {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+}
+
+.name-num {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.9rem;
+  block-size: 1.9rem;
+  padding-inline: 0.3rem;
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.name-ar {
+  font-family: "Amiri", var(--font-ui-ar);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--color-brand-accent);
+}
+
+[data-theme="light"] .name-ar,
+[data-theme="light"] .name-title {
+  color: #8A5F47;
+}
+
+.name-meaning {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.name-title {
+  font-family: "Amiri", var(--font-ui-ar);
+  font-size: clamp(2.6rem, 2rem + 3vw, 3.6rem);
+  line-height: 1.5;
+  color: var(--color-brand-accent);
+}
+
+.name-lead {
+  max-inline-size: 36rem;
+  font-size: 1.1rem;
+}
+
+.name-section {
+  margin-block-start: var(--space-5);
+}
+
+.name-section h2 {
+  font-size: 1.2rem;
+  margin-block-end: var(--space-3);
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.evidence-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.evidence {
+  padding: var(--space-3) clamp(1rem, 3vw, 1.5rem);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.evidence p {
+  margin: 0;
+}
+
+.evidence-ayah {
+  font-size: 1.6rem;
+  line-height: 2.2;
+  text-align: start;
+}
+
+.evidence-ref {
+  margin-block-start: var(--space-2) !important;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.evidence-ref a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.book-text {
+  font-family: "Amiri", var(--font-ui-ar);
+  font-size: 1.2rem;
+  line-height: 2;
+  white-space: pre-line;
+  text-align: start;
+}
+
+.explanation {
+  margin: 0 0 var(--space-2);
+}
+
+.related-names {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.related-names a,
+.related-names span {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-subtle);
+  font-family: "Amiri", var(--font-ui-ar);
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.sources-list {
+  margin: 0 0 var(--space-2);
+  padding-inline-start: 1.2rem;
+}
+
+.name-header .name-num {
+  margin-block: var(--space-2) var(--space-3);
+}
