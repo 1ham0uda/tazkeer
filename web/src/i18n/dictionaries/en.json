@@ -127,7 +127,11 @@
         "https://alquran.cloud/terms-and-conditions"
       ]
     ],
-    "licenseText": "Licence text"
+    "licenseText": "Licence text",
+    "contentHeading": "Sources of the religious content",
+    "contentIntro": "Each section's source, version and review status, as shown on the section's own pages.",
+    "searchIndex": "Tanzil's Simple Clean text (1.1) is used only for the search index; search results always show the Uthmani text.",
+    "open": "Open the section"
   },
   "prayer": {
     "title": "Prayer times",
@@ -261,6 +265,16 @@
       "note": "Per the Umm al-Qura calendar. The day in your country may differ by sighting or official announcement.",
       "all": "Hijri calendar",
       "daysUnit": "days"
+    },
+    "adjust": {
+      "label": "Adjust the Hijri date",
+      "hint": "If the month in your country (for example by moon sighting) starts on a different day than the Umm al-Qura calendar, adjust it here. It applies to every Hijri date on the site and is saved in this browser only.",
+      "none": "No adjustment (Umm al-Qura)",
+      "behind1": "One day behind",
+      "behind2": "Two days behind",
+      "ahead1": "One day ahead",
+      "ahead2": "Two days ahead",
+      "active": "with your adjustment"
     }
   },
   "qibla": {
@@ -842,5 +856,25 @@
     "otherReciters": "Other reciters for this surah",
     "prevSurah": "Previous surah",
     "nextSurah": "Next surah"
+  },
+  "siteSearch": {
+    "title": "Search the site",
+    "lead": "Search the Quran, hadith, adhkar and the Names of Allah at once.",
+    "label": "Search words",
+    "placeholder": "e.g. patience",
+    "submit": "Search",
+    "open": "Search",
+    "seeAll": "All results in this section",
+    "count": "{n} results",
+    "none": "No results in this section.",
+    "noneAll": "Nothing contains all of these words.",
+    "tooShort": "Type at least two letters.",
+    "error": "The search failed. Please try again.",
+    "rate": "Too many searches in a short time. Wait a minute and try again.",
+    "loading": "Searching…",
+    "note": "Matches ignore diacritics and spelling variants; texts are shown as in their sources. We do not keep what you search for.",
+    "chapterMatch": "Chapter",
+    "moreHere": "More in this section: {n}",
+    "inTranslation": "In the English translation"
   }
 }

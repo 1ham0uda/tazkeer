@@ -18,7 +18,8 @@
 | 7. Owner additions | Live: adhkar counts and tasbih saved to the account (ADR 0010); upcoming seasonal dates; tafsir al-Muyassar and the English translation (ADR 0011); account settings; terms page; Quran search; khatma plans; fasting and qada |
 | 8. Accessibility pass | Automated check of 24 pages: every control named, every input labelled, no duplicate IDs, one h1, lang and dir set. Text contrast is at least 4.5:1, except the accent on dark surfaces (4.4:1), which is used only for large text and icons |
 | 9. Recitation audio | Built (ADR 0012): six reciters, one file per ayah, copied to the server. A listening section (by reciter, by surah, surah with its text). Playback in the Mushaf: from any ayah, whole surah or page, highlighting and page turning, repeating an ayah or a passage, speed. A player bar that keeps playing across pages. Runbook for adding reciters: `docs/recitations/README.md` |
-| Later | Support tickets with the admin page; opening search indexing for the whole site; more reciters once the server has more storage; mosque locations (paused) |
+| 10. Owner requests, 9 December | Prayer times and Qibla follow a GPS location to a new city; all religious content sources on the credits page; a local Hijri date adjustment (±2 days) applied site-wide; one search across the Quran, hadith, adhkar and Names of Allah |
+| Later | Contact form and support tickets with the admin page; email service (password reset, verification, reminders); off-server backups; opening search indexing for the whole site; more reciters once the server has more storage; mosque locations (paused) |
 
 ## Where we were before this plan
 
@@ -89,12 +90,13 @@ Not on the site yet: adhkar, hadith and Names of Allah. Their data is imported i
 - Off-server backups. The owner must choose a destination.
 - Password reset and email verification. The owner must choose an email service.
 
-**Not possible yet, because no cleared source exists:**
+**Since done by owner decision:** tafsir and the English translation (ADR 0011), recitation audio (ADR 0012).
 
-- tafsir;
-- translations of the Quran;
-- recitation audio;
-- a zakat calculator, which needs a reviewed methodology.
+**Still not possible without a decision or a source:**
+
+- a zakat calculator, which needs a methodology reviewed by the scholarly reviewer;
+- prayer guides and a children's mode, which need a cleared content source;
+- mosque locations (paused by the owner).
 
 ## How each phase is done
 

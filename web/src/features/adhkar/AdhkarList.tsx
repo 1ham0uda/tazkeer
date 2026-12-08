@@ -93,7 +93,7 @@ export function AdhkarList({
           const count = countOf(d);
           const done = count >= d.repeat;
           return (
-            <li key={d.id} className={`dhikr${done ? " is-done" : ""}`}>
+            <li key={d.id} id={`d${d.id}`} className={`dhikr${done ? " is-done" : ""}`}>
               <div className="dhikr-head">
                 <span className="dhikr-num">{nf.format(i + 1)}</span>
                 <span className="dhikr-repeat">{repeatLabel(t, d.repeat, nf)}</span>

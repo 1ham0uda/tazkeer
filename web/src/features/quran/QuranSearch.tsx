@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { takeHandoff } from "@/features/search/handoff";
 import { Icon } from "@/components/Icon";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { QuranHit, QuranResult } from "./search";
@@ -19,6 +20,18 @@ export function QuranSearch({ locale, t, surahs }: { locale: string; t: T; surah
   const [surah, setSurah] = useState("");
   const [asked, setAsked] = useState({ q: "", surah: "" });
   const [state, setState] = useState<State>({ status: "idle", total: 0, hits: [], page: 0 });
+
+  // A query handed over from the site search ("all results in this section").
+  useEffect(() => {
+    const h = takeHandoff();
+    if (!h) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time handover after hydration */
+    setQ(h);
+    setAsked({ q: h, surah: "" });
+    /* eslint-enable react-hooks/set-state-in-effect */
+    void run(h, "", 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function run(query: string, inSurah: string, page: number) {
     if (query.replace(/\s/g, "").length < 2) return setState({ status: "short", total: 0, hits: [], page: 0 });

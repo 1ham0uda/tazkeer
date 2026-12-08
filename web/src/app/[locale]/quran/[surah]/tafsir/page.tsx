@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { loadSurah, loadSurahList, quranAvailable } from "@/features/quran/content";
 import { loadNotes, loadNotesManifest, notesAvailable } from "@/features/quran/notes";
+import { NotesSource } from "@/features/quran/NotesSource";
 import { NotesToggles } from "@/features/quran/NotesToggles";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -42,9 +43,7 @@ export default async function TafsirPage({ params }: { params: Params }) {
   const info = loadSurahList()[n - 1];
   const data = loadSurah(n);
   const notes = loadNotes(n);
-  const m = loadNotesManifest().notes;
   const num = new Intl.NumberFormat(locale);
-  const [before, after] = t.notes.source.replace("{tv}", m.translation.source_version).replace("{fv}", m.tafsir.source_version).split("{site}");
 
   return (
     <section className="section">
@@ -92,17 +91,7 @@ export default async function TafsirPage({ params }: { params: Params }) {
           })}
         </ol>
 
-        <footer className="fine-print source-note">
-          <p>
-            {before}
-            <a href="https://quranenc.com" rel="noopener noreferrer" dir="ltr">
-              QuranEnc.com
-            </a>
-            {after}
-          </p>
-          <p>{t.notes.translationNote}</p>
-          <p className="review-note">{t.notes.reviewNote}</p>
-        </footer>
+        <NotesSource t={t} manifest={loadNotesManifest()} />
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import { AccountLink } from "@/features/account/AccountLink";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { Icon } from "./Icon";
 import { LogoMark } from "./Logo";
 import { NavLinks } from "./NavLinks";
 import { ThemeButton } from "./ThemeButton";
@@ -32,6 +33,9 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
           ]}
         />
         <div className="header-tools">
+          <Link className="icon-button" href={`/${locale}/search`} aria-label={t.siteSearch.open} title={t.siteSearch.open}>
+            <Icon name="search" />
+          </Link>
           <AccountLink locale={locale} account={t.nav.account} login={t.nav.login} />
           <LanguageSwitch target={other} short={t.a11y.languageSwitchShort} label={t.a11y.languageSwitchLabel} />
           <ThemeButton labels={t.theme} template={t.a11y.themeButton} />

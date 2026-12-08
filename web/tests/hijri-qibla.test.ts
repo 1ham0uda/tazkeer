@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { formatHijri, toHijri } from "@/features/hijri/hijri";
 import table from "@/features/hijri/ummalqura.json";
 import { angleDelta, compassPoint, distanceToKaabaKm, qiblaBearing } from "@/features/qibla/qibla";
@@ -119,5 +119,30 @@ describe("upcoming events", async () => {
     expect(ramadan).toMatchObject({ ongoing: true, dayOf: 25, daysLeft: 0 });
     expect(ev.find((e) => e.key === "lastTen")).toMatchObject({ ongoing: true, dayOf: 5 });
     expect(ev.find((e) => e.key === "eidFitr")!.daysLeft).toBe(r.length - 24);
+  });
+});
+
+describe("local Hijri adjustment", () => {
+  it("shifts dates and month starts together, and only by allowed amounts", async () => {
+    const { setHijriOffset, getHijriOffset, hijriMonth } = await import("@/features/hijri/hijri");
+    const day = { year: 2026, month: 12, day: 9 };
+    const base = toHijri(day)!;
+    const baseMonth = hijriMonth(base.year, base.month)!;
+    const store = new Map<string, string>();
+    vi.stubGlobal("window", { localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) } });
+
+    setHijriOffset(-1);
+    expect(getHijriOffset()).toBe(-1);
+    const behind = toHijri(day)!;
+    expect(behind.day === base.day - 1 || behind.month !== base.month).toBe(true);
+    expect(hijriMonth(base.year, base.month)!.startEpochDay).toBe(baseMonth.startEpochDay + 1);
+    expect(store.get("tazkeer.hijri.offset")).toBe("-1");
+
+    setHijriOffset(5);
+    expect(getHijriOffset()).toBe(-1);
+
+    setHijriOffset(0);
+    expect(toHijri(day)).toEqual(base);
+    vi.unstubAllGlobals();
   });
 });

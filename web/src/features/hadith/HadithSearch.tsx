@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { takeHandoff } from "@/features/search/handoff";
 import { Icon } from "@/components/Icon";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { SearchHit, SearchResult } from "./search";
@@ -17,6 +18,18 @@ export function HadithSearch({ locale, t, books }: { locale: string; t: T; books
   const [q, setQ] = useState("");
   const [book, setBook] = useState("");
   const [state, setState] = useState<State>({ status: "idle", total: 0, hits: [], page: 0 });
+
+  // A query handed over from the site search ("all results in this section").
+  useEffect(() => {
+    const h = takeHandoff();
+    if (!h) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time handover after hydration */
+    setQ(h);
+    setAsked({ q: h, book: "" });
+    /* eslint-enable react-hooks/set-state-in-effect */
+    void run(h, "", 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [asked, setAsked] = useState({ q: "", book: "" });
   const titles = Object.fromEntries(books.map((b) => [b.slug, b.title]));
 

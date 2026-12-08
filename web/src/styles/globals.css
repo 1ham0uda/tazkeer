@@ -3274,7 +3274,8 @@ a.chip-stat:hover {
 
 /* Anchored cards clear the sticky header */
 .note-ayah,
-.hadith {
+.hadith,
+.dhikr {
   scroll-margin-block-start: 7.5rem;
 }
 
@@ -3711,4 +3712,48 @@ body.has-audio-dock .reader-bar {
   display: block;
   font-weight: 400;
   margin-block-start: var(--space-1);
+}
+
+/* Credits: religious content sources */
+
+.content-sources {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-4) var(--space-6, 2.5rem);
+}
+
+.content-source {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.content-source h3 {
+  margin: 0 0 var(--space-2);
+}
+
+.content-source .source-note {
+  margin: 0;
+}
+
+/* Site search */
+
+.site-search-group {
+  margin-block-start: var(--space-5, 2rem);
+}
+
+.site-search-group h2 {
+  font-size: 1.3rem;
+  margin-block-end: var(--space-2);
+}
+
+.site-search-group h2 .muted {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.name-hit {
+  font-family: "Amiri", var(--font-ui-ar);
+  font-size: 1.35rem;
 }

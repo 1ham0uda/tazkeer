@@ -6,6 +6,7 @@ import { localDate } from "@/features/tracker/definitions";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { upcomingEvents, type Upcoming } from "./events";
 import { epochDayToDate } from "./hijri";
+import { useHijriOffset } from "./useHijriOffset";
 
 type H = Dictionary["hijri"];
 
@@ -13,11 +14,12 @@ type H = Dictionary["hijri"];
 export function UpcomingEvents({ h, locale, limit, link = false }: { h: H; locale: string; limit?: number; link?: boolean }) {
   const t = h.events;
   const [events, setEvents] = useState<Upcoming[] | null>(null);
+  const offset = useHijriOffset();
   useEffect(() => {
     const [y, m, d] = localDate().split("-").map(Number);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only date after hydration
     setEvents(upcomingEvents(Math.floor(Date.UTC(y, m - 1, d) / 86_400_000)));
-  }, []);
+  }, [offset]);
   if (!events) return null;
   const nf = new Intl.NumberFormat(locale);
   const year = new Intl.NumberFormat(locale, { useGrouping: false });

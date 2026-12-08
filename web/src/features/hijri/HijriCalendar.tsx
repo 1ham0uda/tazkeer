@@ -5,6 +5,7 @@ import { Icon } from "@/components/Icon";
 import { localDate } from "@/features/tracker/definitions";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { epochDayToDate, hijriMonth, shiftHijriMonth, toHijri } from "./hijri";
+import { useHijriOffset } from "./useHijriOffset";
 
 type H = Dictionary["hijri"];
 const DAY_MS = 86_400_000;
@@ -15,6 +16,7 @@ export function HijriCalendar({ h, locale }: { h: H; locale: string }) {
   const [today, setToday] = useState<number | null>(null);
   const [shown, setShown] = useState<{ year: number; month: number } | null>(null);
   const [current, setCurrent] = useState<{ year: number; month: number } | null>(null);
+  const offset = useHijriOffset();
 
   useEffect(() => {
     const d = localDate();
@@ -27,7 +29,7 @@ export function HijriCalendar({ h, locale }: { h: H; locale: string }) {
       setCurrent({ year: hd.year, month: hd.month });
     }
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, []);
+  }, [offset]);
 
   if (!shown || today === null) return <p className="muted">…</p>;
   const info = hijriMonth(shown.year, shown.month);

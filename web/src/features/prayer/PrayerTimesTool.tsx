@@ -6,7 +6,7 @@ import { LocationChooser, countryName, fill } from "@/features/location/Location
 import { usePrayerPrefs, type Moved } from "@/features/location/usePrayerPrefs";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { formatHijri, toHijri } from "@/features/hijri/hijri";
+import { formatHijri, getHijriOffset, toHijri } from "@/features/hijri/hijri";
 import { addDays, computeDay, dateInZone, formatTime, nextPrayer, type YMD } from "./calc";
 import { countryDefault } from "./defaults";
 import { highLatitudeKeys, methodKeys, prayerKeys, type HighLatitudeKey, type MadhabKey, type MethodKey } from "./methods";
@@ -132,7 +132,10 @@ function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOf
           </div>
           {hijri && (
             <p className="hijri-label">
-              <Link href={`/${locale}/hijri`}>{formatHijri(hijri, h.months, h.format, locale)}</Link> <span className="muted">· {h.calendar}</span>
+              <Link href={`/${locale}/hijri`}>{formatHijri(hijri, h.months, h.format, locale)}</Link> <span className="muted">
+                · {h.calendar}
+                {getHijriOffset() !== 0 && ` (${h.adjust.active})`}
+              </span>
             </p>
           )}
           {dayOffset !== 0 && (
