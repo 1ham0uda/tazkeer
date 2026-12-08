@@ -153,7 +153,6 @@ function QiblaView({ q, p, locale, lat, lon, place, country, onChange }: ViewPro
 
         {live && (
           <>
-            <p className="dial-caption live">{q.liveCaption}</p>
             <Dial bearing={bearing} heading={heading} labels={q.cardinals} label={dialLabel} />
             <div aria-live="polite" className="compass-status">
               {facing ? <p className="facing">{q.facing}</p> : <p>{fill(q.turn, { deg: whole.format(Math.abs(delta)), dir: delta > 0 ? q.right : q.left })}</p>}

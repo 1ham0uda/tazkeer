@@ -239,7 +239,6 @@
     "compassActivate": "Turn on the compass",
     "needPermission": "To show the Qibla on your phone's compass, tap the button and allow motion and orientation access.",
     "starting": "Starting the phone compass… move the phone a little.",
-    "liveCaption": "The compass is on. The mark at the top of the circle is where the top of your phone points.",
     "staticCaption": "Fixed diagram with north at the top. This is not your device's direction; use the degrees with a compass."
   }
 }

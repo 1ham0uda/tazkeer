@@ -740,11 +740,6 @@ a {
   border-radius: 999px;
 }
 
-.dial-caption.live {
-  background: var(--color-success-bg);
-  color: var(--color-success);
-}
-
 .dial-caption.static {
   background: var(--color-warning-bg);
   color: var(--color-warning);
