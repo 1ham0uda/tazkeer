@@ -30,7 +30,8 @@
     "adhkar": "Adhkar",
     "hadith": "Hadith",
     "names": "Names of Allah",
-    "tasbih": "Tasbih"
+    "tasbih": "Tasbih",
+    "listen": "Listen"
   },
   "home": {
     "eyebrow": "In development",
@@ -117,6 +118,13 @@
         "CC BY 4.0",
         "https://www.geonames.org/",
         "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      [
+        "Al Quran Cloud / Islamic Network CDN",
+        "Quran recitations (one file per ayah), kept on Tazkeer's server. The recitations remain the rights of their reciters.",
+        "Personal & educational use",
+        "https://alquran.cloud/cdn",
+        "https://alquran.cloud/terms-and-conditions"
       ]
     ],
     "licenseText": "Licence text"
@@ -331,7 +339,8 @@
       "loginToSave": "Log in to save bookmarks",
       "close": "Close",
       "saveFailed": "Could not save. Please try again.",
-      "tafsir": "Tafsir and translation"
+      "tafsir": "Tafsir and translation",
+      "listen": "Listen from this ayah"
     },
     "notes": {
       "title": "Tafsir and translation",
@@ -366,7 +375,9 @@
       "note": "Searches the Arabic text (ignoring diacritics and spelling, via Tanzil's simple edition) and the English translation; results show the Uthmani text. We do not keep what you search for.",
       "ayahRef": "Surah {surah}, ayah {ayah}",
       "inTranslation": "in the English translation"
-    }
+    },
+    "listenSurah": "Listen to the surah",
+    "listenPage": "Listen to the page"
   },
   "account": {
     "title": "My account",
@@ -770,5 +781,62 @@
       ]
     ],
     "updated": "Last updated: 8 December 2026"
+  },
+  "audio": {
+    "title": "Listen",
+    "lead": "Complete Quran recitations, ayah by ayah. Pick a reciter and then a surah, or a surah and then a reciter.",
+    "reciters": "Reciters",
+    "surahs": "Surahs",
+    "reciterLead": "Choose a surah to hear in this reciter's voice.",
+    "surahLead": "Choose a reciter.",
+    "play": "Play",
+    "pause": "Pause",
+    "next": "Next ayah",
+    "prev": "Previous ayah",
+    "close": "Close the player",
+    "settings": "Recitation settings",
+    "player": "Recitation player",
+    "nowPlaying": "Surah {surah} · Ayah {n}",
+    "basmala": "Surah {surah} · Basmala",
+    "reciter": "Reciter",
+    "speed": "Speed",
+    "repeat": "Repeat each ayah",
+    "times": "{n}×",
+    "endless": "Without end",
+    "continueNext": "Go on to the next surah when one ends",
+    "follow": "Follow the ayah on the page and turn pages",
+    "range": "Repeat a passage to memorise",
+    "from": "From ayah",
+    "to": "To ayah",
+    "loops": "Times to repeat",
+    "applyRange": "Repeat the passage",
+    "clearRange": "Clear the passage",
+    "rangeActive": "Repeating ayahs {from} to {to}.",
+    "rangeHint": "The passage is in the current surah.",
+    "skipped": "Ayahs skipped because this reciter's file is missing: {n}.",
+    "errorLoad": "The recitation could not be played. Check your connection and try again.",
+    "unavailable": "Recitations are not available right now.",
+    "listenSurah": "Listen to the surah",
+    "listenPage": "Listen to the page",
+    "withText": "With the surah text",
+    "duration": "Length",
+    "total": "Whole Quran: {d}",
+    "styles": {
+      "murattal": "Murattal",
+      "mujawwad": "Mujawwad",
+      "muallim": "Teaching"
+    },
+    "riwayaNote": "The Mushaf shown is in the Hafs ʿan ʿAsim reading. The reading and accuracy of these recordings have not yet had a scholarly review.",
+    "missing": "Ayahs not available for this reciter, skipped: {n}",
+    "resume": "Carry on listening",
+    "resumeText": "Surah {surah}, ayah {n} — {reciter}",
+    "empty": "No recitations are available on the server right now.",
+    "privacy": "We do not keep what you listen to. Your reciter, speed and last place stay in this browser only.",
+    "sourceTitle": "Source of the recitations",
+    "sourceText": "Recitation files from Al Quran Cloud (Islamic Network), kept on Tazkeer's server and played from it unchanged. The recitations remain the rights of their reciters; use is personal and educational under the source's terms.",
+    "terms": "Source terms",
+    "otherReciters": "Other reciters for this surah",
+    "prevSurah": "Previous surah",
+    "nextSurah": "Next surah"
   }
 }

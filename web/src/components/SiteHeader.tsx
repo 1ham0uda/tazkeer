@@ -23,6 +23,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
             { href: `/${locale}/prayer-times`, label: t.nav.prayer },
             { href: `/${locale}/qibla`, label: t.nav.qibla },
             { href: `/${locale}/quran`, label: t.nav.quran },
+            { href: `/${locale}/listen`, label: t.nav.listen },
             { href: `/${locale}/adhkar`, label: t.nav.adhkar },
             { href: `/${locale}/hadith`, label: t.nav.hadith },
             { href: `/${locale}/names`, label: t.nav.names },

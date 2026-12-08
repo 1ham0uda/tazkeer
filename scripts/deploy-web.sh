@@ -50,7 +50,9 @@ ssh "$HOST" 'set -e; d=$HOME/'"$APP_DIR"'/secrets; mkdir -p "$d"; chmod 700 "$d"
   (crontab -l 2>/dev/null | grep -v "tazkeer/web/deploy/backup-db.sh"; echo "$job") | crontab -'
 
 echo "==> Upload public copy ($TAG)"
-ssh "$HOST" "mkdir -p $APP_DIR/web $APP_DIR/web-review"
+ssh "$HOST" "mkdir -p $APP_DIR/web $APP_DIR/web-review $APP_DIR/audio $APP_DIR/tools"
+# Recitation audio tooling (ADR 0012); the audio itself is fetched on the server.
+rsync -az scripts/fetch_recitations.py data/recitations/reciters.json "$HOST:$APP_DIR/tools/"
 rsync -az --delete --delete-excluded "${COMMON_EXCLUDES[@]}" \
   "${CONTENT_INCLUDES[@]}" --exclude '/content/*' \
   --include /public/content/ --include '/public/content/fonts/***' --exclude '/public/content/*' \

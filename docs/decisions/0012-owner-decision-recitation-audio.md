@@ -1,0 +1,49 @@
+# ADR 0012: Owner decision to host recitation audio from Al Quran Cloud
+
+**Status:** Approved by the project owner on 8 December 2026. This is an owner decision. It is not a rights clearance and not a scholarly approval.
+
+## Decision
+
+The owner directed that Quran recitations be added to the website and, later, the mobile app:
+
+- **Source.** Al Quran Cloud / Islamic Network CDN, one MP3 file per ayah (https://alquran.cloud/cdn).
+- **Hosting.** A copy is kept on the Tazkeer server and played only from there. Listeners never contact the provider. The provider asks users to cache the files this way.
+- **Reciters.** Six to begin with: Alafasy, Al-Husary, Al-Minshawi, Abdul Basit, As-Sudais and Al-Muaiqly. About 6 GB in total, which fits the space now free on the server.
+- **More reciters.** They will be added once the server has more storage. The owner wants as many as is useful. The candidates and the full survey are in `docs/recitations/`.
+
+## Why one file per ayah
+
+A file per ayah allows all of the following. A file per surah allows only the last one:
+
+- playing a single ayah, or starting from any ayah;
+- highlighting the ayah being recited and turning the Mushaf page with it;
+- repeating an ayah or a passage, for memorisation;
+- playing a whole surah, page or juz.
+
+## Terms recorded (checked 8 December 2026, terms last updated 13 November 2026)
+
+**The provider's terms say:**
+
+- "You may stream, embed and download the recitations for personal and educational use."
+- "Translations and recitations remain the copyright of their translators and reciters."
+- Commercial products may be asked to remove them.
+
+Tazkeer is non-profit and educational. This is the owner's reading of the terms, not a rights clearance.
+
+**How Tazkeer meets them:**
+
+- **Attribution.** The listening pages, the source note and the credits page name the provider, link its terms, and state that the rights stay with the reciters.
+- **No changes.** Files are served exactly as downloaded: no re-encoding, trimming or joining. The fetch script records each file's sha256, size and measured duration.
+- **No substitution.** If a reciter's file for an ayah is missing, that ayah is skipped and the page says so. Another reciter's recording is never put in its place.
+
+## Privacy
+
+- Listening history is not stored on the server and not linked to accounts. The chosen reciter, the speed and the last place heard stay in the browser (`localStorage`).
+- The audio route keeps nothing about requests.
+- The reverse proxy's access-log settings follow the existing site policy and are unchanged.
+
+## Still open
+
+- **Rights.** No written permission has been requested from the provider or the reciters, and commercial use is not covered. A designated rights reviewer must assess this.
+- **Scholarly review.** The riwaya of each recording is recorded as Hafs but has not been verified (`riwayaReviewed: false`), and neither has the accuracy of the recordings. The site shows a review note.
+- **Mobile app.** The app will use the same reciter ids and file numbering. Offline downloads in the app need their own check against the same terms.

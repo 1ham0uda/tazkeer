@@ -1,0 +1,34 @@
+{
+  "about": "Reciter registry for Tazkeer recitation audio. Runbook: docs/recitations/README.md. Only entries with status 'active' are downloaded and shown. To add a reciter: set status to 'active', run scripts/fetch_recitations.py on the server for its id. Do not change an active reciter's 'id' (it is part of every audio URL and saved preference).",
+  "source": {
+    "name": "Al Quran Cloud / Islamic Network CDN",
+    "terms": "https://alquran.cloud/terms-and-conditions",
+    "docs": "https://alquran.cloud/cdn",
+    "ayahUrl": "https://cdn.islamic.network/quran/audio/{bitrate}/{edition}/{number}.mp3",
+    "listing": "https://cdn.islamic.network/quran/info/by-ayah/info.json",
+    "decision": "docs/decisions/0012-owner-decision-recitation-audio.md"
+  },
+  "reciters": [
+    { "id": "alafasy", "edition": "ar.alafasy", "bitrate": 64, "nameAr": "مشاري راشد العفاسي", "nameEn": "Mishary Rashid Alafasy", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "active", "estimatedGB": 0.86 },
+    { "id": "husary", "edition": "ar.husary", "bitrate": 64, "nameAr": "محمود خليل الحصري", "nameEn": "Mahmoud Khalil Al-Husary", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "active", "estimatedGB": 1.22 },
+    { "id": "minshawi", "edition": "ar.minshawi", "bitrate": 128, "nameAr": "محمد صديق المنشاوي", "nameEn": "Mohamed Siddiq Al-Minshawi", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "active", "estimatedGB": 1.70 },
+    { "id": "abdulbasit", "edition": "ar.abdulbasitmurattal", "bitrate": 64, "nameAr": "عبد الباسط عبد الصمد", "nameEn": "Abdul Basit Abdus-Samad", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "active", "estimatedGB": 0.90 },
+    { "id": "sudais", "edition": "ar.abdurrahmaansudais", "bitrate": 64, "nameAr": "عبد الرحمن السديس", "nameEn": "Abdul Rahman Al-Sudais", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "active", "estimatedGB": 0.61 },
+    { "id": "maher", "edition": "ar.mahermuaiqly", "bitrate": 128, "nameAr": "ماهر المعيقلي", "nameEn": "Maher Al-Muaiqly", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "active", "estimatedGB": 0.66 },
+
+    { "id": "husary-mujawwad", "edition": "ar.husarymujawwad", "bitrate": 64, "nameAr": "محمود خليل الحصري (مجوّد)", "nameEn": "Mahmoud Khalil Al-Husary (Mujawwad)", "style": "mujawwad", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 1.83 },
+    { "id": "minshawi-mujawwad", "edition": "ar.minshawimujawwad", "bitrate": 64, "nameAr": "محمد صديق المنشاوي (مجوّد)", "nameEn": "Mohamed Siddiq Al-Minshawi (Mujawwad)", "style": "mujawwad", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 1.70 },
+    { "id": "hudhaify", "edition": "ar.hudhaify", "bitrate": 64, "nameAr": "علي بن عبد الرحمن الحذيفي", "nameEn": "Ali Al-Hudhaify", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 0.85 },
+    { "id": "ayyoub", "edition": "ar.muhammadayyoub", "bitrate": 128, "nameAr": "محمد أيوب", "nameEn": "Muhammad Ayyoub", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 0.95 },
+    { "id": "jibreel", "edition": "ar.muhammadjibreel", "bitrate": 128, "nameAr": "محمد جبريل", "nameEn": "Muhammad Jibreel", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 0.73 },
+    { "id": "ajamy", "edition": "ar.ahmedajamy", "bitrate": 64, "nameAr": "أحمد بن علي العجمي", "nameEn": "Ahmed ibn Ali Al-Ajamy", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 0.75 },
+    { "id": "shaatree", "edition": "ar.shaatree", "bitrate": 64, "nameAr": "أبو بكر الشاطري", "nameEn": "Abu Bakr Ash-Shaatree", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 0.74 },
+    { "id": "basfar", "edition": "ar.abdullahbasfar", "bitrate": 64, "nameAr": "عبد الله بصفر", "nameEn": "Abdullah Basfar", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 0.84 },
+    { "id": "hani-rifai", "edition": "ar.hanirifai", "bitrate": 64, "nameAr": "هاني الرفاعي", "nameEn": "Hani Ar-Rifai", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 0.73 },
+    { "id": "shuraym", "edition": "ar.saoodshuraym", "bitrate": 64, "nameAr": "سعود الشريم", "nameEn": "Saud Ash-Shuraim", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 1.06 },
+    { "id": "ayman-swaid", "edition": "ar.aymanswoaid", "bitrate": 64, "nameAr": "أيمن سويد", "nameEn": "Ayman Suwaid", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 1.21 },
+    { "id": "abdulbasit-2", "edition": "ar.abdulsamad", "bitrate": 64, "nameAr": "عبد الباسط عبد الصمد (تسجيل آخر)", "nameEn": "Abdul Basit Abdus-Samad (second recording)", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 1.71 },
+    { "id": "akhdar", "edition": "ar.ibrahimakhbar", "bitrate": 32, "nameAr": "إبراهيم الأخضر", "nameEn": "Ibrahim Al-Akhdar", "style": "murattal", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 0.49 },
+    { "id": "parhizgar", "edition": "ar.parhizgar", "bitrate": 48, "nameAr": "شهريار پرهيزگار", "nameEn": "Shahriar Parhizgar", "style": "muallim", "riwaya": "hafs", "riwayaReviewed": false, "status": "candidate", "estimatedGB": 0.61 }
+  ]
+}

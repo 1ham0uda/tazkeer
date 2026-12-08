@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { api, hasAuthHint, type Bookmark, type Place } from "@/features/account/client";
+import { useHasReciters } from "@/features/audio/ListenButton";
+import { play } from "@/features/audio/player";
 import { saveLastPlace } from "./lastPlace";
 
 export type ReaderLabels = {
@@ -14,6 +16,7 @@ export type ReaderLabels = {
   close: string;
   saveFailed: string;
   tafsir: string;
+  listen: string;
 };
 
 const key = (p: { surah: number; ayah: number }) => `${p.surah}:${p.ayah}`;
@@ -27,13 +30,14 @@ function placeOf(el: Element): Place | null {
  * Bookmarks and the last reading place for signed-in readers. Reads the ayah
  * buttons rendered by AyahRun; never touches the Quran text itself.
  */
-export function ReaderTools({ locale, labels, surahNames }: { locale: string; labels: ReaderLabels; surahNames: Record<number, string> }) {
+export function ReaderTools({ locale, labels, surahNames, reciter }: { locale: string; labels: ReaderLabels; surahNames: Record<number, string>; reciter?: string }) {
   const [signedIn, setSignedIn] = useState(false);
   const [marks, setMarks] = useState<Set<string>>(new Set());
   const [selected, setSelected] = useState<Place | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const lastSaved = useRef("");
+  const hasAudio = useHasReciters();
 
   // Load bookmarks once if a session is likely.
   useEffect(() => {
@@ -145,6 +149,18 @@ export function ReaderTools({ locale, labels, surahNames }: { locale: string; la
           <Link className="button button-primary" href={`/${locale}/account/login?next=${encodeURIComponent(here)}`}>
             {labels.loginToSave}
           </Link>
+        )}
+        {hasAudio && (
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              void play({ surah: selected.surah, ayah: selected.ayah, reciter });
+              setSelected(null);
+            }}
+          >
+            {labels.listen}
+          </button>
         )}
         <Link className="button" href={`/${locale}/quran/${selected.surah}/tafsir#t${selected.surah}-${selected.ayah}`}>
           {labels.tafsir}

@@ -5,7 +5,7 @@
  * "start"/"end" arrows and chevrons follow the reading direction of the
  * element they sit in (mirrored with :dir(rtl)); "left"/"right" never mirror.
  */
-type Name = "arrow-start" | "arrow-end" | "arrow-left" | "arrow-right" | "chevron-start" | "chevron-end" | "text-smaller" | "text-larger" | "reset" | "check" | "sun" | "moon" | "search" | "copy" | "beads";
+type Name = "arrow-start" | "arrow-end" | "arrow-left" | "arrow-right" | "chevron-start" | "chevron-end" | "text-smaller" | "text-larger" | "reset" | "check" | "sun" | "moon" | "search" | "copy" | "beads" | "play" | "pause" | "skip-next" | "skip-prev" | "close" | "sliders" | "headphones";
 
 const paths: Record<Name, React.ReactNode> = {
   "arrow-right": <path d="M5 12h14M13 6l6 6-6 6" />,
@@ -48,6 +48,26 @@ const paths: Record<Name, React.ReactNode> = {
     <>
       <circle cx="10.5" cy="10.5" r="6.5" />
       <path d="m15.5 15.5 5 5" />
+    </>
+  ),
+  // Media controls keep their usual orientation in both directions.
+  play: <path d="M7.5 5.5v13l11-6.5-11-6.5Z" />,
+  pause: <path d="M8.5 5.5v13M15.5 5.5v13" />,
+  "skip-next": <path d="M5.5 6.5v11l8-5.5-8-5.5ZM18 6v12" />,
+  "skip-prev": <path d="M18.5 6.5v11l-8-5.5 8-5.5ZM6 6v12" />,
+  close: <path d="m6.5 6.5 11 11M17.5 6.5l-11 11" />,
+  sliders: (
+    <>
+      <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+      <circle cx="15" cy="7" r="2" />
+      <circle cx="9" cy="17" r="2" />
+    </>
+  ),
+  headphones: (
+    <>
+      <path d="M4.5 16v-3.5a7.5 7.5 0 0 1 15 0V16" />
+      <rect x="3.5" y="14" width="4" height="6" rx="1.5" />
+      <rect x="16.5" y="14" width="4" height="6" rx="1.5" />
     </>
   ),
   "text-smaller": (

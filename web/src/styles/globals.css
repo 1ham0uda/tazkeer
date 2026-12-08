@@ -206,7 +206,13 @@ a {
   font-size: 0.85rem;
 }
 
-@media (max-width: 40rem) {
+.site-nav {
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+/* The menu takes its own row once it no longer fits beside the brand and tools. */
+@media (max-width: 92rem) {
   .header-inner {
     grid-template-columns: 1fr auto;
     row-gap: 0;
@@ -217,10 +223,11 @@ a {
     grid-column: 1 / -1;
     grid-row: 2;
     margin-inline: calc(-1 * var(--space-2));
-    overflow-x: auto;
     padding-block: var(--space-1) var(--space-2);
   }
+}
 
+@media (max-width: 40rem) {
   .site-nav a {
     min-block-size: 2.25rem;
     font-size: 0.95rem;
@@ -3250,7 +3257,7 @@ a.chip-stat:hover {
 /* Anchored cards clear the sticky header */
 .note-ayah,
 .hadith {
-  scroll-margin-block-start: 5.5rem;
+  scroll-margin-block-start: 7.5rem;
 }
 
 .settings-zone {
@@ -3357,4 +3364,296 @@ a.chip-stat:hover {
   color: var(--color-text);
   font: inherit;
   text-align: center;
+}
+
+/* Recitation audio (ADR 0012) */
+
+body.has-audio-dock {
+  padding-block-end: 5rem;
+}
+
+body.has-audio-dock .reader-bar {
+  inset-block-end: 5.25rem;
+}
+
+.audio-dock {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 25;
+  background: var(--color-surface);
+  border-block-start: 1px solid var(--color-outline);
+  box-shadow: 0 -6px 24px rgb(0 0 0 / 0.12);
+  max-block-size: 85vh;
+  overflow-y: auto;
+}
+
+.audio-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 4.5rem;
+  padding-block: var(--space-2);
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+}
+
+.audio-controls .icon-button {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+
+.audio-controls .icon-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.audio-play.icon-button {
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.audio-now {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.audio-now p {
+  margin: 0;
+}
+
+.audio-title {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.audio-sub {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audio-loading {
+  display: inline-block;
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  margin-inline-start: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-brand-accent);
+  animation: audio-pulse 1s ease-in-out infinite;
+}
+
+@keyframes audio-pulse {
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-loading { animation: none; }
+}
+
+.audio-panel {
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.audio-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0 var(--space-3);
+}
+
+.audio-fields .field {
+  margin-block-start: var(--space-2);
+}
+
+.audio-panel .check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+  min-block-size: 2.25rem;
+}
+
+.audio-panel .check input {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+  accent-color: var(--color-primary);
+}
+
+.audio-range {
+  margin-block-start: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.audio-range legend {
+  font-weight: 700;
+  padding-inline: var(--space-1);
+}
+
+.audio-range .muted.small,
+.audio-panel .muted.small {
+  font-size: 0.88rem;
+  margin-block: var(--space-2) 0;
+}
+
+.basmala.is-playing,
+.ayah.is-playing {
+  background: color-mix(in srgb, var(--color-brand-accent) 26%, transparent);
+  border-radius: 0.2em;
+  box-shadow: 0 0.08em 0 var(--color-brand-accent);
+}
+
+@media (max-width: 30rem) {
+  .audio-bar {
+    gap: var(--space-2);
+  }
+  .audio-controls .icon-button {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+}
+
+.listen-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.listen-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.listen-row-main {
+  flex: 1;
+  min-inline-size: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.listen-row-main a {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.listen-row-main a:hover {
+  text-decoration: underline;
+}
+
+.listen-row .muted {
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+.listen-row .icon-button {
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+
+.listen-num {
+  flex: none;
+  inline-size: 2.25rem;
+  text-align: center;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.reciter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.reciter-card {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.reciter-card:hover {
+  border-color: var(--color-outline);
+}
+
+.reciter-card strong {
+  font-size: 1.1rem;
+}
+
+.reciter-card .muted {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.surah-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.surah-grid a {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.surah-grid a:hover {
+  border-color: var(--color-outline);
+}
+
+.surah-grid .listen-num {
+  inline-size: auto;
+  min-inline-size: 1.75rem;
+}
+
+.resume-card {
+  margin-block-start: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resume-card p {
+  margin: 0;
 }

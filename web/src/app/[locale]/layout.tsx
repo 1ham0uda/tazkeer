@@ -1,3 +1,5 @@
+import { AudioDock } from "@/features/audio/AudioDock";
+import { loadSurahList, quranAvailable } from "@/features/quran/content";
 import { TrackerSync } from "@/features/tracker/TrackerSync";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
@@ -42,6 +44,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
+  const surahNames = quranAvailable() ? loadSurahList().map((s) => (locale === "ar" ? s.ar : s.tr)) : [];
 
   return (
     <html lang={locale} dir={localeDirection[locale]} suppressHydrationWarning>
@@ -62,6 +65,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <main id="main" tabIndex={-1}>
           {children}
         </main>
+        <AudioDock locale={locale} t={t.audio} surahNames={surahNames} />
         <footer className="site-footer">
           <div className="container">
             <p>{t.footer.notice}</p>

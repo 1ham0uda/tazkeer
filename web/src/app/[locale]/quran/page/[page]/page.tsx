@@ -2,6 +2,7 @@ import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ListenButton } from "@/features/audio/ListenButton";
 import { AyahRun } from "@/features/quran/AyahRun";
 import { PageFlip } from "@/features/quran/PageFlip";
 import { QuranTextSize } from "@/features/quran/QuranTextSize";
@@ -87,6 +88,9 @@ export default async function MushafPage({ params }: { params: Params }) {
             {" · "}
             {t.quran.juz.replace("{n}", num.format(data.juz))}
           </p>
+          <div className="form-actions surah-actions">
+            <ListenButton surah={firstSurah} ayah={data.segments[0].ayahs[0].n} label={t.quran.listenPage} />
+          </div>
           <QuranTextSize smaller={t.quran.smaller} larger={t.quran.larger} label={t.quran.textSize} />
         </header>
 

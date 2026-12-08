@@ -2,6 +2,7 @@ import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ListenButton } from "@/features/audio/ListenButton";
 import { AyahRun } from "@/features/quran/AyahRun";
 import { QuranTextSize } from "@/features/quran/QuranTextSize";
 import { ReaderTools } from "@/features/quran/ReaderTools";
@@ -62,6 +63,7 @@ export default async function SurahPage({ params }: { params: Params }) {
             {data.ayahs[0].juzStart && ` · ${t.quran.juz.replace("{n}", num.format(data.ayahs[0].juzStart))}`}
           </p>
           <div className="form-actions surah-actions">
+            <ListenButton surah={n} label={t.quran.listenSurah} />
             <Link className="button" href={`/${locale}/quran/page/${data.ayahs[0].p}#a${n}-1`}>
               {t.quran.readAsPages}
             </Link>
