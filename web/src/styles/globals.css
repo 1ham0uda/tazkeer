@@ -3922,3 +3922,68 @@ body.has-audio-dock .reader-bar {
   background: var(--color-brand-primary);
   color: var(--color-on-primary);
 }
+
+/* Listening time in the tracker */
+
+.listening-card {
+  margin-block-end: var(--space-5);
+}
+
+.listening-total {
+  display: grid;
+  gap: var(--space-1);
+  margin-block: var(--space-3);
+}
+
+.listening-columns {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.listening-columns h4 {
+  margin-block: 0 var(--space-2);
+}
+
+.listening-bars details > summary {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  gap: var(--space-1) var(--space-2);
+}
+
+.listening-bars details > summary > * {
+  grid-column: 2;
+}
+
+.listening-bars details > summary::before {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.listening-bars details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.listening-bars details[open] > summary .book-bar-head > span:first-child {
+  font-weight: 700;
+}
+
+.listening-sub {
+  list-style: none;
+  margin: var(--space-2) 0 var(--space-1);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--color-outline);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.listening-sub li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+html[lang="ar"] .surah-name-inline {
+  font-family: "Amiri Quran", serif;
+  font-weight: 400;
+}

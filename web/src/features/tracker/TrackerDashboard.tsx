@@ -25,6 +25,8 @@ const ADHKAR_PAGES = [
 ] as const;
 import { dailyCounts, hadithByBook, khatma, monthRange, nextUnreadPage, prayersByDay, rollingRanges, shiftMonth, summarize, toList, type Summary } from "./stats";
 import { FastingCard } from "./FastingCard";
+import { ListeningCard } from "./ListeningCard";
+import { summarizeListening, useListening } from "@/features/audio/listening";
 import { KhatmaPlanBox } from "./KhatmaPlanBox";
 import { toHijri } from "@/features/hijri/hijri";
 import { TrackCheck } from "./TrackCheck";
@@ -38,6 +40,7 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
   const tracker = useTracker();
   const { counts } = useAdhkarProgress();
   const { entries, ready } = tracker;
+  const listening = useListening();
   const [signedIn, setSignedIn] = useState(false);
   const [today, setToday] = useState("");
   const [day, setDay] = useState("");
@@ -74,10 +77,11 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
   const tasbihToday = Object.entries(counts).reduce((sum, [k, n]) => (k.startsWith("t:") ? sum + n : sum), 0);
 
   // Period comparison
-  let range: { from: string; to: string }, current: Summary, previous: Summary, periodTitle: string;
+  let range: { from: string; to: string }, prevRange: { from: string; to: string }, current: Summary, previous: Summary, periodTitle: string;
   if (period === "week") {
     const r = rollingRanges(today, 7);
     range = r.current;
+    prevRange = r.previous;
     current = summarize(list, r.current.from, r.current.to);
     previous = summarize(list, r.previous.from, r.previous.to);
     periodTitle = t.last7;
@@ -85,6 +89,7 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
     range = monthRange(month.year, month.month);
     const p = shiftMonth(month.year, month.month, -1);
     const pr = monthRange(p.year, p.month);
+    prevRange = pr;
     current = summarize(list, range.from, range.to);
     previous = summarize(list, pr.from, pr.to);
     periodTitle = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(range.from + "T00:00:00Z"));
@@ -98,6 +103,11 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
     { label: t.stats.hadith, value: current.hadith, prev: previous.hadith },
     { label: t.stats.fasts, value: current.fasts, prev: previous.fasts },
   ];
+  // Listening time comes from this browser's own record (listening.ts), in whole minutes.
+  if (listening) {
+    const minutes = (r: { from: string; to: string }) => Math.round(summarizeListening(listening, r).total / 60);
+    tiles.push({ label: t.stats.listening, value: minutes(range), prev: minutes(prevRange) });
+  }
   // Prayers are counted on the day they belong to (period), as in the calendar.
   const days = dailyCounts(
     list.filter((e) => e.kind === "prayer").map((e) => ({ ...e, on: e.period })),
@@ -267,6 +277,8 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
       <div className="tracker-cards">
         <FastingCard t={t} locale={locale} list={list} today={today} />
       </div>
+
+      <ListeningCard t={t} locale={locale} today={today} surahNames={surahNames} />
 
       {/* Over time */}
       <section className="panel" aria-labelledby="tr-period">

@@ -47,3 +47,7 @@ Tazkeer is non-profit and educational. This is the owner's reading of the terms,
 - **Rights.** No written permission has been requested from the provider or the reciters, and commercial use is not covered. A designated rights reviewer must assess this.
 - **Scholarly review.** The riwaya of each recording is recorded as Hafs but has not been verified (`riwayaReviewed: false`), and neither has the accuracy of the recordings. The site shows a review note.
 - **Mobile app.** The app will use the same reciter ids and file numbering. Offline downloads in the app need their own check against the same terms.
+
+## Update — 9 December 2026: listening time in the tracker
+
+At the owner's request the tracker shows listening time: the total, each reciter with the surahs heard from them, and each surah with the reciters heard in it, for all time, this month, the last 7 days or today, plus a "minutes listened" tile in the week/month comparison. Time is wall-clock time while audio actually plays (`web/src/features/audio/listening.ts`). The record stays in the browser's localStorage only and is never sent to the server, even for signed-in users, in line with AGENTS.md §5 (no worship activity on the server by default). Days older than 400 days are folded into one all-time total. Making it follow the account would need a separate owner decision.

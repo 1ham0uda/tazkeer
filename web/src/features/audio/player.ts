@@ -12,12 +12,13 @@ import {
   type Ranges,
   type Settings,
 } from "./model";
+import { flushListening, recordListening } from "./listening";
 
 /**
  * One recitation player for the whole site (ADR 0012). It lives outside React
- * so playback carries on while the reader moves between pages. Preferences
- * and the last position stay in this browser only; nothing is sent anywhere
- * except the audio file requests to this site.
+ * so playback carries on while the reader moves between pages. Preferences,
+ * the last position and listening time (listening.ts) stay in this browser
+ * only; nothing is sent anywhere except the audio file requests to this site.
  */
 
 export type ReciterInfo = { id: string; nameAr: string; nameEn: string; style: string; riwayaReviewed: boolean; missing: Ranges };
@@ -79,18 +80,45 @@ let metaLabels: (pos: Position, reciter: ReciterInfo | undefined) => { title: st
 
 const urlOf = (reciter: string, file: number) => `/api/audio/${reciter}/${file}.mp3`;
 
+// Listening time: wall-clock time between ticks while the current element plays.
+let lastTick = 0;
+function tick(a: HTMLAudioElement, stopping = false) {
+  const now = performance.now();
+  if (a === current && lastTick && state.pos && state.reciter) {
+    const gap = now - lastTick;
+    // A long gap means the tab was asleep or the audio stalled: count nothing for it.
+    if (gap < 2000) recordListening(state.reciter, state.pos.surah, gap / 1000);
+  }
+  lastTick = stopping ? 0 : now;
+}
+
 function element(): HTMLAudioElement {
   const a = new Audio();
   a.preload = "auto";
-  a.addEventListener("ended", () => a === current && advance());
+  a.addEventListener("timeupdate", () => a === current && !a.paused && tick(a));
+  a.addEventListener("ended", () => {
+    if (a !== current) return;
+    tick(a, true);
+    advance();
+  });
   a.addEventListener("playing", () => {
     if (a !== current) return;
+    lastTick = performance.now();
     errors = 0;
     set({ playing: true, loading: false, error: null });
     preloadNext();
   });
-  a.addEventListener("pause", () => a === current && !a.ended && set({ playing: false }));
-  a.addEventListener("waiting", () => a === current && set({ loading: true }));
+  a.addEventListener("pause", () => {
+    if (a !== current || a.ended) return;
+    tick(a, true);
+    flushListening();
+    set({ playing: false });
+  });
+  a.addEventListener("waiting", () => {
+    if (a !== current) return;
+    tick(a, true);
+    set({ loading: true });
+  });
   a.addEventListener("error", () => {
     if (a !== current || !a.src) return;
     errors += 1;

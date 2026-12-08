@@ -479,7 +479,8 @@
       [
         "Tracker",
         "If you are not logged in, the tracker record (the prayers, adhkar, pages and hadiths you mark) stays in your browser only and is not sent to us.",
-        "If you log in, the record is saved to your account automatically so you can see it on any device, and anything you recorded on this device before logging in is added to it. We store only each record's type, ID and date, and we do not analyse or use these records for anything else. When you log out the record is cleared from the browser and stays in your account; it is deleted for good when you delete the account."
+        "If you log in, the record is saved to your account automatically so you can see it on any device, and anything you recorded on this device before logging in is added to it. We store only each record's type, ID and date, and we do not analyse or use these records for anything else. When you log out the record is cleared from the browser and stays in your account; it is deleted for good when you delete the account.",
+        "Recitation listening time (per reciter, surah and day) stays in your browser only and is not sent to us, even when you are signed in."
       ],
       [
         "Search and the adhkar counter",
@@ -568,7 +569,8 @@
       "adhkar": "Adhkar",
       "quranPages": "Quran pages",
       "hadith": "Hadith",
-      "fasts": "Fasting days"
+      "fasts": "Fasting days",
+      "listening": "Minutes listened"
     },
     "monthInProgress": "This month is not over yet, so it is compared with a full month.",
     "calendarLabel": "Prayers recorded on each day of the month",
@@ -632,7 +634,30 @@
     "qadaLeft": "{n} of {total} left",
     "qadaDoneAll": "You have made up all the days.",
     "qadaChange": "Change the number",
-    "fastHint": "Mark your fasts in the \"Today\" section above."
+    "fastHint": "Mark your fasts in the \"Today\" section above.",
+    "listening": {
+      "title": "Listening",
+      "total": "Time listened",
+      "ranges": {
+        "all": "All",
+        "month": "Month",
+        "week": "Week",
+        "today": "Today"
+      },
+      "byReciter": "By reciter",
+      "bySurah": "By surah",
+      "surahsCount": "Surahs: {n}",
+      "recitersCount": "Reciters: {n}",
+      "showAll": "Show all ({n})",
+      "showLess": "Show less",
+      "empty": "No listening in this period. Start from the",
+      "listenLink": "listening page",
+      "listenAgain": "Listen",
+      "and": " ",
+      "localNote": "Listening time is kept in this browser only and is not sent to us, even when you are signed in. Only the minutes the audio actually plays are counted.",
+      "clear": "Delete listening record",
+      "clearConfirm": "Press again to delete the listening record from this browser for good."
+    }
   },
   "adhkar": {
     "title": "Adhkar",
@@ -860,7 +885,7 @@
     "resume": "Carry on listening",
     "resumeText": "Surah {surah}, ayah {n} — {reciter}",
     "empty": "No recitations are available on the server right now.",
-    "privacy": "We do not keep what you listen to. Your reciter, speed and last place stay in this browser only.",
+    "privacy": "We do not keep what you listen to on our server. Your reciter, speed, last place and listening time stay in this browser only.",
     "sourceTitle": "Source of the recitations",
     "sourceText": "Recitation files from Al Quran Cloud (Islamic Network), kept on Tazkeer's server and played from it unchanged. The recitations remain the rights of their reciters; use is personal and educational under the source's terms.",
     "terms": "Source terms",
