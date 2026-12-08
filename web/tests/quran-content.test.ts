@@ -62,3 +62,27 @@ describe.skipIf(!present)("exported Quran content", () => {
     expect(list.map((s) => s.ayahs)).toEqual(counts.ayahCounts);
   });
 });
+
+// QuranEnc translation and tafsir (ADR 0011), where the export exists.
+const notesDir = new URL("../content/quran-notes/", import.meta.url);
+const notesPresent = existsSync(new URL("manifest.json", notesDir));
+
+describe.skipIf(!present || !notesPresent)("exported translation and tafsir", () => {
+  const manifest = notesPresent ? JSON.parse(readFileSync(new URL("manifest.json", notesDir), "utf8")) : null;
+
+  it("matches the recorded checksums and covers every ayah of every surah", () => {
+    for (const [rel, sha] of Object.entries(manifest.files as Record<string, string>)) {
+      expect(createHash("sha256").update(readFileSync(new URL(rel, notesDir))).digest("hex"), rel).toBe(sha);
+    }
+    let total = 0;
+    for (let n = 1; n <= 114; n++) {
+      const notes = JSON.parse(readFileSync(new URL(`surah/${String(n).padStart(3, "0")}.json`, notesDir), "utf8")).ayahs;
+      const surah = JSON.parse(readFileSync(new URL(`surah/${String(n).padStart(3, "0")}.json`, dir), "utf8")).ayahs;
+      expect(notes.map((a: { n: number }) => a.n)).toEqual(surah.map((a: { n: number }) => a.n));
+      for (const a of notes) expect(a.en.length > 0 && a.tafsir.length > 0).toBe(true);
+      total += notes.length;
+    }
+    expect(total).toBe(6236);
+    expect(manifest.decision).toContain("0011");
+  });
+});

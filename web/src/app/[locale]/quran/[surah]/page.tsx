@@ -6,6 +6,7 @@ import { AyahRun } from "@/features/quran/AyahRun";
 import { QuranTextSize } from "@/features/quran/QuranTextSize";
 import { ReaderTools } from "@/features/quran/ReaderTools";
 import { SourceNote } from "@/features/quran/SourceNote";
+import { notesAvailable } from "@/features/quran/notes";
 import { loadManifest, loadSurah, loadSurahList, quranAvailable } from "@/features/quran/content";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -60,9 +61,16 @@ export default async function SurahPage({ params }: { params: Params }) {
             {info.type === "Meccan" ? t.quran.meccan : t.quran.medinan} · {t.quran.ayahCount.replace("{n}", num.format(info.ayahs))}
             {data.ayahs[0].juzStart && ` · ${t.quran.juz.replace("{n}", num.format(data.ayahs[0].juzStart))}`}
           </p>
-          <Link className="button" href={`/${locale}/quran/page/${data.ayahs[0].p}#a${n}-1`}>
-            {t.quran.readAsPages}
-          </Link>
+          <div className="form-actions surah-actions">
+            <Link className="button" href={`/${locale}/quran/page/${data.ayahs[0].p}#a${n}-1`}>
+              {t.quran.readAsPages}
+            </Link>
+            {notesAvailable() && (
+              <Link className="button" href={`/${locale}/quran/${n}/tafsir`}>
+                {t.quran.notes.open}
+              </Link>
+            )}
+          </div>
           <QuranTextSize smaller={t.quran.smaller} larger={t.quran.larger} label={t.quran.textSize} />
         </header>
 

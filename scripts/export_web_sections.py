@@ -5,6 +5,8 @@ Writes only to git-ignored folders:
   web/content/adhkar/   manifest.json, adhkar.json
   web/content/hadith/   manifest.json, index.json, <book>/<chapter>.json
   web/content/names/    manifest.json, names.json
+  web/content/quran-notes/  manifest.json, surah/001.json ... 114.json
+                            (QuranEnc English translation and Arabic tafsir, ADR 0011)
 
 Rules (AGENTS.md section 3):
   - Text is copied verbatim from the local content database. Before anything
@@ -16,7 +18,7 @@ Rules (AGENTS.md section 3):
     in the published Quran export, never from the book's JSON. Evidence rows
     whose ayah reference could not be resolved carry no ayah text.
 
-Usage: python3 scripts/export_web_sections.py [adhkar] [hadith] [names]
+Usage: python3 scripts/export_web_sections.py [adhkar] [hadith] [names] [notes]
        (no arguments exports all three)
 """
 import hashlib
@@ -380,7 +382,73 @@ def export_names() -> None:
     print(f"names: verified {len(out)} names and {len(evidence)} evidence rows against the raw file; {skipped} Quran evidence rows without a reference omitted")
 
 
-SECTIONS = {"adhkar": export_adhkar, "hadith": export_hadith, "names": export_names}
+# ---------------------------------------------------------------- Quran translation and tafsir
+
+SOURCE_PACK = ROOT / "content/imports/tazkeer-source-pack-2026-12-08"
+TRANSLATION = "quranenc-en-rowwad-v1"
+TAFSIR = "quranenc-ar-muyassar-v1"
+
+
+def export_notes() -> None:
+    import sqlite3
+
+    if not (QURAN / "manifest.json").exists():
+        sys.exit("Quran export missing: run scripts/export_web_content.py first")
+    eds = {}
+    for ed_id in (TRANSLATION, TAFSIR):
+        rows = query_json(
+            "select e.edition_id, e.display_title, e.source_version, e.source_url, e.source_terms_status, e.scholarly_status, "
+            "s.display_name source_name, s.source_url source_home, s.attribution_text from content.content_editions e "
+            f"left join content.content_sources s using (source_id) where e.edition_id = '{ed_id}'"
+        )
+        if len(rows) != 1:
+            sys.exit(f"edition {ed_id} not found")
+        eds[ed_id] = rows[0]
+    tr = query_json(f"select surah_number s, ayah_number a, translated_text t, footnotes f from content.quran_verse_translations where edition_id = '{TRANSLATION}' order by 1, 2")
+    tf = query_json(f"select surah_number s, ayah_number a, tafsir_text t from content.quran_verse_tafsirs where edition_id = '{TAFSIR}' order by 1, 2")
+
+    # Verify against the raw provider files.
+    problems = []
+    db = sqlite3.connect(f"file:{SOURCE_PACK / 'raw/quranenc/english-rowwad.sqlite'}?mode=ro", uri=True)
+    raw_tr = {(int(r[0]), int(r[1])): (r[2], r[3]) for r in db.execute("select sura, aya, translation, footnotes from translations")}
+    db.close()
+    raw_tf = {}
+    for path in sorted((SOURCE_PACK / "processed/quranenc-arabic-muyassar").glob("surah-*.json")):
+        for r in json.loads(path.read_text(encoding="utf-8"))["result"]:
+            raw_tf[(int(r["sura"]), int(r["aya"]))] = r["translation"]
+    keys = set()
+    for n in range(1, 115):
+        keys |= {(n, a["n"]) for a in json.loads((QURAN / f"surah/{n:03d}.json").read_text(encoding="utf-8"))["ayahs"]}
+    if len(tr) != 6236 or len(tf) != 6236 or {(r["s"], r["a"]) for r in tr} != keys or {(r["s"], r["a"]) for r in tf} != keys:
+        problems.append("translation/tafsir rows do not match the 6,236 ayahs of the Quran export")
+    for r in tr:
+        if raw_tr.get((r["s"], r["a"])) != (r["t"], r["f"]):
+            problems.append(f"translation {r['s']}:{r['a']} differs from the QuranEnc file")
+    for r in tf:
+        if raw_tf.get((r["s"], r["a"])) != r["t"]:
+            problems.append(f"tafsir {r['s']}:{r['a']} differs from the QuranEnc snapshot")
+    stop("notes", problems)
+
+    w = Writer("quran-notes")
+    tf_by = {(r["s"], r["a"]): r["t"] for r in tf}
+    for n in range(1, 115):
+        w.write(f"surah/{n:03d}.json", {
+            "surah": n,
+            "ayahs": [{"n": r["a"], "en": r["t"], **({"fn": r["f"]} if r["f"] else {}), "tafsir": tf_by[(n, r["a"])]} for r in tr if r["s"] == n],
+        })
+    manifest = base_manifest()
+    manifest["decision"] = "docs/decisions/0011-owner-decision-quranenc-translation-tafsir.md"
+    manifest["notes"] = {
+        "translation": eds[TRANSLATION],
+        "tafsir": eds[TAFSIR],
+        "ayahCount": 6236,
+        "verifiedAgainstRaw": True,
+    }
+    w.finish(manifest)
+    print("notes: verified 6236 translation rows and 6236 tafsir rows against the QuranEnc files")
+
+
+SECTIONS = {"adhkar": export_adhkar, "hadith": export_hadith, "names": export_names, "notes": export_notes}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(SECTIONS)

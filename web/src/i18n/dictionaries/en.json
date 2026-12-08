@@ -329,7 +329,23 @@
       "bookmarked": "Bookmarked",
       "loginToSave": "Log in to save bookmarks",
       "close": "Close",
-      "saveFailed": "Could not save. Please try again."
+      "saveFailed": "Could not save. Please try again.",
+      "tafsir": "Tafsir and translation"
+    },
+    "notes": {
+      "title": "Tafsir and translation",
+      "open": "Tafsir and translation",
+      "showTafsir": "Tafsir al-Muyassar (Arabic)",
+      "showTranslation": "English translation",
+      "show": "Show",
+      "tafsirLabel": "Tafsir al-Muyassar",
+      "translationLabel": "Translation of the meanings (Rowwad Translation Center)",
+      "footnotes": "Translation footnotes",
+      "backToSurah": "Back to the surah",
+      "ayahLink": "Ayah {n}",
+      "source": "English translation: Rowwad Translation Center, version {tv}. Tafsir al-Muyassar, version {fv}. Both from {site}, unchanged. Arabic text from the Tanzil project.",
+      "translationNote": "A translation conveys the meanings; it is not a substitute for the Arabic text.",
+      "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete."
     }
   },
   "account": {

@@ -13,6 +13,7 @@ export type ReaderLabels = {
   loginToSave: string;
   close: string;
   saveFailed: string;
+  tafsir: string;
 };
 
 const key = (p: { surah: number; ayah: number }) => `${p.surah}:${p.ayah}`;
@@ -145,6 +146,9 @@ export function ReaderTools({ locale, labels, surahNames }: { locale: string; la
             {labels.loginToSave}
           </Link>
         )}
+        <Link className="button" href={`/${locale}/quran/${selected.surah}/tafsir#t${selected.surah}-${selected.ayah}`}>
+          {labels.tafsir}
+        </Link>
         <button type="button" className="button" onClick={() => setSelected(null)}>
           {labels.close}
         </button>

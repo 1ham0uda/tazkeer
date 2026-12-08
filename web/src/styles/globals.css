@@ -3148,3 +3148,107 @@ a.chip-stat:hover {
   font-weight: 400;
   font-size: 0.8rem;
 }
+
+/* Tafsir and translation */
+
+.surah-actions {
+  justify-content: center;
+}
+
+.notes-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.notes-toggles button {
+  min-block-size: 2.4rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-outline);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notes-toggles button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.notes-page {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.notes-page[data-tafsir="false"] .note-tafsir,
+.notes-page[data-translation="false"] .note-translation {
+  display: none;
+}
+
+.note-ayah {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) clamp(1rem, 3vw, 1.75rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+  scroll-margin-block-start: var(--space-4);
+}
+
+.note-ayah:target {
+  border-color: var(--color-brand-accent);
+}
+
+.note-head {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.note-text {
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.9rem);
+  text-align: start;
+}
+
+.note-tafsir,
+.note-translation {
+  padding-block-start: var(--space-2);
+  border-block-start: 1px dashed var(--color-border-subtle);
+}
+
+.note-tafsir p,
+.note-translation p {
+  margin: 0;
+}
+
+.note-tafsir p:last-child {
+  font-family: "Amiri", var(--font-ui-ar);
+  font-size: 1.15rem;
+  line-height: 2;
+}
+
+.note-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-block-end: var(--space-1) !important;
+}
+
+.note-fn {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  white-space: pre-line;
+}
+
+/* Anchored cards clear the sticky header */
+.note-ayah,
+.hadith {
+  scroll-margin-block-start: 5.5rem;
+}
