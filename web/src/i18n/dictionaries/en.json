@@ -315,7 +315,7 @@
     "loginTitle": "Log in",
     "loginLead": "Log in to find your bookmarks and where you stopped reading.",
     "signupTitle": "Create an account",
-    "signupLead": "An account is optional. It keeps your bookmarks and last reading place so you can return to them from any device.",
+    "signupLead": "An account is optional. It keeps your bookmarks, last reading place and tracker record so you find them on any device.",
     "name": "Name",
     "email": "Email",
     "password": "Password",
@@ -326,7 +326,7 @@
     "logOut": "Log out",
     "haveAccount": "Already have an account?",
     "noAccount": "No account yet?",
-    "privacyNote": "We keep only your name, email and bookmarks.",
+    "privacyNote": "We keep only your name, email, bookmarks and tracker record.",
     "privacyLink": "Privacy details",
     "loading": "Loading…",
     "greeting": "Welcome, {name}",
@@ -375,13 +375,13 @@
       ],
       [
         "Tracker",
-        "Your tracker records (the prayers, pages, adhkar and hadith you tick) are kept in your browser only. They are sent to our server only if you turn on “Sync with my account” yourself; then we keep only each record's type, ID and date.",
-        "You can turn sync off and delete the account copy at any time from the tracker page; it is also deleted with your account. We do not analyse these records or use them for anything else."
+        "If you are not logged in, the tracker record (the prayers, adhkar, pages and hadiths you mark) stays in your browser only and is not sent to us.",
+        "If you log in, the record is saved to your account automatically so you can see it on any device, and anything you recorded on this device before logging in is added to it. We store only each record's type, ID and date, and we do not analyse or use these records for anything else. When you log out the record is cleared from the browser and stays in your account; it is deleted for good when you delete the account."
       ],
       [
         "Search and the adhkar counter",
         "When you search the hadith, your search words are sent to our server only to find results, inside the request rather than in the page address. We do not store or log them. To prevent abuse we count searches per IP address in the server's memory, and that count is cleared within an hour.",
-        "The adhkar counter stays in your browser only and starts again each day. Completing the morning or evening adhkar is recorded in the tracker, under the tracker rules above."
+        "The adhkar counter stays in your browser only and starts again each day. Completing the morning, evening, waking, sleep or after-prayer adhkar is recorded in the tracker, under the tracker rules above."
       ],
       [
         "Cookies",
@@ -404,20 +404,11 @@
     "lead": "Your prayers, adhkar, Quran and hadith reading, day by day and month by month. This record is for you alone.",
     "loading": "Loading…",
     "localOnlyTitle": "Saved on this device only",
-    "localOnly": "What you record here stays in this browser and is not sent to our server.",
-    "syncAsk": "Sync with my account",
-    "syncExplain": "With sync on, your records (prayers, pages, adhkar and their dates) are sent to your account so you can see them on any device. You can turn it off and delete the account copy at any time.",
-    "syncOn": "Turn on sync",
-    "syncNeedsAccount": "To sync between your devices you need an account.",
+    "localOnly": "Log in to keep your record in your account and see it on any device. What you recorded here before logging in is added to it.",
     "createAccount": "Create an account",
-    "syncedTitle": "Synced with your account",
-    "synced": "All your records are saved in your account.",
-    "syncing": "Syncing…",
-    "syncPending": "Some changes have not been sent yet; they will be sent when you are back online.",
-    "syncFailed": "Sync failed. Please try later.",
-    "syncOff": "Turn off sync",
-    "syncOffDelete": "Turn off and delete the account copy",
-    "syncOffKeep": "Turn off and keep the account copy",
+    "synced": "Your record is saved in your account and appears on every device you log in from.",
+    "syncing": "Saving to your account…",
+    "syncPending": "Some changes are not saved to your account yet; they will be once you are back online.",
     "cancel": "Cancel",
     "today": "Today",
     "prevDay": "Previous day",
@@ -426,7 +417,14 @@
     "adhkarTitle": "Adhkar",
     "adhkar": {
       "morning": "Morning adhkar",
-      "evening": "Evening adhkar"
+      "evening": "Evening adhkar",
+      "waking": "Waking adhkar",
+      "sleep": "Sleep adhkar",
+      "after_fajr": "Adhkar after Fajr",
+      "after_dhuhr": "Adhkar after Dhuhr",
+      "after_asr": "Adhkar after Asr",
+      "after_maghrib": "Adhkar after Maghrib",
+      "after_isha": "Adhkar after Isha"
     },
     "prayerHint": "You can also tick each prayer on the",
     "prayerTimesLink": "prayer times page",
@@ -467,12 +465,8 @@
     "calendarLabel": "Prayers recorded on each day of the month",
     "calendarDay": "Day {day}: {n} of 5",
     "gentle": "These numbers only reflect what you recorded. They are a reminder for you, not a judgement of your worship.",
-    "clear": "Delete tracker records from this device",
+    "clear": "Delete the record from this device",
     "clearConfirm": "Everything you recorded in this browser will be deleted permanently.",
-    "adhkarSession": {
-      "morning": "morning adhkar",
-      "evening": "evening adhkar"
-    },
     "todayPrayers": "{n} of 5",
     "todayPages": "Pages read",
     "todayHadith": "Hadiths read",
@@ -487,18 +481,15 @@
     "chartDay": "{day}: {n} of 5",
     "before": "Before: {n}",
     "same": "same",
-    "dataTitle": "Your data",
-    "dataLead": "Download a copy of your record to keep or to move to another browser. The file holds only record types, IDs and dates.",
-    "export": "Download a copy",
-    "import": "Restore from a copy",
-    "importDone": "Added {n} records from the file.",
-    "importNone": "Every record in the file is already here.",
-    "importSkipped": "Skipped {n} invalid records.",
-    "importBad": "This file is not a Tazkeer tracker copy.",
     "openSession": {
       "morning": "Open morning adhkar",
-      "evening": "Open evening adhkar"
-    }
+      "evening": "Open evening adhkar",
+      "waking": "Waking adhkar",
+      "sleep": "Sleep adhkar",
+      "after": "After-prayer adhkar"
+    },
+    "logIn": "Log in",
+    "afterPrayerTitle": "After the prayer"
   },
   "adhkar": {
     "title": "Adhkar",
@@ -537,7 +528,8 @@
     "sessionTitle": {
       "morning": "Morning adhkar",
       "evening": "Evening adhkar"
-    }
+    },
+    "prayerPicker": "After which prayer?"
   },
   "hadith": {
     "title": "Hadith",

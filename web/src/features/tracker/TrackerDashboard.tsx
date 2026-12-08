@@ -2,14 +2,23 @@
 
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { hasAuthHint } from "@/features/account/client";
 import { readLastPlace, type LastPlace } from "@/features/quran/lastPlace";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { ADHKAR, PRAYERS, QURAN_PAGES, addDaysTo, localDate, type Entry } from "./definitions";
-import { dailyCounts, exportFile, hadithByBook, khatma, monthRange, nextUnreadPage, parseExportFile, prayersByDay, rollingRanges, shiftMonth, summarize, toList, type Summary } from "./stats";
+import { DAILY_ADHKAR, PRAYERS, QURAN_PAGES, addDaysTo, localDate } from "./definitions";
+
+// Adhkar pages linked from the day panel (chapter numbers from Hisn al-Muslim).
+const ADHKAR_PAGES = [
+  ["morning", "morning"],
+  ["evening", "evening"],
+  ["waking", "1"],
+  ["sleep", "28"],
+  ["after", "25"],
+] as const;
+import { dailyCounts, hadithByBook, khatma, monthRange, nextUnreadPage, prayersByDay, rollingRanges, shiftMonth, summarize, toList, type Summary } from "./stats";
 import { TrackCheck } from "./TrackCheck";
-import { clearLocal, disableSync, enableSync, importEntries, isDone, mark, pull, useTracker } from "./store";
+import { clearLocal, isDone, mark, useTracker } from "./store";
 
 type T = Dictionary["tracker"];
 export type BookTotal = { slug: string; title: string; count: number };
@@ -34,7 +43,6 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
     setSignedIn(hasAuthHint());
     setLast(readLastPlace());
     /* eslint-enable react-hooks/set-state-in-effect */
-    void pull();
   }, []);
 
   const list = useMemo(() => toList(entries), [entries]);
@@ -86,7 +94,7 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
 
   return (
     <div className="tracker">
-      <SyncPanel t={t} locale={locale} signedIn={signedIn} sync={tracker.sync} syncing={tracker.syncing} syncError={tracker.syncError} pending={tracker.pending.length} />
+      <AccountStatus t={t} locale={locale} signedIn={signedIn} syncing={tracker.syncing} syncError={tracker.syncError} pending={tracker.pending.length} />
 
       {/* Day */}
       <section className="panel tracker-today" aria-labelledby="tr-day">
@@ -120,9 +128,17 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
         </ul>
         <h3 className="tracker-sub">{t.adhkarTitle}</h3>
         <ul className="check-grid">
-          {ADHKAR.map((a) => (
+          {DAILY_ADHKAR.map((a) => (
             <li key={a}>
               <TrackCheck entry={{ kind: "adhkar", ref: a, period: day, on: day }} label={t.adhkar[a]} showLabel />
+            </li>
+          ))}
+        </ul>
+        <h4 className="tracker-sub tracker-sub-minor">{t.afterPrayerTitle}</h4>
+        <ul className="check-grid">
+          {PRAYERS.map((p) => (
+            <li key={p}>
+              <TrackCheck entry={{ kind: "adhkar", ref: `after_${p}`, period: day, on: day }} label={prayerNames[p]} showLabel />
             </li>
           ))}
         </ul>
@@ -135,9 +151,9 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
           </span>
         </div>
         <p className="fine-print tracker-links">
-          {ADHKAR.map((a) => (
-            <Link key={a} href={`/${locale}/adhkar/${a}`}>
-              {t.openSession[a]}
+          {ADHKAR_PAGES.map(([key, path]) => (
+            <Link key={key} href={`/${locale}/adhkar/${path}`}>
+              {t.openSession[key]}
             </Link>
           ))}
           <span>
@@ -262,7 +278,7 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
         <p className="fine-print">{t.gentle}</p>
       </section>
 
-      <DataPanel t={t} list={list} sync={tracker.sync} hasEntries={Object.keys(entries).length > 0} />
+      {!signedIn && Object.keys(entries).length > 0 && <ClearLocal t={t} />}
     </div>
   );
 }
@@ -352,61 +368,6 @@ function DayBars({ days, locale, t }: { days: { date: string; n: number }[]; loc
   );
 }
 
-function DataPanel({ t, list, sync, hasEntries }: { t: T; list: Entry[]; sync: boolean; hasEntries: boolean }) {
-  const [message, setMessage] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
-  const num = new Intl.NumberFormat();
-
-  function download() {
-    const blob = new Blob([exportFile(list, new Date())], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `tazkeer-tracker-${localDate()}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  async function restore(file: File) {
-    const parsed = file.size <= 10_000_000 ? parseExportFile(await file.text()) : null;
-    if (!parsed) return setMessage(t.importBad);
-    const { added } = importEntries(parsed.entries);
-    setMessage([added ? t.importDone.replace("{n}", num.format(added)) : t.importNone, parsed.skipped ? t.importSkipped.replace("{n}", num.format(parsed.skipped)) : ""].filter(Boolean).join(" "));
-  }
-
-  return (
-    <section className="panel" aria-labelledby="tr-data">
-      <h2 id="tr-data">{t.dataTitle}</h2>
-      <p className="muted">{t.dataLead}</p>
-      <div className="form-actions">
-        <button type="button" className="button" onClick={download} disabled={!hasEntries}>
-          {t.export}
-        </button>
-        <button type="button" className="button" onClick={() => fileRef.current?.click()}>
-          {t.import}
-        </button>
-        <input
-          ref={fileRef}
-          type="file"
-          accept="application/json,.json"
-          hidden
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            e.target.value = "";
-            if (f) void restore(f);
-          }}
-        />
-      </div>
-      {message && (
-        <p className="fine-print" role="status">
-          {message}
-        </p>
-      )}
-      {!sync && hasEntries && <ClearLocal t={t} />}
-    </section>
-  );
-}
-
 function PrayerCalendar({ list, year, month, today, locale, t }: { list: ReturnType<typeof toList>; year: number; month: number; today: string; locale: string; t: T }) {
   const { from, to } = monthRange(year, month);
   const byDay = prayersByDay(list, from, to);
@@ -477,75 +438,26 @@ function ClearLocal({ t }: { t: T }) {
   );
 }
 
-function SyncPanel({ t, locale, signedIn, sync, syncing, syncError, pending }: { t: T; locale: string; signedIn: boolean; sync: boolean; syncing: boolean; syncError: boolean; pending: number }) {
-  const [busy, setBusy] = useState(false);
-  const [asking, setAsking] = useState<"on" | "off" | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  if (!sync)
+function AccountStatus({ t, locale, signedIn, syncing, syncError, pending }: { t: T; locale: string; signedIn: boolean; syncing: boolean; syncError: boolean; pending: number }) {
+  if (!signedIn)
     return (
       <aside className="callout sync-panel">
         <p className="callout-title">{t.localOnlyTitle}</p>
         <p>{t.localOnly}</p>
-        {signedIn ? (
-          asking === "on" ? (
-            <>
-              <p>{t.syncExplain}</p>
-              <div className="form-actions">
-                <button
-                  type="button"
-                  className="button button-primary"
-                  disabled={busy}
-                  onClick={async () => {
-                    setBusy(true);
-                    setFailed(!(await enableSync()));
-                    setBusy(false);
-                    setAsking(null);
-                  }}
-                >
-                  {t.syncOn}
-                </button>
-                <button type="button" className="button" onClick={() => setAsking(null)}>
-                  {t.cancel}
-                </button>
-              </div>
-            </>
-          ) : (
-            <button type="button" className="button" onClick={() => setAsking("on")}>
-              {t.syncAsk}
-            </button>
-          )
-        ) : (
-          <p className="fine-print">
-            {t.syncNeedsAccount} <Link href={`/${locale}/account/signup`}>{t.createAccount}</Link>
-          </p>
-        )}
-        {failed && <p className="field-error">{t.syncFailed}</p>}
+        <p className="form-actions">
+          <Link className="button button-primary" href={`/${locale}/account/login`}>
+            {t.logIn}
+          </Link>
+          <Link className="button" href={`/${locale}/account/signup`}>
+            {t.createAccount}
+          </Link>
+        </p>
       </aside>
     );
-
   return (
-    <aside className="callout sync-panel">
-      <p className="callout-title">{t.syncedTitle}</p>
-      <p>{syncing ? t.syncing : syncError || pending ? t.syncPending : t.synced}</p>
-      {asking === "off" ? (
-        <div className="form-actions">
-          <button type="button" className="button button-danger" disabled={busy} onClick={async () => (setBusy(true), setFailed(!(await disableSync(true))), setBusy(false), setAsking(null))}>
-            {t.syncOffDelete}
-          </button>
-          <button type="button" className="button" disabled={busy} onClick={async () => (setBusy(true), await disableSync(false), setBusy(false), setAsking(null))}>
-            {t.syncOffKeep}
-          </button>
-          <button type="button" className="button" onClick={() => setAsking(null)}>
-            {t.cancel}
-          </button>
-        </div>
-      ) : (
-        <button type="button" className="link-button" onClick={() => setAsking("off")}>
-          {t.syncOff}
-        </button>
-      )}
-      {failed && <p className="field-error">{t.syncFailed}</p>}
-    </aside>
+    <p className="account-status" role="status">
+      <Icon name="check" size={16} />
+      {syncing ? t.syncing : syncError || pending ? t.syncPending : t.synced}
+    </p>
   );
 }

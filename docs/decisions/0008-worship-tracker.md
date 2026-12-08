@@ -46,10 +46,18 @@ The tracker should be the base for the hadith and adhkar content added later.
 - Mobile reminders (native app) and any web notifications.
 - Export or download of tracker data (proposed for later).
 
-## Update, 8 December 2026: content sections and backup files
+## Update, 8 December 2026: the record follows the account (owner decision)
 
-- Adhkar: finishing every item of the morning or evening chapter on `/adhkar/27` records `adhkar|morning` or `adhkar|evening` for that day. The per-item tap counts are not tracker entries. They stay in the browser under `tazkeer-adhkar-progress-v1` and reset daily.
-- Hadith: the "read" toggle records `hadith|<book>:<number>|`, where the number is the edition's own (ADR 0009). The tracker shows progress per collection.
-- No new kinds were added to the contract.
-- Backup file: the tracker page downloads `{kind: "tazkeer-tracker", version: 1, exportedAt, entries}` with IDs and dates only. Restoring validates every entry with `parseEntry`, adds only the new ones, keeps the 50k cap, and queues them for the account when sync is on.
+The project owner decided that the tracker belongs to the account, with no sync switch and no backup file:
 
+- **Signed out:** entries stay in this browser only. Every change is queued.
+- **Signed in:** on every page load (`TrackerSync` in the layout), the queue is sent to the account, then the account copy replaces the browser's. Records made before logging in are therefore added to the account, and the same record appears on every web browser and later in the mobile app.
+- **A different account signs in on the same browser:** the browser stores which account its copy came from (`owner`). If a different account signs in, that copy is discarded, not merged.
+- **Log out:** pending changes are saved first, then the browser copy is cleared. Deleting the account also clears it.
+- **Removed:** the "sync with my account" and "stop syncing" controls, and the backup download/restore. `DELETE /api/tracker` stays for the mobile app and support.
+- **Default rule:** AGENTS.md §5 says worship activity is not sent to the server by default. That still holds for visitors without an account. Logging in is now the user's choice to keep the record on the server, and the privacy page says so.
+
+Content sections:
+
+- **Adhkar refs:** `morning`, `evening`, `waking`, `sleep`, and `after_<prayer>` for each obligatory prayer. Finishing every item on a chapter page records that ref for the day: the morning and evening pages, chapter 1 (waking), 28 (sleep), and 25 (after the prayer, with the prayer chosen on the page). Per-item tap counts are not tracker entries. They stay in the browser (`tazkeer-adhkar-progress-v1`) and reset daily.
+- **Hadith:** the "read" toggle records `hadith|<book>:<number>|`, where the number is the edition's own (ADR 0009).

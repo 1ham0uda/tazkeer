@@ -1,14 +1,14 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { countKey, defaultSession, normalize } from "@/features/adhkar/progress";
+import { countKey, normalize } from "@/features/adhkar/progress";
 import { foldForSearch, matches } from "@/lib/search-fold";
 
 describe("adhkar counter progress", () => {
   it("keeps only today's well-formed counts", () => {
     const today = "2026-12-08";
-    const raw = { date: today, counts: { "27:morning:75": 1, "25::66": 3, "27:noon:75": 1, "x": 2, "25::67": 0, "25::68": 1.5 } };
-    expect(normalize(raw, today).counts).toEqual({ "27:morning:75": 1, "25::66": 3 });
+    const raw = { date: today, counts: { "27:morning:75": 1, "25:fajr:66": 3, "28::99": 2, "27:Noon:75": 1, "x": 2, "25::67": 0, "25::68": 1.5 } };
+    expect(normalize(raw, today).counts).toEqual({ "27:morning:75": 1, "25:fajr:66": 3, "28::99": 2 });
   });
 
   it("starts fresh on a new day or with bad data", () => {
@@ -22,12 +22,6 @@ describe("adhkar counter progress", () => {
     expect(countKey(25, "", 66)).toBe("25::66");
   });
 
-  it("defaults to morning before noon and evening after", () => {
-    expect(defaultSession(5)).toBe("morning");
-    expect(defaultSession(11)).toBe("morning");
-    expect(defaultSession(12)).toBe("evening");
-    expect(defaultSession(23)).toBe("evening");
-  });
 });
 
 describe("title search folding", () => {

@@ -95,8 +95,8 @@ describe("tracker statistics", () => {
   });
 });
 
-describe("tracker charts and backup files", async () => {
-  const { dailyCounts, hadithByBook, exportFile, parseExportFile } = await import("@/features/tracker/stats");
+describe("tracker charts", async () => {
+  const { dailyCounts, hadithByBook } = await import("@/features/tracker/stats");
   const list: Entry[] = [
     { kind: "prayer", ref: "fajr", period: "2026-12-07", on: "2026-12-07" },
     { kind: "prayer", ref: "isha", period: "2026-12-07", on: "2026-12-07" },
@@ -118,14 +118,23 @@ describe("tracker charts and backup files", async () => {
     expect(Object.fromEntries(hadithByBook(list))).toEqual({ bukhari: 2, muslim: 1 });
   });
 
-  it("round-trips a backup file and skips invalid entries", () => {
-    const text = exportFile(list, new Date("2026-12-08T10:00:00Z"));
-    expect(parseExportFile(text)).toEqual({ entries: list, skipped: 0 });
-    const tampered = JSON.parse(text);
-    tampered.entries.push({ kind: "prayer", ref: "sunrise", period: "2026-12-08", on: "2026-12-08" }, "x");
-    expect(parseExportFile(JSON.stringify(tampered))!.skipped).toBe(2);
-    expect(parseExportFile("{}")).toBeNull();
-    expect(parseExportFile("not json")).toBeNull();
-    expect(parseExportFile(JSON.stringify({ kind: "other", entries: [] }))).toBeNull();
+});
+
+describe("timed adhkar and the change queue", async () => {
+  const { compact } = await import("@/features/tracker/store");
+
+  it("accepts the daily and after-prayer adhkar refs", () => {
+    for (const ref of ["morning", "evening", "waking", "sleep", "after_fajr", "after_isha"])
+      expect(parseEntry({ kind: "adhkar", ref, period: "2026-12-08", on: "2026-12-08" }), ref).not.toBeNull();
+    for (const ref of ["after_sunrise", "noon", "after_"]) expect(parseEntry({ kind: "adhkar", ref, period: "2026-12-08", on: "2026-12-08" }), ref).toBeNull();
+  });
+
+  it("keeps only the last change per entry", () => {
+    const e = { kind: "prayer", ref: "fajr", period: "2026-12-08", on: "2026-12-08" } as const;
+    const k = entryKey(e);
+    expect(compact([{ put: e }, { del: k }])).toEqual([{ del: k }]);
+    expect(compact([{ del: k }, { put: e }])).toEqual([{ put: e }]);
+    const other = { ...e, ref: "isha" } as const;
+    expect(compact([{ put: e }, { put: other }, { put: e }])).toEqual([{ put: other }, { put: e }]);
   });
 });

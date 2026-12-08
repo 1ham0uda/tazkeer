@@ -8,25 +8,24 @@ import { localDate } from "@/features/tracker/definitions";
  * day. Counts are never sent anywhere; completion of morning/evening adhkar
  * goes to the tracker, which has its own privacy rules (ADR 0008).
  *
- * Key: `<category>:<session>:<item>`, where session is "morning" or "evening"
- * for the morning and evening chapter and "" elsewhere.
+ * Key: `<category>:<session>:<item>`, where session is "morning"/"evening"
+ * on those pages, the prayer on the after-prayer page, and "" elsewhere.
  */
 const KEY = "tazkeer-adhkar-progress-v1";
 
-export type Session = "morning" | "evening" | "";
+/** Part of the count key: "morning"/"evening", a prayer for the after-prayer chapter, or "". */
+export type Session = string;
 type Progress = { date: string; counts: Record<string, number> };
 
 export const countKey = (category: number, session: Session, item: number) => `${category}:${session}:${item}`;
 
-/** Morning before noon, evening after; the reader can always switch. */
-export const defaultSession = (hour: number): Exclude<Session, ""> => (hour < 12 ? "morning" : "evening");
 
 /** Keeps only today's counts, dropping malformed values. */
 export function normalize(raw: unknown, today: string): Progress {
   const value = raw as Partial<Progress> | null;
   if (!value || value.date !== today || typeof value.counts !== "object" || value.counts === null) return { date: today, counts: {} };
   const counts: Record<string, number> = {};
-  for (const [k, n] of Object.entries(value.counts)) if (/^\d+:(morning|evening)?:\d+$/.test(k) && Number.isInteger(n) && (n as number) > 0) counts[k] = n as number;
+  for (const [k, n] of Object.entries(value.counts)) if (/^\d+:[a-z]*:\d+$/.test(k) && Number.isInteger(n) && (n as number) > 0) counts[k] = n as number;
   return { date: today, counts };
 }
 

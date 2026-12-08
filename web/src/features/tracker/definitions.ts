@@ -5,7 +5,8 @@
  *
  *   kind        cadence  ref                               period
  *   prayer      daily    fajr | dhuhr | asr | maghrib | isha   YYYY-MM-DD
- *   adhkar      daily    morning | evening                   YYYY-MM-DD
+ *   adhkar      daily    morning | evening | waking | sleep  YYYY-MM-DD
+ *                        | after_<prayer> (fajr..isha)
  *   quran_page  khatma   "1".."604" (Madani page)            k<n>
  *   khatma      khatma   "start"                             k<n>
  *   hadith      once     stable content ID                   ""
@@ -13,7 +14,12 @@
 export const TRACKER_VERSION = 1;
 
 export const PRAYERS = ["fajr", "dhuhr", "asr", "maghrib", "isha"] as const;
-export const ADHKAR = ["morning", "evening"] as const;
+/** Adhkar tied to a time of day, recorded once a day each. */
+export const DAILY_ADHKAR = ["morning", "evening", "waking", "sleep"] as const;
+/** Adhkar after each obligatory prayer, recorded per prayer per day. */
+export const AFTER_PRAYER_ADHKAR = ["after_fajr", "after_dhuhr", "after_asr", "after_maghrib", "after_isha"] as const;
+export const ADHKAR = [...DAILY_ADHKAR, ...AFTER_PRAYER_ADHKAR] as const;
+export type AdhkarRef = (typeof ADHKAR)[number];
 export const QURAN_PAGES = 604;
 
 export type TrackerKind = "prayer" | "adhkar" | "quran_page" | "khatma" | "hadith";

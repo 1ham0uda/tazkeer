@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { localDate } from "@/features/tracker/definitions";
+import { useState } from "react";
+import { PRAYERS, localDate, type AdhkarRef } from "@/features/tracker/definitions";
 import { isDone, mark, useTracker } from "@/features/tracker/store";
 import { TrackCheck } from "@/features/tracker/TrackCheck";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -13,45 +14,67 @@ import { countKey, resetKeys, tap, useAdhkarProgress, type Session } from "./pro
 type T = Dictionary["adhkar"];
 
 /**
- * The adhkar of one chapter with a tap counter on each item. The morning and
- * evening chapter is shown once per session (its own page for each);
- * completing every item records that session for today in the tracker.
+ * The adhkar of one chapter with a tap counter on each item. Chapters tied to
+ * a time of day record their completion in the tracker (ADR 0008):
+ * `track` is the tracker ref for the page (morning, evening, waking, sleep),
+ * or `prayerPicker` lets the reader choose the prayer for the after-prayer
+ * chapter, which is counted and recorded per prayer.
  */
 export function AdhkarList({
   category,
   items,
   session: fixedSession,
+  track,
+  prayerPicker,
   locale,
   t,
-  sessionNames,
+  trackNames,
 }: {
   category: number;
   items: Dhikr[];
-  session?: "morning" | "evening";
+  session?: string;
+  track?: AdhkarRef;
+  prayerPicker?: { label: string; names: Record<string, string> };
   locale: string;
   t: T;
-  sessionNames: { morning: string; evening: string };
+  trackNames: Record<AdhkarRef, string>;
 }) {
   const nf = new Intl.NumberFormat(locale);
   const { counts, ready } = useAdhkarProgress();
   const tracker = useTracker();
-  const session: Session = fixedSession ?? "";
+  const today = localDate();
+  const [chosen, setChosen] = useState<(typeof PRAYERS)[number] | null>(null);
+  // After-prayer: by default the first prayer whose adhkar are not yet recorded today.
+  const prayer = prayerPicker ? (chosen ?? (ready ? PRAYERS.find((p) => !isDone(tracker.entries, { kind: "adhkar", ref: `after_${p}`, period: today })) : undefined) ?? "fajr") : null;
+  const session: Session = prayer ?? fixedSession ?? "";
+  const ref: AdhkarRef | undefined = prayer ? (`after_${prayer}` as AdhkarRef) : track;
   const keyOf = (d: Dhikr) => countKey(category, session, d.id);
   const countOf = (d: Dhikr) => (ready ? Math.min(counts[keyOf(d)] ?? 0, d.repeat) : 0);
   const doneCount = items.filter((d) => countOf(d) >= d.repeat).length;
   const allDone = ready && doneCount === items.length;
-  const today = localDate();
-  const trackEntry = session ? ({ kind: "adhkar", ref: session, period: today, on: today } as const) : null;
+  const trackEntry = ref ? ({ kind: "adhkar", ref, period: today, on: today } as const) : null;
 
   function onTap(d: Dhikr) {
     // Read the counts the store returns, not this render's: taps can arrive faster than renders.
     const now = tap(keyOf(d), d.repeat);
     const finishing = items.every((x) => (now[keyOf(x)] ?? 0) >= x.repeat);
+    // Stay on this prayer once it is recorded, rather than moving to the next unrecorded one.
+    if (finishing && prayer && !chosen) setChosen(prayer);
     if (finishing && trackEntry && !isDone(tracker.entries, trackEntry)) mark(trackEntry, true);
   }
 
   return (
     <div className="adhkar">
+      {prayerPicker && (
+        <div className="segmented prayer-picker" role="group" aria-label={prayerPicker.label}>
+          {PRAYERS.map((p) => (
+            <button key={p} type="button" aria-pressed={prayer === p} onClick={() => setChosen(p)}>
+              {isDone(tracker.entries, { kind: "adhkar", ref: `after_${p}`, period: today }) && <Icon name="check" size={14} />}
+              {prayerPicker.names[p]}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="adhkar-bar">
         <div className="adhkar-progress" aria-live="polite">
           <span>{t.progress.replace("{done}", nf.format(doneCount)).replace("{total}", nf.format(items.length))}</span>
@@ -128,13 +151,13 @@ export function AdhkarList({
 
       {allDone && (
         <p className="adhkar-done" role="status">
-          {trackEntry ? t.allDoneTracked.replace("{session}", sessionNames[session as "morning" | "evening"]) : t.allDone}
+          {trackEntry ? t.allDoneTracked.replace("{session}", trackNames[trackEntry.ref]) : t.allDone}
         </p>
       )}
 
       {trackEntry && (
         <div className="adhkar-track">
-          <TrackCheck entry={trackEntry} label={t.markTracker.replace("{session}", sessionNames[trackEntry.ref])} showLabel />
+          <TrackCheck entry={trackEntry} label={t.markTracker.replace("{session}", trackNames[trackEntry.ref])} showLabel />
           <Link href={`/${locale}/tracker`}>{t.trackerLink}</Link>
         </div>
       )}

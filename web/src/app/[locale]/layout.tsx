@@ -1,3 +1,4 @@
+import { TrackerSync } from "@/features/tracker/TrackerSync";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -57,6 +58,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           </p>
         )}
         <SiteHeader locale={locale} t={t} />
+        <TrackerSync />
         <main id="main" tabIndex={-1}>
           {children}
         </main>

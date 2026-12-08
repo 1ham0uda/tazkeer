@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { AdhkarList } from "@/features/adhkar/AdhkarList";
 import { AdhkarSource } from "@/features/adhkar/AdhkarSource";
-import { MORNING_EVENING, SESSIONS, adhkarAvailable, loadAdhkarManifest, loadCategories, loadCategory, type SessionSlug } from "@/features/adhkar/content";
+import { AFTER_PRAYER, DAILY_CHAPTER_REFS, MORNING_EVENING, SESSIONS, adhkarAvailable, loadAdhkarManifest, loadCategories, loadCategory, type SessionSlug } from "@/features/adhkar/content";
 import { countLabel } from "@/features/adhkar/labels";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -72,7 +72,16 @@ export default async function AdhkarChapterPage({ params }: { params: Params }) 
           )}
           <p className="muted">{countLabel(t.adhkar, c.items.length, nf)}</p>
         </header>
-        <AdhkarList category={c.id} items={c.items} session={session} locale={locale} t={t.adhkar} sessionNames={t.tracker.adhkarSession} />
+        <AdhkarList
+          category={c.id}
+          items={c.items}
+          session={session}
+          track={session ?? DAILY_CHAPTER_REFS[c.id]}
+          prayerPicker={c.id === AFTER_PRAYER ? { label: t.adhkar.prayerPicker, names: t.prayer.names } : undefined}
+          locale={locale}
+          t={t.adhkar}
+          trackNames={t.tracker.adhkar}
+        />
         {session && (
           <p className="adhkar-links">
             <Link href={`/${locale}/adhkar/${other}`}>

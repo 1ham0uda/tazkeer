@@ -21,7 +21,11 @@ export const AFTER_PRAYER = 25;
 /** Morning and evening are one chapter in the source; the site gives each its own page. */
 export const SESSIONS = ["morning", "evening"] as const;
 export type SessionSlug = (typeof SESSIONS)[number];
-export const FEATURED_AFTER_SESSIONS = [AFTER_PRAYER, 28, 1] as const;
+export const WAKING = 1;
+export const SLEEP = 28;
+export const FEATURED_AFTER_SESSIONS = [AFTER_PRAYER, WAKING, SLEEP] as const;
+/** Chapters recorded once a day in the tracker (ADR 0008), besides morning/evening and after-prayer. */
+export const DAILY_CHAPTER_REFS: Record<number, "waking" | "sleep"> = { [WAKING]: "waking", [SLEEP]: "sleep" };
 
 const dir = path.join(process.cwd(), "content", "adhkar");
 

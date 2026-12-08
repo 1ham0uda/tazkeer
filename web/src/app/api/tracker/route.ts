@@ -3,13 +3,13 @@ import { db, withTransaction } from "@/server/db";
 import { withUser } from "@/server/guard";
 import { error, json, readJson } from "@/server/http";
 
-/** Tracker sync (ADR 0008). Called only by browsers where the user turned sync on. */
+/** Tracker record of the signed-in account (ADR 0008). `account` lets a browser tell whose copy it holds. */
 export const GET = withUser(async (_request, user) => {
   const { rows } = await (await db()).query<Entry>(
     `select kind, ref, period, to_char(done_on, 'YYYY-MM-DD') as "on" from tracker_entries where user_id = $1`,
     [user.id],
   );
-  return json({ entries: rows });
+  return json({ entries: rows, account: user.id });
 });
 
 export const POST = withUser(async (request, user) => {
@@ -53,7 +53,7 @@ export const POST = withUser(async (request, user) => {
   return json({ ok: true });
 });
 
-/** Erases the account copy of the tracker. */
+/** Erases the account copy of the tracker (not used by the site; kept for the mobile app and support). */
 export const DELETE = withUser(async (_request, user) => {
   await (await db()).query("delete from tracker_entries where user_id = $1", [user.id]);
   return json({ ok: true });

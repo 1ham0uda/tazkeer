@@ -2831,3 +2831,35 @@ button.ayah-num.is-bookmarked {
 .session-badge.is-morning {
   color: var(--color-warning);
 }
+
+.tracker-sub-minor {
+  font-size: 0.9rem;
+  margin-block-start: var(--space-2);
+}
+
+.prayer-picker {
+  display: flex;
+  flex-wrap: wrap;
+  margin-block: var(--space-3) 0;
+}
+
+.prayer-picker button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.segmented.prayer-picker {
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  gap: var(--space-1);
+}
+
+.segmented.prayer-picker button {
+  border: 1px solid var(--color-outline);
+  border-radius: 999px;
+  padding-inline: 0.9rem;
+}

@@ -1,4 +1,4 @@
-import { ADHKAR, PRAYERS, QURAN_PAGES, addDaysTo, keyToEntry, parseEntry, type Entry } from "./definitions";
+import { ADHKAR, PRAYERS, QURAN_PAGES, addDaysTo, keyToEntry, type Entry } from "./definitions";
 
 export type Entries = Record<string, string>; // entryKey -> on (YYYY-MM-DD)
 
@@ -119,31 +119,4 @@ export function hadithByBook(list: Entry[]): Map<string, number> {
       out.set(slug, (out.get(slug) ?? 0) + 1);
     }
   return out;
-}
-
-export const EXPORT_KIND = "tazkeer-tracker";
-
-/** The user's own tracker data as a downloadable file (IDs and dates only, no religious text). */
-export function exportFile(list: Entry[], now: Date): string {
-  return JSON.stringify({ kind: EXPORT_KIND, version: 1, exportedAt: now.toISOString(), entries: list }, null, 1);
-}
-
-/** Reads a file made by exportFile; every entry is validated, unknown ones are skipped. */
-export function parseExportFile(text: string): { entries: Entry[]; skipped: number } | null {
-  let data: unknown;
-  try {
-    data = JSON.parse(text);
-  } catch {
-    return null;
-  }
-  const value = data as { kind?: unknown; entries?: unknown };
-  if (!value || value.kind !== EXPORT_KIND || !Array.isArray(value.entries)) return null;
-  const entries: Entry[] = [];
-  let skipped = 0;
-  for (const raw of value.entries) {
-    const e = parseEntry(raw);
-    if (e) entries.push(e);
-    else skipped++;
-  }
-  return { entries, skipped };
 }
