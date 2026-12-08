@@ -21,6 +21,8 @@ Usage: python3 scripts/export_web_sections.py [adhkar] [hadith] [names]
 """
 import hashlib
 import json
+import re
+import unicodedata
 import shutil
 import subprocess
 import sys
@@ -81,6 +83,13 @@ class Writer:
         path.write_bytes(data)
         self.files[rel] = sha256(data)
 
+    def write_text(self, rel: str, text: str) -> None:
+        data = text.encode("utf-8")
+        path = self.tmp / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        self.files[rel] = sha256(data)
+
     def finish(self, manifest: dict) -> None:
         manifest["files"] = self.files
         (self.tmp / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -100,6 +109,21 @@ def base_manifest() -> dict:
         "decision": DECISION,
         "exportedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
+
+
+# ---------------------------------------------------------------- search folding
+
+# Must match foldForSearch in web/src/lib/search-fold.ts; web/tests/hadith.test.ts
+# checks every exported row against it. Used only to build a matching index;
+# the displayed text is never folded.
+MARKS = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
+FOLD = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه", "ؤ": "و", "ئ": "ي"})
+SPACES = re.compile(r"\s+")
+
+
+def fold_for_search(text: str) -> str:
+    text = MARKS.sub("", unicodedata.normalize("NFKC", text)).translate(FOLD).lower()
+    return SPACES.sub(" ", text).strip()
 
 
 # ---------------------------------------------------------------- adhkar
@@ -236,6 +260,16 @@ def export_hadith() -> None:
             chapter_entries.append({"i": i, "ar": c["ar"], "en": c["en"], "count": len(rows), "first": rows[0]["n"], "last": rows[-1]["n"]})
         index_books.append({"slug": slug, "ar": b["ar"], "en": b["en"], "authorAr": b["authorAr"], "authorEn": b["authorEn"], "count": b["n"], "chapters": chapter_entries})
     w.write("index.json", {"books": index_books})
+    # Folded search index: one line per hadith, line i is number i + 1 (numbers are 1..N per book).
+    for b in books:
+        rows = [h for h in hadiths if h["b"] == b["id"]]
+        if [h["n"] for h in rows] != list(range(1, len(rows) + 1)):
+            stop("hadith", [f"book {b['id']} is not numbered 1..N in source order"])
+        for lang, field in (("ar", lambda h: h["ar"]), ("en", lambda h: f"{h['nr'] or ''} {h['en'] or ''}")):
+            lines = [fold_for_search(field(h)) for h in rows]
+            if any("\n" in line for line in lines):
+                stop("hadith", ["folded text contains a newline"])
+            w.write_text(f"search/{BOOK_SLUGS[b['id']]}.{lang}.txt", "\n".join(lines) + "\n")
     manifest = base_manifest()
     manifest["hadith"] = {
         "edition": ed,

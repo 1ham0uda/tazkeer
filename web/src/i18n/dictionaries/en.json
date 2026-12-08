@@ -366,6 +366,11 @@
         "You can turn sync off and delete the account copy at any time from the tracker page; it is also deleted with your account. We do not analyse these records or use them for anything else."
       ],
       [
+        "Search and the adhkar counter",
+        "When you search the hadith, your search words are sent to our server only to find results, inside the request rather than in the page address. We do not store or log them. To prevent abuse we count searches per IP address in the server's memory, and that count is cleared within an hour.",
+        "The adhkar counter stays in your browser only and starts again each day. Completing the morning or evening adhkar is recorded in the tracker, under the tracker rules above."
+      ],
+      [
         "Cookies",
         "When you log in we set two cookies: tz_session keeps you logged in (page scripts cannot read it, and we store only a hash of it), and tz_auth is a plain marker with no data that tells pages you are logged in. Both end after 30 days or when you log out."
       ],
@@ -526,6 +531,24 @@
     "noTranslation": "The source has no English translation for this hadith.",
     "noGrading": "This edition does not include hadith gradings, so none are shown.",
     "source": "Source: the text of the six books and their English translation as on {site}, via the {repo} repository (version {version}).",
-    "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete. If you find an error, please contact us."
+    "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete. If you find an error, please contact us.",
+    "search": {
+      "title": "Search the hadith",
+      "open": "Search the hadith",
+      "label": "Search words",
+      "placeholder": "e.g. intentions, or إنما الأعمال",
+      "allBooks": "All collections",
+      "bookLabel": "Collection",
+      "submit": "Search",
+      "total": "{n} hadiths",
+      "none": "No hadith contains all of these words.",
+      "tooShort": "Type at least two letters.",
+      "more": "More",
+      "error": "Search failed. Please try again.",
+      "rate": "Too many searches in a short time. Wait a minute and try again.",
+      "note": "Searches the Arabic text (ignoring diacritics) and the English translation. We do not keep what you search for.",
+      "loading": "Searching…",
+      "inEnglish": "in the English translation"
+    }
   }
 }

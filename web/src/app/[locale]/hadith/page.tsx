@@ -27,6 +27,12 @@ export default async function HadithIndexPage({ params }: { params: Params }) {
       <div className="container">
         <h1>{t.title}</h1>
         <p className="lead">{t.lead}</p>
+        <p>
+          <Link className="button" href={`/${locale}/hadith/search`}>
+            <Icon name="search" size={17} />
+            {t.search.open}
+          </Link>
+        </p>
         <ul className="featured-grid book-grid">
           {loadBooks().map((b) => (
             <li key={b.slug}>

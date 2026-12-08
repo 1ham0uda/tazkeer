@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
-import { matches } from "./search";
+import { matches } from "@/lib/search-fold";
 
 export type IndexEntry = { id: number; ar: string; en: string; count: string };
 

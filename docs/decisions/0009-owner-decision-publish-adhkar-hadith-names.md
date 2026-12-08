@@ -24,7 +24,8 @@ The owner approved the web content plan in `docs/15_WEB_CONTENT_PHASES_PLAN.md`,
 4. **No gradings.** The dataset has no grading field, so no grade is shown. No grade is inferred, generated or taken from another source.
 5. **Names of Allah.** Quranic evidence is displayed from the published Tanzil text and linked to the reader, never from the book's JSON. Eight evidence rows with no ayah reference are left out.
 6. **Search indexing.** It stays off for the whole site, as before.
-7. **Audio.** The `AUDIO` field in *Hisn al-Muslim* is not used, because recitation rights are a separate asset.
+7. **Hadith search.** The server matches against a folded copy of the text, with diacritics removed and letter variants unified. The folded copy is used only for matching and is never displayed. Results quote a verbatim excerpt of the original. Queries are sent in a POST body, so they do not appear in URLs or proxy logs, and they are not stored or logged. A per-IP request count is kept in memory for at most an hour to limit abuse.
+8. **Audio.** The `AUDIO` field in *Hisn al-Muslim* is not used, because recitation rights are a separate asset.
 
 ## Facts recorded with this decision
 

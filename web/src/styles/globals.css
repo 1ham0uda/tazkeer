@@ -2185,3 +2185,83 @@ button.ayah-num.is-bookmarked {
 .chapter-list + .source-note {
   margin-block-start: var(--space-5);
 }
+
+/* Hadith search */
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block: var(--space-3) var(--space-1);
+}
+
+.search-form .search-field {
+  flex: 1 1 18rem;
+  max-inline-size: none;
+  margin: 0;
+}
+
+.select-inline select {
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-3);
+  border-radius: 999px;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.search-total {
+  font-weight: 600;
+  margin-block: var(--space-4) var(--space-2);
+}
+
+.search-results {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.search-results a {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.search-results a:hover {
+  border-color: var(--color-outline);
+}
+
+.search-hit-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.search-hit-text {
+  line-height: 1.8;
+}
+
+.search-hit-text.is-ar {
+  font-family: "Amiri", var(--font-ui-ar);
+  font-size: 1.15rem;
+  line-height: 2;
+}
+
+.search-hit-text mark {
+  background: color-mix(in srgb, var(--color-brand-accent) 45%, transparent);
+  color: inherit;
+  border-radius: 4px;
+  padding-inline: 2px;
+}

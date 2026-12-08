@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { countKey, defaultSession, normalize } from "@/features/adhkar/progress";
-import { foldForSearch, matches } from "@/features/adhkar/search";
+import { foldForSearch, matches } from "@/lib/search-fold";
 
 describe("adhkar counter progress", () => {
   it("keeps only today's well-formed counts", () => {

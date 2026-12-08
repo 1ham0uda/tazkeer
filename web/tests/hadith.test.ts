@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
 import { PART_SIZE, loadBooks, loadChapter, locate, partCount, parsePositive, type BookInfo } from "@/features/hadith/content";
 import { BOOK_SLUGS, hadithId } from "@/features/hadith/ids";
 import { parseEntry } from "@/features/tracker/definitions";
@@ -87,5 +89,54 @@ describe.skipIf(!present)("exported hadith content", () => {
     expect(manifest.hadith.gradings).toBeNull();
     expect(manifest.hadith.edition.source_terms_status).toBe("owner_override_publish");
     expect(manifest.hadith.edition.scholarly_status).toBe("not_started");
+  });
+});
+
+describe("search helpers", () => {
+  it("finds a folded word in text that carries diacritics, without changing it", async () => {
+    const { excerpt, foldForSearch, locateInOriginal } = await import("@/lib/search-fold");
+    // Synthetic Arabic letters, not religious text.
+    const text = "أَلِفٌ بَاءٌ تَاءٌ ثَاءٌ";
+    const at = locateInOriginal(text, foldForSearch("تاء"));
+    expect(at).not.toBeNull();
+    expect(text.slice(at![0], at![1])).toBe("تَاءٌ");
+    const alif = locateInOriginal(text, foldForSearch("الف"))!;
+    expect(text.slice(alif[0], alif[1])).toBe("أَلِفٌ");
+    expect(locateInOriginal("TEST_TEXT_DO_NOT_SHIP (x)", "(x)")).toEqual([22, 25]);
+    expect(locateInOriginal(text, "زاي")).toBeNull();
+    const ex = excerpt(text, at, 4, 2);
+    expect(text.includes(ex.text)).toBe(true);
+    expect(ex.text.slice(ex.hl![0], ex.hl![1])).toBe("تَاءٌ");
+  });
+});
+
+describe.skipIf(!present)("hadith search", () => {
+  it("has a search index folded exactly as the site folds queries", async () => {
+    const { foldForSearch } = await import("@/lib/search-fold");
+    for (const b of loadBooks()) {
+      const ar = readFileSync(new URL(`search/${b.slug}.ar.txt`, dir), "utf8").split("\n");
+      const en = readFileSync(new URL(`search/${b.slug}.en.txt`, dir), "utf8").split("\n");
+      expect(ar.length).toBe(b.count + 1); // trailing newline
+      for (const c of b.chapters)
+        for (const h of loadChapter(b.slug, c.i)) {
+          expect(ar[h.n - 1], `${b.slug}:${h.n} ar`).toBe(foldForSearch(h.ar));
+          expect(en[h.n - 1], `${b.slug}:${h.n} en`).toBe(foldForSearch(`${h.nr ?? ""} ${h.en ?? ""}`));
+        }
+    }
+  });
+
+
+  it("finds a hadith by Arabic words without diacritics and quotes the original text", async () => {
+    const { searchHadith } = await import("@/features/hadith/search");
+    const first = loadChapter("bukhari", 1)[0];
+    // Two words taken from the exported text itself, folded for the query.
+    const { foldForSearch } = await import("@/lib/search-fold");
+    const words = foldForSearch(first.ar).split(" ").filter((w) => w.length > 4).slice(0, 2).join(" ");
+    const result = searchHadith(words, { book: "bukhari", english: false, page: 0 });
+    expect(result.total).toBeGreaterThan(0);
+    const hit = result.hits.find((h) => h.n === first.n)!;
+    expect(hit).toBeDefined();
+    expect(first.ar.includes(hit.text)).toBe(true);
+    expect(searchHadith("x", { english: true, page: 0 }).total).toBe(0);
   });
 });
