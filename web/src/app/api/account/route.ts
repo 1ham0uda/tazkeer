@@ -1,0 +1,17 @@
+import { db } from "@/server/db";
+import { withUser } from "@/server/guard";
+import { error, json, readJson } from "@/server/http";
+import { verifyPassword } from "@/server/password";
+import { clearCookies } from "@/server/session";
+
+/** Deletes the account and everything stored with it (sessions, bookmarks, reading place cascade). */
+export const DELETE = withUser(async (request, user) => {
+  const body = await readJson(request);
+  const password = typeof body?.password === "string" ? body.password : "";
+  const pool = await db();
+  const { rows } = await pool.query<{ password_hash: string }>("select password_hash from users where id = $1", [user.id]);
+  if (!rows[0] || !(await verifyPassword(password, rows[0].password_hash))) return error("invalid_credentials", 401);
+  await pool.query("delete from users where id = $1", [user.id]);
+  await clearCookies();
+  return json({ ok: true });
+});

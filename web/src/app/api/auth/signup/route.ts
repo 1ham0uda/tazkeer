@@ -1,0 +1,24 @@
+import { db } from "@/server/db";
+import { withErrors } from "@/server/guard";
+import { clientIp, error, json, rateLimited, readJson } from "@/server/http";
+import { hashPassword } from "@/server/password";
+import { createSession } from "@/server/session";
+import { normalizeEmail, normalizeName, validPassword } from "@/server/validate";
+
+export const POST = withErrors(async (request) => {
+  if (rateLimited(`signup:${clientIp(request)}`, 5, 60 * 60_000)) return error("rate_limited", 429);
+  const body = await readJson(request);
+  const email = normalizeEmail(body?.email);
+  const name = normalizeName(body?.name);
+  if (!email) return error("invalid_email", 400);
+  if (!name) return error("invalid_name", 400);
+  if (!validPassword(body?.password)) return error("invalid_password", 400);
+  const hash = await hashPassword(body.password as string);
+  const { rows } = await (await db()).query<{ id: string }>(
+    "insert into users (email, display_name, password_hash, last_login_at) values ($1, $2, $3, now()) on conflict (email) do nothing returning id",
+    [email, name, hash],
+  );
+  if (!rows[0]) return error("email_taken", 409);
+  await createSession(rows[0].id);
+  return json({ email, displayName: name }, 201);
+});

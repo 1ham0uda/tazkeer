@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Fragment } from "react";
+import { AyahRun } from "@/features/quran/AyahRun";
 import { QuranTextSize } from "@/features/quran/QuranTextSize";
+import { ReaderTools } from "@/features/quran/ReaderTools";
+import { SourceNote } from "@/features/quran/SourceNote";
 import { loadManifest, loadSurah, loadSurahList, quranAvailable } from "@/features/quran/content";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -38,8 +40,6 @@ export default async function SurahPage({ params }: { params: Params }) {
   const info = list[n - 1];
   const data = loadSurah(n);
   const manifest = loadManifest();
-  // Ayah numbers and juz labels are display annotations, kept outside the text.
-  const arNum = new Intl.NumberFormat("ar-EG", { useGrouping: false });
   const num = new Intl.NumberFormat(locale);
   const prev = n > 1 ? list[n - 2] : null;
   const next = n < 114 ? list[n] : null;
@@ -59,31 +59,17 @@ export default async function SurahPage({ params }: { params: Params }) {
             {info.type === "Meccan" ? t.quran.meccan : t.quran.medinan} · {t.quran.ayahCount.replace("{n}", num.format(info.ayahs))}
             {data.ayahs[0].juzStart && ` · ${t.quran.juz.replace("{n}", num.format(data.ayahs[0].juzStart))}`}
           </p>
+          <Link className="button" href={`/${locale}/quran/page/${data.ayahs[0].p}#a${n}-1`}>
+            {t.quran.readAsPages}
+          </Link>
           <QuranTextSize smaller={t.quran.smaller} larger={t.quran.larger} label={t.quran.textSize} />
         </header>
 
         <div className="quran-page" lang="ar" dir="rtl">
           {data.bismillah && <p className="quran-text basmala">{data.bismillah}</p>}
-          <p className="quran-text">
-            {data.ayahs.map((a) => (
-              <Fragment key={a.n}>
-                {a.juzStart && a.n !== 1 && (
-                  <span className="juz-mark" lang={locale}>
-                    {t.quran.juz.replace("{n}", num.format(a.juzStart))}
-                  </span>
-                )}
-                <span id={`a${a.n}`} className="ayah">
-                  {a.text}
-                </span>{" "}
-                <span className="ayah-num" aria-label={t.quran.ayahLabel.replace("{n}", String(a.n))}>
-                  {"﴿"}
-                  {arNum.format(a.n)}
-                  {"﴾"}
-                </span>{" "}
-              </Fragment>
-            ))}
-          </p>
+          <AyahRun surah={n} ayahs={data.ayahs} locale={locale} t={t.quran} skipJuzOn={1} />
         </div>
+        <ReaderTools locale={locale} labels={t.quran.reader} surahNames={{ [n]: locale === "ar" ? info.ar : info.tr }} />
 
         <nav className="surah-nav" aria-label={t.quran.surahNav}>
           {prev ? (
@@ -100,23 +86,7 @@ export default async function SurahPage({ params }: { params: Params }) {
           )}
         </nav>
 
-        <footer className="fine-print source-note">
-          <p>
-            {t.quran.source}{" "}
-            <a href="https://tanzil.net" rel="noopener noreferrer" dir="ltr">
-              tanzil.net
-            </a>
-            {" · "}
-            {t.quran.version.replace("{version}", manifest.quran.edition.source_version)}
-          </p>
-          <p>{t.quran.fontNote.replace("{font}", manifest.font.version)}</p>
-          <details>
-            <summary>{t.quran.noticeTitle}</summary>
-            <pre className="notice" dir="ltr" lang="en">
-              {data.notice}
-            </pre>
-          </details>
-        </footer>
+        <SourceNote t={t.quran} manifest={manifest} notice={data.notice} />
       </div>
     </section>
   );

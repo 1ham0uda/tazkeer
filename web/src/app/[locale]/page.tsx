@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
-import { isReviewEdition } from "@/lib/edition";
 import { images } from "@/lib/images";
 
 const featureOrder = ["prayer", "qibla", "quran", "adhkar", "hadith", "names", "hijri"] as const satisfies readonly (keyof Dictionary["features"])[];
@@ -13,7 +12,7 @@ const liveFeatures: Partial<Record<(typeof featureOrder)[number], string>> = {
   prayer: "prayer-times",
   qibla: "qibla",
   hijri: "prayer-times",
-  ...(isReviewEdition ? { quran: "quran" } : {}),
+  quran: "quran",
 };
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {

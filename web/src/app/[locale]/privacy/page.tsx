@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { isLocale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+
+type Params = Promise<{ locale: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { locale } = await params;
+  return isLocale(locale) ? { title: getDictionary(locale).privacy.title } : {};
+}
+
+export default async function PrivacyPage({ params }: { params: Params }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const t = getDictionary(locale).privacy;
+  return (
+    <section className="section">
+      <div className="container prose">
+        <h1>{t.title}</h1>
+        <p className="lead">{t.lead}</p>
+        {t.sections.map(([heading, ...paras]) => (
+          <section key={heading}>
+            <h2>{heading}</h2>
+            {paras.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </section>
+        ))}
+        <p className="fine-print">{t.updated}</p>
+      </div>
+    </section>
+  );
+}

@@ -1,8 +1,10 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { PAGE_COUNT, juzStartPages, loadPages } from "@/features/quran/content";
+import counts from "@/features/quran/ayah-counts.json";
 
-// Runs only where the git-ignored review export exists (scripts/export_web_content.py).
+// Runs only where the git-ignored export exists (scripts/export_web_content.py).
 const dir = new URL("../content/quran/", import.meta.url);
 const present = existsSync(new URL("manifest.json", dir));
 
@@ -32,5 +34,31 @@ describe.skipIf(!present)("exported Quran content", () => {
       expect(surah.notice).toBe(manifest.quran.notice);
     }
     expect(manifest.quran.notice).toContain("CHANGING IT IS NOT ALLOWED");
+  });
+
+  it("groups every ayah into the 604 Madani pages, in order, without changing it", () => {
+    const pages = loadPages();
+    expect(pages.length).toBe(PAGE_COUNT);
+    const seen: string[] = [];
+    pages.forEach((page, i) => {
+      expect(page.p).toBe(i + 1);
+      for (const seg of page.segments) for (const a of seg.ayahs) seen.push(`${seg.surah}:${a.n}`);
+    });
+    expect(seen.length).toBe(6236);
+    expect(new Set(seen).size).toBe(6236);
+    expect(pages[0].segments[0]).toMatchObject({ surah: 1, startsSurah: true });
+    expect(pages[1].segments[0].ayahs[0].n).toBe(1);
+    expect(pages[603].segments.at(-1)?.surah).toBe(114);
+  });
+
+  it("lists 30 juz starting on increasing pages", () => {
+    const juz = juzStartPages();
+    expect(juz.map((j) => j.juz)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1));
+    expect(juz.every((j, i) => i === 0 || j.page > juz[i - 1].page)).toBe(true);
+  });
+
+  it("agrees with the committed ayah counts used to validate bookmarks", () => {
+    const list = JSON.parse(read("surahs.json").toString("utf8")).surahs as { ayahs: number }[];
+    expect(list.map((s) => s.ayahs)).toEqual(counts.ayahCounts);
   });
 });

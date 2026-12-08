@@ -76,6 +76,10 @@ def main() -> None:
         f"select division_number j, surah_number s, ayah_number a from content.quran_divisions "
         f"where edition_id = '{META_EDITION}' and division_type = 'juz' order by division_number"
     )
+    pages = query_json(
+        f"select division_number p, surah_number s, ayah_number a from content.quran_divisions "
+        f"where edition_id = '{META_EDITION}' and division_type = 'page' order by division_number"
+    )
     sajdas = query_json(
         f"select surah_number s, ayah_number a, sajda_type k from content.quran_sajdas where edition_id = '{META_EDITION}' order by sajda_number"
     )
@@ -94,6 +98,8 @@ def main() -> None:
     for s in surahs:
         if sum(1 for r in ayahs if r["s"] == s["n"]) != s["c"]:
             problems.append(f"surah {s['n']} ayah count mismatch")
+    if [x["p"] for x in pages] != list(range(1, 605)) or (pages[0]["s"], pages[0]["a"]) != (1, 1):
+        problems.append("page divisions are not 1-604 starting at 1:1")
     expected_bismillah = {n for n in range(2, 115) if n != 9}
     if set(bismillah) != expected_bismillah:
         problems.append("bismillah attributes are not on surahs 2-114 except 9")
@@ -110,6 +116,13 @@ def main() -> None:
         (OUT / rel).write_bytes(data)
         files[rel] = sha256(data)
 
+    # Madani page number of every ayah, from the page start points.
+    page_of: dict[tuple[int, int], int] = {}
+    starts = {(x["s"], x["a"]): x["p"] for x in pages}
+    current = 0
+    for r in ayahs:
+        current = starts.get((r["s"], r["a"]), current)
+        page_of[(r["s"], r["a"])] = current
     sajda_by_ayah = {(x["s"], x["a"]): x["k"] for x in sajdas}
     juz_start = {(x["s"], x["a"]): x["j"] for x in juz}
     for s in surahs:
@@ -121,13 +134,14 @@ def main() -> None:
             "surah": n,
             "bismillah": bismillah.get(n),
             "ayahs": [
-                {"n": r["a"], "g": r["g"], "text": r["t"], **({"juzStart": juz_start[(n, r["a"])]} if (n, r["a"]) in juz_start else {}), **({"sajda": sajda_by_ayah[(n, r["a"])]} if (n, r["a"]) in sajda_by_ayah else {})}
+                {"n": r["a"], "g": r["g"], "p": page_of[(n, r["a"])], "text": r["t"], **({"juzStart": juz_start[(n, r["a"])]} if (n, r["a"]) in juz_start else {}), **({"sajda": sajda_by_ayah[(n, r["a"])]} if (n, r["a"]) in sajda_by_ayah else {})}
                 for r in rows
             ],
         })
     first_juz = {}
     for x in juz:
         first_juz.setdefault(x["s"], x["j"])
+    write("pages.json", {"notice": notice, "pages": [{"p": x["p"], "s": x["s"], "a": x["a"]} for x in pages]})
     write("surahs.json", {
         "notice": notice,
         "surahs": [

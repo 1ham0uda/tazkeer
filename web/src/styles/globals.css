@@ -1006,3 +1006,258 @@ a {
     scroll-behavior: smooth;
   }
 }
+
+/* Account link in the header */
+
+.account-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 2.5rem;
+  padding-inline: 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.account-link:hover {
+  border-color: var(--color-outline);
+}
+
+@media (max-width: 40rem) {
+  .account-link span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .account-link {
+    inline-size: 2.5rem;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+/* Quran: page mode, index tools, ayah selection */
+
+.quran-index-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+}
+
+.goto-page {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.goto-page input {
+  inline-size: 5rem;
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-2);
+  border-radius: 10px;
+  border: 1px solid var(--color-outline);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: center;
+}
+
+.juz-list {
+  margin-block-end: var(--space-4);
+}
+
+.juz-list summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.juz-list ol {
+  list-style: none;
+  padding: 0;
+  margin-block: var(--space-3) 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: var(--space-2);
+}
+
+.juz-list a {
+  display: block;
+  padding: var(--space-2);
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+  text-decoration: none;
+}
+
+.index-heading {
+  font-size: 1.3rem;
+}
+
+.page-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+}
+
+.page-nav-count {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.page-surah-link + .page-surah-link::before {
+  content: " · ";
+}
+
+.page-segment + .page-segment {
+  margin-block-start: var(--space-4);
+}
+
+.surah-banner {
+  font-family: "Amiri Quran", serif;
+  font-weight: 400;
+  font-size: calc(var(--quran-size, 2rem) * 0.9);
+  text-align: center;
+  margin: 0 0 var(--space-3);
+  padding-block: var(--space-2);
+  border-block: 1px solid var(--color-border-subtle);
+  color: var(--color-brand-accent);
+}
+
+[data-theme="light"] .surah-banner {
+  color: #8A5F47;
+}
+
+button.ayah-num {
+  border: 0;
+  background: none;
+  padding: 0 0.1em;
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  border-radius: 0.3em;
+}
+
+button.ayah-num:hover,
+button.ayah-num:focus-visible {
+  background: var(--color-surface-subtle);
+}
+
+button.ayah-num.is-bookmarked {
+  background: color-mix(in srgb, var(--color-brand-accent) 22%, transparent);
+  box-shadow: inset 0 -0.12em 0 var(--color-brand-accent);
+}
+
+.ayah.is-selected {
+  background: color-mix(in srgb, var(--color-brand-accent) 14%, transparent);
+  border-radius: 0.2em;
+}
+
+.ayah:target {
+  background: color-mix(in srgb, var(--color-brand-accent) 14%, transparent);
+}
+
+.reader-bar {
+  position: fixed;
+  inset-inline: var(--space-3);
+  inset-block-end: var(--space-3);
+  z-index: 20;
+  max-inline-size: 36rem;
+  margin-inline: auto;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+}
+
+.reader-bar-title {
+  margin: 0 0 var(--space-2);
+  font-weight: 600;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.reader-bar-actions,
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.reader-bar-actions {
+  margin-block-start: 0;
+}
+
+.field-error {
+  color: var(--color-danger, #B3261E);
+  font-weight: 600;
+  margin-block: var(--space-2) 0;
+}
+
+/* Accounts */
+
+.auth-form .fine-print {
+  margin-block: var(--space-3) 0;
+}
+
+.account-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.account-grid .lead {
+  margin: 0;
+}
+
+.account-grid .panel > p {
+  margin-block: 0 var(--space-2);
+}
+
+.bookmark-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.bookmark-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.danger-zone {
+  margin-block-start: var(--space-4);
+}
+
+.danger-zone summary {
+  cursor: pointer;
+  color: var(--color-muted);
+}
+
+.button-danger {
+  border-color: var(--color-danger, #B3261E);
+  color: var(--color-danger, #B3261E);
+}

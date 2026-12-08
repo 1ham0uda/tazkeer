@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { loadSurahList, quranAvailable } from "@/features/quran/content";
+import { GoToPage } from "@/features/quran/GoToPage";
+import { PAGE_COUNT, juzStartPages, loadSurahList, quranAvailable } from "@/features/quran/content";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -25,6 +26,23 @@ export default async function QuranIndexPage({ params }: { params: Params }) {
       <div className="container">
         <h1>{t.quran.title}</h1>
         <p className="lead">{t.quran.lead}</p>
+        <div className="quran-index-tools">
+          <Link className="button button-primary" href={`/${locale}/quran/page/1`}>
+            {t.quran.startReading}
+          </Link>
+          <GoToPage locale={locale} max={PAGE_COUNT} labels={t.quran.goTo} />
+        </div>
+        <details className="juz-list">
+          <summary>{t.quran.byJuz}</summary>
+          <ol>
+            {juzStartPages().map((j) => (
+              <li key={j.juz}>
+                <Link href={`/${locale}/quran/page/${j.page}`}>{t.quran.juz.replace("{n}", n.format(j.juz))}</Link>
+              </li>
+            ))}
+          </ol>
+        </details>
+        <h2 className="index-heading">{t.quran.bySurah}</h2>
         <ol className="surah-grid">
           {surahs.map((s) => (
             <li key={s.n}>

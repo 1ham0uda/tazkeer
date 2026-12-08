@@ -23,7 +23,9 @@
     "prayer": "Prayer times",
     "credits": "Sources",
     "qibla": "Qibla",
-    "quran": "Quran"
+    "quran": "Quran",
+    "account": "My account",
+    "login": "Log in"
   },
   "home": {
     "eyebrow": "In development",
@@ -54,7 +56,7 @@
     },
     "quran": {
       "title": "The Quran",
-      "body": "Read the Mushaf in the Tanzil text, unchanged, with translation and tafsir."
+      "body": "Read the Mushaf in the Tanzil text, unchanged, by surah or by page, with bookmarks that keep your place."
     },
     "adhkar": {
       "title": "Adhkar",
@@ -74,9 +76,10 @@
     }
   },
   "footer": {
-    "notice": "This site is under development and has not launched. What you see now is a preview.",
+    "notice": "The site is under development, and some sections are not finished yet.",
     "nonProfit": "A non-profit project, with no ads.",
-    "credits": "Sources and credits"
+    "credits": "Sources and credits",
+    "privacy": "Privacy"
   },
   "credits": {
     "title": "Sources",
@@ -262,6 +265,104 @@
     "source": "Quran text from the Tanzil Project, copied verbatim:",
     "version": "Version: Uthmani {version}",
     "fontNote": "Font: Amiri Quran ({font}), SIL Open Font License. Ayah numbers and juz labels are display additions, not part of the text.",
-    "noticeTitle": "Tanzil Project notice"
+    "noticeTitle": "Tanzil Project notice",
+    "pageN": "Page {n}",
+    "pageOf": "Page {n} of {total}",
+    "pageNav": "Page navigation",
+    "nextPage": "Next",
+    "prevPage": "Previous",
+    "readAsPages": "Read by page",
+    "startReading": "Start from the first page",
+    "goTo": {
+      "label": "Go to page",
+      "go": "Go"
+    },
+    "byJuz": "Juz",
+    "bySurah": "Surahs",
+    "reader": {
+      "selected": "Surah {surah}, ayah {n}",
+      "bookmark": "Bookmark this ayah",
+      "unbookmark": "Remove bookmark",
+      "bookmarked": "Bookmarked",
+      "loginToSave": "Log in to save bookmarks",
+      "close": "Close",
+      "saveFailed": "Could not save. Please try again."
+    }
+  },
+  "account": {
+    "title": "My account",
+    "loginTitle": "Log in",
+    "loginLead": "Log in to find your bookmarks and where you stopped reading.",
+    "signupTitle": "Create an account",
+    "signupLead": "An account is optional. It keeps your bookmarks and last reading place so you can return to them from any device.",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "passwordHint": "At least eight characters. Passwords cannot be recovered yet, so keep yours somewhere safe.",
+    "createAccount": "Create account",
+    "logIn": "Log in",
+    "logOut": "Log out",
+    "haveAccount": "Already have an account?",
+    "noAccount": "No account yet?",
+    "privacyNote": "We keep only your name, email and bookmarks.",
+    "privacyLink": "Privacy details",
+    "loading": "Loading…",
+    "greeting": "Welcome, {name}",
+    "continueTitle": "Continue reading",
+    "continueReading": "Continue from here",
+    "startReading": "Start reading",
+    "noPosition": "Your last reading place will be saved here automatically.",
+    "savedOn": "Saved {date}",
+    "place": "Surah {surah}, ayah {ayah} — page {page}",
+    "bookmarksTitle": "Bookmarks",
+    "noBookmarks": "No bookmarks yet. Tap any ayah number while reading to add one.",
+    "remove": "Remove",
+    "accountTitle": "Account",
+    "deleteTitle": "Delete account",
+    "deleteExplain": "Your account, bookmarks and reading place are deleted immediately. A copy remains in daily backups for up to 14 days, then it is gone.",
+    "deleteButton": "Delete my account permanently",
+    "errors": {
+      "invalid_email": "Enter a valid email address.",
+      "invalid_name": "Enter a name (up to 80 characters).",
+      "invalid_password": "The password must be at least eight characters.",
+      "mismatch": "The passwords do not match.",
+      "email_taken": "This email is already registered. Try logging in.",
+      "invalid_credentials": "The email or password is incorrect.",
+      "rate_limited": "Too many attempts. Wait a little and try again.",
+      "network": "Could not connect. Check your internet connection.",
+      "server": "Something went wrong on the server. Please try later.",
+      "origin": "Request not allowed."
+    }
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "Tazkeer works without an account. If you create one, this is everything we keep, and why.",
+    "sections": [
+      [
+        "Without an account",
+        "Prayer times, Qibla and the Hijri date are calculated in your browser. Your location, city and settings stay in your browser and are not sent to us.",
+        "We use no analytics, no advertising and no tracking cookies."
+      ],
+      [
+        "If you create an account",
+        "We keep your email address, the name you enter, a scrypt hash of your password (never the password itself), and the dates the account was created and last used.",
+        "We also keep what you choose to save: bookmarks (surah, ayah, page and when you added it) and your last reading place."
+      ],
+      [
+        "Cookies",
+        "When you log in we set two cookies: tz_session keeps you logged in (page scripts cannot read it, and we store only a hash of it), and tz_auth is a plain marker with no data that tells pages you are logged in. Both end after 30 days or when you log out."
+      ],
+      [
+        "Storage and deletion",
+        "The data is on the project's own server. The database is backed up daily, and backups older than 14 days are deleted.",
+        "You can delete your account from the My account page. It is deleted with all its bookmarks immediately and leaves the backups within 14 days."
+      ],
+      [
+        "Not available yet",
+        "There is no email confirmation or password reset yet, because we do not send email. If you forget your password we cannot recover it."
+      ]
+    ],
+    "updated": "Last updated: 8 December 2026"
   }
 }

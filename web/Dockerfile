@@ -1,4 +1,5 @@
-# Tazkeer public website: Next.js standalone server, non-root, no secrets baked in.
+# Tazkeer website: Next.js standalone server, non-root, no secrets baked in.
+# DATABASE_URL (accounts, ADR 0007) is supplied at run time by Compose.
 FROM node:24-alpine AS deps
 WORKDIR /app
 RUN corepack enable
@@ -6,8 +7,9 @@ COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 
 FROM deps AS build
-# "review" builds include the git-ignored religious content export; the
-# public build must never be built from a folder that contains it.
+# Public builds include the published Quran export (ADR 0006). "review" builds
+# may also include review-only content under content/review, which the public
+# build must never contain (checked by scripts/deploy-web.sh).
 ARG TAZKEER_EDITION=public
 ENV NEXT_TELEMETRY_DISABLED=1 \
     TAZKEER_EDITION=$TAZKEER_EDITION

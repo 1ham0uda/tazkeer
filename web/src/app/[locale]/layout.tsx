@@ -66,6 +66,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <p>{t.footer.nonProfit}</p>
             <p>
               <a href={`/${locale}/credits`}>{t.footer.credits}</a>
+              {" · "}
+              <a href={`/${locale}/privacy`}>{t.footer.privacy}</a>
             </p>
           </div>
         </footer>

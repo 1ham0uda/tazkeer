@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Publish the website to the project VPS.
-#   public copy  -> tazkeer.app (never contains religious content)
-#   review copy  -> password-protected preview, built only if the git-ignored
-#                   export from scripts/export_web_content.py is present
+#   public copy  -> tazkeer.app, with the published Quran export (ADR 0006)
+#                   from scripts/export_web_content.py; nothing else from content/
+#   review copy  -> password-protected preview, built only if review-only
+#                   content exists under web/content/review
+#   db           -> account database (ADR 0007), secrets created on the server
 # Usage: scripts/deploy-web.sh            (requires committed web/ changes)
 #        ALLOW_DIRTY=1 scripts/deploy-web.sh
 set -euo pipefail
@@ -17,34 +19,56 @@ if [[ -z "${ALLOW_DIRTY:-}" && -n "$(git status --porcelain -- web)" ]]; then
   exit 1
 fi
 TAG="$(git rev-parse --short HEAD)"
+[[ -f web/content/quran/manifest.json ]] || { echo "Quran export missing: run scripts/export_web_content.py" >&2; exit 1; }
 REVIEW=0
-[[ -f web/content/quran/manifest.json ]] && REVIEW=1
+[[ -d web/content/review ]] && REVIEW=1
 
 echo "==> Local checks"
 (cd web && pnpm test && pnpm typecheck && pnpm lint)
 
 COMMON_EXCLUDES=(--exclude node_modules --exclude .next --exclude '*.tsbuildinfo' --exclude next-env.d.ts --exclude '.env*')
 
+echo "==> Server secrets and backups"
+# Created once on the server; never printed or copied back.
+ssh "$HOST" 'set -e; d=$HOME/'"$APP_DIR"'/secrets; mkdir -p "$d"; chmod 700 "$d"
+  if [ ! -f "$d/db.env" ]; then
+    umask 077; pw=$(openssl rand -hex 24)
+    printf "POSTGRES_USER=tazkeer\nPOSTGRES_PASSWORD=%s\nPOSTGRES_DB=tazkeer\n" "$pw" > "$d/db.env"
+    printf "DATABASE_URL=postgresql://tazkeer:%s@db:5432/tazkeer\n" "$pw" > "$d/web.env"
+    echo "created database secrets"
+  fi
+  job="17 3 * * * \$HOME/'"$APP_DIR"'/web/deploy/backup-db.sh >> \$HOME/'"$APP_DIR"'/backups/backup.log 2>&1"
+  mkdir -p "$HOME/'"$APP_DIR"'/backups"; chmod 700 "$HOME/'"$APP_DIR"'/backups"
+  (crontab -l 2>/dev/null | grep -v "tazkeer/web/deploy/backup-db.sh"; echo "$job") | crontab -'
+
 echo "==> Upload public copy ($TAG)"
 ssh "$HOST" "mkdir -p $APP_DIR/web $APP_DIR/web-review"
-rsync -az --delete --delete-excluded "${COMMON_EXCLUDES[@]}" --exclude /content --exclude /public/content web/ "$HOST:$APP_DIR/web/"
+rsync -az --delete --delete-excluded "${COMMON_EXCLUDES[@]}" \
+  --include /content/ --include '/content/quran/***' --exclude '/content/*' \
+  --include /public/content/ --include '/public/content/fonts/***' --exclude '/public/content/*' \
+  web/ "$HOST:$APP_DIR/web/"
 
-SERVICES="web"
+SERVICES="db web"
 if [[ $REVIEW == 1 ]]; then
-  echo "==> Upload review copy (with content export)"
+  echo "==> Upload review copy (with review-only content)"
   rsync -az --delete "${COMMON_EXCLUDES[@]}" web/ "$HOST:$APP_DIR/web-review/"
-  SERVICES="web review"
+  SERVICES="db web review"
 fi
 
 echo "==> Build"
-ssh "$HOST" "cd $APP_DIR/web && TAZKEER_WEB_TAG=$TAG docker compose -f deploy/compose.yaml build $SERVICES"
+ssh "$HOST" "cd $APP_DIR/web && TAZKEER_WEB_TAG=$TAG docker compose -f deploy/compose.yaml build ${SERVICES#db }"
 
-echo "==> Check the public image has no religious content"
-ssh "$HOST" "docker run --rm --entrypoint sh tazkeer-web:$TAG -c 'test ! -e /app/public/content && ! grep -rqs \"CHANGING IT IS NOT ALLOWED\" /app/.next /app/public && test \"\$TAZKEER_EDITION\" = public'" \
-  || { echo "Public image contains review content; not starting it" >&2; exit 1; }
+echo "==> Check the public image: published Quran present, nothing review-only"
+ssh "$HOST" "docker run --rm --entrypoint sh tazkeer-web:$TAG -c 'test \"\$TAZKEER_EDITION\" = public && test ! -e /app/content/review && test -z \"\$(ls /app/public/content | grep -vx fonts)\" && test -f /app/public/content/fonts/AmiriQuran.ttf && grep -rqs \"CHANGING IT IS NOT ALLOWED\" /app/.next/server/app/ar/quran/page'" \
+  || { echo "Public image check failed; not starting it" >&2; exit 1; }
 
 echo "==> Start"
 ssh "$HOST" "cd $APP_DIR/web && TAZKEER_WEB_TAG=$TAG docker compose -f deploy/compose.yaml up -d --no-build --remove-orphans $SERVICES"
+
+if [[ $REVIEW == 0 ]]; then
+  # No review-only content: the review copy is not needed.
+  ssh "$HOST" "cd $APP_DIR/web && docker compose -f deploy/compose.yaml rm -sf review >/dev/null 2>&1 || true"
+fi
 
 echo "==> Wait for health"
 for svc in $SERVICES; do

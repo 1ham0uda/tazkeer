@@ -50,7 +50,7 @@ The owner asked to publish the website on the VPS and the `tazkeer.app` domain, 
 
 | Item | Value |
 |---|---|
-| Compose project | `tazkeer` in `~/apps/tazkeer/web` (`web/deploy/compose.yaml`), its own network, no database |
+| Compose project | `tazkeer` in `~/apps/tazkeer/web` (`web/deploy/compose.yaml`), its own networks; account database since 8 December 2026 (below) |
 | Container | `tazkeer-web-1`, image `tazkeer-web:<git sha>`, non-root, read-only filesystem, all capabilities dropped, 512 MiB / 1 CPU limit, health check on `/ar` |
 | Port | `127.0.0.1:13050` only (not public) |
 | Reverse proxy | Host Caddy 2.11. Site file `/etc/caddy/tazkeer.caddy` (source: `web/deploy/tazkeer.caddy`), imported at the end of `/etc/caddy/Caddyfile`. Backup taken first as `Caddyfile.pre-tazkeer-<UTC timestamp>`; config validated before a graceful reload. Other sites were checked after reload. |
@@ -74,6 +74,20 @@ ADR 0005 keeps religious text off the public site until the scholarly reviewer s
 | Port | `127.0.0.1:13051` only |
 | URL | `https://tazkeer.148-113-201-16.sslip.io` (this hostname no longer mirrors the public site) |
 | Access | Caddy `basic_auth`, user `tazkeer`. The password is in the owner's local `.env` (`TAZKEER_REVIEW_PASSWORD`, not committed). `scripts/install-caddy-site.sh` hashes it on the VPS and installs the site file. Responses carry `X-Robots-Tag: noindex, nofollow, noarchive`. |
-| Safety check | `scripts/deploy-web.sh` refuses to start a public image that contains `public/content` or Tanzil text, or that was not built as the public edition |
+| Safety check | Until 8 December 2026: `scripts/deploy-web.sh` refused to start a public image that contained `public/content` or Tanzil text. Since ADR 0006 it refuses a public image that lacks the published Quran, contains anything under `content/review` or `public/content` other than `fonts`, or was not built as the public edition |
 
 Verified after deploy: `tazkeer.app/ar/quran` returns 404; the review URL returns 401 without the password and 200 with it.
+
+**Since 8 December 2026 (ADR 0006):** the Quran text is on the public site. The review copy is built only when review-only content exists under `web/content/review`; otherwise `scripts/deploy-web.sh` removes the review container, and the review URL returns 502 until it is needed again.
+
+### Account database (8 December 2026, ADR 0007)
+
+| Item | Value |
+|---|---|
+| Container | `tazkeer-db-1`, image `postgres:17.6-alpine`, volume `tazkeer_db-data`, 512 MiB / 1 CPU limit |
+| Network | Internal Compose network `accounts` only: no published port and no internet access. Only `web` (and `review`, when running) can reach it. |
+| Secrets | `~/apps/tazkeer/secrets/db.env` and `web.env` (mode 600, folder 700), created once on the server by `scripts/deploy-web.sh` with a random password. They are not in the repository and are never copied back. |
+| Schema | Created by the web app on first use (`web/src/server/db.ts`, table `schema_migrations`): `users`, `sessions`, `quran_bookmarks`, `reading_positions` |
+| Backups | `web/deploy/backup-db.sh`, run daily at 03:17 server time from the `ubuntu` user's crontab (installed by the deploy script; the existing crontab line is kept). Custom-format `pg_dump` into `~/apps/tazkeer/backups` (mode 700), files older than 14 days deleted. Log: `~/apps/tazkeer/backups/backup.log`. Backups are on the same server: an off-server copy is still open. |
+| Restore test | `web/deploy/restore-test.sh` restores the newest dump into a throwaway database in the same container, compares row counts with the live database and drops the copy |
+| Full restore | `docker exec -i tazkeer-db-1 sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner' < ~/apps/tazkeer/backups/<file>.dump` |
