@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
+import { isReviewEdition } from "@/lib/edition";
 import { isLocale, localeDirection, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { themeBootScript } from "@/lib/theme";
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: t.meta.description,
     alternates: { languages: { ar: "/ar", en: "/en" } },
     // Pre-launch: keep every page out of search indexes until Web Gate B/C.
-    robots: { index: false, follow: false },
+    robots: { index: false, follow: false, nocache: isReviewEdition },
   };
 }
 
@@ -50,6 +51,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <a className="skip-link" href="#main">
           {t.a11y.skipToContent}
         </a>
+        {isReviewEdition && (
+          <p className="review-banner" role="note">
+            {t.review.banner}
+          </p>
+        )}
         <SiteHeader locale={locale} t={t} />
         <main id="main" tabIndex={-1}>
           {children}

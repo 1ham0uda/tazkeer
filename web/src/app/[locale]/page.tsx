@@ -3,12 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
+import { isReviewEdition } from "@/lib/edition";
 import { images } from "@/lib/images";
 
 const featureOrder = ["prayer", "qibla", "quran", "adhkar", "hadith", "names", "hijri"] as const satisfies readonly (keyof Dictionary["features"])[];
 
 // Sections with a working browser preview, and their route.
-const liveFeatures = { prayer: "prayer-times", qibla: "qibla", hijri: "prayer-times" } as const;
+const liveFeatures: Partial<Record<(typeof featureOrder)[number], string>> = {
+  prayer: "prayer-times",
+  qibla: "qibla",
+  hijri: "prayer-times",
+  ...(isReviewEdition ? { quran: "quran" } : {}),
+};
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -52,7 +58,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </div>
                 <p>{t.features[key].body}</p>
                 {key in liveFeatures && (
-                  <Link className="card-link" href={`/${locale}/${liveFeatures[key as keyof typeof liveFeatures]}`}>
+                  <Link className="card-link" href={`/${locale}/${liveFeatures[key]}`}>
                     {t.home.open} {locale === "ar" ? "←" : "→"}
                   </Link>
                 )}

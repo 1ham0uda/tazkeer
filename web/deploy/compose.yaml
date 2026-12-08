@@ -26,3 +26,33 @@ services:
     logging:
       driver: json-file
       options: { max-size: "10m", max-file: "3" }
+
+  # Private review copy with religious content (ADR 0005: not public until the
+  # scholarly reviewer signs off). Served only behind Caddy basic auth.
+  review:
+    build:
+      context: ../../web-review
+      args:
+        TAZKEER_EDITION: review
+    image: tazkeer-web-review:${TAZKEER_WEB_TAG:-local}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:13051:3000"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache:uid=1000,gid=1000
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/ar"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

@@ -22,7 +22,8 @@
     "home": "Home",
     "prayer": "Prayer times",
     "credits": "Sources",
-    "qibla": "Qibla"
+    "qibla": "Qibla",
+    "quran": "Quran"
   },
   "home": {
     "eyebrow": "In development",
@@ -240,5 +241,27 @@
     "needPermission": "To show the Qibla on your phone's compass, tap the button and allow motion and orientation access.",
     "starting": "Starting the phone compass… move the phone a little.",
     "staticCaption": "Fixed diagram with north at the top. This is not your device's direction; use the degrees with a compass."
+  },
+  "review": {
+    "banner": "Private review copy. Its religious content has not yet been approved by the scholarly reviewer and is not public."
+  },
+  "quran": {
+    "title": "The Quran",
+    "lead": "The Mushaf in Uthmani script from the Tanzil Project, unchanged.",
+    "surah": "Surah",
+    "surahAr": "سورة",
+    "meccan": "Meccan",
+    "medinan": "Medinan",
+    "ayahCount": "{n} ayahs",
+    "juz": "Juz {n}",
+    "ayahLabel": "Ayah {n}",
+    "surahNav": "Surah navigation",
+    "textSize": "Text size",
+    "smaller": "Smaller text",
+    "larger": "Larger text",
+    "source": "Quran text from the Tanzil Project, copied verbatim:",
+    "version": "Version: Uthmani {version}",
+    "fontNote": "Font: Amiri Quran ({font}), SIL Open Font License. Ayah numbers and juz labels are display additions, not part of the text.",
+    "noticeTitle": "Tanzil Project notice"
   }
 }

@@ -6,15 +6,21 @@ COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 
 FROM deps AS build
-ENV NEXT_TELEMETRY_DISABLED=1
+# "review" builds include the git-ignored religious content export; the
+# public build must never be built from a folder that contains it.
+ARG TAZKEER_EDITION=public
+ENV NEXT_TELEMETRY_DISABLED=1 \
+    TAZKEER_EDITION=$TAZKEER_EDITION
 COPY . .
 RUN pnpm build
 
 FROM node:24-alpine AS run
+ARG TAZKEER_EDITION=public
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
-    HOSTNAME=0.0.0.0
+    HOSTNAME=0.0.0.0 \
+    TAZKEER_EDITION=$TAZKEER_EDITION
 WORKDIR /app
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static

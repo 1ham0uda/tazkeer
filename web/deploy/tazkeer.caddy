@@ -10,8 +10,14 @@ www.tazkeer.app {
 	redir https://tazkeer.app{uri} permanent
 }
 
-# Preview hostname that works before DNS for tazkeer.app points here.
+# Private review copy (religious content not yet approved for the public,
+# ADR 0005). Password-protected; the password is kept in the owner's local
+# .env (TAZKEER_REVIEW_PASSWORD), only its bcrypt hash goes into the installed copy on the VPS (scripts/install-caddy-site.sh).
 tazkeer.148-113-201-16.sslip.io {
+	header X-Robots-Tag "noindex, nofollow, noarchive"
+	basic_auth {
+		tazkeer {REVIEW_PASSWORD_HASH}
+	}
 	encode zstd gzip
-	reverse_proxy 127.0.0.1:13050
+	reverse_proxy 127.0.0.1:13051
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
+import { isReviewEdition } from "@/lib/edition";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { LogoMark } from "./Logo";
@@ -21,6 +22,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
             { href: `/${locale}`, label: t.nav.home },
             { href: `/${locale}/prayer-times`, label: t.nav.prayer },
             { href: `/${locale}/qibla`, label: t.nav.qibla },
+            ...(isReviewEdition ? [{ href: `/${locale}/quran`, label: t.nav.quran }] : []),
           ]}
         />
         <div className="header-tools">

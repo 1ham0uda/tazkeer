@@ -11,7 +11,8 @@ export function NavLinks({ items, label }: { items: Item[]; label: string }) {
     <nav aria-label={label} className="site-nav">
       <ul>
         {items.map((item) => {
-          const current = pathname === item.href || pathname === `${item.href}/`;
+          const isHome = item.href.split("/").length === 2;
+          const current = isHome ? pathname === item.href || pathname === `${item.href}/` : pathname === item.href || pathname.startsWith(`${item.href}/`);
           return (
             <li key={item.href}>
               <Link href={item.href} aria-current={current ? "page" : undefined}>

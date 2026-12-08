@@ -763,6 +763,186 @@ a {
   color: var(--color-success);
 }
 
+/* Review edition */
+
+.review-banner {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-block-end: 1px solid var(--color-warning);
+}
+
+/* Quran */
+
+@font-face {
+  font-family: "Amiri Quran";
+  src: url("/content/fonts/AmiriQuran.ttf") format("truetype");
+  font-display: swap;
+}
+
+.surah-grid {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+
+.surah-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.surah-card:hover {
+  border-color: var(--color-outline);
+}
+
+.surah-num {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 10px;
+  background: var(--color-surface-subtle);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.surah-names {
+  display: grid;
+}
+
+.surah-ar {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.surah-en {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.surah-meta {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  text-align: end;
+  line-height: 1.5;
+}
+
+.reader {
+  max-inline-size: 52rem;
+}
+
+.surah-header {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+}
+
+.surah-header h1 {
+  margin: 0;
+}
+
+.surah-header p {
+  margin: 0;
+}
+
+.size-control {
+  display: flex;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.size-control .icon-button.big {
+  font-size: 1.2rem;
+}
+
+.size-control .icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.quran-page {
+  margin-block-start: var(--space-4);
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius);
+}
+
+.quran-text {
+  font-family: "Amiri Quran", serif;
+  font-size: var(--quran-size, 2rem);
+  line-height: 2.3;
+  text-align: justify;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.quran-text.basmala {
+  text-align: center;
+  margin-block-end: var(--space-3);
+}
+
+.ayah-num {
+  color: var(--color-brand-accent);
+  white-space: nowrap;
+}
+
+[data-theme="light"] .ayah-num {
+  color: #8A5F47;
+}
+
+.juz-mark {
+  display: inline-block;
+  font-family: var(--font-ui-ar);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  padding: 0 var(--space-2);
+  margin-inline: var(--space-1);
+  border-radius: 999px;
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-muted);
+  vertical-align: middle;
+}
+
+.surah-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+  font-weight: 600;
+}
+
+.source-note p {
+  margin: 0 0 var(--space-1);
+}
+
+.notice {
+  white-space: pre-wrap;
+  font-size: 0.8rem;
+  text-align: start;
+  background: var(--color-surface-subtle);
+  padding: var(--space-3);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
 /* Credits */
 
 .prose {
