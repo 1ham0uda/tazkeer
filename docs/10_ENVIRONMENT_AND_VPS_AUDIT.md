@@ -63,3 +63,17 @@ The owner asked to publish the website on the VPS and the `tazkeer.app` domain, 
 **DNS (done 8 December 2026 by the owner in Spaceship):** `A @` and `A www` → `148.113.201.16`, TTL 30 min, on Spaceship nameservers. Caddy obtained Let's Encrypt certificates for `tazkeer.app` and `www.tazkeer.app` (valid to 8 March 2027, renewed automatically). Verified: `https://tazkeer.app/ar` returns 200 with HSTS, `www` redirects 301 to the apex, pages carry `noindex`.
 
 The site stays `noindex` with `robots.txt` blocking crawlers until the web gates in `docs/08_PUBLIC_WEB_PLAN.md` pass.
+
+### Private review copy (8 December 2026)
+
+ADR 0005 keeps religious text off the public site until the scholarly reviewer signs off, so religious content is served only from a second, password-protected container.
+
+| Item | Value |
+|---|---|
+| Container | `tazkeer-review-1`, image `tazkeer-web-review:<git sha>`, built with `TAZKEER_EDITION=review` from `~/apps/tazkeer/web-review`, which includes the git-ignored content export |
+| Port | `127.0.0.1:13051` only |
+| URL | `https://tazkeer.148-113-201-16.sslip.io` (this hostname no longer mirrors the public site) |
+| Access | Caddy `basic_auth`, user `tazkeer`. The password is in the owner's local `.env` (`TAZKEER_REVIEW_PASSWORD`, not committed). `scripts/install-caddy-site.sh` hashes it on the VPS and installs the site file. Responses carry `X-Robots-Tag: noindex, nofollow, noarchive`. |
+| Safety check | `scripts/deploy-web.sh` refuses to start a public image that contains `public/content` or Tanzil text, or that was not built as the public edition |
+
+Verified after deploy: `tazkeer.app/ar/quran` returns 404; the review URL returns 401 without the password and 200 with it.

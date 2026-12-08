@@ -92,3 +92,16 @@ The owner approved a full download and **local development import** of three dat
 | Hisn API fetcher (already run) | `scripts/fetch_hisnmuslim_api.py` |
 
 Imported into `tazkeer_content`: Kutub al-Sittah (6 books, 336 chapters, 34,178 hadiths), Hisn al-Muslim Arabic and English (132 categories / 267 items each), and the Names-of-Allah explanation (99 names, 619 evidence rows). The script is idempotent, deletes only its own edition rows, compares every imported text field against the source files chunk by chunk, and fails on any mismatch; the final run passed all comparisons (34,178 + 534 + 99 + 619 rows). Provider defects (the `en/126.json` JSON syntax error, the `Text` key variant, missing English translations, the fractional chapter id 35.2) are recorded in the report and in `source_defect` columns — stored religious text is never normalized or repaired. Full findings: `docs/13_DATA_COMPLETENESS_REGISTER.md` §7.9.
+
+## Website content export (8 December 2026)
+
+`scripts/export_web_content.py` exports content for the website's **private review build** only:
+
+- Quran text from the database (`tanzil-ar-uthmani-v11`) into git-ignored `web/content/quran/`: `manifest.json`, `surahs.json` and one file per surah.
+- Before writing anything, it compares all 6,236 ayahs byte for byte with the original Tanzil XML and checks counts and basmala placement. Any difference stops the export.
+- The basmala above surahs 2–114 (except 9) is Tanzil's own `bismillah` attribute; nothing is composed.
+- Every output file carries the Tanzil copyright block verbatim. The manifest records each file's SHA-256 and the SHA-256 of the full text (`c787f300…` on 8 December 2026).
+- The Amiri Quran 1.003 font and its OFL text are copied to git-ignored `web/public/content/fonts/`.
+- `web/tests/quran-content.test.ts` re-checks the checksums whenever the export is present.
+
+Translations, tafsir, adhkar and hadith are not exported yet.
