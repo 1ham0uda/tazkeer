@@ -226,8 +226,6 @@
     ],
     "dialLabel": "Compass showing the Qibla at {deg}° from north",
     "distance": "Distance to Makkah: about {km} km",
-    "compassStart": "Use the device compass",
-    "compassStop": "Stop the compass",
     "compassHint": "Hold the phone flat, away from metal and electrical devices. If the direction drifts, move the phone in a figure 8 to calibrate the compass.",
     "facing": "You are facing the Qibla",
     "turn": "Turn {deg}° {dir}",
@@ -237,6 +235,11 @@
     "compassDenied": "Compass access was not allowed. You can use the degrees shown with any compass.",
     "manual": "Without the phone compass: face north using any compass, then turn clockwise by {deg}°.",
     "accuracy": "Phone compasses usually point to magnetic north, which can differ from true north by several degrees in some places, and nearby metal affects them. The degrees shown are from true north.",
-    "method": "The direction is the shortest path over the Earth's surface (great circle), calculated with the Adhan library."
+    "method": "The direction is the shortest path over the Earth's surface (great circle), calculated with the Adhan library.",
+    "compassActivate": "Turn on the compass",
+    "needPermission": "To show the Qibla on your phone's compass, tap the button and allow motion and orientation access.",
+    "starting": "Starting the phone compass… move the phone a little.",
+    "liveCaption": "The compass is on. The mark at the top of the circle is where the top of your phone points.",
+    "staticCaption": "Fixed diagram with north at the top. This is not your device's direction; use the degrees with a compass."
   }
 }
