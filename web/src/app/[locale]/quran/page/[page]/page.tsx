@@ -5,6 +5,7 @@ import { AyahRun } from "@/features/quran/AyahRun";
 import { PageFlip } from "@/features/quran/PageFlip";
 import { QuranTextSize } from "@/features/quran/QuranTextSize";
 import { ReaderTools } from "@/features/quran/ReaderTools";
+import { PageReadToggle } from "@/features/tracker/PageReadToggle";
 import { SourceNote } from "@/features/quran/SourceNote";
 import { PAGE_COUNT, loadManifest, loadPage, loadSurah, loadSurahList, quranAvailable } from "@/features/quran/content";
 import { isLocale, locales } from "@/i18n/config";
@@ -104,6 +105,7 @@ export default async function MushafPage({ params }: { params: Params }) {
           ))}
         </div>
 
+        <PageReadToggle page={p} label={t.tracker.pageRead} progress={t.tracker.pageReadProgress} />
         {pager}
         <PageFlip prev={prev} next={next} />
         <ReaderTools locale={locale} labels={t.quran.reader} surahNames={names} />

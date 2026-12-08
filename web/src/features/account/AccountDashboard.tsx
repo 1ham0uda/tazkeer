@@ -96,6 +96,14 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
         )}
       </section>
 
+      <section className="panel" aria-labelledby={`${id}-tracker`}>
+        <h2 id={`${id}-tracker`}>{t.trackerTitle}</h2>
+        <p className="muted">{t.trackerBody}</p>
+        <Link className="button" href={`/${locale}/tracker`}>
+          {t.trackerLink}
+        </Link>
+      </section>
+
       <section className="panel" aria-labelledby={`${id}-marks`}>
         <h2 id={`${id}-marks`}>{t.bookmarksTitle}</h2>
         {bookmarks.length === 0 ? (

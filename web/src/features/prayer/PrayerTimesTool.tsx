@@ -10,6 +10,9 @@ import { addDays, computeDay, dateInZone, formatTime, nextPrayer, type YMD } fro
 import { countryDefault } from "./defaults";
 import { highLatitudeKeys, methodKeys, prayerKeys, type HighLatitudeKey, type MadhabKey, type MethodKey } from "./methods";
 import type { PrayerPrefs } from "./storage";
+import { Countdown } from "./Countdown";
+import { TrackCheck } from "@/features/tracker/TrackCheck";
+import { PRAYERS } from "@/features/tracker/definitions";
 
 type T = Dictionary["prayer"];
 type H = Dictionary["hijri"];
@@ -33,8 +36,10 @@ function formatDate(instant: Date, timeZone: string, locale: Locale): string {
   return new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone, calendar: "gregory" }).format(instant);
 }
 
-export function PrayerTimesTool({ t, h, locale }: { t: T; h: H; locale: Locale }) {
-  const { ready, prefs, update, now } = usePrayerPrefs();
+type TrackLabels = { markPrayed: string; notYet: string };
+
+export function PrayerTimesTool({ t, h, locale, track }: { t: T; h: H; locale: Locale; track: TrackLabels }) {
+  const { ready, prefs, update, now, refresh } = usePrayerPrefs();
   const [dayOffset, setDayOffset] = useState(0);
 
   if (!ready) return <p className="muted">{t.loadingTool}</p>;
@@ -45,9 +50,11 @@ export function PrayerTimesTool({ t, h, locale }: { t: T; h: H; locale: Locale }
     <TimesView
       t={t}
       h={h}
+      track={track}
       locale={locale}
       prefs={prefs}
       now={now}
+      refresh={refresh}
       dayOffset={dayOffset}
       setDayOffset={setDayOffset}
       onChange={update}
@@ -58,15 +65,17 @@ export function PrayerTimesTool({ t, h, locale }: { t: T; h: H; locale: Locale }
 type ViewProps = {
   t: T;
   h: H;
+  track: TrackLabels;
   locale: Locale;
   prefs: PrayerPrefs;
   now: Date;
+  refresh: () => void;
   dayOffset: number;
   setDayOffset: (n: number) => void;
   onChange: (p: PrayerPrefs) => void;
 };
 
-function TimesView({ t, h, locale, prefs, now, dayOffset, setDayOffset, onChange }: ViewProps) {
+function TimesView({ t, h, track, locale, prefs, now, refresh, dayOffset, setDayOffset, onChange }: ViewProps) {
   const loc = prefs.location!;
   const defaults = countryDefault(loc.countryCode);
   const method: MethodKey = prefs.method ?? defaults.method;
@@ -83,6 +92,7 @@ function TimesView({ t, h, locale, prefs, now, dayOffset, setDayOffset, onChange
   const anyMissing = prayerKeys.some((k) => times[k] === null);
   const dateInstant = times.dhuhr ?? new Date(Date.UTC(ymd.year, ymd.month - 1, ymd.day, 12));
   const hijri = toHijri(ymd);
+  const dayStr = `${ymd.year}-${String(ymd.month).padStart(2, "0")}-${String(ymd.day).padStart(2, "0")}`;
 
   return (
     <div className="prayer-view">
@@ -123,6 +133,7 @@ function TimesView({ t, h, locale, prefs, now, dayOffset, setDayOffset, onChange
         <section className="next-prayer" aria-live="polite">
           <p className="next-label">{t.next}</p>
           <p className="next-name">{t.names[next.key]}</p>
+          <Countdown target={next.at} locale={locale} labels={t.countdown} onElapsed={refresh} />
           <p className="next-time">
             {formatTime(next.at, loc.timeZone, locale)} · {fill(t.inTime, { duration: formatDuration(next.at.getTime() - now.getTime(), locale) })}
           </p>
@@ -137,6 +148,15 @@ function TimesView({ t, h, locale, prefs, now, dayOffset, setDayOffset, onChange
             <li key={key} className={key === "sunrise" ? "is-sunrise" : undefined} data-next={isNext ? "true" : undefined}>
               <span className="time-name">{t.names[key]}</span>
               <span className="time-value">{at ? formatTime(at, loc.timeZone, locale) : t.unavailableTime}</span>
+              {(PRAYERS as readonly string[]).includes(key) && (
+                <TrackCheck
+                  entry={{ kind: "prayer", ref: key, period: dayStr, on: dayStr }}
+                  label={fill(track.markPrayed, { prayer: t.names[key] })}
+                  // Only once the prayer's time has begun.
+                  disabled={dayOffset > 0 || (dayOffset === 0 && (!at || at.getTime() > now.getTime()))}
+                  disabledHint={track.notYet}
+                />
+              )}
             </li>
           );
         })}

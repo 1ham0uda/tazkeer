@@ -31,6 +31,8 @@ export function usePrayerPrefs() {
     };
   }, []);
 
+  const refresh = useCallback(() => setNow(new Date()), []);
+
   const update = useCallback((next: PrayerPrefs) => {
     setPrefs(next);
     try {
@@ -40,5 +42,5 @@ export function usePrayerPrefs() {
     }
   }, []);
 
-  return { ready, prefs, update, now };
+  return { ready, prefs, update, now, refresh };
 }

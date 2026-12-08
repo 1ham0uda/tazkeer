@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { api, hasAuthHint, type Bookmark, type Place } from "@/features/account/client";
+import { saveLastPlace } from "./lastPlace";
 
 export type ReaderLabels = {
   selected: string;
@@ -77,9 +78,9 @@ export function ReaderTools({ locale, labels, surahNames }: { locale: string; la
     return () => window.removeEventListener("keydown", onKey);
   }, [selected]);
 
-  // Save the last ayah read: the first one fully in view, a few seconds after scrolling stops.
+  // Save the last ayah read: the first one in view, a few seconds after scrolling stops.
+  // Always in this browser; also to the account when signed in.
   useEffect(() => {
-    if (!signedIn) return;
     const visible = new Map<Element, boolean>();
     let timer: ReturnType<typeof setTimeout> | undefined;
     const save = () => {
@@ -87,7 +88,8 @@ export function ReaderTools({ locale, labels, surahNames }: { locale: string; la
       const p = first && placeOf(first);
       if (!p || key(p) === lastSaved.current) return;
       lastSaved.current = key(p);
-      void api("/api/quran/position", { method: "PUT", body: p });
+      saveLastPlace(p);
+      if (signedIn) void api("/api/quran/position", { method: "PUT", body: p });
     };
     const io = new IntersectionObserver(
       (entries) => {

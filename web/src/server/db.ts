@@ -44,6 +44,21 @@ const MIGRATIONS: { id: string; sql: string }[] = [
       );
     `,
   },
+  {
+    // ADR 0008: written only when the user turns on tracker sync.
+    id: "002_tracker",
+    sql: `
+      create table tracker_entries (
+        user_id uuid not null references users(id) on delete cascade,
+        kind text not null check (kind in ('prayer', 'adhkar', 'quran_page', 'khatma', 'hadith')),
+        ref text not null check (length(ref) between 1 and 80),
+        period text not null check (length(period) <= 10),
+        done_on date not null,
+        updated_at timestamptz not null default now(),
+        primary key (user_id, kind, ref, period)
+      );
+    `,
+  },
 ];
 
 function getPool(): Pool {

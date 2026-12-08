@@ -25,7 +25,8 @@
     "qibla": "Qibla",
     "quran": "Quran",
     "account": "My account",
-    "login": "Log in"
+    "login": "Log in",
+    "tracker": "Tracker"
   },
   "home": {
     "eyebrow": "In development",
@@ -186,7 +187,12 @@
       "Turkey": "Turkey (approximation)"
     },
     "credit": "Times are calculated with the Adhan library (MIT licence). City data from GeoNames (CC BY 4.0).",
-    "loadingTool": "Loading…"
+    "loadingTool": "Loading…",
+    "countdown": {
+      "hours": "hours",
+      "minutes": "minutes",
+      "seconds": "seconds"
+    }
   },
   "hijri": {
     "months": [
@@ -333,11 +339,14 @@
       "network": "Could not connect. Check your internet connection.",
       "server": "Something went wrong on the server. Please try later.",
       "origin": "Request not allowed."
-    }
+    },
+    "trackerLink": "Open the tracker",
+    "trackerTitle": "Tracker",
+    "trackerBody": "Your prayers, reading and adhkar, day by day and month by month."
   },
   "privacy": {
     "title": "Privacy",
-    "lead": "Tazkeer works without an account. If you create one, this is everything we keep, and why.",
+    "lead": "Tazkeer works without an account. This is everything we keep, when, and why.",
     "sections": [
       [
         "Without an account",
@@ -348,6 +357,11 @@
         "If you create an account",
         "We keep your email address, the name you enter, a scrypt hash of your password (never the password itself), and the dates the account was created and last used.",
         "We also keep what you choose to save: bookmarks (surah, ayah, page and when you added it) and your last reading place."
+      ],
+      [
+        "Tracker",
+        "Your tracker records (the prayers, pages, adhkar and hadith you tick) are kept in your browser only. They are sent to our server only if you turn on “Sync with my account” yourself; then we keep only each record's type, ID and date.",
+        "You can turn sync off and delete the account copy at any time from the tracker page; it is also deleted with your account. We do not analyse these records or use them for anything else."
       ],
       [
         "Cookies",
@@ -364,5 +378,77 @@
       ]
     ],
     "updated": "Last updated: 8 December 2026"
+  },
+  "tracker": {
+    "title": "Tracker",
+    "lead": "Record your prayers, reading and adhkar to follow your own progress day by day and month by month. It is for you alone.",
+    "loading": "Loading…",
+    "localOnlyTitle": "Saved on this device only",
+    "localOnly": "What you record here stays in this browser and is not sent to our server.",
+    "syncAsk": "Sync with my account",
+    "syncExplain": "With sync on, your records (prayers, pages, adhkar and their dates) are sent to your account so you can see them on any device. You can turn it off and delete the account copy at any time.",
+    "syncOn": "Turn on sync",
+    "syncNeedsAccount": "To sync between your devices you need an account.",
+    "createAccount": "Create an account",
+    "syncedTitle": "Synced with your account",
+    "synced": "All your records are saved in your account.",
+    "syncing": "Syncing…",
+    "syncPending": "Some changes have not been sent yet; they will be sent when you are back online.",
+    "syncFailed": "Sync failed. Please try later.",
+    "syncOff": "Turn off sync",
+    "syncOffDelete": "Turn off and delete the account copy",
+    "syncOffKeep": "Turn off and keep the account copy",
+    "cancel": "Cancel",
+    "today": "Today",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "prayersTitle": "Prayers",
+    "adhkarTitle": "Adhkar",
+    "adhkar": {
+      "morning": "Morning adhkar",
+      "evening": "Evening adhkar"
+    },
+    "prayerHint": "You can also tick each prayer on the",
+    "prayerTimesLink": "prayer times page",
+    "markPrayed": "I prayed {prayer}",
+    "notYet": "Its time has not begun yet",
+    "quranTitle": "The Quran",
+    "khatmaN": "Reading {n} of the whole Quran",
+    "completedKhatmas": "Completed: {n}",
+    "pagesOf": "{n} of {total} pages",
+    "lastPlace": "Last place: Surah {surah}, ayah {ayah} — page {page}",
+    "continueLast": "Continue from last place",
+    "firstUnread": "First unmarked page: {n}",
+    "quranHint": "The percentage counts the pages you ticked with “I read this page” under each Mushaf page.",
+    "newKhatma": "Start a new reading",
+    "newKhatmaConfirm": "A new reading starts from zero; the pages of the current one stay in your history.",
+    "pageRead": "I read this page",
+    "pageReadProgress": "Current reading: {percent}% ({n} pages)",
+    "hadithTitle": "Hadith",
+    "hadithCount": "Hadith you have read: {n}",
+    "hadithSoon": "When the hadith section is added, each hadith will have an “I read it” mark that shows up here.",
+    "overTime": "Over time",
+    "week": "Week",
+    "month": "Month",
+    "last7": "Last 7 days",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "thisPeriod": "Last 7 days",
+    "prevPeriod": "7 days before",
+    "thisMonth": "This month",
+    "prevMonthCol": "Month before",
+    "stats": {
+      "prayers": "Prayers recorded",
+      "fullDays": "Days with all five",
+      "adhkar": "Adhkar",
+      "quranPages": "Quran pages",
+      "hadith": "Hadith"
+    },
+    "monthInProgress": "This month is not over yet, so it is compared with a full month.",
+    "calendarLabel": "Prayers recorded on each day of the month",
+    "calendarDay": "Day {day}: {n} of 5",
+    "gentle": "These numbers only reflect what you recorded. They are a reminder for you, not a judgement of your worship.",
+    "clear": "Delete tracker records from this device",
+    "clearConfirm": "Everything you recorded in this browser will be deleted permanently."
   }
 }
