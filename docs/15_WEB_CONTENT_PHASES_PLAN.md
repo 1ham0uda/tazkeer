@@ -14,7 +14,10 @@
 | 3. Hadith | Live: browse, "read" marks, go to number, search |
 | 4. Names of Allah | Live |
 | 5. Tracker | Live. Rebuilt page; the record follows the account (ADR 0008 update) |
-| 6. Remaining web items | Hijri calendar and CSP live. Off-server backups and password reset wait for owner choices |
+| 6. Remaining web items | Hijri calendar and CSP live. Off-server backups and email (password reset, sign-up verification, reminders) are left for last, by owner choice |
+| 7. Owner additions | Live: adhkar counts and tasbih saved to the account (ADR 0010); upcoming seasonal dates; tafsir al-Muyassar and the English translation (ADR 0011); account settings; terms page; Quran search; khatma plans; fasting and qada |
+| 8. Accessibility pass | Automated check of 24 pages: every control named, every input labelled, no duplicate IDs, one h1, lang and dir set. Text contrast is at least 4.5:1, except the accent on dark surfaces (4.4:1), which is used only for large text and icons |
+| Later | Support tickets with the admin page; opening search indexing for the whole site; recitation audio (sources researched, owner decision needed); mosque locations (paused) |
 
 ## Where we were before this plan
 
