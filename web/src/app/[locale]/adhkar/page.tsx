@@ -55,6 +55,18 @@ export default async function AdhkarIndexPage({ params }: { params: Params }) {
               </Link>
             </li>
           ))}
+          <li>
+            <Link href={`/${locale}/tasbih`} className="featured-card session-card">
+              <span className="session-icon" aria-hidden="true">
+                <Icon name="beads" size={24} />
+              </span>
+              <span className="featured-title">{t.tasbih.title}</span>
+              <span className="featured-meta">
+                {t.tasbih.open}
+                <Icon name="arrow-end" size={16} />
+              </span>
+            </Link>
+          </li>
           {featured.map((c) => (
             <li key={c.id}>
               <Link href={`/${locale}/adhkar/${c.id}`} className="featured-card">

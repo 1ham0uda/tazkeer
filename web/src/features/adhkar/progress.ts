@@ -1,44 +1,49 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { hasAuthHint } from "@/features/account/client";
+import { fetchState, pushState } from "@/features/sync/client";
+import { countsName, maxMerge, parseCounts, type Counts } from "@/features/sync/state";
 import { localDate } from "@/features/tracker/definitions";
 
 /**
- * Today's tap counts for adhkar, kept only in this browser and reset each
- * day. Counts are never sent anywhere; completion of morning/evening adhkar
- * goes to the tracker, which has its own privacy rules (ADR 0008).
+ * Today's tap counts (adhkar items and tasbih), reset each day.
+ * Signed out: kept in this browser only. Signed in: saved to the account
+ * (ADR 0010) so the count continues on any device; the newer copy wins, and
+ * counts made before signing in are merged in (larger value per key).
  *
- * Key: `<category>:<session>:<item>`, where session is "morning"/"evening"
- * on those pages, the prayer on the after-prayer page, and "" elsewhere.
+ * Keys: `<category>:<session>:<item>` for adhkar (session is "morning"/
+ * "evening", the prayer on the after-prayer page, or ""), `t:<id>` for tasbih.
  */
 const KEY = "tazkeer-adhkar-progress-v1";
 
-/** Part of the count key: "morning"/"evening", a prayer for the after-prayer chapter, or "". */
 export type Session = string;
-type Progress = { date: string; counts: Record<string, number> };
+type Progress = { date: string; counts: Counts; updatedAt: number; guest: boolean };
 
 export const countKey = (category: number, session: Session, item: number) => `${category}:${session}:${item}`;
 
-
-/** Keeps only today's counts, dropping malformed values. */
+/** Keeps only today's well-formed counts. */
 export function normalize(raw: unknown, today: string): Progress {
   const value = raw as Partial<Progress> | null;
-  if (!value || value.date !== today || typeof value.counts !== "object" || value.counts === null) return { date: today, counts: {} };
-  const counts: Record<string, number> = {};
-  for (const [k, n] of Object.entries(value.counts)) if (/^\d+:[a-z]*:\d+$/.test(k) && Number.isInteger(n) && (n as number) > 0) counts[k] = n as number;
-  return { date: today, counts };
+  const fresh = { date: today, counts: {}, updatedAt: 0, guest: false };
+  if (!value || value.date !== today) return fresh;
+  const counts: Counts = {};
+  for (const [k, n] of Object.entries(value.counts ?? {})) {
+    const one = parseCounts({ [k]: n });
+    if (one) Object.assign(counts, one);
+  }
+  return { date: today, counts, updatedAt: Number.isFinite(value.updatedAt) ? (value.updatedAt as number) : 0, guest: value.guest === true };
 }
 
-const EMPTY: Progress = { date: "", counts: {} };
+const EMPTY: Progress = { date: "", counts: {}, updatedAt: 0, guest: false };
 let state: Progress | null = null;
 const listeners = new Set<() => void>();
 
 function read(): Progress {
-  const today = localDate();
   try {
-    return normalize(JSON.parse(window.localStorage.getItem(KEY) ?? "null"), today);
+    return normalize(JSON.parse(window.localStorage.getItem(KEY) ?? "null"), localDate());
   } catch {
-    return { date: today, counts: {} };
+    return { date: localDate(), counts: {}, updatedAt: 0, guest: false };
   }
 }
 
@@ -47,8 +52,8 @@ function get(): Progress {
   return state;
 }
 
-function write(counts: Record<string, number>) {
-  state = { date: localDate(), counts };
+function save(next: Progress) {
+  state = next;
   try {
     window.localStorage.setItem(KEY, JSON.stringify(state));
   } catch {
@@ -57,6 +62,46 @@ function write(counts: Record<string, number>) {
   listeners.forEach((l) => l());
 }
 
+let timer: ReturnType<typeof setTimeout> | null = null;
+function schedulePush() {
+  if (!hasAuthHint()) return;
+  if (timer) clearTimeout(timer);
+  timer = setTimeout(async () => {
+    timer = null;
+    const p = get();
+    const r = await pushState(countsName(p.date), p.counts, p.updatedAt);
+    const counts = r?.newer && parseCounts(r.newer.data);
+    if (counts && r?.newer && get().date === p.date) save({ ...get(), counts, updatedAt: r.newer.updatedAt, guest: false });
+  }, 600);
+}
+
+function write(counts: Counts) {
+  save({ date: localDate(), counts, updatedAt: Date.now(), guest: get().guest || !hasAuthHint() });
+  schedulePush();
+}
+
+let syncing = false;
+/** Brings today's counts in line with the account (on load and when the tab returns). */
+export async function syncProgress(): Promise<void> {
+  if (syncing || !hasAuthHint()) return;
+  syncing = true;
+  try {
+    const local = get();
+    const remote = await fetchState<Counts>(countsName(local.date));
+    if (!remote) return;
+    const remoteCounts = (remote.data && parseCounts(remote.data)) || {};
+    if (local.guest) {
+      // Counted before signing in: add to the account's copy.
+      save({ ...local, counts: maxMerge(remoteCounts, local.counts), updatedAt: Date.now(), guest: false });
+      schedulePush();
+    } else if (remote.updatedAt > local.updatedAt) save({ ...local, counts: remoteCounts, updatedAt: remote.updatedAt });
+    else if (local.updatedAt > remote.updatedAt) schedulePush();
+  } finally {
+    syncing = false;
+  }
+}
+
+let watching = false;
 function subscribe(listener: () => void) {
   listeners.add(listener);
   const onStorage = (e: StorageEvent) => {
@@ -65,6 +110,13 @@ function subscribe(listener: () => void) {
     listeners.forEach((l) => l());
   };
   window.addEventListener("storage", onStorage);
+  if (!watching) {
+    watching = true;
+    void syncProgress();
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") void syncProgress();
+    });
+  }
   return () => {
     listeners.delete(listener);
     window.removeEventListener("storage", onStorage);
@@ -77,10 +129,10 @@ export function useAdhkarProgress() {
   return { counts: progress.counts, ready };
 }
 
-/** Adds one tap (never past `max`) and returns the updated counts. */
-export function tap(key: string, max: number): Record<string, number> {
+/** Adds one tap (never past `max`, if given) and returns the updated counts. */
+export function tap(key: string, max?: number): Counts {
   const counts = { ...get().counts };
-  counts[key] = Math.min(max, (counts[key] ?? 0) + 1);
+  counts[key] = Math.min(max ?? Number.MAX_SAFE_INTEGER, (counts[key] ?? 0) + 1);
   write(counts);
   return counts;
 }
@@ -89,4 +141,9 @@ export function resetKeys(keys: string[]) {
   const counts = { ...get().counts };
   for (const k of keys) delete counts[k];
   write(counts);
+}
+
+/** Removes today's counts from this browser (on sign-out). */
+export function clearProgress() {
+  save({ date: localDate(), counts: {}, updatedAt: 0, guest: false });
 }

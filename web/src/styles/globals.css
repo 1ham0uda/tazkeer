@@ -2863,3 +2863,207 @@ button.ayah-num.is-bookmarked {
   border-radius: 999px;
   padding-inline: 0.9rem;
 }
+
+/* Tasbih */
+
+.tasbih {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+}
+
+.tasbih-tabs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tasbih-tabs button {
+  min-block-size: 2.4rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-outline);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tasbih-tabs button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.tasbih-tabs .tasbih-add {
+  border-style: dashed;
+  color: var(--color-muted);
+}
+
+.tasbih-stage {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+}
+
+.tasbih-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: min(260px, 78vw);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 40%, var(--color-surface), var(--color-bg) 75%);
+  box-shadow: 0 10px 30px color-mix(in srgb, #000 25%, transparent), inset 0 0 0 1px var(--color-border-subtle);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s;
+}
+
+.tasbih-button:active {
+  transform: scale(0.97);
+}
+
+.tasbih-button svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.tasbih-button.is-pulse {
+  animation: tasbih-pulse 0.7s ease-out;
+}
+
+@keyframes tasbih-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-brand-accent) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 28px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tasbih-button.is-pulse {
+    animation: none;
+  }
+}
+
+.tasbih-count {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  line-height: 1.1;
+}
+
+.tasbih-count strong {
+  font-size: 3.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tasbih-count small {
+  font-size: 1rem;
+  color: var(--color-muted);
+}
+
+.tasbih-label {
+  margin-block-start: var(--space-2);
+  max-inline-size: 11rem;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tasbih-status {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.tasbih-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.tasbih-stats div {
+  padding: var(--space-3);
+  border-radius: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  text-align: center;
+}
+
+.tasbih-stats dt {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.tasbih-stats dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tasbih-actions {
+  justify-content: center;
+}
+
+.tasbih-form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.tasbih-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tasbih-targets legend {
+  font-weight: 600;
+  margin-block-end: var(--space-2);
+}
+
+.tasbih-targets button {
+  min-block-size: 2.4rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-outline);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tasbih-targets button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+a.chip-stat {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+a.chip-stat:hover {
+  outline: 1px solid var(--color-outline);
+}

@@ -59,6 +59,20 @@ const MIGRATIONS: { id: string; sql: string }[] = [
       );
     `,
   },
+  {
+    // Small per-user documents that follow the account (ADR 0010): daily
+    // counter state ("counts:YYYY-MM-DD") and the tasbih list ("tasbih").
+    id: "003_user_state",
+    sql: `
+      create table user_state (
+        user_id uuid not null references users(id) on delete cascade,
+        name text not null check (name ~ '^(counts:[0-9]{4}-[0-9]{2}-[0-9]{2}|tasbih)$'),
+        data jsonb not null,
+        updated_at timestamptz not null,
+        primary key (user_id, name)
+      );
+    `,
+  },
 ];
 
 function getPool(): Pool {

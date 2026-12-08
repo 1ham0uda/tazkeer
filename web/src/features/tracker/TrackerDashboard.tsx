@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import { hasAuthHint } from "@/features/account/client";
+import { useAdhkarProgress } from "@/features/adhkar/progress";
 import { readLastPlace, type LastPlace } from "@/features/quran/lastPlace";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { DAILY_ADHKAR, PRAYERS, QURAN_PAGES, addDaysTo, localDate } from "./definitions";
@@ -26,6 +27,7 @@ type Props = { locale: string; t: T; prayerNames: Record<string, string>; surahN
 
 export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: Props) {
   const tracker = useTracker();
+  const { counts } = useAdhkarProgress();
   const { entries, ready } = tracker;
   const [signedIn, setSignedIn] = useState(false);
   const [today, setToday] = useState("");
@@ -59,6 +61,8 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
   const pagesOnDay = list.filter((e) => e.kind === "quran_page" && e.on === day).length;
   const hadithOnDay = list.filter((e) => e.kind === "hadith" && e.on === day).length;
   const hadithTotal = list.filter((e) => e.kind === "hadith").length;
+  // Tasbih counts exist for today only (they reset daily, ADR 0010).
+  const tasbihToday = Object.entries(counts).reduce((sum, [k, n]) => (k.startsWith("t:") ? sum + n : sum), 0);
 
   // Period comparison
   let range: { from: string; to: string }, current: Summary, previous: Summary, periodTitle: string;
@@ -149,6 +153,11 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
           <span className="chip-stat">
             <strong>{num.format(hadithOnDay)}</strong> {t.todayHadith}
           </span>
+          {day === today && (
+            <Link className="chip-stat" href={`/${locale}/tasbih`}>
+              <strong>{num.format(tasbihToday)}</strong> {t.todayTasbih}
+            </Link>
+          )}
         </div>
         <p className="fine-print tracker-links">
           {ADHKAR_PAGES.map(([key, path]) => (

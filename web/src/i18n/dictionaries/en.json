@@ -29,7 +29,8 @@
     "tracker": "Tracker",
     "adhkar": "Adhkar",
     "hadith": "Hadith",
-    "names": "Names of Allah"
+    "names": "Names of Allah",
+    "tasbih": "Tasbih"
   },
   "home": {
     "eyebrow": "In development",
@@ -381,7 +382,7 @@
       [
         "Search and the adhkar counter",
         "When you search the hadith, your search words are sent to our server only to find results, inside the request rather than in the page address. We do not store or log them. To prevent abuse we count searches per IP address in the server's memory, and that count is cleared within an hour.",
-        "The adhkar counter stays in your browser only and starts again each day. Completing the morning, evening, waking, sleep or after-prayer adhkar is recorded in the tracker, under the tracker rules above."
+        "Adhkar counter and tasbih: if you are not logged in they stay in your browser only. If you log in, today's counts and your tasbih counters (the names you write and their totals) are saved in your account so you can continue on any device; we delete daily counts older than 400 days. Completing the morning, evening, waking, sleep or after-prayer adhkar is recorded in the tracker."
       ],
       [
         "Cookies",
@@ -489,7 +490,8 @@
       "after": "After-prayer adhkar"
     },
     "logIn": "Log in",
-    "afterPrayerTitle": "After the prayer"
+    "afterPrayerTitle": "After the prayer",
+    "todayTasbih": "Tasbih today"
   },
   "adhkar": {
     "title": "Adhkar",
@@ -515,7 +517,7 @@
     "repeatTwice": "Twice",
     "markTracker": "I completed the {session} today",
     "trackerLink": "Tracker",
-    "countsNote": "Counts stay on this device only and start again each day.",
+    "countsNote": "Logged in, the counter is saved to your account so you can continue on any device. It starts again each day.",
     "repeatNote": "Repeat counts follow the source's repeat field; the text is shown unchanged.",
     "translation": "English translation",
     "transliteration": "Transliteration",
@@ -605,5 +607,32 @@
     "source": "Source: {book} by {author}, via the {repo} repository (version {version}). Ayahs under \"From the Quran\" are the Tanzil text, as on the site's Quran pages.",
     "explanationNote": "The explanation is quoted from the book unchanged, including ayahs in the book's own spelling.",
     "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete. If you find an error, please contact us."
+  },
+  "tasbih": {
+    "title": "Tasbih",
+    "lead": "A tap counter for tasbih that keeps today's count and your total. Name each counter as you like.",
+    "defaultLabel": "Tasbih",
+    "tap": "Tap to count",
+    "tapLabel": "Count; today's total {n}",
+    "today": "Today",
+    "total": "Total",
+    "target": "Target",
+    "noTarget": "No target",
+    "roundDone": "Round complete",
+    "resetToday": "Reset today's count",
+    "add": "New counter",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteConfirm": "This counter and its total will be deleted.",
+    "label": "Name",
+    "labelHint": "Write what you want to count.",
+    "counters": "Your counters",
+    "savedLocal": "Saved on this device. Log in to find it on any device.",
+    "savedAccount": "Saved in your account and available on any device.",
+    "keyboard": "You can also press the space bar to count.",
+    "open": "Open the tasbih",
+    "roundsLabel": "Rounds"
   }
 }
