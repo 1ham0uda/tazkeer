@@ -15,6 +15,7 @@ const liveFeatures: Partial<Record<(typeof featureOrder)[number], string>> = {
   hijri: "prayer-times",
   quran: "quran",
   adhkar: "adhkar",
+  hadith: "hadith",
 };
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {

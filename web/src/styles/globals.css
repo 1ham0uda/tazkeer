@@ -2010,3 +2010,178 @@ button.ayah-num.is-bookmarked {
 .featured-grid + .index-heading {
   margin-block-start: var(--space-5);
 }
+
+/* Hadith */
+
+.book-grid .featured-card {
+  min-block-size: 9rem;
+}
+
+.book-progress {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.chapter-header .book-progress {
+  inline-size: min(18rem, 100%);
+  margin-block-start: var(--space-2);
+}
+
+.book-tools {
+  display: flex;
+  justify-content: center;
+  margin-block: var(--space-4) var(--space-2);
+}
+
+.goto-hadith {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.goto-hadith input {
+  inline-size: 7rem;
+}
+
+.form-hint {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-danger);
+}
+
+.part-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block: var(--space-4) var(--space-3);
+}
+
+.part-nav > :last-child {
+  justify-self: end;
+}
+
+.part-nav .button-quiet {
+  text-decoration: none;
+}
+
+.hadith-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.hadith {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) clamp(1rem, 3vw, 1.75rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+  scroll-margin-block-start: var(--space-4);
+}
+
+.hadith:target {
+  border-color: var(--color-brand-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-accent) 35%, transparent);
+}
+
+.hadith-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.hadith-num {
+  padding: 0.15rem 0.75rem;
+  border-radius: 8px;
+  background: var(--color-surface-subtle);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hadith-tools {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.chip-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-block-size: 2.25rem;
+  padding-inline: 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-subtle);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-button:hover:not(:disabled) {
+  border-color: var(--color-outline);
+}
+
+.chip-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.read-toggle svg {
+  color: transparent;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 999px;
+}
+
+.read-toggle.is-done {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.read-toggle.is-done svg {
+  color: inherit;
+  border-color: currentColor;
+}
+
+.hadith-text {
+  margin: 0;
+  font-family: "Amiri", var(--font-ui-ar);
+  font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  line-height: 2;
+  text-align: start;
+}
+
+.hadith-en {
+  display: grid;
+  gap: var(--space-1);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px dashed var(--color-border-subtle);
+  font-size: 0.95rem;
+}
+
+.hadith-en p {
+  margin: 0;
+}
+
+.narrator {
+  font-weight: 600;
+}
+
+.featured-grid + .source-note,
+.chapter-list + .source-note {
+  margin-block-start: var(--space-5);
+}

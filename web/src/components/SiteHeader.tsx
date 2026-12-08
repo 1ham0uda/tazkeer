@@ -24,6 +24,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
             { href: `/${locale}/qibla`, label: t.nav.qibla },
             { href: `/${locale}/quran`, label: t.nav.quran },
             { href: `/${locale}/adhkar`, label: t.nav.adhkar },
+            { href: `/${locale}/hadith`, label: t.nav.hadith },
             { href: `/${locale}/tracker`, label: t.nav.tracker },
           ]}
         />

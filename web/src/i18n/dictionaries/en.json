@@ -27,7 +27,8 @@
     "account": "My account",
     "login": "Log in",
     "tracker": "Tracker",
-    "adhkar": "Adhkar"
+    "adhkar": "Adhkar",
+    "hadith": "Hadith"
   },
   "home": {
     "eyebrow": "In development",
@@ -493,5 +494,38 @@
     "source": "Source: {book} by {author}, as published on {site} (version {version}).",
     "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete. If you find an error, please contact us.",
     "noTakhrij": "The source does not give a reference (takhrij) for each item."
+  },
+  "hadith": {
+    "title": "Hadith",
+    "lead": "The six books in full: Sahih al-Bukhari, Sahih Muslim, and the Sunan of al-Nasa'i, Abu Dawud, al-Tirmidhi and Ibn Majah, arranged by book and chapter.",
+    "books": "Collections",
+    "hadithCount": "{n} hadiths",
+    "chapterCount": "{n} books",
+    "chapters": "Books",
+    "range": "Hadiths {first}–{last}",
+    "goTo": "Go to a hadith",
+    "goToLabel": "Hadith number in this edition",
+    "goToButton": "Go",
+    "goToInvalid": "Enter a number from 1 to {max}.",
+    "numberNote": "Numbers run in sequence within each collection in this edition and may differ from the standard reference numbering.",
+    "part": "Page {n} of {total}",
+    "prevPart": "Previous",
+    "nextPart": "Next",
+    "prevChapter": "Previous book",
+    "nextChapter": "Next book",
+    "back": "All collections",
+    "read": "Read",
+    "readLabel": "I read hadith no. {n}",
+    "progress": "{n} of {total} read",
+    "copy": "Copy",
+    "copied": "Copied",
+    "link": "Link to this hadith",
+    "copyNumber": "No. {n} in this edition",
+    "translation": "English translation",
+    "translatorUnknown": "translator not identified",
+    "noTranslation": "The source has no English translation for this hadith.",
+    "noGrading": "This edition does not include hadith gradings, so none are shown.",
+    "source": "Source: the text of the six books and their English translation as on {site}, via the {repo} repository (version {version}).",
+    "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete. If you find an error, please contact us."
   }
 }
