@@ -37,7 +37,7 @@ ssh "$HOST" 'set -e; d=$HOME/'"$APP_DIR"'/secrets; mkdir -p "$d"; chmod 700 "$d"
     printf "DATABASE_URL=postgresql://tazkeer:%s@db:5432/tazkeer\n" "$pw" > "$d/web.env"
     echo "created database secrets"
   fi
-  job="17 3 * * * \$HOME/'"$APP_DIR"'/web/deploy/backup-db.sh >> \$HOME/'"$APP_DIR"'/backups/backup.log 2>&1"
+  job="47 3 * * * \$HOME/'"$APP_DIR"'/web/deploy/backup-db.sh >> \$HOME/'"$APP_DIR"'/backups/backup.log 2>&1"
   mkdir -p "$HOME/'"$APP_DIR"'/backups"; chmod 700 "$HOME/'"$APP_DIR"'/backups"
   (crontab -l 2>/dev/null | grep -v "tazkeer/web/deploy/backup-db.sh"; echo "$job") | crontab -'
 
