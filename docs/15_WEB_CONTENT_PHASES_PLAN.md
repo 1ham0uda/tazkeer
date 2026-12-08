@@ -1,0 +1,89 @@
+# Web content phases plan: adhkar, hadith, Names of Allah, tracker
+
+**Status:** Proposed, 8 December 2026. Waiting for the owner to approve step 0 before any work starts.
+
+**Scope note:** The web version does not need offline support (no PWA, service worker or offline caching). This is the owner's decision of 8 December 2026. Offline-first applies to the mobile app only.
+
+## Where we are
+
+Live on tazkeer.app (commit `3e0b9e4`):
+
+- Prayer times, with a live countdown and prayer ticks.
+- Qibla.
+- The Quran by surah and by page (604 pages), with text sizes, bookmarks and last place.
+- Accounts: sign-up, login, dashboard and account deletion.
+- The tracker: prayers, Quran pages and khatma, and the foundation for adhkar and hadith. It works locally by default, with optional sync to the account.
+- Daily database backups, with a tested restore.
+
+Not on the site yet: adhkar, hadith and Names of Allah. Their data is imported into the local development database only (ADR 0002). ADR 0003 records the owner's override for publishing them. It is not a rights clearance, and scholarly review has not started.
+
+## Step 0: owner decisions (before work starts)
+
+1. **Publication decision:** a written decision (new ADR) to publish adhkar, hadith and Names of Allah on the public site, like ADR 0006 for the Quran.
+2. **Review note:** a short note in each section naming the source and saying that scholarly review is pending. Recommended.
+3. **English translation:** the translator of the hadith and *Hisn al-Muslim* translations is unknown. Either show the translation labelled "translator not identified", or show the Arabic only in the English UI.
+4. **Hadith numbers:** the numbers are sequential within this edition, not the standard reference numbering. They will be labelled "number in this edition".
+5. **No gradings:** the dataset has no grading fields, so no grade will be shown. No grade will be inferred.
+6. **Search indexing** stays off.
+
+## Phase 1: content export
+
+- Extend `scripts/export_web_content.py` to export adhkar, hadith and Names of Allah.
+- Compare every text byte for byte with the raw source. On any mismatch, nothing is written.
+- Give every item a stable ID, shared by web, mobile and the tracker:
+  - `hisn:<ID>` for adhkar;
+  - `<book>:<id>` for hadith;
+  - `name:<n>` for Names of Allah.
+- The deploy script admits only the content folders the owner has approved.
+
+## Phase 2: adhkar (*Hisn al-Muslim*, 132 chapters)
+
+- An index of all chapters, with morning/evening, after-prayer and sleep first.
+- A tap counter on each item, using the source `REPEAT` count, with a reset.
+- Finishing the morning or evening adhkar marks the tracker. The user can also mark it by hand.
+- After each prayer, the prayer-times page links to the after-prayer adhkar.
+- Morning and evening are one chapter in the source. The user tells them apart by time of day or by choosing.
+- The source `AUDIO` field is not used, because audio rights are separate.
+
+## Phase 3: hadith (Kutub al-Sittah, 34,178 hadiths)
+
+- Browse by book, then chapter. Large chapters are split into pages.
+- Each hadith has a "read" toggle for the tracker, a stable link, and copy with source.
+- Each book page shows the share of hadiths read in that book.
+- Search comes after browsing, as its own step. Its index is kept separate from the canonical text, and search queries are not logged.
+
+## Phase 4: Names of Allah (99 names)
+
+- An index of the names, and a page per name: meaning, explanation, evidence and references.
+- Quranic evidence is shown from the Tanzil edition, never from the book's JSON, and links to the ayah in the reader.
+
+## Phase 5: tracker redesign
+
+- **Today:** prayers, morning/evening adhkar, Quran pages, hadiths read.
+- **Week and month:** drawn charts and a comparison with the previous period.
+- **Progress:** khatma percentage and progress per hadith book.
+- **Export and import** of the user's own data.
+- No streaks or guilt messages (AGENTS.md §8).
+- Any new tracker kind (for example after-prayer adhkar) is added to the shared contract and recorded in ADR 0008.
+
+## Phase 6: remaining web items
+
+- A Hijri calendar page.
+- A Content Security Policy.
+- Off-server backups. The owner must choose a destination.
+- Password reset and email verification. The owner must choose an email service.
+
+**Not possible yet, because no cleared source exists:**
+
+- tafsir;
+- translations of the Quran;
+- recitation audio;
+- a zakat calculator, which needs a reviewed methodology.
+
+## How each phase is done
+
+1. Implement, test, and review the pages in Arabic and English and on a phone.
+2. Commit, push and deploy with `scripts/deploy-web.sh`, then check the result on tazkeer.app.
+3. Report what was done and what is still open.
+
+A phase starts only once the one before it is live.
