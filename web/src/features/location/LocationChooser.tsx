@@ -3,8 +3,9 @@
 import { useCallback, useId, useMemo, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { loadCities, nearestCity, searchCities, type City, type CityData } from "@/features/prayer/cities";
+import { loadCities, searchCities, type City, type CityData } from "@/features/prayer/cities";
 import type { SavedLocation } from "@/features/prayer/storage";
+import { gpsLocation } from "./gps";
 
 type T = Dictionary["prayer"];
 
@@ -18,8 +19,6 @@ export function countryName(code: string, locale: Locale): string {
     return code;
   }
 }
-
-const round3 = (n: number) => Math.round(n * 1000) / 1000;
 
 export function LocationChooser({ t, locale, onChoose }: { t: T; locale: Locale; onChoose: (l: SavedLocation) => void }) {
   const [query, setQuery] = useState("");
@@ -59,18 +58,8 @@ export function LocationChooser({ t, locale, onChoose }: { t: T; locale: Locale;
         const d = await ensureCities();
         setLocating(false);
         if (!d) return;
-        const lat = round3(pos.coords.latitude);
-        const lon = round3(pos.coords.longitude);
-        const near = nearestCity(d, lat, lon);
-        if (!near) return;
-        onChoose({
-          source: "gps",
-          name: near.city.name,
-          countryCode: near.city.countryCode,
-          lat,
-          lon,
-          timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || near.city.timeZone,
-        });
+        const loc = gpsLocation(d, pos.coords.latitude, pos.coords.longitude, Intl.DateTimeFormat().resolvedOptions().timeZone);
+        if (loc) onChoose(loc);
       },
       (err) => {
         setLocating(false);

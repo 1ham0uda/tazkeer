@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { LocationChooser, countryName, fill } from "@/features/location/LocationChooser";
-import { usePrayerPrefs } from "@/features/location/usePrayerPrefs";
+import { usePrayerPrefs, type Moved } from "@/features/location/usePrayerPrefs";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatHijri, toHijri } from "@/features/hijri/hijri";
@@ -42,7 +42,7 @@ type TrackLabels = { markPrayed: string; notYet: string };
 
 /** `afterTimes` is shown under the prayer list (links to related pages). */
 export function PrayerTimesTool({ t, h, locale, track, afterTimes }: { t: T; h: H; locale: Locale; track: TrackLabels; afterTimes?: React.ReactNode }) {
-  const { ready, prefs, update, now, refresh } = usePrayerPrefs();
+  const { ready, prefs, update, now, refresh, moved, dismissMoved } = usePrayerPrefs();
   const [dayOffset, setDayOffset] = useState(0);
 
   if (!ready) return <p className="muted">{t.loadingTool}</p>;
@@ -62,6 +62,8 @@ export function PrayerTimesTool({ t, h, locale, track, afterTimes }: { t: T; h: 
       dayOffset={dayOffset}
       setDayOffset={setDayOffset}
       onChange={update}
+      moved={moved}
+      dismissMoved={dismissMoved}
     />
   );
 }
@@ -78,9 +80,11 @@ type ViewProps = {
   dayOffset: number;
   setDayOffset: (n: number) => void;
   onChange: (p: PrayerPrefs) => void;
+  moved: Moved | null;
+  dismissMoved: () => void;
 };
 
-function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOffset, setDayOffset, onChange }: ViewProps) {
+function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOffset, setDayOffset, onChange, moved, dismissMoved }: ViewProps) {
   const loc = prefs.location!;
   const defaults = countryDefault(loc.countryCode);
   const method: MethodKey = prefs.method ?? defaults.method;
@@ -101,6 +105,14 @@ function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOf
 
   return (
     <div className="prayer-view">
+      {moved && (
+        <p className="moved-note" role="status">
+          <span dir="auto">{fill(t.moved, { from: moved.from, to: moved.to })}</span>
+          <button type="button" className="link-button" onClick={dismissMoved}>
+            {t.dismiss}
+          </button>
+        </p>
+      )}
       <section className="panel prayer-head" aria-label={loc.name}>
         <div>
           <p className="place">
@@ -205,6 +217,15 @@ function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOf
             options={highLatitudeKeys.map((k) => ({ value: k, label: t.highLatitudes[k] }))}
           />
         </div>
+        {loc.source === "gps" && (
+          <label className="check-row">
+            <input type="checkbox" checked={prefs.autoLocation} onChange={(e) => onChange({ ...prefs, autoLocation: e.target.checked })} />
+            <span>
+              {t.autoLocation}
+              <span className="hint">{t.autoLocationHint}</span>
+            </span>
+          </label>
+        )}
         <button type="button" className="link-button" onClick={() => onChange({ ...prefs, method: null, madhab: null, highLatitude: "auto" })}>
           {t.reset}
         </button>

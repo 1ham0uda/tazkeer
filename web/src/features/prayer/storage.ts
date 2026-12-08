@@ -16,11 +16,13 @@ export type PrayerPrefs = {
   method: MethodKey | null;
   madhab: MadhabKey | null;
   highLatitude: HighLatitudeKey;
+  /** Follow the device when a GPS location was chosen (default on). */
+  autoLocation: boolean;
 };
 
 export const PRAYER_STORAGE_KEY = "tazkeer-prayer-v1";
 
-export const emptyPrefs: PrayerPrefs = { location: null, method: null, madhab: null, highLatitude: "auto" };
+export const emptyPrefs: PrayerPrefs = { location: null, method: null, madhab: null, highLatitude: "auto", autoLocation: true };
 
 function isFiniteIn(n: unknown, min: number, max: number): n is number {
   return typeof n === "number" && Number.isFinite(n) && n >= min && n <= max;
@@ -63,5 +65,6 @@ export function parsePrefs(raw: string | null): PrayerPrefs {
     method: isMethodKey(v.method) ? v.method : null,
     madhab: (madhabKeys as readonly unknown[]).includes(v.madhab) ? (v.madhab as MadhabKey) : null,
     highLatitude: (highLatitudeKeys as readonly unknown[]).includes(v.highLatitude) ? (v.highLatitude as HighLatitudeKey) : "auto",
+    autoLocation: v.autoLocation !== false,
   };
 }

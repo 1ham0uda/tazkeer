@@ -205,7 +205,11 @@
       "hours": "hours",
       "minutes": "minutes",
       "seconds": "seconds"
-    }
+    },
+    "autoLocation": "Update my place automatically when I travel",
+    "autoLocationHint": "Works when you chose “my current location”, using the location permission you already gave the browser; it never asks again. Your location is not sent to any server.",
+    "moved": "You moved from {from} to {to}, so the times were updated.",
+    "dismiss": "OK"
   },
   "hijri": {
     "months": [

@@ -4,7 +4,8 @@ import { addDays, computeDay, dateInZone, formatTime, nextPrayer, type CalcSetti
 import { foldForSearch, nearestCity, searchCities, type CityData } from "@/features/prayer/cities";
 import { countryDefault } from "@/features/prayer/defaults";
 import defaultsCopy from "@/features/prayer/country-defaults.json";
-import { emptyPrefs, parsePrefs } from "@/features/prayer/storage";
+import { emptyPrefs, parsePrefs, type SavedLocation } from "@/features/prayer/storage";
+import { distanceKm, gpsLocation, shouldFollow } from "@/features/location/gps";
 
 const makkah = { lat: 21.4225, lon: 39.8262, tz: "Asia/Riyadh" };
 const settings: CalcSettings = { method: "UmmAlQura", madhab: "shafi", highLatitude: "auto" };
@@ -153,5 +154,38 @@ describe("saved preferences", () => {
     expect(p.location).toBeNull();
     expect(p.method).toBeNull();
     expect(parsePrefs(JSON.stringify({ location: { source: "gps", name: "X", countryCode: "EG", lat: 1, lon: 1, timeZone: "Not/AZone" } })).location).toBeNull();
+  });
+});
+
+describe("location that follows the device", () => {
+  const cairo: SavedLocation = { source: "gps", name: "Cairo", countryCode: "EG", lat: 30.044, lon: 31.236, timeZone: "Africa/Cairo" };
+
+  it("keeps the old setting for saved records and defaults to on", () => {
+    expect(emptyPrefs.autoLocation).toBe(true);
+    expect(parsePrefs(JSON.stringify({ location: null })).autoLocation).toBe(true);
+    expect(parsePrefs(JSON.stringify({ location: null, autoLocation: false })).autoLocation).toBe(false);
+  });
+
+  it("measures distance on the globe", () => {
+    expect(distanceKm(cairo, { lat: 31.2, lon: 29.92 })).toBeGreaterThan(170);
+    expect(distanceKm(cairo, { lat: 31.2, lon: 29.92 })).toBeLessThan(190);
+    expect(distanceKm(cairo, cairo)).toBe(0);
+  });
+
+  it("follows only GPS locations, only when allowed, and only beyond a few kilometres", () => {
+    expect(shouldFollow(cairo, true, 31.2, 29.92)).toBe(true);
+    expect(shouldFollow(cairo, true, 30.05, 31.24)).toBe(false);
+    expect(shouldFollow(cairo, false, 31.2, 29.92)).toBe(false);
+    expect(shouldFollow({ ...cairo, source: "city" }, true, 31.2, 29.92)).toBe(false);
+    expect(shouldFollow(null, true, 31.2, 29.92)).toBe(false);
+  });
+
+  it("names the new place after the nearest city and keeps coordinates coarse", () => {
+    const data = { timeZones: ["Africa/Cairo"], rows: [["Cairo", "", 30.06, 31.25, "EG", 0], ["Alexandria", "", 31.2, 29.92, "EG", 0]] } as never;
+    const loc = gpsLocation(data, 31.19876, 29.91234, "Africa/Cairo");
+    expect(loc?.name).toBe("Alexandria");
+    expect(loc?.lat).toBe(31.199);
+    expect(loc?.lon).toBe(29.912);
+    expect(loc?.source).toBe("gps");
   });
 });
