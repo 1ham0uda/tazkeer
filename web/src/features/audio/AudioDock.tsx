@@ -17,6 +17,7 @@ import {
   setRate,
   setReciter,
   setSettings,
+  setContinuous,
   stop,
   subscribe,
   toggle,
@@ -139,6 +140,13 @@ export function AudioDock({ locale, t, surahNames }: { locale: string; t: Labels
           <label className="check">
             <input type="checkbox" checked={s.settings.continueNext} onChange={(e) => setSettings({ continueNext: e.target.checked })} />
             <span>{t.continueNext}</span>
+          </label>
+          <label className="check">
+            <input type="checkbox" checked={s.continuous} onChange={(e) => setContinuous(e.target.checked)} />
+            <span>
+              {t.continuous}
+              <small className="muted"> {t.continuousHint}</small>
+            </span>
           </label>
           <label className="check">
             <input

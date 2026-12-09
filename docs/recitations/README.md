@@ -83,6 +83,8 @@ About 150 recitations are offered only as one file per surah. Examples: Mustafa 
 |---|---|---|
 | Ajamy (`ajamy`) | 556 of 6,236 files (mostly where a recording segment starts, such as 1, 8, 15…) carry a VBR header claiming a much longer length (file 1: header 39.2 s, real 2.5 s). Browsers report the false length; Safari may wait in silence until it runs out. | Files are left as downloaded. The player reads the real lengths (`durations.json`, from the MP3 frames) through `/api/audio/reciters/<id>/lengths` and moves on when the real audio ends, only for files whose reported length is over a second too long. |
 
+Recordings cut while the voice still sounds (last 20 ms at -15 to -38 dBFS: Sudais, Ajamy, often Maher) leave an audible break between ayahs when each file plays in its own audio element. The player therefore joins ayahs through Web Audio by default ("continuous playback", `web/src/features/audio/continuous.ts`): each file is decoded in memory, the next starts on the exact sample where the current ends, edges that are digital silence are passed over, and an 8 ms fade removes the click at each join. Other speeds use the audio elements, since Web Audio would change the pitch. Listeners can switch it off in the player settings.
+
 Silence at the start and end of ayah files (measured 9 December 2026, median of a sample): Husary about 1.5 s per ayah change, Minshawi about 1 s, Abdul Basit about 0.9 s, Alafasy about 0.2 s, Ajamy about 0.09 s, Maher about 0.04 s, Sudais under 0.01 s.
 
 ## Requested but not offered by the source
@@ -90,6 +92,7 @@ Silence at the start and end of ayah files (measured 9 December 2026, median of 
 | Reciter | Checked | Result |
 |---|---|---|
 | Saad Al-Ghamdi (سعد الغامدي) | 9 December 2026 | Not in Al Quran Cloud at all: neither the per-ayah list (`by-ayah/info.json`, 37 editions) nor the per-surah list (`by-surah/info.json`, 155 editions) nor the API edition list. Adding him needs a different source, with its own rights check and an owner decision (AGENTS.md §3–4). |
+| Islam Sobhi (إسلام صبحي) | 9 December 2026 | Not in Al Quran Cloud: absent from the 190 audio editions of `api.alquran.cloud/v1/edition/format/audio` and from the 2026-12-08 survey of both CDN lists. Same route as above if wanted. |
 
 ## For the mobile app
 

@@ -891,7 +891,9 @@
     "terms": "Source terms",
     "otherReciters": "Other reciters for this surah",
     "prevSurah": "Previous surah",
-    "nextSurah": "Next surah"
+    "nextSurah": "Next surah",
+    "continuous": "Continuous playback between ayahs",
+    "continuousHint": "Joins the ayahs without a break. Works at normal speed only; if the sound stops when the screen locks, turn this off."
   },
   "siteSearch": {
     "title": "Search the site",

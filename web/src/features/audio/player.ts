@@ -13,6 +13,7 @@ import {
   type Settings,
 } from "./model";
 import { flushListening, recordListening } from "./listening";
+import * as continuous from "./continuous";
 
 /**
  * One recitation player for the whole site (ADR 0012). It lives outside React
@@ -36,6 +37,8 @@ export type PlayerState = {
   error: "load" | "unavailable" | null;
   /** True once the user started playback in this tab (shows the dock). */
   active: boolean;
+  /** Joins ayahs without a break (continuous.ts); used at normal speed only. */
+  continuous: boolean;
 };
 
 const PREFS = "tazkeer.audio.prefs";
@@ -53,6 +56,7 @@ let state: PlayerState = {
   skipped: 0,
   error: null,
   active: false,
+  continuous: true,
 };
 
 const listeners = new Set<() => void>();
@@ -189,8 +193,46 @@ function preloadNext() {
   spare.load();
 }
 
+// Which engine plays now: audio elements, or Web Audio for continuous playback.
+let engine: "html" | "web" = "html";
+const wantsWeb = () => state.continuous && state.rate === 1 && continuous.supported();
+
+const webHooks: continuous.Hooks = {
+  next: (p) => nextPlayable(p, state.settings, missingOf(state.reciter)),
+  urlOf: (p) => urlOf(state.reciter!, fileOf(p)),
+  onStart(pos, skipped) {
+    errors = 0;
+    set({ pos, playing: true, loading: false, error: null, skipped: state.skipped + skipped });
+    saveLast();
+    updateMediaSession();
+  },
+  onLoading: () => set({ loading: true }),
+  onEnd() {
+    set({ playing: false, loading: false });
+    flushListening();
+  },
+  onError() {
+    errors += 1;
+    set({ playing: false, loading: false, error: "load" });
+  },
+  onTime: (seconds, pos) => state.reciter && recordListening(state.reciter, pos.surah, seconds),
+};
+
 function playPosition(pos: Position | null, skipped = 0) {
   ensureElements();
+  if (pos && state.reciter && wantsWeb()) {
+    current!.pause();
+    engine = "web";
+    set({ pos, loading: true, error: null, active: true, skipped: state.skipped + skipped });
+    saveLast();
+    continuous.start(pos, webHooks);
+    return;
+  }
+  if (engine === "web") {
+    continuous.stop();
+    flushListening();
+    engine = "html";
+  }
   if (!pos || !state.reciter) {
     current!.pause();
     set({ playing: false, loading: false, skipped: state.skipped + skipped });
@@ -255,7 +297,7 @@ export function loadReciters(opts: { fresh?: boolean } = {}): Promise<ReciterInf
   return loadingReciters;
 }
 
-function readPrefs(): { reciter?: string; rate?: number; continueNext?: boolean } {
+function readPrefs(): { reciter?: string; rate?: number; continueNext?: boolean; continuous?: boolean } {
   try {
     return JSON.parse(localStorage.getItem(PREFS) ?? "{}") ?? {};
   } catch {
@@ -265,7 +307,7 @@ function readPrefs(): { reciter?: string; rate?: number; continueNext?: boolean 
 
 function savePrefs() {
   try {
-    localStorage.setItem(PREFS, JSON.stringify({ reciter: state.reciter, rate: state.rate, continueNext: state.settings.continueNext }));
+    localStorage.setItem(PREFS, JSON.stringify({ reciter: state.reciter, rate: state.rate, continueNext: state.settings.continueNext, continuous: state.continuous }));
   } catch {}
 }
 
@@ -291,7 +333,7 @@ function applyPrefs() {
   prefsRead = true;
   const p = readPrefs();
   const rate = RATES.includes(p.rate ?? 1) ? (p.rate ?? 1) : 1;
-  set({ rate, settings: { ...state.settings, continueNext: p.continueNext ?? true } });
+  set({ rate, continuous: p.continuous ?? true, settings: { ...state.settings, continueNext: p.continueNext ?? true } });
 }
 
 // --- actions --------------------------------------------------------------
@@ -299,6 +341,8 @@ function applyPrefs() {
 export async function play(opts: { surah: number; ayah?: number; reciter?: string; settings?: Partial<Settings> }) {
   applyPrefs();
   ensureElements();
+  // Inside the click, before any await: iOS only lets audio start from a user gesture.
+  if (wantsWeb()) continuous.unlock();
   let list = await loadReciters();
   // A reciter added on the server since the list was loaded.
   if (opts.reciter && !list.some((r) => r.id === opts.reciter)) list = await loadReciters({ fresh: true });
@@ -316,6 +360,18 @@ export async function play(opts: { surah: number; ayah?: number; reciter?: strin
 
 export function toggle() {
   if (!current || !state.pos) return;
+  if (engine === "web") {
+    if (!continuous.active()) playPosition(state.pos);
+    else if (continuous.paused()) {
+      continuous.resume();
+      set({ playing: true });
+    } else {
+      continuous.pause();
+      flushListening();
+      set({ playing: false });
+    }
+    return;
+  }
   if (current.paused) {
     if (current.ended || !current.src) playPosition(state.pos);
     else current.play().catch(() => {});
@@ -324,6 +380,8 @@ export function toggle() {
 
 export function stop() {
   current?.pause();
+  if (engine === "web") continuous.stop();
+  flushListening();
   set({ playing: false, loading: false, active: false, pos: null, skipped: 0, error: null });
   if ("mediaSession" in navigator) navigator.mediaSession.metadata = null;
 }
@@ -339,7 +397,11 @@ const fileOfMissing = (p: Position) => missingOf(state.reciter).some(([a, b]) =>
 
 export function previous() {
   if (!state.pos) return;
-  if (current && current.currentTime > 3 && !state.pos.basmala) {
+  if (engine === "web" && continuous.elapsed() > 3 && !state.pos.basmala) {
+    playPosition(state.pos);
+    return;
+  }
+  if (engine === "html" && current && current.currentTime > 3 && !state.pos.basmala) {
     current.currentTime = 0;
     return;
   }
@@ -363,13 +425,22 @@ export function setRate(rate: number) {
   set({ rate });
   if (current) current.playbackRate = rate;
   savePrefs();
+  // Web Audio cannot change speed without changing pitch: switch engines at the current ayah.
+  if (state.pos && (state.playing || state.loading) && (engine === "web") !== wantsWeb()) playPosition({ ...state.pos, repeat: 1 });
 }
 
 export function setSettings(patch: Partial<Settings>) {
   set({ settings: { ...state.settings, ...patch } });
   spareFor = "";
   preloadNext();
+  if (engine === "web") continuous.refreshNext();
   savePrefs();
+}
+
+export function setContinuous(on: boolean) {
+  set({ continuous: on });
+  savePrefs();
+  if (state.pos && (state.playing || state.loading) && (engine === "web") !== wantsWeb()) playPosition({ ...state.pos, repeat: 1 });
 }
 
 // --- lock screen / headset controls ---------------------------------------
