@@ -1,3 +1,4 @@
+import { mergeSettings, parseSettings, type Settings } from "@/features/sync/settings";
 import { isStateName, KEEP_COUNT_DAYS, parseState } from "@/features/sync/state";
 import { db } from "@/server/db";
 import { withUser } from "@/server/guard";
@@ -20,6 +21,27 @@ export const PUT = withUser(async (request, user) => {
   const data = parseState(name, body?.data);
   if (data === null) return error("invalid_data", 400);
   const pool = await db();
+  if (name === "settings") {
+    // Merged field by field under a row lock, so two devices never undo each other's changes (ADR 0015).
+    const client = await pool.connect();
+    try {
+      await client.query("begin");
+      const cur = await client.query<{ data: unknown }>("select data from user_state where user_id = $1 and name = 'settings' for update", [user.id]);
+      const merged = mergeSettings(parseSettings(cur.rows[0]?.data) ?? {}, data as Settings);
+      const saved = await client.query<{ updated_at: Date }>(
+        `insert into user_state (user_id, name, data, updated_at) values ($1, 'settings', $2, now())
+         on conflict (user_id, name) do update set data = excluded.data, updated_at = excluded.updated_at returning updated_at`,
+        [user.id, JSON.stringify(merged)],
+      );
+      await client.query("commit");
+      return json({ ok: true, data: merged, updatedAt: saved.rows[0].updated_at.getTime() });
+    } catch (err) {
+      await client.query("rollback").catch(() => {});
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
   // Newer write wins; an older one is ignored and the stored copy returned.
   const { rows } = await pool.query<{ data: unknown; updated_at: Date }>(
     `insert into user_state (user_id, name, data, updated_at) values ($1, $2, $3, to_timestamp($4 / 1000.0))

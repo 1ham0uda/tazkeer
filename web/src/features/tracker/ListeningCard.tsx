@@ -175,7 +175,7 @@ export function ListeningCard({ t, locale, today, surahNames }: { t: T; locale: 
             className="link-button"
             onClick={() => {
               if (!armed) return setArmed(true);
-              clearListening();
+              void clearListening();
               setArmed(false);
             }}
             onBlur={() => setArmed(false)}

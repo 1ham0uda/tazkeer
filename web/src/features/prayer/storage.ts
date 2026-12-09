@@ -1,6 +1,6 @@
 import { highLatitudeKeys, isMethodKey, madhabKeys, type HighLatitudeKey, type MadhabKey, type MethodKey } from "./methods";
 
-/** Saved only in this browser's localStorage; never sent to a server. */
+/** Saved in this browser and, when signed in, in the account with coordinates rounded to about 1 km (ADR 0015). */
 export type SavedLocation = {
   source: "gps" | "city";
   name: string;
@@ -38,14 +38,20 @@ function isTimeZone(tz: unknown): tz is string {
   }
 }
 
+/** Two decimal places: about 1.1 km north–south, less east–west. Prayer times move by well under a second. */
+export const roundCoord = (n: number) => Math.round(n * 100) / 100;
+
 export function parsePrefs(raw: string | null): PrayerPrefs {
   if (!raw) return emptyPrefs;
-  let value: unknown;
   try {
-    value = JSON.parse(raw);
+    return parsePrefsValue(JSON.parse(raw));
   } catch {
     return emptyPrefs;
   }
+}
+
+/** Validates prayer choices from storage or the account; coordinates are rounded (see roundCoord). */
+export function parsePrefsValue(value: unknown): PrayerPrefs {
   if (!value || typeof value !== "object") return emptyPrefs;
   const v = value as Record<string, unknown>;
   const loc = v.location as Record<string, unknown> | null | undefined;
@@ -58,7 +64,7 @@ export function parsePrefs(raw: string | null): PrayerPrefs {
     isFiniteIn(loc.lat, -90, 90) &&
     isFiniteIn(loc.lon, -180, 180) &&
     isTimeZone(loc.timeZone)
-      ? { source: loc.source, name: loc.name.slice(0, 120), countryCode: loc.countryCode, lat: loc.lat, lon: loc.lon, timeZone: loc.timeZone }
+      ? { source: loc.source, name: loc.name.slice(0, 120), countryCode: loc.countryCode, lat: roundCoord(loc.lat), lon: roundCoord(loc.lon), timeZone: loc.timeZone }
       : null;
   return {
     location,

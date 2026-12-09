@@ -1,48 +1,33 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
+import { api, hasAuthHint } from "@/features/account/client";
 import { localDate } from "@/features/tracker/definitions";
+import { addListening, addTo as add, emptyListening, isEmptyListening, KEEP_DAYS, parseListeningValue, type Buckets, type ListeningData } from "./listening-data";
+
+export type { Buckets, ListeningData } from "./listening-data";
 
 /**
- * Listening time by day, reciter and surah, kept in this browser only and never
- * sent to the server (ADR 0012 update, 9 December 2026). Time is wall-clock time
- * while audio actually plays.
+ * Listening time by day, reciter and surah: wall-clock time while audio actually plays.
  *
- * Stored shape: { v: 1, days: { "YYYY-MM-DD": { "reciter|surah": seconds } }, old: { "reciter|surah": seconds } }.
- * Days older than KEEP_DAYS are folded into `old`, so all-time totals stay while the record stays small.
+ * Signed out it is kept in this browser. Signed in it follows the account
+ * (ADR 0015): the device sends only the time added since its last send, kept
+ * meanwhile in UNSENT so a closed tab loses nothing; the account adds it up,
+ * so two devices never overwrite each other. Time recorded in this browser
+ * before signing in is sent once and then removed from the browser.
  */
 const KEY = "tazkeer.listen.stats";
-const KEEP_DAYS = 400;
+const UNSENT = "tazkeer.listen.unsent";
 const FLUSH_MS = 15_000;
 
-export type Buckets = Record<string, number>;
-export type ListeningData = { v: 1; days: Record<string, Buckets>; old: Buckets };
-
-const EMPTY: ListeningData = { v: 1, days: {}, old: {} };
-
 export function parseListening(raw: string | null): ListeningData {
-  if (!raw) return EMPTY;
+  if (!raw) return emptyListening();
   try {
-    const v = JSON.parse(raw);
-    if (!v || v.v !== 1 || typeof v.days !== "object") return EMPTY;
-    const clean = (b: unknown): Buckets => {
-      const out: Buckets = {};
-      if (b && typeof b === "object") {
-        for (const [k, s] of Object.entries(b)) if (/^[a-z0-9-]{1,40}\|([1-9]\d?|10\d|11[0-4])$/.test(k) && typeof s === "number" && s > 0 && s < 1e9) out[k] = s;
-      }
-      return out;
-    };
-    const days: Record<string, Buckets> = {};
-    for (const [d, b] of Object.entries(v.days)) if (/^\d{4}-\d{2}-\d{2}$/.test(d)) days[d] = clean(b);
-    return { v: 1, days, old: clean(v.old) };
+    return parseListeningValue(JSON.parse(raw));
   } catch {
-    return EMPTY;
+    return emptyListening();
   }
 }
-
-const add = (b: Buckets, k: string, s: number) => {
-  b[k] = (b[k] ?? 0) + s;
-};
 
 /** Folds days before `today - KEEP_DAYS` into `old`. Pure, for tests. */
 export function compact(data: ListeningData, today: string): ListeningData {
@@ -58,45 +43,88 @@ export function compact(data: ListeningData, today: string): ListeningData {
 
 // --- store -------------------------------------------------------------------
 
-let data: ListeningData | null = null;
+/** Account totals as last fetched (signed in), or null before the first fetch. */
+let remote: ListeningData | null = null;
+let local: ListeningData | null = null;
 let pending: Buckets = {};
 let pendingDay = "";
 let timer: ReturnType<typeof setTimeout> | null = null;
+let sending: Promise<void> | null = null;
 let version = 0;
 const listeners = new Set<() => void>();
 
-function load(): ListeningData {
-  if (data) return data;
+const readKey = (key: string) => {
   try {
-    data = parseListening(localStorage.getItem(KEY));
+    return parseListening(localStorage.getItem(key));
   } catch {
-    data = EMPTY;
+    return emptyListening();
   }
-  return data;
-}
+};
+const writeKey = (key: string, d: ListeningData) => {
+  try {
+    if (isEmptyListening(d)) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(d));
+  } catch {
+    // Storage full or blocked: kept in memory for this tab.
+  }
+};
 
 function changed() {
   version += 1;
   listeners.forEach((l) => l());
 }
 
-/** Writes buffered time to localStorage (also merges what other tabs wrote meanwhile). */
+/** Moves buffered time into this browser's record, or (signed in) into the unsent record and sends it. */
 export function flushListening() {
   if (timer) clearTimeout(timer);
   timer = null;
-  if (Object.keys(pending).length === 0) return;
-  try {
-    const stored = parseListening(localStorage.getItem(KEY));
-    const day = { ...(stored.days[pendingDay] ?? {}) };
-    for (const [k, s] of Object.entries(pending)) add(day, k, s);
-    const next = compact({ ...stored, days: { ...stored.days, [pendingDay]: day } }, localDate());
-    localStorage.setItem(KEY, JSON.stringify(next));
-    data = next;
-  } catch {
-    // Storage full or blocked: keep counting in memory for this tab.
+  if (Object.keys(pending).length > 0) {
+    const add1: ListeningData = { v: 1, days: { [pendingDay]: pending }, old: {} };
+    const key = hasAuthHint() ? UNSENT : KEY;
+    // Re-read so time written by other tabs meanwhile is kept.
+    const next = compact(addListening(readKey(key), add1), localDate());
+    writeKey(key, next);
+    if (key === KEY) local = next;
+    pending = {};
+    changed();
   }
-  pending = {};
-  changed();
+  if (hasAuthHint()) void sendUnsent();
+}
+
+/** Sends this browser's unsent time (and, once, time from before signing in) to the account. */
+export function sendUnsent(): Promise<void> {
+  if (!hasAuthHint()) return Promise.resolve();
+  sending ??= (async () => {
+    const guest = readKey(KEY);
+    if (!isEmptyListening(guest)) {
+      writeKey(UNSENT, addListening(readKey(UNSENT), guest));
+      writeKey(KEY, emptyListening());
+      local = null;
+    }
+    const batch = readKey(UNSENT);
+    if (isEmptyListening(batch)) return;
+    const r = await api("/api/listening", { method: "POST", body: { days: batch.days, old: batch.old } });
+    if (!r.ok) return; // stays unsent; tried again on the next flush or visit
+    // Remove exactly what was sent; anything added meanwhile stays.
+    const now = readKey(UNSENT);
+    for (const [d, b] of Object.entries(batch.days)) for (const [k, s] of Object.entries(b)) if (now.days[d]?.[k] !== undefined) now.days[d][k] -= s;
+    for (const [k, s] of Object.entries(batch.old)) if (now.old[k] !== undefined) now.old[k] -= s;
+    writeKey(UNSENT, parseListeningValue(now));
+    if (remote) remote = addListening(remote, batch);
+    changed();
+  })().finally(() => {
+    sending = null;
+  });
+  return sending;
+}
+
+async function fetchRemote() {
+  await sendUnsent();
+  const r = await api<ListeningData>("/api/listening");
+  if (r.ok) {
+    remote = parseListeningValue(r.data);
+    changed();
+  }
 }
 
 /** Adds played time; called by the player while audio is playing. */
@@ -109,12 +137,27 @@ export function recordListening(reciter: string, surah: number, seconds: number)
   timer ??= setTimeout(flushListening, FLUSH_MS);
 }
 
-export function clearListening() {
+/** Deletes the record: this browser's copy, and the account's when signed in. */
+export async function clearListening(): Promise<boolean> {
+  if (hasAuthHint()) {
+    const r = await api("/api/listening", { method: "DELETE", body: {} });
+    if (!r.ok) return false;
+    remote = emptyListening();
+  }
   pending = {};
-  try {
-    localStorage.removeItem(KEY);
-  } catch {}
-  data = EMPTY;
+  writeKey(KEY, emptyListening());
+  writeKey(UNSENT, emptyListening());
+  local = emptyListening();
+  changed();
+  return true;
+}
+
+/** Removes this browser's copy only (after signing out; the account keeps its record). */
+export function forgetListening() {
+  pending = {};
+  remote = null;
+  local = null;
+  writeKey(UNSENT, emptyListening());
   changed();
 }
 
@@ -125,10 +168,11 @@ function wire() {
   window.addEventListener("pagehide", flushListening);
   document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && flushListening());
   window.addEventListener("storage", (e) => {
-    if (e.key !== KEY) return;
-    data = null;
+    if (e.key !== KEY && e.key !== UNSENT) return;
+    local = null;
     changed();
   });
+  if (hasAuthHint()) void fetchRemote();
 }
 
 const subscribe = (l: () => void) => {
@@ -137,10 +181,16 @@ const subscribe = (l: () => void) => {
   return () => listeners.delete(l);
 };
 
-/** The stored record; re-renders when it changes in this tab or another one. */
+function current(): ListeningData | null {
+  if (!hasAuthHint()) return (local ??= readKey(KEY));
+  if (!remote) return null; // still loading from the account
+  return addListening(remote, readKey(UNSENT));
+}
+
+/** The record (account totals plus time not yet sent when signed in); null while loading. */
 export function useListening(): ListeningData | null {
-  useSyncExternalStore(subscribe, () => version, () => -1);
-  return typeof window === "undefined" ? null : load();
+  const v = useSyncExternalStore(subscribe, () => version, () => -1);
+  return useMemo(() => (v === -1 ? null : current()), [v]);
 }
 
 // --- summaries -----------------------------------------------------------------

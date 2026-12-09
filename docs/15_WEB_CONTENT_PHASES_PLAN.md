@@ -20,6 +20,7 @@
 | 9. Recitation audio | Built (ADR 0012): six reciters, one file per ayah, copied to the server. A listening section (by reciter, by surah, surah with its text). Playback in the Mushaf: from any ayah, whole surah or page, highlighting and page turning, repeating an ayah or a passage, speed. A player bar that keeps playing across pages. Runbook for adding reciters: `docs/recitations/README.md` |
 | 10. Owner requests, 9 December | Prayer times and Qibla follow a GPS location to a new city; all religious content sources on the credits page; a local Hijri date adjustment (±2 days) applied site-wide; one search across the Quran, hadith, adhkar and Names of Allah; contact form and support tickets with an admin inbox (ADR 0013), with a "report a mistake" link on every review note; listening time by reciter and surah in the tracker (kept in the browser only) |
 | 11. Account email | Email confirmation and password reset through Brevo from no-reply@tazkeer.app (ADR 0014) |
+| 12. Everything follows the account | Prayer location (rounded to ~1 km) and choices, display and player settings, and listening time are kept in the account for signed-in users (ADR 0015) |
 | Later | Reminder emails; off-server backups; opening search indexing for the whole site; more reciters once the server has more storage; mosque locations (paused) |
 
 ## Where we were before this plan

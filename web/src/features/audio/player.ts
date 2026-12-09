@@ -13,6 +13,7 @@ import {
   type Settings,
 } from "./model";
 import { flushListening, recordListening } from "./listening";
+import { getSetting, setSetting, subscribeSettings } from "@/features/sync/settingsStore";
 import * as continuous from "./continuous";
 
 /**
@@ -42,8 +43,6 @@ export type PlayerState = {
   continuousIssue: string | null;
 };
 
-const PREFS = "tazkeer.audio.prefs";
-const LAST = "tazkeer.audio.last";
 
 let state: PlayerState = {
   reciters: null,
@@ -300,34 +299,24 @@ export function loadReciters(opts: { fresh?: boolean } = {}): Promise<ReciterInf
   return loadingReciters;
 }
 
+// Reciter, playback choices and the last place follow the account (ADR 0015).
 function readPrefs(): { reciter?: string; continueNext?: boolean; continuous?: boolean } {
-  try {
-    return JSON.parse(localStorage.getItem(PREFS) ?? "{}") ?? {};
-  } catch {
-    return {};
-  }
+  return { reciter: getSetting("reciter"), continueNext: getSetting("continueNext"), continuous: getSetting("continuous") };
 }
 
 function savePrefs() {
-  try {
-    localStorage.setItem(PREFS, JSON.stringify({ reciter: state.reciter, continueNext: state.settings.continueNext, continuous: state.continuous }));
-  } catch {}
+  if (state.reciter) setSetting("reciter", state.reciter);
+  setSetting("continueNext", state.settings.continueNext);
+  setSetting("continuous", state.continuous);
 }
 
 function saveLast() {
   if (!state.pos || !state.reciter) return;
-  try {
-    localStorage.setItem(LAST, JSON.stringify({ reciter: state.reciter, surah: state.pos.surah, ayah: state.pos.ayah }));
-  } catch {}
+  setSetting("audioLast", { reciter: state.reciter, surah: state.pos.surah, ayah: state.pos.ayah });
 }
 
 export function lastListened(): { reciter: string; surah: number; ayah: number } | null {
-  try {
-    const v = JSON.parse(localStorage.getItem(LAST) ?? "null");
-    return v && typeof v.reciter === "string" && Number.isInteger(v.surah) && Number.isInteger(v.ayah) ? v : null;
-  } catch {
-    return null;
-  }
+  return getSetting("audioLast") ?? null;
 }
 
 let prefsRead = false;
@@ -336,6 +325,16 @@ function applyPrefs() {
   prefsRead = true;
   const p = readPrefs();
   set({ continuous: p.continuous ?? true, settings: { ...state.settings, continueNext: p.continueNext ?? true } });
+  // Choices made on another device arrive later; take them while nothing is playing here.
+  subscribeSettings(() => {
+    if (state.pos) return;
+    const q = readPrefs();
+    const reciter = q.reciter && state.reciters?.some((r) => r.id === q.reciter) ? q.reciter : state.reciter;
+    const continuous = q.continuous ?? state.continuous;
+    const continueNext = q.continueNext ?? state.settings.continueNext;
+    if (reciter !== state.reciter || continuous !== state.continuous || continueNext !== state.settings.continueNext)
+      set({ reciter, continuous, settings: { ...state.settings, continueNext } });
+  });
 }
 
 // --- actions --------------------------------------------------------------

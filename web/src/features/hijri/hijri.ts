@@ -1,5 +1,6 @@
 import table from "./ummalqura.json";
 import type { YMD } from "@/features/prayer/calc";
+import { getSetting, setSetting, subscribeSettings } from "@/features/sync/settingsStore";
 
 export type HijriDate = { year: number; month: number; day: number };
 
@@ -13,38 +14,18 @@ const DAY_MS = 86_400_000;
  * Kept in this browser only; every Hijri date on the site follows it.
  */
 export const HIJRI_OFFSETS = [-2, -1, 0, 1, 2] as const;
-const OFFSET_KEY = "tazkeer.hijri.offset";
-let offset = 0;
-const listeners = new Set<() => void>();
-
-if (typeof window !== "undefined") {
-  try {
-    const v = Number(window.localStorage.getItem(OFFSET_KEY));
-    if ((HIJRI_OFFSETS as readonly number[]).includes(v)) offset = v;
-  } catch {
-    // Storage unavailable: no adjustment.
-  }
-}
-
-export const getHijriOffset = () => offset;
+/** The local adjustment follows the account when signed in (ADR 0015). */
+export const getHijriOffset = (): number => {
+  const v = getSetting("hijriOffset");
+  return v !== undefined && (HIJRI_OFFSETS as readonly number[]).includes(v) ? v : 0;
+};
 
 export function setHijriOffset(value: number) {
   if (!(HIJRI_OFFSETS as readonly number[]).includes(value)) return;
-  offset = value;
-  try {
-    window.localStorage.setItem(OFFSET_KEY, String(value));
-  } catch {
-    // Not saved; still used for this visit.
-  }
-  listeners.forEach((l) => l());
+  setSetting("hijriOffset", value);
 }
 
-export function subscribeHijriOffset(l: () => void) {
-  listeners.add(l);
-  return () => {
-    listeners.delete(l);
-  };
-}
+export const subscribeHijriOffset = subscribeSettings;
 
 /**
  * Gregorian civil date -> Umm al-Qura date (with the local adjustment), by table lookup only.
@@ -52,7 +33,7 @@ export function subscribeHijriOffset(l: () => void) {
  * of its last month, whose length the table does not give).
  */
 export function toHijri({ year, month, day }: YMD): HijriDate | null {
-  const epochDay = Math.floor(Date.UTC(year, month - 1, day) / DAY_MS) + offset;
+  const epochDay = Math.floor(Date.UTC(year, month - 1, day) / DAY_MS) + getHijriOffset();
   if (epochDay < starts[0] || epochDay >= starts[starts.length - 1]) return null;
   let lo = 0;
   let hi = starts.length - 1;
@@ -73,7 +54,7 @@ export function formatHijri(h: HijriDate, monthNames: readonly string[], templat
 export function hijriMonth(year: number, month: number): { startEpochDay: number; length: number } | null {
   const i = (year - table.firstYear) * 12 + (month - 1);
   if (!Number.isInteger(i) || i < 0 || i + 1 >= starts.length) return null;
-  return { startEpochDay: starts[i] - offset, length: starts[i + 1] - starts[i] };
+  return { startEpochDay: starts[i] - getHijriOffset(), length: starts[i + 1] - starts[i] };
 }
 
 export const shiftHijriMonth = (year: number, month: number, by: number) => {

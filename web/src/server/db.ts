@@ -132,6 +132,24 @@ const MIGRATIONS: { id: string; sql: string }[] = [
       create index email_tokens_user_idx on email_tokens(user_id, purpose);
     `,
   },
+  {
+    // Everything that was kept only in the browser now follows the account (ADR 0015):
+    // prayer location and choices, display and player settings, and listening time.
+    id: "007_account_everything",
+    sql: `
+      alter table user_state drop constraint user_state_name_check;
+      alter table user_state add constraint user_state_name_check
+        check (name ~ '^(counts:[0-9]{4}-[0-9]{2}-[0-9]{2}|tasbih|fasting|prayer|settings)$');
+      create table listening_time (
+        user_id uuid not null references users(id) on delete cascade,
+        day date not null,
+        reciter text not null check (reciter ~ '^[a-z0-9-]{1,40}$'),
+        surah smallint not null check (surah between 1 and 114),
+        seconds integer not null check (seconds >= 0),
+        primary key (user_id, day, reciter, surah)
+      );
+    `,
+  },
 ];
 
 function getPool(): Pool {

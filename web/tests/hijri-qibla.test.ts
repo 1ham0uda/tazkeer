@@ -129,14 +129,16 @@ describe("local Hijri adjustment", () => {
     const base = toHijri(day)!;
     const baseMonth = hijriMonth(base.year, base.month)!;
     const store = new Map<string, string>();
-    vi.stubGlobal("window", { localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) } });
+    const localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) };
+    vi.stubGlobal("localStorage", localStorage);
+    vi.stubGlobal("window", { localStorage });
 
     setHijriOffset(-1);
     expect(getHijriOffset()).toBe(-1);
     const behind = toHijri(day)!;
     expect(behind.day === base.day - 1 || behind.month !== base.month).toBe(true);
     expect(hijriMonth(base.year, base.month)!.startEpochDay).toBe(baseMonth.startEpochDay + 1);
-    expect(store.get("tazkeer.hijri.offset")).toBe("-1");
+    expect(JSON.parse(store.get("tazkeer-settings-v1")!).hijriOffset.v).toBe(-1); // follows the account (ADR 0015)
 
     setHijriOffset(5);
     expect(getHijriOffset()).toBe(-1);

@@ -3,7 +3,9 @@
  * browser and the API (and later the mobile app). Each document is replaced
  * whole; the newer `updatedAt` wins.
  */
+import { parsePrefsValue } from "@/features/prayer/storage";
 import { isDate } from "@/features/tracker/definitions";
+import { parseSettings } from "./settings";
 
 export const COUNT_KEY = /^(\d{1,3}:[a-z]{0,10}:\d{1,4}|t:[a-z0-9]{1,16})$/;
 export const MAX_COUNT = 1_000_000;
@@ -20,7 +22,7 @@ export const countsName = (day: string) => `counts:${day}`;
 
 export function isStateName(name: unknown): name is string {
   if (typeof name !== "string") return false;
-  if (name === "tasbih" || name === "fasting") return true;
+  if (name === "tasbih" || name === "fasting" || name === "prayer" || name === "settings") return true;
   return name.startsWith("counts:") && isDate(name.slice(7));
 }
 
@@ -61,6 +63,8 @@ export function parseFasting(value: unknown): Fasting | null {
 }
 
 export function parseState(name: string, data: unknown): unknown | null {
+  if (name === "prayer") return data && typeof data === "object" ? parsePrefsValue(data) : null;
+  if (name === "settings") return parseSettings(data);
   return name === "tasbih" ? parseTasbih(data) : name === "fasting" ? parseFasting(data) : parseCounts(data);
 }
 

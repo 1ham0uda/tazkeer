@@ -5,6 +5,9 @@ import { VerifyNotice } from "./EmailForms";
 import { clearProgress } from "@/features/adhkar/progress";
 import { clearTasbih } from "@/features/tasbih/store";
 import { clearFasting } from "@/features/fasting/store";
+import { forgetListening, sendUnsent } from "@/features/audio/listening";
+import { forgetPrayerPrefs } from "@/features/location/usePrayerPrefs";
+import { forgetPrivateSettings } from "@/features/sync/settingsStore";
 import { clearLocal, flush } from "@/features/tracker/store";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
@@ -61,11 +64,15 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
   async function logout() {
     // Save any queued tracker changes to the account, then remove this browser's copy (ADR 0008).
     await flush();
+    await sendUnsent();
     await api("/api/auth/logout", { method: "POST", body: {} });
     clearLocal();
     clearProgress();
     clearTasbih();
     clearFasting();
+    forgetListening();
+    forgetPrayerPrefs();
+    forgetPrivateSettings();
     // Full reload so the header drops the signed-in state.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign(`/${locale}`);
@@ -80,6 +87,9 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
       clearProgress();
       clearTasbih();
       clearFasting();
+      forgetListening();
+      forgetPrayerPrefs();
+      forgetPrivateSettings();
     }
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload resets the header
     if (r.ok) window.location.assign(`/${locale}`);

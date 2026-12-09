@@ -18,10 +18,10 @@ export const json = (body: unknown, status = 200) =>
 
 export const error = (code: string, status: number) => json({ error: code }, status);
 
-export async function readJson(request: Request): Promise<Record<string, unknown> | null> {
+export async function readJson(request: Request, maxChars = 10_000): Promise<Record<string, unknown> | null> {
   try {
     const text = await request.text();
-    if (text.length > 10_000) return null;
+    if (text.length > maxChars) return null;
     const value = JSON.parse(text);
     return value && typeof value === "object" ? value : null;
   } catch {

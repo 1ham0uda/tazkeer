@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { setSetting, useSetting } from "@/features/sync/settingsStore";
 import { Icon } from "@/components/Icon";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { AYAH_COUNTS } from "./model";
@@ -23,7 +24,6 @@ import {
 
 type Labels = Dictionary["audio"];
 const REPEATS = [1, 2, 3, 5, 10, 0];
-const FOLLOW = "tazkeer.audio.follow";
 
 export const usePlayer = () => useSyncExternalStore(subscribe, getState, getServerState);
 
@@ -35,14 +35,8 @@ export const usePlayer = () => useSyncExternalStore(subscribe, getState, getServ
 export function AudioDock({ locale, t, surahNames }: { locale: string; t: Labels; surahNames: string[] }) {
   const s = usePlayer();
   const [open, setOpen] = useState(false);
-  // Read on first render: the dock renders nothing until playback starts, so this cannot mismatch hydration.
-  const [follow, setFollow] = useState(() => {
-    try {
-      return typeof window === "undefined" || localStorage.getItem(FOLLOW) !== "0";
-    } catch {
-      return true;
-    }
-  });
+  // Follows the account (ADR 0015).
+  const follow = useSetting("follow", true);
   const panelId = useId();
   const router = useRouter();
   const pathname = usePathname();
@@ -145,12 +139,7 @@ export function AudioDock({ locale, t, surahNames }: { locale: string; t: Labels
             <input
               type="checkbox"
               checked={follow}
-              onChange={(e) => {
-                setFollow(e.target.checked);
-                try {
-                  localStorage.setItem(FOLLOW, e.target.checked ? "1" : "0");
-                } catch {}
-              }}
+              onChange={(e) => setSetting("follow", e.target.checked)}
             />
             <span>{t.follow}</span>
           </label>

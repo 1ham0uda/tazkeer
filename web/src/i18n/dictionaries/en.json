@@ -36,7 +36,7 @@
   "home": {
     "eyebrow": "In development",
     "heading": "A quiet daily companion",
-    "lead": "Tazkeer is a non-profit website and app for prayer times, Qibla, the Quran and adhkar. It works in Arabic and English, and calculates prayer times on your device without sending your location.",
+    "lead": "Tazkeer is a non-profit website and app for prayer times, Qibla, the Quran and adhkar. It works in Arabic and English, and calculates prayer times on your device.",
     "featuresHeading": "Sections",
     "featuresNote": "Every section below is available now as a preview. The adhkar, hadith and Names of Allah texts were published before their scholarly review was complete, and every page names its source.",
     "status": {
@@ -45,7 +45,7 @@
     },
     "principlesHeading": "Our principles",
     "principles": {
-      "privacy": "No ads and no tracking. Your location stays on your device.",
+      "privacy": "No ads and no tracking. If you sign in, your city and settings are kept in your account only, so you find them on any device.",
       "sources": "Every religious text comes verbatim from a documented source, with credit.",
       "offline": "Calculations run on your device; the mobile app will also work offline."
     },
@@ -138,7 +138,7 @@
     "title": "Prayer times",
     "lead": "Today's times for your city, calculated on your device.",
     "chooseHeading": "Choose your location",
-    "privacy": "Your location is used on this device only to calculate the times and is never sent to a server. Your choice is saved in this browser.",
+    "privacy": "Times are calculated on your device. Your choice is saved in this browser and, when you are signed in, in your account (city name, coordinates rounded to about 1 km) so you find it on any device.",
     "useLocation": "Use my current location",
     "locating": "Finding your location…",
     "searchLabel": "Or search for a city",
@@ -212,7 +212,7 @@
       "seconds": "seconds"
     },
     "autoLocation": "Update my place automatically when I travel",
-    "autoLocationHint": "Works when you chose “my current location”, using the location permission you already gave the browser; it never asks again. Your location is not sent to any server.",
+    "autoLocationHint": "Works when you chose “my current location”, using the location permission you already gave the browser; it never asks again. When you move to another city the times change with you, and your account is updated if you are signed in.",
     "moved": "You moved from {from} to {to}, so the times were updated.",
     "dismiss": "OK"
   },
@@ -269,7 +269,7 @@
     },
     "adjust": {
       "label": "Adjust the Hijri date",
-      "hint": "If the month in your country (for example by moon sighting) starts on a different day than the Umm al-Qura calendar, adjust it here. It applies to every Hijri date on the site and is saved in this browser only.",
+      "hint": "If the month in your country (for example by moon sighting) starts on a different day than the Umm al-Qura calendar, adjust it here. It applies to every Hijri date on the site and is saved in your account when you are signed in.",
       "none": "No adjustment (Umm al-Qura)",
       "behind1": "One day behind",
       "behind2": "Two days behind",
@@ -488,7 +488,7 @@
     "sections": [
       [
         "Without an account",
-        "Prayer times, Qibla and the Hijri date are calculated in your browser. Your location, city and settings stay in your browser and are not sent to us.",
+        "Prayer times, Qibla and the Hijri date are calculated in your browser. If you are not signed in, your city and settings stay in your browser only.",
         "We use no analytics, no advertising and no tracking cookies."
       ],
       [
@@ -500,7 +500,12 @@
         "Tracker",
         "If you are not logged in, the tracker record (the prayers, adhkar, pages and hadiths you mark) stays in your browser only and is not sent to us.",
         "If you log in, the record is saved to your account automatically so you can see it on any device, and anything you recorded on this device before logging in is added to it. We store only each record's type, ID and date, and we do not analyse or use these records for anything else. When you log out the record is cleared from the browser and stays in your account; it is deleted for good when you delete the account.",
-        "Recitation listening time (per reciter, surah and day) stays in your browser only and is not sent to us, even when you are signed in."
+        "Recitation listening time (per reciter, surah and day): signed out it stays in your browser; signed in it is saved in your account and added up from all your devices. You can delete it from the tracker page."
+      ],
+      [
+        "Also kept in your account",
+        "If you sign in, we keep in your account, so you find them on any device: your chosen city, its time zone and its coordinates rounded to about 1 km (not your exact position), and the prayer calculation method; display settings (light or dark theme, Mushaf text size, showing tafsir and translation, Hijri date adjustment); and recitation settings (reciter, continuous playback, moving to the next surah, following the page) with the last place you listened to.",
+        "If you chose “my current location” and move to another city, the city in your account is updated so the times change with you. Anything saved in your browser before signing in moves to your account. All of it is deleted with the account."
       ],
       [
         "Search and the adhkar counter",
@@ -675,9 +680,9 @@
       "listenLink": "listening page",
       "listenAgain": "Listen",
       "and": " ",
-      "localNote": "Listening time is kept in this browser only and is not sent to us, even when you are signed in. Only the minutes the audio actually plays are counted.",
+      "localNote": "When you are signed in, listening time is saved in your account and added up from all your devices; otherwise it stays in this browser. Only the minutes the audio actually plays are counted.",
       "clear": "Delete listening record",
-      "clearConfirm": "Press again to delete the listening record from this browser for good."
+      "clearConfirm": "Press again to delete the listening record for good (from your account too if you are signed in)."
     }
   },
   "adhkar": {
@@ -905,7 +910,7 @@
     "resume": "Carry on listening",
     "resumeText": "Surah {surah}, ayah {n} — {reciter}",
     "empty": "No recitations are available on the server right now.",
-    "privacy": "We do not keep what you listen to on our server. Your reciter, speed, last place and listening time stay in this browser only.",
+    "privacy": "When you are signed in, your reciter, playback settings, last place and listening time are saved in your account so you find them on any device; otherwise they stay in this browser.",
     "sourceTitle": "Source of the recitations",
     "sourceText": "Recitation files from Al Quran Cloud (Islamic Network), kept on Tazkeer's server and played from it unchanged. The recitations remain the rights of their reciters; use is personal and educational under the source's terms.",
     "terms": "Source terms",

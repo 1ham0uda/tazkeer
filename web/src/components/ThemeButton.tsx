@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { THEME_STORAGE_KEY, isThemeChoice, resolveTheme, themeChoices, type ThemeChoice } from "@/lib/theme";
+import { useEffect } from "react";
+import { setSetting, useSettingMaybe } from "@/features/sync/settingsStore";
+import { resolveTheme, themeChoices, type ThemeChoice } from "@/lib/theme";
 
 type Props = { labels: Record<ThemeChoice, string>; template: string };
 
@@ -37,13 +38,12 @@ function Icon({ choice }: { choice: ThemeChoice }) {
 
 /** One button that cycles Auto → Light → Dark. Independent of language and location. */
 export function ThemeButton({ labels, template }: Props) {
-  const [choice, setChoice] = useState<ThemeChoice>("system");
-
+  // Follows the account (ADR 0015); a change from another device is applied here too.
+  const saved = useSettingMaybe("theme");
+  const choice = saved ?? "system";
   useEffect(() => {
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync from storage after hydration
-    if (isThemeChoice(stored)) setChoice(stored);
-  }, []);
+    if (saved) apply(saved);
+  }, [saved]);
 
   useEffect(() => {
     if (choice !== "system") return;
@@ -55,12 +55,7 @@ export function ThemeButton({ labels, template }: Props) {
 
   function cycle() {
     const next = nextOf(choice);
-    setChoice(next);
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      // Storage may be unavailable; the choice still applies to this page.
-    }
+    setSetting("theme", next);
     apply(next);
   }
 
