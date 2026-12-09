@@ -1,49 +1,35 @@
 import "server-only";
-import { createHash, randomInt, timingSafeEqual } from "node:crypto";
-import { accountEmail, CODE_MINUTES, MAX_ATTEMPTS, normalizeCode, type EmailPurpose } from "@/features/account/emails";
+import { createHash, randomBytes } from "node:crypto";
+import { accountEmail, emailLink, TOKEN_HOURS, type EmailPurpose } from "@/features/account/emails";
 import { isLocale, type Locale } from "@/i18n/config";
 import { db } from "./db";
 import { publicUrl, sendMail } from "./mail";
-import { normalizeEmail } from "./validate";
 
-/** The code is bound to the account and purpose, so equal codes of two people never collide. */
-const hashCode = (userId: string, purpose: EmailPurpose, code: string) => createHash("sha256").update(`${userId}:${purpose}:${code}`).digest();
+const hashToken = (token: string) => createHash("sha256").update(token).digest();
 
 export const pickLocale = (value: unknown): Locale => (typeof value === "string" && isLocale(value) ? value : "ar");
 
-/** Replaces any earlier code of the same kind, stores only its hash, and emails it. */
+/** Replaces any earlier link of the same kind, stores only the token's hash, and emails the link. */
 export async function sendAccountEmail(user: { id: string; email: string; displayName: string }, purpose: EmailPurpose, locale: Locale): Promise<boolean> {
-  const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
+  const token = randomBytes(32).toString("base64url");
   const pool = await db();
   await pool.query("delete from email_tokens where (user_id = $1 and purpose = $2) or expires_at < now()", [user.id, purpose]);
   await pool.query(
-    "insert into email_tokens (token_hash, user_id, purpose, email, expires_at) values ($1, $2, $3, $4, now() + make_interval(mins => $5))",
-    [hashCode(user.id, purpose, code), user.id, purpose, user.email, CODE_MINUTES[purpose]],
+    "insert into email_tokens (token_hash, user_id, purpose, email, expires_at) values ($1, $2, $3, $4, now() + make_interval(hours => $5))",
+    [hashToken(token), user.id, purpose, user.email, TOKEN_HOURS[purpose]],
   );
-  const mail = accountEmail({ locale, purpose, name: user.displayName, code, base: publicUrl() });
+  const base = publicUrl();
+  const mail = accountEmail({ locale, purpose, name: user.displayName, link: emailLink(base, locale, purpose, token), base });
   return sendMail({ to: user.email, ...mail });
 }
 
-/**
- * Checks an emailed code once. Every guess is counted first, atomically; after
- * MAX_ATTEMPTS wrong guesses the code is deleted and a new one must be asked for.
- * A code works only while the account still has the address it was sent to.
- */
-export async function consumeCode(emailInput: unknown, codeInput: unknown, purpose: EmailPurpose): Promise<{ id: string; email: string } | null> {
-  const email = normalizeEmail(emailInput);
-  const code = normalizeCode(codeInput);
-  if (!email || !code) return null;
-  const pool = await db();
-  const { rows } = await pool.query<{ token_hash: Buffer; attempts: number; user_id: string }>(
-    `update email_tokens t set attempts = t.attempts + 1
-       from users u
-      where u.email = $1 and t.user_id = u.id and t.purpose = $2 and t.email = u.email and t.expires_at > now()
-      returning t.token_hash, t.attempts, t.user_id`,
-    [email, purpose],
+/** Uses a link token once. Returns the user only if the token is unexpired and the account email has not changed since. */
+export async function consumeToken(token: unknown, purpose: EmailPurpose): Promise<{ id: string; email: string } | null> {
+  if (typeof token !== "string" || token.length < 20 || token.length > 100) return null;
+  const { rows } = await (await db()).query<{ id: string; email: string }>(
+    `with used as (delete from email_tokens where token_hash = $1 and purpose = $2 returning user_id, email, expires_at)
+     select u.id, u.email from used join users u on u.id = used.user_id where used.expires_at > now() and u.email = used.email`,
+    [hashToken(token), purpose],
   );
-  const row = rows[0];
-  if (!row) return null;
-  const ok = timingSafeEqual(row.token_hash, hashCode(row.user_id, purpose, code)) && row.attempts <= MAX_ATTEMPTS;
-  if (ok || row.attempts >= MAX_ATTEMPTS) await pool.query("delete from email_tokens where token_hash = $1", [row.token_hash]);
-  return ok ? { id: row.user_id, email } : null;
+  return rows[0] ?? null;
 }

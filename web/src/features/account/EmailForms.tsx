@@ -3,80 +3,53 @@
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { api, hasAuthHint, type Me } from "./client";
+import { api } from "./client";
 
 type T = Dictionary["account"];
 const errorText = (t: T, code: string) => t.errors[code as keyof T["errors"]] ?? t.errors.server;
 
-function CodeField({ id, t }: { id: string; t: T }) {
-  return (
-    <div className="field">
-      <label htmlFor={`${id}-code`}>{t.code}</label>
-      <input
-        id={`${id}-code`}
-        name="code"
-        inputMode="numeric"
-        autoComplete="one-time-code"
-        required
-        maxLength={12}
-        dir="ltr"
-        className="code-input"
-        aria-describedby={`${id}-code-hint`}
-      />
-      <p id={`${id}-code-hint`} className="fine-print">
-        {t.codeHint}
-      </p>
-    </div>
-  );
-}
-
-function EmailField({ id, t, value }: { id: string; t: T; value?: string }) {
-  return (
-    <div className="field">
-      <label htmlFor={`${id}-email`}>{t.email}</label>
-      <input id={`${id}-email`} name="email" type="email" autoComplete="email" required maxLength={254} dir="ltr" defaultValue={value} />
-    </div>
-  );
-}
-
-/** Fills the email field for a signed-in visitor (the verify page can be opened from the email on any device). */
-function useMyEmail(): string | undefined {
-  const [email, setEmail] = useState<string>();
-  useEffect(() => {
-    if (hasAuthHint()) api<Me>("/api/auth/me").then((r) => r.ok && setEmail(r.data.email));
-  }, []);
-  return email;
+/**
+ * Reads the token from "#token=…" and removes it from the address bar and history.
+ * Remembered for the page's life, since an effect can run twice.
+ */
+let taken: string | null = null;
+function takeToken(): string {
+  if (taken === null) {
+    taken = new URLSearchParams(window.location.hash.slice(1)).get("token") ?? "";
+    if (window.location.hash) history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+  return taken;
 }
 
 export function ForgotForm({ locale, t }: { locale: string; t: T }) {
   const id = useId();
   const [busy, setBusy] = useState(false);
-  const [sentTo, setSentTo] = useState("");
+  const [sent, setSent] = useState(false);
   const [message, setMessage] = useState("");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const email = String(new FormData(e.currentTarget).get("email") ?? "");
     setBusy(true);
     setMessage("");
-    const r = await api("/api/auth/forgot", { method: "POST", body: { email, locale } });
+    const r = await api("/api/auth/forgot", { method: "POST", body: { email: new FormData(e.currentTarget).get("email"), locale } });
     setBusy(false);
-    if (r.ok) setSentTo(email);
+    if (r.ok) setSent(true);
     else setMessage(errorText(t, r.error));
   }
 
-  if (sentTo)
+  if (sent)
     return (
-      <>
-        <p className="panel" role="status">
-          {t.forgotSent}
-        </p>
-        <ResetForm locale={locale} t={t} email={sentTo} />
-      </>
+      <div className="panel" role="status">
+        <p>{t.forgotSent}</p>
+        <Link href={`/${locale}/account/login`}>{t.logIn}</Link>
+      </div>
     );
   return (
     <form className="panel auth-form" onSubmit={submit}>
-      <EmailField id={id} t={t} />
+      <div className="field">
+        <label htmlFor={`${id}-email`}>{t.email}</label>
+        <input id={`${id}-email`} name="email" type="email" autoComplete="email" required maxLength={254} dir="ltr" />
+      </div>
       {message && (
         <p className="field-error" role="alert">
           {message}
@@ -84,17 +57,21 @@ export function ForgotForm({ locale, t }: { locale: string; t: T }) {
       )}
       <div className="form-actions">
         <button type="submit" className="button button-primary" disabled={busy}>
-          {t.sendCode}
+          {t.sendLink}
         </button>
       </div>
     </form>
   );
 }
 
-export function ResetForm({ locale, t, email }: { locale: string; t: T; email?: string }) {
+export function ResetForm({ locale, t }: { locale: string; t: T }) {
   const id = useId();
+  const [token, setToken] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- the token is only readable in the browser
+  useEffect(() => setToken(takeToken()), []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -102,7 +79,7 @@ export function ResetForm({ locale, t, email }: { locale: string; t: T; email?: 
     if (form.get("password") !== form.get("confirm")) return setMessage(t.errors.mismatch);
     setBusy(true);
     setMessage("");
-    const r = await api("/api/auth/reset", { method: "POST", body: { email: form.get("email"), code: form.get("code"), password: form.get("password") } });
+    const r = await api("/api/auth/reset", { method: "POST", body: { token, password: form.get("password") } });
     if (r.ok) {
       // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload so the header picks up the new session
       window.location.assign(`/${locale}/account`);
@@ -112,10 +89,10 @@ export function ResetForm({ locale, t, email }: { locale: string; t: T; email?: 
     setMessage(errorText(t, r.error));
   }
 
+  if (token === null) return <p className="muted">{t.loading}</p>;
+  if (!token) return <LinkProblem locale={locale} t={t} />;
   return (
     <form className="panel auth-form" onSubmit={submit}>
-      <EmailField id={id} t={t} value={email} />
-      <CodeField id={id} t={t} />
       <div className="field">
         <label htmlFor={`${id}-password`}>{t.newPassword}</label>
         <input
@@ -140,6 +117,12 @@ export function ResetForm({ locale, t, email }: { locale: string; t: T; email?: 
       {message && (
         <p className="field-error" role="alert">
           {message}
+          {message === t.errors.invalid_token && (
+            <>
+              {" "}
+              <Link href={`/${locale}/account/forgot`}>{t.forgotAgain}</Link>
+            </>
+          )}
         </p>
       )}
       <div className="form-actions">
@@ -147,72 +130,50 @@ export function ResetForm({ locale, t, email }: { locale: string; t: T; email?: 
           {t.resetButton}
         </button>
       </div>
-      <p className="fine-print">
-        <Link href={`/${locale}/account/forgot`}>{t.forgotAgain}</Link>
-      </p>
     </form>
   );
 }
 
-/** Email + code form; used on the verify page and inside the account-page notice. */
-function VerifyForm({ t, email, onDone }: { t: T; email?: string; onDone: () => void }) {
-  const id = useId();
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
-
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    setBusy(true);
-    setMessage("");
-    const r = await api("/api/auth/verify", { method: "POST", body: { email: form.get("email") ?? email, code: form.get("code") } });
-    setBusy(false);
-    if (r.ok) onDone();
-    else setMessage(errorText(t, r.error));
-  }
-
-  return (
-    <form className="auth-form" onSubmit={submit}>
-      {email === undefined ? <EmailField id={id} t={t} /> : null}
-      <CodeField id={id} t={t} />
-      {message && (
-        <p className="field-error" role="alert">
-          {message}
-        </p>
-      )}
-      <div className="form-actions">
-        <button type="submit" className="button button-primary" disabled={busy}>
-          {t.verifyButton}
-        </button>
-      </div>
-    </form>
-  );
-}
-
-export function VerifyEmail({ locale, t }: { locale: string; t: T }) {
-  const mine = useMyEmail();
-  const [done, setDone] = useState(false);
-  if (done)
-    return (
-      <div className="panel" role="status">
-        <p>{t.verifyDone}</p>
-        <Link href={`/${locale}/account`}>{t.title}</Link>
-      </div>
-    );
+function LinkProblem({ locale, t }: { locale: string; t: T }) {
   return (
     <div className="panel">
-      {/* key: re-mount with the address once it is known */}
-      <VerifyForm key={mine ?? "anon"} t={t} email={mine} onDone={() => setDone(true)} />
+      <p className="field-error">{t.errors.invalid_token}</p>
+      <Link href={`/${locale}/account/forgot`}>{t.forgotAgain}</Link>
+    </div>
+  );
+}
+
+let verifying: ReturnType<typeof api> | null = null;
+
+export function VerifyEmail({ locale, t }: { locale: string; t: T }) {
+  const [state, setState] = useState<"working" | "done" | "failed">("working");
+
+  useEffect(() => {
+    const token = takeToken();
+    if (!token) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- result of reading the address bar
+      setState("failed");
+      return;
+    }
+    verifying ??= api("/api/auth/verify", { method: "POST", body: { token } });
+    verifying.then((r) => setState(r.ok ? "done" : "failed"));
+  }, []);
+
+  return (
+    <div className="panel" role="status">
+      <p className={state === "failed" ? "field-error" : undefined}>
+        {state === "working" ? t.verifying : state === "done" ? t.verifyDone : t.verifyFailed}
+      </p>
+      {state !== "working" && <Link href={`/${locale}/account`}>{t.title}</Link>}
     </div>
   );
 }
 
 /** Shown on the account page until the email is confirmed. */
-export function VerifyNotice({ locale, t, email }: { locale: string; t: T; email: string }) {
+export function VerifyNotice({ locale, t }: { locale: string; t: T }) {
   const id = useId();
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState(false);
 
   async function resend() {
     setBusy(true);
@@ -224,20 +185,11 @@ export function VerifyNotice({ locale, t, email }: { locale: string; t: T; email
   return (
     <section className="panel" aria-labelledby={`${id}-verify`}>
       <h2 id={`${id}-verify`}>{t.verifyTitle}</h2>
-      {done ? (
-        <p role="status">{t.verifyDone}</p>
-      ) : (
-        <>
-          <p className="muted">{t.verifyNotice}</p>
-          <VerifyForm t={t} email={email} onDone={() => setDone(true)} />
-          <p>
-            <button type="button" className="button" onClick={resend} disabled={busy}>
-              {t.verifyResend}
-            </button>
-          </p>
-          {note && <p role="status">{note}</p>}
-        </>
-      )}
+      <p className="muted">{t.verifyNotice}</p>
+      <button type="button" className="button" onClick={resend} disabled={busy}>
+        {t.verifyResend}
+      </button>
+      {note && <p role="status">{note}</p>}
     </section>
   );
 }

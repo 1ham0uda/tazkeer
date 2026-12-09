@@ -132,14 +132,6 @@ const MIGRATIONS: { id: string; sql: string }[] = [
       create index email_tokens_user_idx on email_tokens(user_id, purpose);
     `,
   },
-  {
-    // Emailed links became 6-digit codes (ADR 0014): count guesses per code; drop any old link tokens.
-    id: "007_email_codes",
-    sql: `
-      delete from email_tokens;
-      alter table email_tokens add column attempts integer not null default 0;
-    `,
-  },
 ];
 
 function getPool(): Pool {

@@ -6,9 +6,9 @@ import "server-only";
  * Without BREVO_API_KEY nothing is sent; outside production the message is
  * printed to the server log instead, so the flows can be tried locally.
  *
- * Brevo rewrites links in HTML email through its click-tracking domain, so no
- * secret may ever be part of a link (checked 9 December 2026); account emails
- * carry a code in the text instead.
+ * Brevo keeps a copy of every message and routes HTML links through its
+ * click-tracking domain (checked 9 December 2026), so it can see account links;
+ * they are single-use and short-lived for that reason (ADR 0014).
  */
 export type Mail = { to: string; subject: string; text: string; html: string };
 

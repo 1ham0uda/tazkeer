@@ -1,3 +1,4 @@
+import { pickLocale, sendAccountEmail } from "@/server/account-email";
 import { db } from "@/server/db";
 import { withErrors } from "@/server/guard";
 import { clientIp, error, json, rateLimited, readJson } from "@/server/http";
@@ -12,8 +13,12 @@ export const POST = withErrors(async (request) => {
   if (rateLimited(`login:${clientIp(request)}`, 20) || (email && rateLimited(`login:${email}`, 10))) return error("rate_limited", 429);
   if (!email || !password || password.length > 200) return error("invalid_credentials", 401);
   const pool = await db();
-  const { rows } = await pool.query<{ id: string; display_name: string; password_hash: string }>(
-    "select id, display_name, password_hash from users where email = $1",
+  const { rows } = await pool.query<{ id: string; display_name: string; password_hash: string; needs_link: boolean }>(
+    `select id, display_name, password_hash,
+            email_verified_at is null and not exists (
+              select 1 from email_tokens t where t.user_id = users.id and t.purpose = 'verify' and t.expires_at > now()
+            ) needs_link
+       from users where email = $1`,
     [email],
   );
   const user = rows[0];
@@ -21,5 +26,10 @@ export const POST = withErrors(async (request) => {
   if (!user || !ok) return error("invalid_credentials", 401);
   await pool.query("update users set last_login_at = now() where id = $1", [user.id]);
   await createSession(user.id);
+  // Accounts made before email existed, or whose link expired, get a confirmation link without asking (ADR 0014).
+  if (user.needs_link)
+    void sendAccountEmail({ id: user.id, email, displayName: user.display_name }, "verify", pickLocale(body?.locale)).catch((err) =>
+      console.error("verify email failed", (err as Error).message),
+    );
   return json({ email, displayName: user.display_name });
 });

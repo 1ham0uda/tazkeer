@@ -3987,11 +3987,3 @@ html[lang="ar"] .surah-name-inline {
   font-family: "Amiri Quran", serif;
   font-weight: 400;
 }
-
-/* Six-digit email code (ADR 0014) */
-.code-input {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.3em;
-  font-size: 1.25rem;
-  max-width: 12rem;
-}
