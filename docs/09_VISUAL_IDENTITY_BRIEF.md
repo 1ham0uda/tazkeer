@@ -101,7 +101,7 @@ Vector files, redrawn from the board (the board itself is a raster image and was
 
 On the website: the favicon is `web/src/app/icon.svg`, the iOS home-screen icon is `web/src/app/apple-icon.png` (180 px), and the header uses `web/src/components/Logo.tsx`, whose strokes follow the theme's text colour.
 
-The icon files use the board's colours: plum `#4B2E3F`, paper `#F6EFE8`, clay `#C49476`. They are very close to, but not the same as, the site's owner-selected base colours (`#503C4B`, `#F3EDE7`, `#BD9278`). The site palette is unchanged until the owner decides.
+The icon files use the board's colours: plum `#4B2E3F`, paper `#F6EFE8`, clay `#C49476`. They are very close to, but not the same as, the site's owner-selected base colours (`#503C4B`, `#F3EDE7`, `#BD9278`). The owner confirmed on 9 December 2026 that the site palette is fixed and will not change; the small difference in the logo files is accepted.
 
 Still open: an Arabic wordmark in the same style, store artwork, and a trademark/similarity check. Do not imply trademark registration or legal clearance.
 
