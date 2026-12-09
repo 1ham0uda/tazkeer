@@ -1,6 +1,6 @@
 # Mobile app plan (Expo / React Native)
 
-**Status:** Proposed, 10 December 2026. Framework approved in ADR 0018; this plan needs owner approval before the scaffold is created.
+**Status:** Approved by the owner, 10 December 2026. Framework in ADR 0018; content in the app in ADR 0019.
 
 **Goal:** an iOS and Android app with everything on tazkeer.app plus what only a phone can do: adhan notifications, a real compass, content that works with no connection, home-screen widgets and background recitation.
 
@@ -17,11 +17,9 @@
 
 | Item | Why | When |
 |---|---|---|
-| Apple Developer Program account (paid yearly) | Testing on a real iPhone beyond 7 days, TestFlight, App Store | Before stage M2 (notifications need a real device) |
-| Google Play Console account (one-time fee) | Internal testing and Play Store | Before stage M8 |
-| An Android phone for testing, or space for the Android emulator | This Mac has Xcode and the iPhone simulator, but no Android SDK; about 21 GB of disk is free, and the SDK plus an emulator need about 10–15 GB | Stage M0 |
-| A real iPhone for testing | Compass, notifications and background audio cannot be tested properly in a simulator | Stage M1 |
-| Rights decisions for offline use (see "Gates") | The website decisions cover display on the web; storing content in the app and downloading it for offline use are separate uses | Before stage M3 |
+| Apple Developer Program account (99 USD a year; individual, or organisation with a free D-U-N-S number) | Running the app on our own iPhone for more than a few days, TestFlight, App Store | Before stage M2 |
+| Google Play Console account (25 USD once) | New personal accounts must run a closed test with at least 12 testers for 14 days in a row before publishing; organisation accounts are exempt but need a D-U-N-S number | Open it early, so the 14-day test can run during M6–M7 |
+| An Android phone and a real iPhone for testing | Owner confirmed both are available (10 December 2026) | From M1 |
 
 ## Stages
 
@@ -103,9 +101,9 @@ Each stage ends with something that runs on a phone, in both languages and both 
 
 | Gate | Who | Blocks |
 |---|---|---|
-| Rights for storing each text in the app and for offline download: Quran text, Amiri Quran font, QuranEnc tafsir and translation, adhkar, hadith collections, Names of Allah | Owner decision now; rights reviewer later | M3 |
-| Offline download of recitations (ADR 0012: "a separate check against the same terms") | Owner / rights reviewer | M5 downloads (streaming is not blocked) |
-| An adhan recording for notifications | Owner: choose a source with clear rights | Adhan sound in M2 (system sound is not blocked) |
+| Rights for storing each text in the app and for offline download | Owner decided on 10 December 2026: the same content as the website, with the same credits (ADR 0019). Each source's terms are still checked for in-app and offline use; anything they forbid is left out and reported | M3 (not blocked) |
+| Offline download of recitations | Covered by ADR 0019, subject to the ADR 0012 terms check | M5 |
+| A full adhan recording for notifications | Owner wants a full adhan; a source is to be found and recorded like the others (ADR 0019) | Adhan sound in M2 (system sound until then) |
 | Scholarly review of all religious content | Scholarly reviewer (owner is arranging) | Public store release (M8) |
 | Using Expo's hosted build and update services, if ever wanted | Owner | Nothing: local builds are the default |
 | Store accounts and test devices | Owner | M2 (iPhone), M8 (stores) |
