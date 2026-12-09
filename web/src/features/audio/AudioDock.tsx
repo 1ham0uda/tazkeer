@@ -136,6 +136,11 @@ export function AudioDock({ locale, t, surahNames }: { locale: string; t: Labels
               <small className="muted"> {t.continuousHint}</small>
             </span>
           </label>
+          {s.continuousIssue && (
+            <p className="muted small" role="status">
+              {t.continuousFailed} <span dir="ltr">({s.continuousIssue})</span>
+            </p>
+          )}
           <label className="check">
             <input
               type="checkbox"

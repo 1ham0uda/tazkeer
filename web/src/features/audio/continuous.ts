@@ -22,7 +22,8 @@ export type Hooks = {
   onStart(pos: Position, skipped: number): void;
   onLoading(): void;
   onEnd(): void;
-  onError(): void;
+  /** Continuous playback failed on this device; `reason` says where. */
+  onError(reason: string): void;
   onTime(seconds: number, pos: Position): void;
 };
 
@@ -73,17 +74,35 @@ function load(url: string): Promise<AudioBuffer> {
     buffers.set(url, hit);
     return hit;
   }
-  const p = fetch(url, { cache: "force-cache" })
-    .then((r) => {
-      if (!r.ok) throw new Error(String(r.status));
-      return r.arrayBuffer();
-    })
-    .then((data) => ctx!.decodeAudioData(data));
+  const get = (mode: RequestCache) =>
+    fetch(url, { cache: mode })
+      .then((r) => {
+        if (r.status !== 200) throw new Error(`http ${r.status}`);
+        return r.arrayBuffer();
+      })
+      .then(decode);
+  // A second try skips the browser cache, in case it holds a partial copy.
+  const p = get("default").catch(() => get("reload"));
   p.catch(() => buffers.delete(url));
   buffers.set(url, p);
   while (buffers.size > KEEP) buffers.delete(buffers.keys().next().value!);
   return p;
 }
+
+/** decodeAudioData with both the callback form (older Safari) and the promise form. */
+function decode(data: ArrayBuffer): Promise<AudioBuffer> {
+  return new Promise((resolve, reject) => {
+    if (!ctx) return reject(new Error("no audio context"));
+    try {
+      const r = ctx.decodeAudioData(data, resolve, (e) => reject(e ?? new Error("decode")));
+      if (r && typeof r.then === "function") r.then(resolve, reject);
+    } catch (e) {
+      reject(e);
+    }
+  });
+}
+
+export const describe = (e: unknown) => (e instanceof Error ? `${e.name}: ${e.message}` : String(e)).slice(0, 120);
 
 function schedule(pos: Position, buf: AudioBuffer, when: number, skipped: number): Slot {
   const channels = Array.from({ length: buf.numberOfChannels }, (_, i) => buf.getChannelData(i));
@@ -136,7 +155,7 @@ function scheduleNext(t: number, after?: Position, carried = 0, failures = 0) {
       pendingNext = false;
       if (failures >= 2) {
         finishAt = slots.at(-1)!.end;
-        hooks?.onError();
+        hooks?.onError("next files failed");
       } else scheduleNext(t, pos, carried + skipped + 1, failures + 1);
     },
   );
@@ -190,12 +209,14 @@ function clear() {
 /** Starts at `pos`, replacing whatever was playing. */
 export function start(pos: Position, h: Hooks) {
   hooks = h;
+  userPaused = false;
   unlock();
   clear();
   const t = token;
   h.onLoading();
-  load(h.urlOf(pos)).then(
-    (buf) => {
+  if (!ctx) return h.onError("no audio context");
+  load(h.urlOf(pos))
+    .then((buf) => {
       if (t !== token) return;
       if (ctx!.state !== "running") void ctx!.resume().catch(() => {});
       const s = schedule(pos, buf, ctx!.currentTime + 0.03, 0);
@@ -203,9 +224,13 @@ export function start(pos: Position, h: Hooks) {
       lastT = ctx!.currentTime;
       startPump();
       started(s);
-    },
-    () => t === token && h.onError(),
-  );
+      // Some phones leave the context suspended without an error: then nothing would be heard.
+      const startedAt = ctx!.currentTime;
+      setTimeout(() => {
+        if (t === token && ctx && ctx.currentTime - startedAt < 0.5 && !userPaused) h.onError(`audio context ${ctx.state}`);
+      }, 2000);
+    })
+    .catch((e) => t === token && h.onError(describe(e)));
 }
 
 export function stop() {
@@ -217,11 +242,15 @@ export function stop() {
 export const active = () => slots.length > 0;
 export const paused = () => !!ctx && ctx.state !== "running";
 
+let userPaused = false;
+
 export function pause() {
+  userPaused = true;
   if (ctx) void ctx.suspend().catch(() => {});
 }
 
 export function resume() {
+  userPaused = false;
   unlock();
 }
 

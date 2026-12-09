@@ -892,7 +892,8 @@
     "prevSurah": "Previous surah",
     "nextSurah": "Next surah",
     "continuous": "Continuous playback between ayahs",
-    "continuousHint": "Joins the ayahs without a break. If the sound stops when the screen locks, turn this off."
+    "continuousHint": "Joins the ayahs without a break. If the sound stops when the screen locks, turn this off.",
+    "continuousFailed": "Continuous playback did not work on this device, so we switched to normal playback."
   },
   "siteSearch": {
     "title": "Search the site",

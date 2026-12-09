@@ -38,6 +38,8 @@ export type PlayerState = {
   active: boolean;
   /** Joins ayahs without a break (continuous.ts); on by default for every reciter. */
   continuous: boolean;
+  /** Why continuous playback failed on this device in this tab, if it did (the player fell back). */
+  continuousIssue: string | null;
 };
 
 const PREFS = "tazkeer.audio.prefs";
@@ -54,6 +56,7 @@ let state: PlayerState = {
   error: null,
   active: false,
   continuous: true,
+  continuousIssue: null,
 };
 
 const listeners = new Set<() => void>();
@@ -192,7 +195,7 @@ function preloadNext() {
 
 // Which engine plays now: audio elements, or Web Audio for continuous playback.
 let engine: "html" | "web" = "html";
-const wantsWeb = () => state.continuous && continuous.supported();
+const wantsWeb = () => state.continuous && !state.continuousIssue && continuous.supported();
 
 const webHooks: continuous.Hooks = {
   next: (p) => nextPlayable(p, state.settings, missingOf(state.reciter)),
@@ -208,9 +211,13 @@ const webHooks: continuous.Hooks = {
     set({ playing: false, loading: false });
     flushListening();
   },
-  onError() {
-    errors += 1;
-    set({ playing: false, loading: false, error: "load" });
+  onError(reason) {
+    // Fall back to the audio elements for this tab, from the ayah that failed or is playing.
+    const pos = state.pos;
+    continuous.stop();
+    engine = "html";
+    set({ continuousIssue: reason || "unknown" });
+    if (pos) playPosition({ ...pos, repeat: 1 });
   },
   onTime: (seconds, pos) => state.reciter && recordListening(state.reciter, pos.surah, seconds),
 };
