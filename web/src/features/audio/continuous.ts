@@ -12,8 +12,8 @@ import { audibleSpan, fadePoints } from "./seamless";
  *
  * The files are not changed: decoding happens in memory, only near-digital
  * silence at the edges is passed over (seamless.ts), and nothing audible is
- * dropped. Web Audio cannot keep the pitch at other speeds, so the player uses
- * this only at normal speed (player.ts decides).
+ * dropped. It is the default for every reciter; the audio-element player
+ * remains for browsers without Web Audio or when the listener turns it off.
  */
 
 export type Hooks = {

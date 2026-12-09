@@ -6,7 +6,6 @@ import { Icon } from "@/components/Icon";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { AYAH_COUNTS } from "./model";
 import {
-  RATES,
   getServerState,
   getState,
   loadReciters,
@@ -14,7 +13,6 @@ import {
   play,
   previous,
   setMetaLabels,
-  setRate,
   setReciter,
   setSettings,
   setContinuous,
@@ -112,16 +110,6 @@ export function AudioDock({ locale, t, surahNames }: { locale: string; t: Labels
                 {s.reciters?.map((r) => (
                   <option key={r.id} value={r.id}>
                     {name(r)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="field">
-              <span>{t.speed}</span>
-              <select value={s.rate} onChange={(e) => setRate(Number(e.target.value))}>
-                {RATES.map((r) => (
-                  <option key={r} value={r}>
-                    {new Intl.NumberFormat(locale).format(r)}×
                   </option>
                 ))}
               </select>

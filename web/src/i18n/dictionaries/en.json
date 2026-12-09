@@ -853,7 +853,6 @@
     "nowPlaying": "Surah {surah} · Ayah {n}",
     "basmala": "Surah {surah} · Basmala",
     "reciter": "Reciter",
-    "speed": "Speed",
     "repeat": "Repeat each ayah",
     "times": "{n}×",
     "endless": "Without end",
@@ -893,7 +892,7 @@
     "prevSurah": "Previous surah",
     "nextSurah": "Next surah",
     "continuous": "Continuous playback between ayahs",
-    "continuousHint": "Joins the ayahs without a break. Works at normal speed only; if the sound stops when the screen locks, turn this off."
+    "continuousHint": "Joins the ayahs without a break. If the sound stops when the screen locks, turn this off."
   },
   "siteSearch": {
     "title": "Search the site",

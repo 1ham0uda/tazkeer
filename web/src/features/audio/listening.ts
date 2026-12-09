@@ -6,7 +6,7 @@ import { localDate } from "@/features/tracker/definitions";
 /**
  * Listening time by day, reciter and surah, kept in this browser only and never
  * sent to the server (ADR 0012 update, 9 December 2026). Time is wall-clock time
- * while audio actually plays, so a faster speed counts the minutes really spent.
+ * while audio actually plays.
  *
  * Stored shape: { v: 1, days: { "YYYY-MM-DD": { "reciter|surah": seconds } }, old: { "reciter|surah": seconds } }.
  * Days older than KEEP_DAYS are folded into `old`, so all-time totals stay while the record stays small.

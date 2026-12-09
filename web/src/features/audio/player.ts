@@ -31,19 +31,17 @@ export type PlayerState = {
   playing: boolean;
   loading: boolean;
   settings: Settings;
-  rate: number;
   /** Ayahs skipped because this reciter's file is missing. */
   skipped: number;
   error: "load" | "unavailable" | null;
   /** True once the user started playback in this tab (shows the dock). */
   active: boolean;
-  /** Joins ayahs without a break (continuous.ts); used at normal speed only. */
+  /** Joins ayahs without a break (continuous.ts); on by default for every reciter. */
   continuous: boolean;
 };
 
 const PREFS = "tazkeer.audio.prefs";
 const LAST = "tazkeer.audio.last";
-export const RATES = [0.75, 1, 1.25, 1.5];
 
 let state: PlayerState = {
   reciters: null,
@@ -52,7 +50,6 @@ let state: PlayerState = {
   playing: false,
   loading: false,
   settings: DEFAULT_SETTINGS,
-  rate: 1,
   skipped: 0,
   error: null,
   active: false,
@@ -195,7 +192,7 @@ function preloadNext() {
 
 // Which engine plays now: audio elements, or Web Audio for continuous playback.
 let engine: "html" | "web" = "html";
-const wantsWeb = () => state.continuous && state.rate === 1 && continuous.supported();
+const wantsWeb = () => state.continuous && continuous.supported();
 
 const webHooks: continuous.Hooks = {
   next: (p) => nextPlayable(p, state.settings, missingOf(state.reciter)),
@@ -253,7 +250,6 @@ function playPosition(pos: Position | null, skipped = 0) {
     current!.src = url;
   }
   spareFor = "";
-  current!.playbackRate = state.rate;
   set({ pos, loading: true, skipped: state.skipped + skipped, error: null, active: true });
   saveLast();
   updateMediaSession();
@@ -297,7 +293,7 @@ export function loadReciters(opts: { fresh?: boolean } = {}): Promise<ReciterInf
   return loadingReciters;
 }
 
-function readPrefs(): { reciter?: string; rate?: number; continueNext?: boolean; continuous?: boolean } {
+function readPrefs(): { reciter?: string; continueNext?: boolean; continuous?: boolean } {
   try {
     return JSON.parse(localStorage.getItem(PREFS) ?? "{}") ?? {};
   } catch {
@@ -307,7 +303,7 @@ function readPrefs(): { reciter?: string; rate?: number; continueNext?: boolean;
 
 function savePrefs() {
   try {
-    localStorage.setItem(PREFS, JSON.stringify({ reciter: state.reciter, rate: state.rate, continueNext: state.settings.continueNext, continuous: state.continuous }));
+    localStorage.setItem(PREFS, JSON.stringify({ reciter: state.reciter, continueNext: state.settings.continueNext, continuous: state.continuous }));
   } catch {}
 }
 
@@ -332,8 +328,7 @@ function applyPrefs() {
   if (prefsRead) return;
   prefsRead = true;
   const p = readPrefs();
-  const rate = RATES.includes(p.rate ?? 1) ? (p.rate ?? 1) : 1;
-  set({ rate, continuous: p.continuous ?? true, settings: { ...state.settings, continueNext: p.continueNext ?? true } });
+  set({ continuous: p.continuous ?? true, settings: { ...state.settings, continueNext: p.continueNext ?? true } });
 }
 
 // --- actions --------------------------------------------------------------
@@ -418,15 +413,6 @@ export function setReciter(id: string) {
     if (state.playing || state.loading) playPosition(pos, skipped);
     else set({ pos });
   }
-}
-
-export function setRate(rate: number) {
-  if (!RATES.includes(rate)) return;
-  set({ rate });
-  if (current) current.playbackRate = rate;
-  savePrefs();
-  // Web Audio cannot change speed without changing pitch: switch engines at the current ayah.
-  if (state.pos && (state.playing || state.loading) && (engine === "web") !== wantsWeb()) playPosition({ ...state.pos, repeat: 1 });
 }
 
 export function setSettings(patch: Partial<Settings>) {
