@@ -38,6 +38,22 @@ Each stage ends with something that runs on a phone, in both languages and both 
 - Language independent of the phone: the choice is saved, and switching applies RTL/LTR with an app reload.
 - Record each new library (licence, maintenance, date) in `docs/DEPENDENCY_REVIEW.md`.
 - **Done when:** the empty app opens in the iPhone simulator and on Android, in both languages and both themes, and the web site still passes its tests and works after deploy.
+- **Progress (10 December 2026):**
+  - Workspace done and deployed:
+    - the shared modules live in `packages/core` and the website re-exports them from its old paths;
+    - the web tests stay in `web/tests` for now and run against the shared code through those paths;
+    - the server builds from a workspace copy in `apps/tazkeer/site`.
+  - `mobile/` is created on Expo SDK 58 with Expo Router:
+    - the v2 icon and splash screen are in light and dark;
+    - the Warm Archive colours are read from `design/identity/tokens/tazkeer-palette.json`;
+    - there is a home screen with today's Gregorian and Hijri dates, the Hijri date computed by the shared core;
+    - a settings screen offers language and theme;
+    - the type check and `expo-doctor` pass.
+  - Change from the plan: the direction (RTL/LTR) is applied per screen, so switching language takes effect at once with no reload. If a native component later ignores it, we fall back to the reload approach.
+  - Not done yet:
+    - fonts (system fonts for now);
+    - sharing the web UI dictionaries (M1);
+    - running the app on the real Android phone.
 
 ### M1 — Prayer times, Qibla, Hijri (offline, no account)
 - Location is asked for only when needed, with an explanation. Manual city search is the alternative.

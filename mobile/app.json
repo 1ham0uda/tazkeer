@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "Tazkeer",
+    "slug": "tazkeer",
+    "scheme": "tazkeer",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F3EDE7",
+    "ios": {
+      "bundleIdentifier": "app.tazkeer",
+      "supportsTablet": true,
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "ar",
+        "CFBundleLocalizations": ["ar", "en"]
+      }
+    },
+    "android": {
+      "package": "app.tazkeer",
+      "adaptiveIcon": {
+        "backgroundColor": "#F6EFE8",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-localization",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F3EDE7",
+          "image": "./assets/splash-icon-light.png",
+          "imageWidth": 96,
+          "dark": {
+            "backgroundColor": "#30252D",
+            "image": "./assets/splash-icon-dark.png"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
