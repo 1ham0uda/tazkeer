@@ -20,7 +20,8 @@ The uploaded identity guide recommends **Quiet Index**, which conflicts with the
 - `source/upload/` — the original files as received from the owner.
 - `source/package/` — the original ZIP extracted unchanged for inspection.
 - `tokens/` — active Warm Archive semantic palette and CSS theme draft. The four foundation colors are owner-selected; supporting surface/status colors are proposed derivations.
-- `logos/` — editable SVG concept for the Warm Archive framed-page mark and bilingual wordmark. Draft pending owner review; not legally cleared or final store artwork.
+- `logos/v2/` — the active logo (owner-chosen arched-page design, 9 December 2026): mark, app icons, favicon and horizontal logo. See `docs/09_VISUAL_IDENTITY_BRIEF.md` §5. Not legally cleared.
+- `logos/*-warm-archive-*.svg` — the earlier framed-page draft, kept for history and no longer used.
 - `mockups/warm-archive-light-dark-exploration.png` — generated mobile light/dark exploration for owner review, not production UI.
 - `mockups/warm-archive-responsive-website-exploration.png` — generated responsive website exploration for owner review, not production UI.
 - `mockups/*svg.png` — Quick Look render previews of editable logo SVGs; the SVG source files remain canonical.

@@ -14,7 +14,7 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
     <header className="site-header">
       <div className="container header-inner">
         <Link className="brand" href={`/${locale}`}>
-          <LogoMark size={30} />
+          <LogoMark size={34} />
           <span className="brand-name">{t.meta.siteName}</span>
         </Link>
         <NavLinks

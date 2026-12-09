@@ -1,6 +1,6 @@
 # Tazkeer Visual Identity — Warm Archive
 
-**Status:** Warm Archive direction and four-color base palette selected by the project owner; supporting theme tokens and logo drafts are open for review  
+**Status:** Warm Archive direction and four-color base palette selected by the project owner; supporting theme tokens are open for review; the owner chose the v2 arched-page logo on 9 December 2026  
 **Product:** Tazkeer (تذكير)  
 **Domain:** `tazkeer.app`  
 **Updated:** 8 December 2026
@@ -86,19 +86,26 @@ Current calculations use the listed exact sRGB values and the WCAG relative-lumi
 
 The working status text/background pairs also exceed 4.5:1 in the token file, but status colors are proposed and must always be paired with labels/icons. WCAG contrast is a legibility baseline, not proof that the theme feels comfortable to every reader. Test long reading sessions, brightness settings and enlarged text on actual screens. See [WCAG 2.2](https://www.w3.org/TR/WCAG22/), including contrast and use-of-color criteria.
 
-## 5. Logo draft
+## 5. Logo (v2, owner-chosen design)
 
-The active vector concept uses a **framed page with a small clay reminder point**, adapting the Warm Archive concept from the submitted board. It avoids the open-book/teal mark from the conflicting Quiet Index recommendation.
+On 9 December 2026 the owner supplied a logo board and asked for it to become the logo, favicon and icon set: an **arched page** (pointed, onion-shaped top and inward-curved lower corners) with three text lines and a clay reminder point. It replaces the framed-page draft below.
 
-Current SVGs:
+Vector files, redrawn from the board (the board itself is a raster image and was not shipped):
 
-- `design/identity/logos/mark-warm-archive-light.svg`
-- `design/identity/logos/mark-warm-archive-dark.svg`
-- `design/identity/logos/logo-horizontal-warm-archive-light.svg`
-- `design/identity/logos/logo-horizontal-warm-archive-dark.svg`
-- `design/identity/logos/app-icon-warm-archive.svg`
+- `design/identity/logos/v2/mark-light.svg`, `mark-dark.svg` — the mark alone
+- `design/identity/logos/v2/app-icon-light.svg`, `app-icon-dark.svg` — rounded app icons
+- `design/identity/logos/v2/app-icon-dark-square.svg` — square source for stores and iOS, which round the corners themselves
+- `design/identity/logos/v2/favicon.svg` — slightly heavier strokes so it reads at 16–32 px
+- `design/identity/logos/v2/logo-horizontal-light.svg`, `logo-horizontal-dark.svg` — mark with the `Tazkeer` wordmark (live text; outline it before print or store use)
+- Preview: `design/identity/mockups/logo-v2-sheet.png`
 
-These are editable vector drafts. They use live text for `Tazkeer` and `تذكير` and reference Noto Sans Arabic/Inter by family name; rendering may vary if those fonts are unavailable. PNG previews are under `design/identity/mockups/`. Review Arabic shaping, small-size recognition, and visual similarity before production use. Do not imply trademark registration or legal clearance.
+On the website: the favicon is `web/src/app/icon.svg`, the iOS home-screen icon is `web/src/app/apple-icon.png` (180 px), and the header uses `web/src/components/Logo.tsx`, whose strokes follow the theme's text colour.
+
+The icon files use the board's colours: plum `#4B2E3F`, paper `#F6EFE8`, clay `#C49476`. They are very close to, but not the same as, the site's owner-selected base colours (`#503C4B`, `#F3EDE7`, `#BD9278`). The site palette is unchanged until the owner decides.
+
+Still open: an Arabic wordmark in the same style, store artwork, and a trademark/similarity check. Do not imply trademark registration or legal clearance.
+
+The earlier framed-page files in `design/identity/logos/*-warm-archive-*.svg` are kept for history and are no longer used.
 
 ## 6. Generated visual exploration
 
