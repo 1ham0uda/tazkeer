@@ -93,7 +93,7 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
   return (
     <div className="account-grid">
       <p className="lead">{t.greeting.replace("{name}", me.displayName)}</p>
-      {!me.verified && <VerifyNotice locale={locale} t={t} />}
+      {!me.verified && <VerifyNotice locale={locale} t={t} email={me.email} />}
 
       <section className="panel" aria-labelledby={`${id}-continue`}>
         <h2 id={`${id}-continue`}>{t.continueTitle}</h2>

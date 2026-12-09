@@ -408,7 +408,7 @@
     "email": "Email",
     "password": "Password",
     "confirmPassword": "Confirm password",
-    "passwordHint": "At least eight characters. We will email you a link to confirm your address.",
+    "passwordHint": "At least eight characters. We will email you a code to confirm your address.",
     "createAccount": "Create account",
     "logIn": "Log in",
     "logOut": "Log out",
@@ -442,8 +442,8 @@
       "network": "Could not connect. Check your internet connection.",
       "server": "Something went wrong on the server. Please try later.",
       "origin": "Request not allowed.",
-      "invalid_token": "This link is invalid, expired or already used.",
-      "mail_failed": "We couldn't send the email right now. Try again later."
+      "mail_failed": "We couldn't send the email right now. Try again later.",
+      "invalid_code": "This code is wrong or expired. After five wrong tries you need a new code."
     },
     "trackerLink": "Open the tracker",
     "trackerTitle": "Tracker",
@@ -466,21 +466,22 @@
     "passwordRule": "At least eight characters.",
     "forgotLink": "Forgot your password?",
     "forgotTitle": "Forgot password",
-    "forgotLead": "Enter your account email and we will send you a link to choose a new password.",
-    "sendLink": "Send link",
-    "forgotSent": "If this address has an account, a link will arrive within a few minutes. It works for one hour. If you can't find it, check your spam folder.",
-    "forgotAgain": "Ask for a new link",
+    "forgotLead": "Enter your account email and we will send it a six-digit code to choose a new password.",
+    "forgotSent": "If this address has an account, a code will arrive within a few minutes. It works for 30 minutes. If you can't find it, check your spam folder.",
+    "forgotAgain": "No code? Ask for a new one",
     "resetTitle": "New password",
-    "resetLead": "Choose a new password for your account. You will be signed out on every other device.",
+    "resetLead": "Enter the code we emailed you, then choose a new password. You will be signed out on every other device.",
     "resetButton": "Save password",
     "verifyTitle": "Confirm email",
-    "verifyLead": "Confirming that this address is yours.",
-    "verifying": "Confirming…",
+    "verifyLead": "Enter the code we sent to your email.",
     "verifyDone": "Your email is confirmed. Thank you.",
-    "verifyFailed": "This link is invalid, expired or already used. Ask for a new one from your account page.",
-    "verifyNotice": "Your email is not confirmed yet. We sent a link when you signed up; if it didn't arrive, ask for a new one. Confirming lets you recover your account if you forget your password.",
-    "verifyResend": "Send confirmation link",
-    "verifySent": "Link sent. It works for 48 hours."
+    "verifyNotice": "Your email is not confirmed yet. Enter the code we sent when you signed up, or ask for a new one. Confirming lets you recover your account if you forget your password.",
+    "verifyResend": "Send a new code",
+    "verifySent": "We sent a new code to your email. It works for 48 hours.",
+    "sendCode": "Send code",
+    "code": "Verification code",
+    "codeHint": "The six digits from our email.",
+    "verifyButton": "Confirm email"
   },
   "privacy": {
     "title": "Privacy",
@@ -523,8 +524,8 @@
       ],
       [
         "Email",
-        "We send account emails only, from no-reply@tazkeer.app: a link to confirm your address when you sign up, and a password-reset link when you ask for one. We send no marketing email.",
-        "These emails are sent through Brevo (Sendinblue, France), which receives only your address and the message so it can deliver it. Your reading and tracker records are never sent to it. Our database keeps only a hash of each link and its expiry; a link is deleted once used or expired. Brevo logs when each email is sent, delivered and opened, as email services usually do."
+        "We send account emails only, from no-reply@tazkeer.app: a code to confirm your address when you sign up, and a password-reset code when you ask for one. We send no marketing email.",
+        "These emails are sent through Brevo (Sendinblue, France), which receives only your address and the message so it can deliver it. Your reading and tracker records are never sent to it. Our database keeps only a hash of each code, its expiry and the number of tries; a code is deleted once used or expired. Brevo logs when each email is sent, delivered and opened, as email services usually do."
       ]
     ],
     "updated": "Last updated: 9 December 2026"
