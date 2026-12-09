@@ -34,9 +34,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: { default: t.meta.title, template: `%s — ${t.meta.siteName}` },
     description: t.meta.description,
-    alternates: { languages: { ar: "/ar", en: "/en" } },
-    // Pre-launch: keep every page out of search indexes until Web Gate B/C.
-    robots: { index: false, follow: false, nocache: isReviewEdition },
+    metadataBase: new URL("https://tazkeer.app"),
+    // Each page's Arabic/English addresses are listed in /sitemap.xml (hreflang there, not here).
+    openGraph: { siteName: t.meta.siteName, locale: locale === "ar" ? "ar_AR" : "en_US", type: "website" },
+    // Open to search engines by owner decision (ADR 0016); the review copy stays out.
+    robots: isReviewEdition ? { index: false, follow: false, nocache: true } : { index: true, follow: true },
   };
 }
 

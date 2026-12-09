@@ -1,7 +1,18 @@
 import type { MetadataRoute } from "next";
+import { isReviewEdition } from "@/lib/edition";
 
-// Pre-launch: block all crawling. Indexing is opened per page only after the
-// web-use rights and scholarly gates in docs/08_PUBLIC_WEB_PLAN.md pass.
+/** Public site open to search engines by owner decision (ADR 0016); the password-protected review copy never is. */
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: "*", disallow: "/" }] };
+  if (isReviewEdition) return { rules: [{ userAgent: "*", disallow: "/" }] };
+  return {
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/", "/ar/account", "/en/account", "/ar/admin", "/en/admin", "/ar/search", "/en/search", "/ar/quran/search", "/en/quran/search", "/ar/hadith/search", "/en/hadith/search"],
+      },
+    ],
+    sitemap: "https://tazkeer.app/sitemap.xml",
+    host: "https://tazkeer.app",
+  };
 }
