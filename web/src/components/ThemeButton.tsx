@@ -2,16 +2,12 @@
 
 import { useEffect } from "react";
 import { setSetting, useSettingMaybe } from "@/features/sync/settingsStore";
-import { resolveTheme, themeChoices, type ThemeChoice } from "@/lib/theme";
+import { applyResolvedTheme, resolveTheme, type ThemeChoice } from "@/lib/theme";
 
 type Props = { labels: Record<ThemeChoice, string>; template: string };
 
-function apply(choice: ThemeChoice) {
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  document.documentElement.setAttribute("data-theme", resolveTheme(choice, prefersDark));
-}
-
-const nextOf = (c: ThemeChoice): ThemeChoice => themeChoices[(themeChoices.indexOf(c) + 1) % themeChoices.length];
+const prefersDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
+const apply = (choice: ThemeChoice) => applyResolvedTheme(resolveTheme(choice, prefersDark()));
 
 function Icon({ choice }: { choice: ThemeChoice }) {
   const common = { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true, focusable: false };
@@ -36,7 +32,11 @@ function Icon({ choice }: { choice: ThemeChoice }) {
   );
 }
 
-/** One button that cycles Auto → Light → Dark. Independent of language and location. */
+/**
+ * One button that switches between light and dark, so every press visibly
+ * changes the page. Until it is first pressed the site follows the device
+ * ("auto"). Independent of language and location.
+ */
 export function ThemeButton({ labels, template }: Props) {
   // Follows the account (ADR 0015); a change from another device is applied here too.
   const saved = useSettingMaybe("theme");
@@ -53,15 +53,19 @@ export function ThemeButton({ labels, template }: Props) {
     return () => query.removeEventListener("change", onChange);
   }, [choice]);
 
-  function cycle() {
-    const next = nextOf(choice);
+  // What a press switches to: the opposite of what is on screen now.
+  const shown = () => (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  function toggle() {
+    const next = shown() === "dark" ? "light" : "dark";
     setSetting("theme", next);
     apply(next);
   }
 
-  const label = template.replace("{current}", labels[choice]).replace("{next}", labels[nextOf(choice)]);
+  const resolved = saved ? resolveTheme(saved, typeof window !== "undefined" && prefersDark()) : null;
+  const next: ThemeChoice = resolved === "dark" ? "light" : "dark";
+  const label = template.replace("{current}", labels[choice]).replace("{next}", labels[next]);
   return (
-    <button type="button" className="icon-button" onClick={cycle} aria-label={label} title={label}>
+    <button type="button" className="icon-button" onClick={toggle} aria-label={label} title={label}>
       <Icon choice={choice} />
     </button>
   );

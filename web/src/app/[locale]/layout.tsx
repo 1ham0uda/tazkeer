@@ -1,7 +1,7 @@
 import { AudioDock } from "@/features/audio/AudioDock";
 import { loadSurahList, quranAvailable } from "@/features/quran/content";
 import { TrackerSync } from "@/features/tracker/TrackerSync";
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -20,12 +20,6 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F3EDE7" },
-    { media: "(prefers-color-scheme: dark)", color: "#30252D" },
-  ],
-};
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
