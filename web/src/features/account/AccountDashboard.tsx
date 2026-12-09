@@ -1,6 +1,7 @@
 "use client";
 
 import { AccountSettings } from "./AccountSettings";
+import { VerifyNotice } from "./EmailForms";
 import { clearProgress } from "@/features/adhkar/progress";
 import { clearTasbih } from "@/features/tasbih/store";
 import { clearFasting } from "@/features/fasting/store";
@@ -92,6 +93,7 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
   return (
     <div className="account-grid">
       <p className="lead">{t.greeting.replace("{name}", me.displayName)}</p>
+      {!me.verified && <VerifyNotice locale={locale} t={t} />}
 
       <section className="panel" aria-labelledby={`${id}-continue`}>
         <h2 id={`${id}-continue`}>{t.continueTitle}</h2>

@@ -28,7 +28,7 @@ export function AuthForm({ mode, locale, t }: { mode: Mode; locale: string; t: D
     }
     setBusy(true);
     setMessage("");
-    const r = await api(`/api/auth/${mode}`, { method: "POST", body: { email: body.email, password: body.password, name: body.name } });
+    const r = await api(`/api/auth/${mode}`, { method: "POST", body: { email: body.email, password: body.password, name: body.name, locale } });
     if (r.ok) {
       // Full navigation so every part of the page picks up the new session.
       window.location.assign(safeNext(locale));
@@ -63,9 +63,13 @@ export function AuthForm({ mode, locale, t }: { mode: Mode; locale: string; t: D
           dir="ltr"
           aria-describedby={mode === "signup" ? `${id}-hint` : undefined}
         />
-        {mode === "signup" && (
+        {mode === "signup" ? (
           <p id={`${id}-hint`} className="fine-print">
             {t.passwordHint}
+          </p>
+        ) : (
+          <p className="fine-print">
+            <Link href={`/${locale}/account/forgot`}>{t.forgotLink}</Link>
           </p>
         )}
       </div>

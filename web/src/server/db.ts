@@ -116,6 +116,22 @@ const MIGRATIONS: { id: string; sql: string }[] = [
       create index contact_replies_message_idx on contact_replies(message_id, created_at);
     `,
   },
+  {
+    // Email verification and password reset (ADR 0014). Only a SHA-256 hash of each link token is stored.
+    id: "006_email",
+    sql: `
+      alter table users add column email_verified_at timestamptz;
+      create table email_tokens (
+        token_hash bytea primary key,
+        user_id uuid not null references users(id) on delete cascade,
+        purpose text not null check (purpose in ('verify', 'reset')),
+        email text not null,
+        created_at timestamptz not null default now(),
+        expires_at timestamptz not null
+      );
+      create index email_tokens_user_idx on email_tokens(user_id, purpose);
+    `,
+  },
 ];
 
 function getPool(): Pool {

@@ -1,3 +1,4 @@
+import { pickLocale, sendAccountEmail } from "@/server/account-email";
 import { db } from "@/server/db";
 import { withErrors } from "@/server/guard";
 import { clientIp, error, json, rateLimited, readJson } from "@/server/http";
@@ -20,5 +21,9 @@ export const POST = withErrors(async (request) => {
   );
   if (!rows[0]) return error("email_taken", 409);
   await createSession(rows[0].id);
+  // The account works at once; the confirmation link is sent in the background (ADR 0014).
+  void sendAccountEmail({ id: rows[0].id, email, displayName: name }, "verify", pickLocale(body?.locale)).catch((err) =>
+    console.error("verify email failed", (err as Error).message),
+  );
   return json({ email, displayName: name }, 201);
 });
