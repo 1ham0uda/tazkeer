@@ -23,8 +23,8 @@ If documents are still at the repository root, read them there. Do not assume a 
 
 - Product name: **Tazkeer (تذكير)**, selected by the project owner. Use this name in project-facing planning and product documentation. Do not create a logo, visual identity, trademark claim, or additional brand variants without owner direction.
 - Public web domain: **tazkeer.app**, reported purchased by the project owner. Treat DNS, registrar control, deployment, and legal/trademark checks as unverified until separately confirmed. Do not make DNS or registrar changes unless explicitly requested.
-- The proposed mobile framework is Flutter; the proposed backend is NestJS; the proposed admin dashboard is Next.js; the database is PostgreSQL; the offline database is SQLite via Drift.
-- Treat these as proposed decisions until the project owner approves them.
+- The mobile app is Expo (React Native) with TypeScript, sharing plain logic with the website through `packages/core` (ADR 0018, owner-approved). The backend is the existing Next.js API; the database is PostgreSQL; the on-device database is SQLite via `expo-sqlite`. The mobile plan is `docs/16_MOBILE_APP_PLAN.md`.
+- The admin dashboard remains a proposed decision until the project owner approves it.
 - The product is an Islamic daily companion focused on prayer times, Qibla, Quran reading, selected adhkar, and offline use.
 - Global distribution is the product target; Egypt is one initial validation profile, not the only supported country. Regional correctness must be validated country by country.
 - Arabic and English are mandatory application UI languages from the first public release. Arabic must be fully RTL; English must be fully LTR. This is not optional or deferred.

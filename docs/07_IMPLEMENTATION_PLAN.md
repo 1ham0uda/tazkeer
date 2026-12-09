@@ -78,7 +78,7 @@ SEO pages are useful and source-backed, not generated at scale. Index only asset
 
 Start once the contract and first web foundation are stable; parallel work may begin earlier on contract tests, design tokens and non-conflicting modules.
 
-- Implement Flutter only after the proposed stack is approved. Use local SQLite/Drift for installed content, bookmarks and reading progress; no account required for core use.
+- Superseded by ADR 0018 and `docs/16_MOBILE_APP_PLAN.md`: Expo (React Native) with TypeScript and shared `packages/core`; local SQLite through `expo-sqlite` for installed content, bookmarks and reading progress; no account required for core use.
 - Add native local notifications and sensor integrations with explicit permissions and honest delivery limits.
 - Reuse feature definitions, content IDs, manifests, localization resources and domain test vectors, while using platform-appropriate UI.
 - Never transmit precise coordinates or worship activity by default. Web/server services are not required to open previously installed mobile content.

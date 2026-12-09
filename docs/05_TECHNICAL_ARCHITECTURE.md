@@ -20,6 +20,9 @@
 
 ## 2. Proposed stack
 
+> **Update, 9 December 2026 (ADR 0018):** the mobile app is Expo (React Native) with TypeScript, sharing logic with the website through `packages/core`; the backend is the existing Next.js API; on-device storage is `expo-sqlite`. Where this document says Flutter, Drift or NestJS, read ADR 0018 and `docs/16_MOBILE_APP_PLAN.md` instead.
+
+
 | Layer | Proposed technology | Role | Status |
 |---|---|---|---|
 | Mobile application | Flutter / Dart | Android and iOS clients | Proposed |
