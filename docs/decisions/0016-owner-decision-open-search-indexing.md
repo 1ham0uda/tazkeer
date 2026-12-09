@@ -16,7 +16,7 @@ This is the owner's decision. It is not a rights clearance or a scholarly approv
 - Every public page is `index, follow`. The password-protected review copy stays `noindex` and disallows all crawling.
 - `/sitemap.xml` lists the main pages, all surahs, tafsir, Mushaf pages, the listening pages per surah and reciter, adhkar chapters, the Names of Allah, and hadith books and chapters, each with its Arabic and English address (hreflang; Arabic is `x-default`).
 - The wrong site-wide hreflang (every page pointing to `/ar` and `/en`) was removed.
-- The site is registered in Google Search Console (domain property, verified by a DNS TXT record at Spaceship) and the sitemap submitted.
+- The site is registered in Google Search Console (domain property, verified on 9 December 2026 by a DNS TXT record at Spaceship that must stay in place). The sitemap was submitted the same day, and indexing was requested for the Arabic and English home pages and the main Arabic sections (prayer times, Quran, Qibla, adhkar, hadith, listening, Names of Allah) plus English prayer times.
 
 ## Consequences
 
