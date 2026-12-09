@@ -524,7 +524,7 @@
       [
         "Email",
         "We send account emails only, from no-reply@tazkeer.app: a link to confirm your address when you sign up, and a password-reset link when you ask for one. We send no marketing email.",
-        "These emails are sent through Brevo (Sendinblue, France), which receives only your address and the message so it can deliver it. Your reading and tracker records are never sent to it. Our database keeps only a hash of each link and its expiry; a link is deleted once used or expired."
+        "These emails are sent through Brevo (Sendinblue, France), which receives only your address and the message so it can deliver it. Your reading and tracker records are never sent to it. Our database keeps only a hash of each link and its expiry; a link is deleted once used or expired. Brevo logs when each email is sent, delivered and opened, as email services usually do."
       ]
     ],
     "updated": "Last updated: 9 December 2026"

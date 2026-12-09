@@ -20,10 +20,13 @@ Accounts had no way to recover a forgotten password and no proof that an address
 - The token travels after `#` in the link (`/account/reset#token=…`), so it is never in a page request, server log or referrer; the page removes it from the address bar at once.
 - "Forgot password" answers the same for known and unknown addresses and sends after answering, so neither the reply nor its timing reveals accounts. Rate limits: 3 an hour per address and 10 per IP; 3 confirmation emails an hour per account.
 - Brevo receives the recipient address and the message only — no name beyond the greeting, no reading or worship records.
+- Plain text only. A test on 9 December 2026 showed Brevo rewrites links in the HTML part through its click-tracking domain (`*.sendibt3.com`), which would pass the one-time token through Brevo. In a text-only message the link was left unchanged. Brevo still logs "sent", "delivered" and "opened" events for each message in the account; that tracking is an account-wide setting shared with other projects on the same Brevo account, so it was not changed.
+- DNS (Spaceship, added 9 December 2026): `brevo-code` TXT on `@`, CNAMEs `brevo1._domainkey` and `brevo2._domainkey` to Brevo's DKIM hosts, and `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com`. Domain shows "Authenticated" in Brevo.
+- API key `tazkeer-web-mail`: restricted to transactional email. It expires on 9 December 2027, or after 90 days without use; renew it before then.
 
 ## Consequences
 
-- Brevo's open and click tracking must be off for transactional email so links are not rewritten through a tracking domain (checked in the Brevo account settings).
+- If Tazkeer moves to its own Brevo account, open tracking can be turned off there and an HTML layout reconsidered.
 - The privacy page names Brevo and what it receives.
 - Reminder emails and replying to email-only contact messages from the admin page can use the same sender later; each needs its own decision.
 - If Brevo is unavailable, sign-up still works and the confirmation email can be requested again; password reset waits until sending works.

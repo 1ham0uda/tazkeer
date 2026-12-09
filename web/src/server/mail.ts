@@ -5,8 +5,12 @@ import "server-only";
  * Only the recipient address and the message itself leave the server.
  * Without BREVO_API_KEY nothing is sent; outside production the message is
  * printed to the server log instead, so the flows can be tried locally.
+ *
+ * Plain text only: Brevo rewrites links in HTML email through its click-tracking
+ * domain, which would pass the one-time token through it. Text links are left as
+ * they are (checked on 9 December 2026).
  */
-export type Mail = { to: string; subject: string; text: string; html: string };
+export type Mail = { to: string; subject: string; text: string };
 
 const ENDPOINT = "https://api.brevo.com/v3/smtp/email";
 
@@ -39,7 +43,6 @@ export async function sendMail(mail: Mail): Promise<boolean> {
         to: [{ email: mail.to }],
         subject: mail.subject,
         textContent: mail.text,
-        htmlContent: mail.html,
       }),
       signal: AbortSignal.timeout(10_000),
     });

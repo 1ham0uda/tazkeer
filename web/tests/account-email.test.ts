@@ -28,15 +28,9 @@ describe("account email text", () => {
         const m = accountEmail({ locale, purpose, name: "Sam", link, base });
         expect(m.subject.length).toBeGreaterThan(5);
         expect(m.text).toContain(link);
-        expect(m.html).toContain(`dir="${locale === "ar" ? "rtl" : "ltr"}"`);
+        expect(Object.keys(m)).toEqual(["subject", "text"]);
         expect(m.text).toContain(`${base}/${locale}/contact`);
       }
-  });
-
-  it("escapes the display name in the HTML part", () => {
-    const m = accountEmail({ locale: "en", purpose: "verify", name: '<img src=x onerror="1">', link: "https://tazkeer.app/en/account/verify#token=a", base });
-    expect(m.html).not.toContain("<img");
-    expect(m.html).toContain("&lt;img");
   });
 });
 
