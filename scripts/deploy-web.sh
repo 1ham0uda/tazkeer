@@ -53,7 +53,7 @@ ssh "$HOST" 'set -e; d=$HOME/'"$APP_DIR"'/secrets; mkdir -p "$d"; chmod 700 "$d"
 echo "==> Upload public copy ($TAG)"
 # The Docker build context is a copy of the pnpm workspace (ADR 0018): root
 # files, packages/core and web/. Compose and the backup job stay in web/deploy.
-ssh "$HOST" "mkdir -p $APP_DIR/web/deploy $APP_DIR/site/web $APP_DIR/site-review/web $APP_DIR/audio $APP_DIR/tools"
+ssh "$HOST" "mkdir -p $APP_DIR/web/deploy $APP_DIR/site/web $APP_DIR/site/packages $APP_DIR/site-review/web $APP_DIR/site-review/packages $APP_DIR/audio $APP_DIR/tools"
 upload_workspace() { # $1 = target folder on the server
   rsync -az --relative "${WORKSPACE[@]:0:4}" "$HOST:$APP_DIR/$1/"
   rsync -az --delete "${COMMON_EXCLUDES[@]}" packages/core/ "$HOST:$APP_DIR/$1/packages/core/"
