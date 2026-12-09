@@ -480,7 +480,17 @@
     "verifyFailed": "This link is invalid, expired or already used. Ask for a new one from your account page.",
     "verifyNotice": "We automatically sent a confirmation link to your email. Open it and press “Confirm email”. If you can't find it, check your spam folder or ask for a new link.",
     "verifyResend": "Send the link again",
-    "verifySent": "Link sent. It works for 48 hours."
+    "verifySent": "Link sent. It works for 48 hours.",
+    "remindersTitle": "Reminder emails",
+    "remindersLabel": "Send me gentle reminders by email",
+    "remindersHint": "An email if a day of your khatma plan was missed, or if prayers stop being recorded for a few days after you used to record them. Never more than one email every two days, and only once your email is confirmed.",
+    "remindersOn": "Reminder emails are on.",
+    "remindersOff": "Reminder emails are off.",
+    "reminderStopTitle": "Stop reminder emails",
+    "reminderStopLead": "Press the button to stop reminder emails. You can turn them back on in your account settings.",
+    "reminderStopButton": "Stop the emails",
+    "reminderStopDone": "Done. You will not receive reminder emails any more.",
+    "reminderStopFailed": "This link is not valid. You can turn the emails off in your account settings."
   },
   "privacy": {
     "title": "Privacy",
@@ -528,8 +538,9 @@
       ],
       [
         "Email",
-        "We send account emails only, from no-reply@tazkeer.app: a link to confirm your address when you sign up, and a password-reset link when you ask for one. We send no marketing email.",
-        "These emails are sent through Brevo (Sendinblue, France), which receives only your address and the message so it can deliver it. Your reading and tracker records are never sent to it. Our database keeps only a hash of each link and its expiry; a link is deleted once used or expired. Brevo logs when each email is sent, delivered and opened, as email services usually do."
+        "We send account emails from no-reply@tazkeer.app: a link to confirm your address when you sign up, and a password-reset link when you ask for one. We send no marketing email.",
+        "Once your address is confirmed we also send gentle reminders: if a day of your khatma plan was missed, or if prayers stop being recorded for a few days after you used to record them. Our server decides this from the tracker record kept in your account, during daytime in your time zone, and never sends more than one every two days. We keep only the kind and date of each reminder so it is not repeated. Turn them off in your account settings or with the link in every reminder.",
+        "These emails are sent through Brevo (Sendinblue, France), which receives your address and the message so it can deliver it; the message includes your name and, in reminders, the number of days or pages it mentions. Your tracker record itself is never sent to it. Our database keeps only a hash of each account link and its expiry; a link is deleted once used or expired. Brevo logs when each email is sent, delivered and opened, as email services usually do."
       ]
     ],
     "updated": "Last updated: 9 December 2026"

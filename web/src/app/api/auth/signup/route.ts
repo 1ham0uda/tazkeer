@@ -16,8 +16,8 @@ export const POST = withErrors(async (request) => {
   if (!validPassword(body?.password)) return error("invalid_password", 400);
   const hash = await hashPassword(body.password as string);
   const { rows } = await (await db()).query<{ id: string }>(
-    "insert into users (email, display_name, password_hash, last_login_at) values ($1, $2, $3, now()) on conflict (email) do nothing returning id",
-    [email, name, hash],
+    "insert into users (email, display_name, password_hash, last_login_at, locale) values ($1, $2, $3, now(), $4) on conflict (email) do nothing returning id",
+    [email, name, hash, pickLocale(body?.locale)],
   );
   if (!rows[0]) return error("email_taken", 409);
   await createSession(rows[0].id);

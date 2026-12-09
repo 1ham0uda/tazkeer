@@ -175,7 +175,7 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
         </button>
         <details className="settings-zone">
           <summary>{t.settingsTitle}</summary>
-          <AccountSettings t={t} name={me.displayName} onName={(displayName) => setState({ ...state, me: { ...me, displayName } })} />
+          <AccountSettings t={t} name={me.displayName} reminders={me.reminders} onName={(displayName) => setState({ ...state, me: { ...me, displayName } })} />
         </details>
         <details className="danger-zone">
           <summary>{t.deleteTitle}</summary>

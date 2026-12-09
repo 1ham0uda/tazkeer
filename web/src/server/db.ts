@@ -150,6 +150,24 @@ const MIGRATIONS: { id: string; sql: string }[] = [
       );
     `,
   },
+  {
+    // Reminder emails (ADR 0017): on by default, turned off from the account or
+    // the link in each email. Only the kind, a short reference and the time are logged.
+    id: "008_reminders",
+    sql: `
+      alter table users add column locale text not null default 'ar' check (locale in ('ar', 'en'));
+      alter table users add column reminder_emails boolean not null default true;
+      alter table users add column reminder_token text unique check (reminder_token is null or length(reminder_token) between 20 and 100);
+      create table reminder_log (
+        user_id uuid not null references users(id) on delete cascade,
+        kind text not null check (kind in ('khatma_missed', 'prayer_gap')),
+        ref text not null check (length(ref) <= 40),
+        sent_on date not null,
+        sent_at timestamptz not null default now(),
+        primary key (user_id, kind, ref)
+      );
+    `,
+  },
 ];
 
 function getPool(): Pool {

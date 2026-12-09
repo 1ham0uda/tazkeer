@@ -24,7 +24,8 @@ export const POST = withErrors(async (request) => {
   const user = rows[0];
   const ok = await verifyPassword(password, user?.password_hash ?? (await dummyHash()));
   if (!user || !ok) return error("invalid_credentials", 401);
-  await pool.query("update users set last_login_at = now() where id = $1", [user.id]);
+  // The language of the last sign-in is the language of later emails (ADR 0017).
+  await pool.query("update users set last_login_at = now(), locale = $2 where id = $1", [user.id, pickLocale(body?.locale)]);
   await createSession(user.id);
   // Accounts made before email existed, or whose link expired, get a confirmation link without asking (ADR 0014).
   if (user.needs_link)

@@ -21,7 +21,8 @@
 | 10. Owner requests, 9 December | Prayer times and Qibla follow a GPS location to a new city; all religious content sources on the credits page; a local Hijri date adjustment (±2 days) applied site-wide; one search across the Quran, hadith, adhkar and Names of Allah; contact form and support tickets with an admin inbox (ADR 0013), with a "report a mistake" link on every review note; listening time by reciter and surah in the tracker (kept in the browser only) |
 | 11. Account email | Email confirmation and password reset through Brevo from no-reply@tazkeer.app (ADR 0014) |
 | 12. Everything follows the account | Prayer location (rounded to ~1 km) and choices, display and player settings, and listening time are kept in the account for signed-in users (ADR 0015) |
-| 13. Search indexing | Open to search engines with a sitemap, registered in Google Search Console (ADR 0016) |
+| 13. Search indexing | Open to search engines with a sitemap; Google Search Console registration (ADR 0016) |
+| 14. Reminder emails | Gentle emails when a khatma plan day is missed or prayer recording pauses after a habit; at most one every two days, local daytime only, off in settings or one click (ADR 0017) |
 | Planned, waiting for an approved source | Prayer and wudu guides; children's mode. Each needs a source cleared for rights and scholarly review before work starts |
 | Later | Off-server backups (after the mobile app); more reciters once the server has more storage; mosque locations and zakat calculator (not now, owner decision 9 December 2026); a permanent Brevo key |
 

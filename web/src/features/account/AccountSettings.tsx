@@ -8,8 +8,10 @@ type T = Dictionary["account"];
 type Msg = { ok: boolean; text: string } | null;
 
 /** Change the display name and the password (other devices are signed out on a password change). */
-export function AccountSettings({ t, name, onName }: { t: T; name: string; onName: (n: string) => void }) {
+export function AccountSettings({ t, name, onName, reminders }: { t: T; name: string; onName: (n: string) => void; reminders: boolean }) {
   const id = useId();
+  const [remind, setRemind] = useState(reminders);
+  const [remindMsg, setRemindMsg] = useState<Msg>(null);
   const [nameMsg, setNameMsg] = useState<Msg>(null);
   const [pwMsg, setPwMsg] = useState<Msg>(null);
   const [busy, setBusy] = useState(false);
@@ -38,6 +40,16 @@ export function AccountSettings({ t, name, onName }: { t: T; name: string; onNam
       form.reset();
       setPwMsg({ ok: true, text: t.passwordChanged });
     } else setPwMsg({ ok: false, text: err(r.error) });
+  }
+
+  async function toggleReminders(on: boolean) {
+    setRemind(on);
+    const r = await api<{ reminders: boolean }>("/api/account/reminders", { method: "PUT", body: { on } });
+    if (r.ok) setRemindMsg({ ok: true, text: r.data.reminders ? t.remindersOn : t.remindersOff });
+    else {
+      setRemind(!on);
+      setRemindMsg({ ok: false, text: err(r.error) });
+    }
   }
 
   const message = (m: Msg) =>
@@ -84,6 +96,15 @@ export function AccountSettings({ t, name, onName }: { t: T; name: string; onNam
           </button>
         </div>
       </form>
+      <div>
+        <h3>{t.remindersTitle}</h3>
+        <label className="check-row">
+          <input type="checkbox" checked={remind} onChange={(e) => toggleReminders(e.target.checked)} />
+          <span>{t.remindersLabel}</span>
+        </label>
+        <p className="fine-print">{t.remindersHint}</p>
+        {message(remindMsg)}
+      </div>
     </div>
   );
 }

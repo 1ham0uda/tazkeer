@@ -10,7 +10,7 @@ import "server-only";
  * click-tracking domain (checked 9 December 2026), so it can see account links;
  * they are single-use and short-lived for that reason (ADR 0014).
  */
-export type Mail = { to: string; subject: string; text: string; html: string };
+export type Mail = { to: string; subject: string; text: string; html: string; headers?: Record<string, string> };
 
 const ENDPOINT = "https://api.brevo.com/v3/smtp/email";
 
@@ -44,6 +44,7 @@ export async function sendMail(mail: Mail): Promise<boolean> {
         subject: mail.subject,
         textContent: mail.text,
         htmlContent: mail.html,
+        ...(mail.headers ? { headers: mail.headers } : {}),
       }),
       signal: AbortSignal.timeout(10_000),
     });

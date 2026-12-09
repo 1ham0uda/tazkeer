@@ -11,7 +11,7 @@ export function clearAuthHint(): void {
   document.cookie = `${AUTH_HINT_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax`;
 }
 
-export type Me = { email: string; displayName: string; admin: boolean; unreadReplies: number; verified: boolean };
+export type Me = { email: string; displayName: string; admin: boolean; unreadReplies: number; verified: boolean; reminders: boolean };
 export type Place = { surah: number; ayah: number; page: number };
 export type Bookmark = Place & { createdAt: string };
 
