@@ -71,7 +71,7 @@ Recorded conditions: no modification, addition or deletion; credit HadeethEnc.co
 
 ### 2.5 Calculation software and reference data (only if shipped)
 
-Shipped on the website since 8 December 2026: Adhan 4.4.6 (licence text served at `/licenses/adhan-js-LICENSE.txt`) and a GeoNames extract (`web/public/data/cities-v1.json`, built by `scripts/build_web_prayer_data.py`). Also shipped: the Umm al-Qura month table from hijridate (`web/src/features/hijri/ummalqura.json`, built by `scripts/build_web_hijri_data.py`; licence text at `/licenses/hijridate-LICENSE.txt`), used for the Hijri date and the Qibla page's shared location. All are credited on `/ar/credits` and `/en/credits`.
+Shipped on the website since 8 December 2026: Adhan 4.4.6 (licence text served at `/licenses/adhan-js-LICENSE.txt`) and a GeoNames extract (`web/public/data/cities-v1.json`, built by `scripts/build_web_prayer_data.py`). Also shipped: the Umm al-Qura month table from hijridate (`packages/core/src/hijri/ummalqura.json`, built by `scripts/build_web_hijri_data.py`; licence text at `/licenses/hijridate-LICENSE.txt`), used for the Hijri date and the Qibla page's shared location. All are credited on `/ar/credits` and `/en/credits`.
 
 | Component | Credit | Licence |
 |---|---|---|

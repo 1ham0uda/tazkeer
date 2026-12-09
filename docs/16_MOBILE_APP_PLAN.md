@@ -61,6 +61,21 @@ Each stage ends with something that runs on a phone, in both languages and both 
 - Qibla: compass from the phone's heading sensor, calibration guidance, accuracy note, and the bearing as a number when there is no sensor.
 - Hijri date with the ±2 day adjustment and upcoming seasons.
 - **Done when:** times match the web for the test cities, and the compass has been tested on a real phone.
+- **Progress (10 December 2026):**
+  - Built, with four tabs: prayer times, Qibla, Hijri and settings.
+  - Same calculation code and same wording as the website:
+    - the UI dictionaries moved to `packages/core/src/i18n`;
+    - the app replaces the few website sentences that mention the browser or the account.
+  - Location:
+    - asked only when "use my location" or the compass is pressed;
+    - offline city search over the bundled GeoNames list;
+    - a link to the phone settings when access is off;
+    - background location is blocked in the app config.
+  - Country names come from a CLDR table (`packages/core/src/geo/country-names.json`, built by `scripts/build_country_names.mjs`), because the phone's JavaScript engine (Hermes) has no `Intl.DisplayNames`.
+  - Checked on the iPhone simulator in Arabic/English and light/dark: Cairo times match the website's Adhan calculation to the minute.
+  - Left for later:
+    - the compass on a real phone (the simulator has no heading sensor);
+    - the device tests, deferred by the owner until the app is built.
 
 ### M2 — Adhan notifications (phone only)
 - A switch for each prayer, an optional reminder before the prayer, silent or sound.

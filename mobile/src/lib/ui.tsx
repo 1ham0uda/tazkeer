@@ -1,18 +1,20 @@
-// Small building blocks that follow the chosen language direction and theme.
-// Direction is applied per view (style.direction) so switching Arabic/English
-// takes effect at once, without restarting the app.
+// Building blocks that follow the chosen language direction and theme.
+// The root layout sets style.direction, so switching Arabic/English applies at
+// once without restarting the app. Styles are passed as single objects.
 import type { ReactNode } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View, type TextProps } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Icon, type IconName } from "./icons";
 import { usePrefs } from "./prefs";
 
-export function Screen({ children }: { children: ReactNode }) {
-  const { rtl, colors } = usePrefs();
+export function Screen({ children, edgeTop = true }: { children: ReactNode; edgeTop?: boolean }) {
+  const { colors } = usePrefs();
   const insets = useSafeAreaInsets();
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: colors.bgPage }}
-      contentContainerStyle={StyleSheet.flatten([styles.screen, { direction: rtl ? "rtl" : "ltr", paddingTop: insets.top + 16, paddingBottom: insets.bottom + 24 }])}
+      contentContainerStyle={StyleSheet.flatten([styles.screen, { paddingTop: (edgeTop ? insets.top : 0) + 16 }])}
+      keyboardShouldPersistTaps="handled"
     >
       {children}
     </ScrollView>
@@ -20,24 +22,74 @@ export function Screen({ children }: { children: ReactNode }) {
 }
 
 type Tone = "primary" | "secondary";
-export function Txt({ tone = "primary", style, ...rest }: TextProps & { tone?: Tone }) {
+type Size = "small" | "body" | "large" | "title" | "hero";
+const sizes: Record<Size, TextStyle> = {
+  small: { fontSize: 14, lineHeight: 21 },
+  body: { fontSize: 17, lineHeight: 26 },
+  large: { fontSize: 20, lineHeight: 30, fontWeight: "600" },
+  title: { fontSize: 28, lineHeight: 38, fontWeight: "700" },
+  hero: { fontSize: 40, lineHeight: 50, fontWeight: "700" },
+};
+
+export function Txt({ tone = "primary", size = "body", style, ...rest }: TextProps & { tone?: Tone; size?: Size }) {
   const { rtl, colors } = usePrefs();
   return (
     <Text
       {...rest}
-      style={[
-        // Under an RTL parent, React Native mirrors "left" to the right edge, so "left"
-        // means "start of the line" in both languages.
-        { color: tone === "primary" ? colors.textPrimary : colors.textSecondary, textAlign: "left", writingDirection: rtl ? "rtl" : "ltr", fontSize: 17, lineHeight: 26 },
+      style={StyleSheet.flatten([
+        // Under an RTL parent React Native mirrors "left" to the right edge,
+        // so "left" means "start of the line" in both languages.
+        { color: tone === "primary" ? colors.textPrimary : colors.textSecondary, textAlign: "left", writingDirection: rtl ? "rtl" : "ltr" },
+        sizes[size],
         style,
-      ]}
+      ])}
     />
   );
 }
 
-export function Card({ children }: { children: ReactNode }) {
+export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const { colors } = usePrefs();
-  return <View style={[styles.card, { backgroundColor: colors.bgSurface, borderColor: colors.borderSubtle }]}>{children}</View>;
+  return <View style={StyleSheet.flatten([styles.card, { backgroundColor: colors.bgSurface, borderColor: colors.borderSubtle }, style])}>{children}</View>;
+}
+
+export function Button({ label, onPress, kind = "secondary", icon, disabled }: { label: string; onPress: () => void; kind?: "primary" | "secondary" | "link"; icon?: IconName; disabled?: boolean }) {
+  const { colors } = usePrefs();
+  const fg = kind === "primary" ? colors.onPrimary : colors.link;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) =>
+        StyleSheet.flatten([
+          kind === "link" ? styles.link : styles.button,
+          kind === "primary" && { backgroundColor: colors.brandPrimary },
+          kind === "secondary" && { borderColor: colors.controlOutline, borderWidth: 1.5 },
+          (pressed || disabled) && { opacity: disabled ? 0.5 : 0.75 },
+        ])
+      }
+    >
+      {icon && <Icon name={icon} size={20} color={fg} />}
+      <Text style={{ color: fg, fontSize: 16, fontWeight: "600", textDecorationLine: kind === "link" ? "underline" : "none" }}>{label}</Text>
+    </Pressable>
+  );
+}
+
+export function IconButton({ icon, label, onPress, disabled }: { icon: IconName; label: string; onPress: () => void; disabled?: boolean }) {
+  const { colors } = usePrefs();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      disabled={disabled}
+      onPress={onPress}
+      hitSlop={6}
+      style={({ pressed }) => StyleSheet.flatten([styles.iconButton, { borderColor: colors.borderSubtle, opacity: disabled ? 0.35 : pressed ? 0.7 : 1 }])}
+    >
+      <Icon name={icon} size={22} />
+    </Pressable>
+  );
 }
 
 export function Choice({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
@@ -47,23 +99,56 @@ export function Choice({ label, selected, onPress }: { label: string; selected: 
       accessibilityRole="radio"
       accessibilityState={{ selected }}
       onPress={onPress}
-      style={[
+      style={StyleSheet.flatten([
         styles.choice,
         { borderColor: selected ? colors.controlOutline : colors.borderSubtle, backgroundColor: selected ? colors.brandPrimary : "transparent" },
-      ]}
+      ])}
     >
       <Text style={{ color: selected ? colors.onPrimary : colors.textPrimary, fontSize: 16, fontWeight: "600" }}>{label}</Text>
     </Pressable>
   );
 }
 
-export function Row({ children }: { children: ReactNode }) {
-  return <View style={styles.row}>{children}</View>;
+/** Full-width option in a list, with a tick when selected. */
+export function RadioRow({ label, hint, selected, onPress }: { label: string; hint?: string; selected: boolean; onPress: () => void }) {
+  const { colors } = usePrefs();
+  return (
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityState={{ selected }}
+      onPress={onPress}
+      style={({ pressed }) => StyleSheet.flatten([styles.radioRow, { borderColor: colors.borderSubtle, opacity: pressed ? 0.7 : 1 }])}
+    >
+      <View style={{ flex: 1 }}>
+        <Txt style={{ fontWeight: selected ? "700" : "400" }}>{label}</Txt>
+        {hint ? <Txt tone="secondary" size="small">{hint}</Txt> : null}
+      </View>
+      <View style={{ width: 24 }}>{selected && <Icon name="check" color={colors.controlOutline} />}</View>
+    </Pressable>
+  );
+}
+
+export function Row({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  return <View style={StyleSheet.flatten([styles.row, style])}>{children}</View>;
+}
+
+export function Note({ children, tone = "info" }: { children: ReactNode; tone?: "info" | "warning" }) {
+  const { colors } = usePrefs();
+  return (
+    <View accessibilityRole="alert" style={StyleSheet.flatten([styles.note, { backgroundColor: tone === "warning" ? colors.warningBg : colors.bgSubtle }])}>
+      {children}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-  screen: { paddingHorizontal: 20, gap: 16 },
+  screen: { paddingHorizontal: 20, paddingBottom: 32, gap: 16 },
   card: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 8 },
+  button: { flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", borderRadius: 999, minHeight: 48, paddingHorizontal: 20 },
+  link: { flexDirection: "row", gap: 6, alignItems: "center", minHeight: 44, alignSelf: "flex-start" },
+  iconButton: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   choice: { borderWidth: 1.5, borderRadius: 999, paddingVertical: 10, paddingHorizontal: 18, minHeight: 44, justifyContent: "center" },
-  row: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
+  radioRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth, minHeight: 48 },
+  row: { flexDirection: "row", flexWrap: "wrap", gap: 10, alignItems: "center" },
+  note: { borderRadius: 12, padding: 14, gap: 8 },
 });

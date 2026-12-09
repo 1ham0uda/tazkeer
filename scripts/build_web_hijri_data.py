@@ -3,7 +3,7 @@
 
 Input:  data/test-vectors/ummalqura-month-starts-1343-1500.json
         (from hijridate MONTH_STARTS, MIT; see data/test-vectors/NOTICE.md)
-Output: web/src/features/hijri/ummalqura.json, month starts as days since
+Output: packages/core/src/hijri/ummalqura.json, month starts as days since
         1970-01-01, in order from 1343-01. A test checks it against the input.
 """
 import json
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data/test-vectors/ummalqura-month-starts-1343-1500.json"
-OUT = ROOT / "web/src/features/hijri/ummalqura.json"
+OUT = ROOT / "packages/core/src/hijri/ummalqura.json"
 EPOCH = date(1970, 1, 1)
 
 

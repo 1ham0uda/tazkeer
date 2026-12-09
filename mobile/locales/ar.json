@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "تذكير",
+    "NSLocationWhenInUseUsageDescription": "يُستخدم موقعك على هذا الهاتف لحساب مواقيت الصلاة واتجاه القبلة ولمعرفة اتجاه البوصلة، ولا يُرسل إلى أي جهة."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Tazkeer",
+    "NSLocationWhenInUseUsageDescription": "Your location is used on this phone to calculate prayer times and the Qibla direction, and for the compass heading. It is not sent anywhere."
+  }
+}

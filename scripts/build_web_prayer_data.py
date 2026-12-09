@@ -7,7 +7,7 @@ Inputs (not religious content):
 
 Outputs:
   - web/public/data/cities-v1.json      city picker and nearest-city country lookup
-  - web/src/features/prayer/country-defaults.json
+  - packages/core/src/prayer/country-defaults.json
 
 Selection: population >= 50,000, or a capital (PPLC) / first-order admin seat
 (PPLA). Coordinates are rounded to 3 decimals (about 100 m). Arabic-script
@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GEONAMES = ROOT / "content/imports/tazkeer-source-pack-2026-12-08/raw/geonames/cities1000.zip"
 DEFAULTS = ROOT / "data/regional-profiles/prayer-method-defaults.v0.json"
 CITIES_OUT = ROOT / "web/public/data/cities-v1.json"
-DEFAULTS_OUT = ROOT / "web/src/features/prayer/country-defaults.json"
+DEFAULTS_OUT = ROOT / "packages/core/src/prayer/country-defaults.json"
 MIN_POPULATION = 50_000
 # Standard Arabic letters only (no Persian/Urdu-specific letters), spaces, hyphen, Arabic comma.
 ARABIC_ONLY = re.compile("^[\u0621-\u063A\u0641-\u064A\u064B-\u0652 \\-\u060C]+$")

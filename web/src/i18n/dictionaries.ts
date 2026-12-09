@@ -1,6 +1,6 @@
 import type { Locale } from "./config";
-import ar from "./dictionaries/ar.json";
-import en from "./dictionaries/en.json";
+import ar from "@tazkeer/core/i18n/ar.json";
+import en from "@tazkeer/core/i18n/en.json";
 
 export type Dictionary = typeof ar;
 

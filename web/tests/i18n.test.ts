@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { localeDirection, negotiateLocale, switchLocalePath } from "@/i18n/config";
-import ar from "@/i18n/dictionaries/ar.json";
-import en from "@/i18n/dictionaries/en.json";
+import ar from "@tazkeer/core/i18n/ar.json";
+import en from "@tazkeer/core/i18n/en.json";
 
 function keyPaths(value: unknown, prefix = ""): string[] {
   if (value === null || typeof value !== "object") return [prefix];
