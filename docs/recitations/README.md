@@ -77,6 +77,12 @@ About 150 recitations are offered only as one file per surah. Examples: Mustafa 
   None of this is built yet.
 - **What to check first:** some of these files are unusually small, about 0.1–0.6 GB for a whole Quran. Measure the durations before publishing them.
 
+## Requested but not offered by the source
+
+| Reciter | Checked | Result |
+|---|---|---|
+| Saad Al-Ghamdi (سعد الغامدي) | 9 December 2026 | Not in Al Quran Cloud at all: neither the per-ayah list (`by-ayah/info.json`, 37 editions) nor the per-surah list (`by-surah/info.json`, 155 editions) nor the API edition list. Adding him needs a different source, with its own rights check and an owner decision (AGENTS.md §3–4). |
+
 ## For the mobile app
 
 The app should use the same contract:
