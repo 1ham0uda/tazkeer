@@ -77,6 +77,14 @@ About 150 recitations are offered only as one file per surah. Examples: Mustafa 
   None of this is built yet.
 - **What to check first:** some of these files are unusually small, about 0.1–0.6 GB for a whole Quran. Measure the durations before publishing them.
 
+## Known source defects
+
+| Reciter | Defect | Handling |
+|---|---|---|
+| Ajamy (`ajamy`) | 556 of 6,236 files (mostly where a recording segment starts, such as 1, 8, 15…) carry a VBR header claiming a much longer length (file 1: header 39.2 s, real 2.5 s). Browsers report the false length; Safari may wait in silence until it runs out. | Files are left as downloaded. The player reads the real lengths (`durations.json`, from the MP3 frames) through `/api/audio/reciters/<id>/lengths` and moves on when the real audio ends, only for files whose reported length is over a second too long. |
+
+Silence at the start and end of ayah files (measured 9 December 2026, median of a sample): Husary about 1.5 s per ayah change, Minshawi about 1 s, Abdul Basit about 0.9 s, Alafasy about 0.2 s, Ajamy about 0.09 s, Maher about 0.04 s, Sudais under 0.01 s.
+
 ## Requested but not offered by the source
 
 | Reciter | Checked | Result |

@@ -38,7 +38,7 @@ export const audioDir = () => process.env.TAZKEER_AUDIO_DIR || path.join(process
 const ID = /^[a-z0-9-]{1,40}$/;
 
 let cached: { mtime: number; index: AudioIndex } | null = null;
-const durations = new Map<string, { mtime: number; surahs: number[] }>();
+const durations = new Map<string, { mtime: number; ayahs: number[]; surahs: number[] }>();
 
 export function loadAudioIndex(): AudioIndex | null {
   const file = path.join(audioDir(), "index.json");
@@ -59,21 +59,33 @@ export const listReciters = () => loadAudioIndex()?.reciters ?? [];
 
 export const findReciter = (id: string) => (ID.test(id) ? listReciters().find((r) => r.id === id) ?? null : null);
 
-/** Seconds per surah for a reciter, from the durations the fetch script measured. */
-export function reciterSurahSeconds(id: string): number[] | null {
+function loadDurations(id: string): { ayahs: number[]; surahs: number[] } | null {
   if (!findReciter(id)) return null;
   const file = path.join(audioDir(), id, "durations.json");
   try {
     const mtime = statSync(file).mtimeMs;
     const hit = durations.get(id);
-    if (hit?.mtime === mtime) return hit.surahs;
-    const surahs = surahSeconds(JSON.parse(readFileSync(file, "utf8")) as number[]);
-    durations.set(id, { mtime, surahs });
-    return surahs;
+    if (hit?.mtime === mtime) return hit;
+    const raw = JSON.parse(readFileSync(file, "utf8")) as unknown;
+    if (!Array.isArray(raw) || raw.length !== 6236) return null;
+    const ayahs = raw.map((v) => (Number.isFinite(v) && v > 0 ? Math.round(v) : 0));
+    const entry = { mtime, ayahs, surahs: surahSeconds(ayahs) };
+    durations.set(id, entry);
+    return entry;
   } catch {
     return null;
   }
 }
+
+/** Seconds per surah for a reciter, from the durations the fetch script measured. */
+export const reciterSurahSeconds = (id: string): number[] | null => loadDurations(id)?.surahs ?? null;
+
+/**
+ * Real length in ms of each ayah file (index = ayah number - 1, 0 = missing), measured
+ * from the MP3 frames by the fetch script. Some source files carry a VBR header that
+ * claims a much longer length; the player uses these numbers to move on in time.
+ */
+export const reciterAyahMs = (id: string): number[] | null => loadDurations(id)?.ayahs ?? null;
 
 /** Path of one ayah file, or null if the reciter or number is not known. */
 export function ayahFile(id: string, n: number): string | null {

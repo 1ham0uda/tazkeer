@@ -92,6 +92,41 @@ function tick(a: HTMLAudioElement, stopping = false) {
   lastTick = stopping ? 0 : now;
 }
 
+// Real ayah lengths in ms per reciter (index = file number - 1), from the server.
+// Some source files carry a VBR header claiming a far longer length (556 of Ajamy's
+// files, 9 December 2026); browsers, Safari above all, may then sit in silence until
+// that length runs out. For those files the player moves on when the real audio ends.
+const lengths = new Map<string, number[] | null>();
+function loadLengths(id: string) {
+  if (lengths.has(id)) return;
+  lengths.set(id, null);
+  fetch(`/api/audio/reciters/${id}/lengths`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d: { ms?: unknown } | null) => {
+      if (Array.isArray(d?.ms) && d.ms.length === 6236) lengths.set(id, d.ms as number[]);
+    })
+    .catch(() => lengths.delete(id));
+}
+
+let endTimer: ReturnType<typeof setTimeout> | null = null;
+function watchEnd(a: HTMLAudioElement) {
+  if (endTimer) clearTimeout(endTimer);
+  endTimer = null;
+  if (a !== current || a.paused || !state.pos || !state.reciter) return;
+  const ms = lengths.get(state.reciter)?.[fileOf(state.pos) - 1];
+  if (!ms) return;
+  const end = ms / 1000;
+  // Only when the browser's idea of the length is wrong; otherwise "ended" does the job.
+  if (!(a.duration > end + 1)) return;
+  const left = (end - a.currentTime) / (a.playbackRate || 1);
+  if (left <= 0.02) {
+    tick(a, true);
+    advance();
+    return;
+  }
+  endTimer = setTimeout(() => watchEnd(a), Math.min(left * 1000, 1000));
+}
+
 function element(): HTMLAudioElement {
   const a = new Audio();
   a.preload = "auto";
@@ -107,7 +142,11 @@ function element(): HTMLAudioElement {
     errors = 0;
     set({ playing: true, loading: false, error: null });
     preloadNext();
+    watchEnd(a);
   });
+  a.addEventListener("durationchange", () => watchEnd(a));
+  a.addEventListener("ratechange", () => watchEnd(a));
+  a.addEventListener("seeked", () => watchEnd(a));
   a.addEventListener("pause", () => {
     if (a !== current || a.ended) return;
     tick(a, true);
@@ -157,6 +196,9 @@ function playPosition(pos: Position | null, skipped = 0) {
     set({ playing: false, loading: false, skipped: state.skipped + skipped });
     return;
   }
+  if (endTimer) clearTimeout(endTimer);
+  endTimer = null;
+  loadLengths(state.reciter);
   const url = urlOf(state.reciter, fileOf(pos));
   if (spareFor === url) {
     const old = current!;
