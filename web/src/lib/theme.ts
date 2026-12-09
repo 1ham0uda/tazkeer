@@ -1,15 +1,6 @@
-export const themeChoices = ["system", "light", "dark"] as const;
-export type ThemeChoice = (typeof themeChoices)[number];
+export { isThemeChoice, resolveTheme, themeChoices, type ThemeChoice } from "@tazkeer/core/theme/theme";
+
 export const THEME_STORAGE_KEY = "tazkeer-theme";
-
-export function isThemeChoice(value: unknown): value is ThemeChoice {
-  return typeof value === "string" && (themeChoices as readonly string[]).includes(value);
-}
-
-export function resolveTheme(choice: ThemeChoice, prefersDark: boolean): "light" | "dark" {
-  if (choice === "system") return prefersDark ? "dark" : "light";
-  return choice;
-}
 
 /** Browser bar colour (address bar, status bar on phones) for each theme: the page background. */
 export const THEME_BAR_COLORS = { light: "#F3EDE7", dark: "#30252D" } as const;

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { addDays, computeDay, dateInZone, formatTime, nextPrayer, type CalcSettings } from "@/features/prayer/calc";
 import { foldForSearch, nearestCity, searchCities, type CityData } from "@/features/prayer/cities";
 import { countryDefault } from "@/features/prayer/defaults";
-import defaultsCopy from "@/features/prayer/country-defaults.json";
+import defaultsCopy from "@tazkeer/core/prayer/country-defaults.json";
 import { emptyPrefs, parsePrefs, type SavedLocation } from "@/features/prayer/storage";
 import { distanceKm, gpsLocation, shouldFollow } from "@/features/location/gps";
 

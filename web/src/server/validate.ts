@@ -1,4 +1,4 @@
-import counts from "@/features/quran/ayah-counts.json";
+import counts from "@tazkeer/core/quran/ayah-counts.json";
 
 export function normalizeEmail(value: unknown): string | null {
   if (typeof value !== "string") return null;

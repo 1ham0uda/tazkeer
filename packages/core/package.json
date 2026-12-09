@@ -1,0 +1,20 @@
+{
+  "name": "@tazkeer/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plain shared logic for the Tazkeer website and mobile app: no browser, server or UI code.",
+  "exports": {
+    "./*.json": "./src/*.json",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "adhan": "4.4.6"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  }
+}

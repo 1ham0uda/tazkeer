@@ -5,7 +5,10 @@
 name: tazkeer
 services:
   web:
-    build: ..
+    # Build context: the workspace copy uploaded by scripts/deploy-web.sh.
+    build:
+      context: ../../site
+      dockerfile: web/Dockerfile
     image: tazkeer-web:${TAZKEER_WEB_TAG:-local}
     restart: unless-stopped
     env_file: ../../secrets/web.env
@@ -22,7 +25,7 @@ services:
     read_only: true
     tmpfs:
       - /tmp
-      - /app/.next/cache:uid=1000,gid=1000
+      - /app/web/.next/cache:uid=1000,gid=1000
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]
@@ -42,7 +45,8 @@ services:
   # only when content/review exists. Served only behind Caddy basic auth.
   review:
     build:
-      context: ../../web-review
+      context: ../../site-review
+      dockerfile: web/Dockerfile
       args:
         TAZKEER_EDITION: review
     image: tazkeer-web-review:${TAZKEER_WEB_TAG:-local}
@@ -60,7 +64,7 @@ services:
     read_only: true
     tmpfs:
       - /tmp
-      - /app/.next/cache:uid=1000,gid=1000
+      - /app/web/.next/cache:uid=1000,gid=1000
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]

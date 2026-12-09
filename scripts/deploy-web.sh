@@ -15,8 +15,9 @@ APP_DIR="apps/tazkeer"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-if [[ -z "${ALLOW_DIRTY:-}" && -n "$(git status --porcelain -- web)" ]]; then
-  echo "web/ has uncommitted changes; commit first or set ALLOW_DIRTY=1" >&2
+WORKSPACE=(package.json pnpm-lock.yaml pnpm-workspace.yaml .dockerignore packages/core)
+if [[ -z "${ALLOW_DIRTY:-}" && -n "$(git status --porcelain -- web "${WORKSPACE[@]}")" ]]; then
+  echo "web/ or shared code has uncommitted changes; commit first or set ALLOW_DIRTY=1" >&2
   exit 1
 fi
 TAG="$(git rev-parse --short HEAD)"
@@ -32,7 +33,7 @@ REVIEW=0
 [[ -d web/content/review ]] && REVIEW=1
 
 echo "==> Local checks"
-(cd web && pnpm test && pnpm typecheck && pnpm lint)
+(cd packages/core && pnpm typecheck) && (cd web && pnpm test && pnpm typecheck && pnpm lint)
 
 COMMON_EXCLUDES=(--exclude node_modules --exclude .next --exclude '*.tsbuildinfo' --exclude next-env.d.ts --exclude '.env*')
 
@@ -50,18 +51,30 @@ ssh "$HOST" 'set -e; d=$HOME/'"$APP_DIR"'/secrets; mkdir -p "$d"; chmod 700 "$d"
   (crontab -l 2>/dev/null | grep -v "tazkeer/web/deploy/backup-db.sh"; echo "$job") | crontab -'
 
 echo "==> Upload public copy ($TAG)"
-ssh "$HOST" "mkdir -p $APP_DIR/web $APP_DIR/web-review $APP_DIR/audio $APP_DIR/tools"
+# The Docker build context is a copy of the pnpm workspace (ADR 0018): root
+# files, packages/core and web/. Compose and the backup job stay in web/deploy.
+ssh "$HOST" "mkdir -p $APP_DIR/web/deploy $APP_DIR/site/web $APP_DIR/site-review/web $APP_DIR/audio $APP_DIR/tools"
+upload_workspace() { # $1 = target folder on the server
+  rsync -az --relative "${WORKSPACE[@]:0:4}" "$HOST:$APP_DIR/$1/"
+  rsync -az --delete "${COMMON_EXCLUDES[@]}" packages/core/ "$HOST:$APP_DIR/$1/packages/core/"
+  # Other workspace members only need their package.json for the lockfile check.
+  for m in mobile; do [[ -f $m/package.json ]] && rsync -az --relative "$m/package.json" "$HOST:$APP_DIR/$1/"; done
+  return 0
+}
+rsync -az --delete web/deploy/ "$HOST:$APP_DIR/web/deploy/"
+upload_workspace site
 # Recitation audio tooling (ADR 0012); the audio itself is fetched on the server.
 rsync -az scripts/fetch_recitations.py data/recitations/reciters.json "$HOST:$APP_DIR/tools/"
 rsync -az --delete --delete-excluded "${COMMON_EXCLUDES[@]}" \
   "${CONTENT_INCLUDES[@]}" --exclude '/content/*' \
   --include /public/content/ --include '/public/content/fonts/***' --exclude '/public/content/*' \
-  web/ "$HOST:$APP_DIR/web/"
+  web/ "$HOST:$APP_DIR/site/web/"
 
 SERVICES="db web"
 if [[ $REVIEW == 1 ]]; then
   echo "==> Upload review copy (with review-only content)"
-  rsync -az --delete "${COMMON_EXCLUDES[@]}" web/ "$HOST:$APP_DIR/web-review/"
+  upload_workspace site-review
+  rsync -az --delete "${COMMON_EXCLUDES[@]}" web/ "$HOST:$APP_DIR/site-review/web/"
   SERVICES="db web review"
 fi
 
@@ -69,7 +82,7 @@ echo "==> Build"
 ssh "$HOST" "cd $APP_DIR/web && TAZKEER_WEB_TAG=$TAG docker compose -f deploy/compose.yaml build ${SERVICES#db }"
 
 echo "==> Check the public image: published Quran present, nothing review-only"
-ssh "$HOST" "docker run --rm --entrypoint sh tazkeer-web:$TAG -c 'test \"\$TAZKEER_EDITION\" = public && test ! -e /app/content/review && test -z \"\$(ls /app/public/content | grep -vx fonts)\" && test -f /app/public/content/fonts/AmiriQuran.ttf && test -f /app/public/content/fonts/Amiri-Regular.ttf && test -f /app/.next/server/app/ar/adhkar/morning.html && test -f /app/.next/server/app/ar/adhkar/evening.html && test -f /app/content/hadith/bukhari/1.json && test -f /app/content/hadith/search/bukhari.ar.txt && test -f /app/content/quran-search/ar.txt && test -f /app/content/quran-search/TANZIL-NOTICE.txt && test -f /app/.next/server/app/ar/hadith/bukhari.html && test -f /app/.next/server/app/ar/names/99.html && test -f /app/.next/server/app/ar/quran/2/tafsir.html && grep -rqs \"CHANGING IT IS NOT ALLOWED\" /app/.next/server/app/ar/quran/page'" \
+ssh "$HOST" "docker run --rm --entrypoint sh tazkeer-web:$TAG -c 'test \"\$TAZKEER_EDITION\" = public && test ! -e /app/web/content/review && test -z \"\$(ls /app/web/public/content | grep -vx fonts)\" && test -f /app/web/public/content/fonts/AmiriQuran.ttf && test -f /app/web/public/content/fonts/Amiri-Regular.ttf && test -f /app/web/.next/server/app/ar/adhkar/morning.html && test -f /app/web/.next/server/app/ar/adhkar/evening.html && test -f /app/web/content/hadith/bukhari/1.json && test -f /app/web/content/hadith/search/bukhari.ar.txt && test -f /app/web/content/quran-search/ar.txt && test -f /app/web/content/quran-search/TANZIL-NOTICE.txt && test -f /app/web/.next/server/app/ar/hadith/bukhari.html && test -f /app/web/.next/server/app/ar/names/99.html && test -f /app/web/.next/server/app/ar/quran/2/tafsir.html && grep -rqs \"CHANGING IT IS NOT ALLOWED\" /app/web/.next/server/app/ar/quran/page'" \
   || { echo "Public image check failed; not starting it" >&2; exit 1; }
 
 echo "==> Start"

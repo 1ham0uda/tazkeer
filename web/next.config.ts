@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 // Self-hosted on the project VPS (ADR 0004): standalone Node output, no
@@ -33,6 +34,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Shared plain logic (ADR 0018) is TypeScript source in the workspace.
+  transpilePackages: ["@tazkeer/core"],
+  outputFileTracingRoot: path.join(import.meta.dirname, ".."),
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {

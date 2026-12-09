@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { formatHijri, toHijri } from "@/features/hijri/hijri";
-import table from "@/features/hijri/ummalqura.json";
+import table from "@tazkeer/core/hijri/ummalqura.json";
 import { angleDelta, compassPoint, distanceToKaabaKm, qiblaBearing } from "@/features/qibla/qibla";
 
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));

@@ -1,0 +1,11 @@
+{
+  "name": "tazkeer",
+  "private": true,
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "pnpm -r --if-present typecheck && pnpm -r --if-present test && pnpm --filter tazkeer-web lint"
+  }
+}

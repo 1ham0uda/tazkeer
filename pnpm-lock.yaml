@@ -6,8 +6,23 @@ settings:
 
 importers:
 
-  .:
+  .: {}
+
+  packages/core:
     dependencies:
+      adhan:
+        specifier: 4.4.6
+        version: 4.4.6
+    devDependencies:
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+
+  web:
+    dependencies:
+      '@tazkeer/core':
+        specifier: workspace:*
+        version: link:../packages/core
       adhan:
         specifier: 4.4.6
         version: 4.4.6

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 import { PAGE_COUNT, juzStartPages, loadPages } from "@/features/quran/content";
-import counts from "@/features/quran/ayah-counts.json";
+import counts from "@tazkeer/core/quran/ayah-counts.json";
 
 // Runs only where the git-ignored export exists (scripts/export_web_content.py).
 const dir = new URL("../content/quran/", import.meta.url);
