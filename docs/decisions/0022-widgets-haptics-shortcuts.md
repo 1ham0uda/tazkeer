@@ -1,6 +1,6 @@
 # 0022 — Home-screen widgets, haptics and app shortcuts (stage M7)
 
-- **Status:** Proposed (owner asked for the M7 items on 10 December 2026; the library choice below needs owner approval)
+- **Status:** Approved by the project owner (10 December 2026: use them as long as they affect nothing else)
 - **Date:** 10 December 2026
 
 ## Decision

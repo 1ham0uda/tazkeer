@@ -21,7 +21,7 @@ The owner asked for the adhan to appear "like a phone call" at the prayer time. 
 - The alarm sounds are the whole adhan as CAF (IMA4) files, copied into the app bundle by the module's config plugin. Their sources and licences are in docs/03 §4.7.
 - No extra buttons yet (no "open the app" action). Custom buttons need App Intents compiled into the app target, which comes later if wanted.
 
-## Android (added 10 December 2026, owner asked to start it) — Proposed
+## Android (added 10 December 2026, owner asked to start it) — Approved by the project owner (10 December 2026); not built or run yet
 
 - Same choice and same JavaScript API, in the same local module (`mobile/modules/tazkeer-alarm/android`, Kotlin, no new dependency).
 - At the prayer time an exact alarm (`AlarmManager.setAlarmClock`) posts an alarm notification. Its channel plays the whole adhan through the alarm stream, so it is heard on silent. It opens a full-screen page over the lock screen with the prayer name and a Stop button. There is one channel per recording, because a channel's sound is fixed. The adhan plays once, without looping.
