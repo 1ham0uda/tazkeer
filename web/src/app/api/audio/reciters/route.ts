@@ -1,6 +1,9 @@
-import { listReciters } from "@/server/audio";
+import { listReciters, loadAudioIndex, reciterSurahSeconds } from "@/server/audio";
 
-/** Reciters available on this server, for the player (ADR 0012). */
+/**
+ * Reciters available on this server (ADR 0012), for the website's player and the app.
+ * `surahSeconds` (length of each surah), `bytes` (size of the whole Quran) and `source` are used by the app's listening screens.
+ */
 export function GET() {
   const reciters = listReciters().map((r) => ({
     id: r.id,
@@ -9,6 +12,10 @@ export function GET() {
     style: r.style,
     riwayaReviewed: r.riwayaReviewed,
     missing: r.missing,
+    surahSeconds: reciterSurahSeconds(r.id),
+    bytes: r.bytes,
   }));
-  return Response.json({ reciters }, { headers: { "Cache-Control": "no-cache" } });
+  const s = loadAudioIndex()?.source;
+  const source = s ? { name: s.name, terms: s.terms } : null;
+  return Response.json({ reciters, source }, { headers: { "Cache-Control": "no-cache" } });
 }

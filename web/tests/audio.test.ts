@@ -22,7 +22,7 @@ import {
   type Position,
   type Settings,
 } from "@/features/audio/model";
-import { ayahFile, findReciter, loadAudioIndex, parseRange, reciterSurahSeconds } from "@/server/audio";
+import { ayahFile, findReciter, loadAudioIndex, parseRange, reciterSurahFiles, reciterSurahSeconds } from "@/server/audio";
 
 const S = (p: Partial<Settings> = {}): Settings => ({ ...DEFAULT_SETTINGS, ...p });
 const at = (surah: number, ayah: number, extra: Partial<Position> = {}): Position => ({ surah, ayah, basmala: false, repeat: 1, loop: 1, ...extra });
@@ -159,6 +159,19 @@ describe("audio index", () => {
     expect(ayahFile("test-reciter", 6237)).toBeNull();
     expect(ayahFile("nobody", 1)).toBeNull();
     expect(reciterSurahSeconds("test-reciter")?.[0]).toBe(14);
+
+    // Files for one surah, for downloads in the app: basmala first where the surah opens with it.
+    const sha = (n: number) => n.toString(16).padStart(64, "0");
+    const files: Record<string, unknown> = {};
+    for (const n of [1, 2, 3, 8, 9, 10, 11, 12, 13]) files[String(n)] = [1000 + n, sha(n), 2000];
+    files["12"] = [5, "not-a-sha", 1]; // a bad entry is left out
+    writeFileSync(path.join(dir, "test-reciter", "manifest.json"), JSON.stringify({ id: "test-reciter", files }));
+    expect(reciterSurahFiles("test-reciter", 1)?.map((f) => f.file)).toEqual([1, 2, 3, 4, 5, 6, 7].filter((n) => files[String(n)]));
+    // Surah 2 opens with the basmala (file 1); its ayahs are files 8..293; 12 is invalid, the rest missing.
+    expect(reciterSurahFiles("test-reciter", 2)?.map((f) => f.file)).toEqual([1, 8, 9, 10, 11, 13]);
+    expect(reciterSurahFiles("test-reciter", 2)?.[1]).toEqual({ file: 8, size: 1008, sha256: sha(8) });
+    expect(reciterSurahFiles("test-reciter", 115)).toBeNull();
+    expect(reciterSurahFiles("../evil", 1)).toBeNull();
     vi.unstubAllEnvs();
   });
 });

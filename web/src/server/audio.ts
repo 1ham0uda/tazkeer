@@ -1,7 +1,7 @@
 import "server-only";
 import { readFileSync, statSync } from "node:fs";
 import path from "node:path";
-import { surahSeconds, type Ranges } from "@/features/audio/model";
+import { AYAH_COUNTS, globalOf, opensWithBasmala, BASMALA_FILE, surahSeconds, type Ranges } from "@/features/audio/model";
 
 /**
  * Recitation audio on this server (ADR 0012). The files and index.json are
@@ -86,6 +86,51 @@ export const reciterSurahSeconds = (id: string): number[] | null => loadDuration
  * claims a much longer length; the player uses these numbers to move on in time.
  */
 export const reciterAyahMs = (id: string): number[] | null => loadDurations(id)?.ayahs ?? null;
+
+const manifests = new Map<string, { mtime: number; files: Record<string, [number, string, number]> }>();
+const SHA = /^[0-9a-f]{64}$/;
+
+function loadManifestFiles(id: string): Record<string, [number, string, number]> | null {
+  if (!findReciter(id)) return null;
+  const file = path.join(audioDir(), id, "manifest.json");
+  try {
+    const mtime = statSync(file).mtimeMs;
+    const hit = manifests.get(id);
+    if (hit?.mtime === mtime) return hit.files;
+    const raw = JSON.parse(readFileSync(file, "utf8")) as { files?: Record<string, unknown> };
+    const files: Record<string, [number, string, number]> = {};
+    for (const [k, v] of Object.entries(raw.files ?? {})) {
+      if (Array.isArray(v) && Number.isInteger(v[0]) && typeof v[1] === "string" && SHA.test(v[1])) files[k] = [v[0], v[1], Number(v[2]) || 0];
+    }
+    manifests.set(id, { mtime, files });
+    return files;
+  } catch {
+    return null;
+  }
+}
+
+export type SurahFile = { file: number; size: number; sha256: string };
+
+/**
+ * The files one surah needs with one reciter (the basmala file first where the
+ * surah opens with it), with the size and sha256 the fetch script recorded, so
+ * the app can download them for offline listening and check each one (ADR 0019).
+ * Missing files are left out.
+ */
+export function reciterSurahFiles(id: string, surah: number): SurahFile[] | null {
+  if (!Number.isInteger(surah) || surah < 1 || surah > 114) return null;
+  const files = loadManifestFiles(id);
+  if (!files) return null;
+  const numbers: number[] = [];
+  if (opensWithBasmala(surah)) numbers.push(BASMALA_FILE);
+  for (let a = 1; a <= AYAH_COUNTS[surah - 1]; a++) numbers.push(globalOf(surah, a));
+  const out: SurahFile[] = [];
+  for (const n of numbers) {
+    const f = files[String(n)];
+    if (f) out.push({ file: n, size: f[0], sha256: f[1] });
+  }
+  return out;
+}
 
 /** Path of one ayah file, or null if the reciter or number is not known. */
 export function ayahFile(id: string, n: number): string | null {
