@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
@@ -11,12 +12,22 @@ import { PrefsProvider, usePrefs } from "@/lib/prefs";
 
 SplashScreen.preventAutoHideAsync();
 
+// Amiri Quran and Amiri (SIL OFL 1.1), copied and checked by scripts/build_mobile_packs.mjs.
+const fonts = {
+  AmiriQuran: require("../../content/fonts/AmiriQuran.ttf"),
+  Amiri: require("../../content/fonts/Amiri-Regular.ttf"),
+};
+
 function Shell() {
   const { colors, scheme, rtl } = usePrefs();
+  // If a font fails to load, the system Arabic font is used rather than blocking the app.
+  const [loaded, error] = useFonts(fonts);
+  const ready = loaded || !!error;
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(colors.bgPage);
-    SplashScreen.hideAsync();
-  }, [colors.bgPage]);
+    if (ready) SplashScreen.hideAsync();
+  }, [colors.bgPage, ready]);
+  if (!ready) return null;
   return (
     // Direction for the whole app (screens and tab bar) follows the app
     // language, not the phone's, and changes without a restart.
@@ -24,8 +35,6 @@ function Shell() {
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bgPage } }}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="prayer-settings" />
-        <Stack.Screen name="alerts" />
       </Stack>
     </View>
   );

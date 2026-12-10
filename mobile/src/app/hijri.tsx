@@ -7,7 +7,7 @@ import { HIJRI_OFFSETS, epochDayToDate, formatHijri, hijriMonth, shiftHijriMonth
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { localToday } from "@/features/hijri/today";
 import { usePrefs } from "@/lib/prefs";
-import { Button, Card, IconButton, RadioRow, Screen, Txt } from "@/lib/ui";
+import { Back, Button, Card, IconButton, RadioRow, Screen, Txt } from "@/lib/ui";
 
 // Short Arabic weekday names (by getUTCDay) fit narrow columns, as on the website.
 const AR_DAYS = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
@@ -29,6 +29,7 @@ export default function Hijri() {
 
   return (
     <Screen>
+      <Back />
       <Txt size="title" accessibilityRole="header">{h.page.title}</Txt>
       {current && (
         <Card style={{ alignItems: "center" }}>

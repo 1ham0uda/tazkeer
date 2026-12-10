@@ -19,9 +19,10 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: t.app.tabs.prayer, tabBarIcon: tab("clock") }} />
+      <Tabs.Screen name="quran" options={{ title: t.app.tabs.quran, tabBarIcon: tab("book") }} />
+      <Tabs.Screen name="adhkar" options={{ title: t.app.tabs.adhkar, tabBarIcon: tab("sun") }} />
       <Tabs.Screen name="qibla" options={{ title: t.app.tabs.qibla, tabBarIcon: tab("compass") }} />
-      <Tabs.Screen name="hijri" options={{ title: t.app.tabs.hijri, tabBarIcon: tab("calendar") }} />
-      <Tabs.Screen name="settings" options={{ title: t.app.tabs.settings, tabBarIcon: tab("gear") }} />
+      <Tabs.Screen name="more" options={{ title: t.app.tabs.more, tabBarIcon: tab("grid") }} />
     </Tabs>
   );
 }

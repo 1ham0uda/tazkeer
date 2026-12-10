@@ -100,6 +100,19 @@ Each stage ends with something that runs on a phone, in both languages and both 
 - Tafsir and translation notes, adhkar with counter, tasbih, the Names of Allah, and hadith (downloadable pack).
 - Search on the phone through a separate search index, never by changing the stored text.
 - **Done when:** everything above works in airplane mode, and a damaged or partial pack is detected and replaced.
+- **Progress (10 December 2026):**
+  - `scripts/build_mobile_packs.mjs` (`pnpm --filter tazkeer-mobile packs`) copies the website export into `mobile/content/` (git-ignored). It checks every file's sha256 against its export manifest and stops on any mismatch, and writes `packs.json` with each pack's edition and checksum. Bundled: Quran, translation and tafsir, adhkar, Names of Allah, the search index and the two Amiri fonts (about 8 MB).
+  - Shared with the website through `packages/core`: page grouping (`quran/pages.ts`), search folding (`search/fold.ts`) and line search (`search/lines.ts`).
+  - Screens:
+    - five tabs: prayer, Quran, adhkar, Qibla, and "More" (Hijri, Names of Allah, tasbih, notifications, settings, sources);
+    - Quran by page, turning right-to-left like a printed Mushaf, with Amiri Quran, five text sizes, last place, bookmarks, tafsir and translation per ayah, and offline search;
+    - adhkar with a counter per item (morning/evening and after-prayer counted separately, like the website), Names of Allah, and tasbih;
+    - a sources screen with every source's credit, Tanzil's full notice, the software licences and the checksums of the packs in the build.
+  - Counts, tasbih, bookmarks and last place use the website's local formats, so account sync (M4) can carry them.
+  - Left:
+    - hadith as a downloadable pack (about 85 MB): it needs the server to publish the pack files with the manifest, and the app to verify them before use;
+    - detecting and replacing a damaged downloaded pack (bundled packs are checked when the app is built and are protected by the app signature);
+    - checking Quran rendering on real iPhone and Android screens.
 
 ### M4 — Account and sync
 - Same accounts as the website. The API gets token sessions for the app, kept in the phone's secure storage; browser cookies are unchanged.

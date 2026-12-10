@@ -39,3 +39,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Content packs built from web/content by scripts/build_mobile_packs.mjs (never committed)
+/content/

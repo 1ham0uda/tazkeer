@@ -1,0 +1,26 @@
+import { router, type Href } from "expo-router";
+import type { IconName } from "@/lib/icons";
+import { usePrefs } from "@/lib/prefs";
+import { Card, ListRow, Screen, Txt } from "@/lib/ui";
+
+export default function More() {
+  const { t } = usePrefs();
+  const items: { icon: IconName; title: string; href: Href }[] = [
+    { icon: "calendar", title: t.hijri.page.title, href: "/hijri" },
+    { icon: "star", title: t.nav.names, href: "/names" },
+    { icon: "beads", title: t.nav.tasbih, href: "/tasbih" },
+    { icon: "bell", title: t.app.alerts.title, href: "/alerts" },
+    { icon: "gear", title: t.app.settings, href: "/settings" },
+    { icon: "info", title: t.credits.title, href: "/sources" },
+  ];
+  return (
+    <Screen>
+      <Txt size="title" accessibilityRole="header">{t.app.more}</Txt>
+      <Card>
+        {items.map((it, i) => (
+          <ListRow key={it.title} first={i === 0} icon={it.icon} title={it.title} onPress={() => router.push(it.href)} />
+        ))}
+      </Card>
+    </Screen>
+  );
+}

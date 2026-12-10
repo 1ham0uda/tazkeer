@@ -4,14 +4,15 @@ import { themeChoices } from "@tazkeer/core/theme/theme";
 import { fill, languageNames, locales } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { router } from "expo-router";
-import { Button, Card, Choice, Row, Screen, Txt } from "@/lib/ui";
+import { Back, Button, Card, Choice, Row, Screen, Txt } from "@/lib/ui";
 
-const marks = { light: require("../../../assets/splash-icon-light.png"), dark: require("../../../assets/splash-icon-dark.png") };
+const marks = { light: require("../../assets/splash-icon-light.png"), dark: require("../../assets/splash-icon-dark.png") };
 
 export default function Settings() {
   const { t, locale, setLocale, theme, setTheme, scheme } = usePrefs();
   return (
     <Screen>
+      <Back />
       <Txt size="title" accessibilityRole="header">{t.app.settings}</Txt>
       <Card>
         <Txt style={styles.label}>{t.app.language}</Txt>

@@ -3,6 +3,7 @@
 // once without restarting the app. Styles are passed as single objects.
 import type { ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
+import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon, type IconName } from "./icons";
 import { usePrefs } from "./prefs";
@@ -141,7 +142,43 @@ export function Note({ children, tone = "info" }: { children: ReactNode; tone?: 
   );
 }
 
+/** Back to the previous screen. */
+export function Back() {
+  const { t } = usePrefs();
+  return <Button kind="link" icon="chevron-start" label={t.app.back} onPress={() => router.back()} />;
+}
+
+/**
+ * Style for Arabic source text (Quran, adhkar, names): right-to-left and
+ * right-aligned in both app languages. Under an RTL parent "left" is the right edge.
+ */
+export function useArabicStyle(): TextStyle {
+  const { rtl } = usePrefs();
+  return { writingDirection: "rtl", textAlign: rtl ? "left" : "right" };
+}
+
+/** A tappable row in a list, with an optional icon and a trailing chevron. */
+export function ListRow({ title, subtitle, onPress, icon, trailing, first }: { title: ReactNode; subtitle?: ReactNode; onPress: () => void; icon?: IconName; trailing?: ReactNode; first?: boolean }) {
+  const { colors } = usePrefs();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed }) => StyleSheet.flatten([styles.listRow, { borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderColor: colors.borderSubtle, opacity: pressed ? 0.7 : 1 }])}
+    >
+      {icon && <Icon name={icon} size={24} color={colors.brandAccent} />}
+      <View style={{ flex: 1, gap: 2 }}>
+        {typeof title === "string" ? <Txt style={{ fontWeight: "600" }}>{title}</Txt> : title}
+        {typeof subtitle === "string" ? <Txt tone="secondary" size="small">{subtitle}</Txt> : subtitle}
+      </View>
+      {trailing}
+      <Icon name="chevron-end" size={18} color={colors.textSecondary} />
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  listRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, minHeight: 52 },
   screen: { paddingHorizontal: 20, paddingBottom: 32, gap: 16 },
   card: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 8 },
   button: { flexDirection: "row", gap: 8, alignItems: "center", justifyContent: "center", borderRadius: 999, minHeight: 48, paddingHorizontal: 20 },

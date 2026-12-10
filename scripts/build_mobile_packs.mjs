@@ -1,0 +1,92 @@
+#!/usr/bin/env node
+// Builds the content packs that ship inside the mobile app (ADR 0019,
+// docs/16_MOBILE_APP_PLAN.md stage M3) from the website export in web/content.
+//
+// - Every file is checked against the sha256 in its export manifest first;
+//   any mismatch stops the build. Files are copied byte for byte.
+// - The two search indexes (plain text, matching only) are wrapped in JSON so
+//   the bundler can load them; their lines are not changed.
+// - mobile/content/packs.json records each pack's edition, export date and a
+//   pack checksum (sha256 over the sorted "path sha256" lines).
+//
+// Usage: node scripts/build_mobile_packs.mjs
+// Output: mobile/content/ (git-ignored, like web/content).
+
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const src = path.join(root, "web", "content");
+const fontsSrc = path.join(root, "web", "public", "content", "fonts");
+const out = path.join(root, "mobile", "content");
+
+const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
+const fail = (msg) => {
+  console.error(`build_mobile_packs: ${msg}`);
+  process.exit(1);
+};
+
+if (!existsSync(src)) fail(`missing ${src}; run the web content export first`);
+
+/** Bundled packs. Hadith (about 85 MB) is a download, not bundled. */
+const PACKS = {
+  quran: (m) => m.quran.edition.edition_id,
+  "quran-notes": (m) => `${m.notes.translation.edition_id}+${m.notes.tafsir.edition_id}`,
+  adhkar: (m) => `${m.adhkar.editions.ar.edition_id}+${m.adhkar.editions.en.edition_id}`,
+  names: (m) => m.names.edition.edition_id,
+  "quran-search": () => "tanzil-simple-clean-v11+quranenc-en-rowwad",
+};
+
+rmSync(out, { recursive: true, force: true });
+const summary = { builtAt: new Date().toISOString(), packs: {} };
+
+for (const [pack, edition] of Object.entries(PACKS)) {
+  const manifestPath = path.join(src, pack, "manifest.json");
+  if (!existsSync(manifestPath)) fail(`missing ${manifestPath}`);
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  const files = manifest.files ?? fail(`${pack}: manifest has no files list`);
+  const lines = [];
+  for (const [rel, expected] of Object.entries(files)) {
+    const from = path.join(src, pack, rel);
+    if (!existsSync(from)) fail(`${pack}/${rel}: missing`);
+    const buf = readFileSync(from);
+    const got = sha256(buf);
+    if (got !== expected) fail(`${pack}/${rel}: sha256 ${got} does not match the manifest (${expected})`);
+    const to = path.join(out, pack, rel);
+    mkdirSync(path.dirname(to), { recursive: true });
+    if (rel.endsWith(".txt") && pack === "quran-search" && rel !== "TANZIL-NOTICE.txt") {
+      // Search index: one ayah per line, Mushaf order. Wrapped, not changed.
+      writeFileSync(to.replace(/\.txt$/, ".json"), JSON.stringify({ lines: buf.toString("utf8").replace(/\n$/, "").split("\n") }));
+    } else {
+      copyFileSync(from, to);
+    }
+    lines.push(`${pack}/${rel} ${got}`);
+  }
+  copyFileSync(manifestPath, path.join(out, pack, "manifest.json"));
+  lines.sort();
+  summary.packs[pack] = {
+    edition: edition(manifest),
+    exportedAt: manifest.exportedAt,
+    files: lines.length,
+    sha256: sha256(lines.join("\n")),
+  };
+}
+
+// Fonts (SIL OFL 1.1), checked against the Quran manifest.
+const quranManifest = JSON.parse(readFileSync(path.join(src, "quran", "manifest.json"), "utf8"));
+mkdirSync(path.join(out, "fonts"), { recursive: true });
+for (const font of [quranManifest.font, quranManifest.textFont]) {
+  const from = path.join(fontsSrc, font.file);
+  if (!existsSync(from)) fail(`missing font ${from}`);
+  const got = sha256(readFileSync(from));
+  if (got !== font.sha256) fail(`${font.file}: sha256 ${got} does not match the manifest (${font.sha256})`);
+  copyFileSync(from, path.join(out, "fonts", font.file));
+  summary.packs[`font:${font.file}`] = { edition: font.version, licence: font.licence, sha256: got };
+}
+copyFileSync(path.join(fontsSrc, "AmiriQuran-OFL.txt"), path.join(out, "fonts", "OFL.txt"));
+
+writeFileSync(path.join(out, "packs.json"), JSON.stringify(summary, null, 2) + "\n");
+for (const [k, v] of Object.entries(summary.packs)) console.log(`${k.padEnd(28)} ${v.edition}  ${v.sha256.slice(0, 12)}`);
+console.log(`build_mobile_packs: wrote ${path.relative(root, out)}`);

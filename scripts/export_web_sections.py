@@ -115,7 +115,7 @@ def base_manifest() -> dict:
 
 # ---------------------------------------------------------------- search folding
 
-# Must match foldForSearch in web/src/lib/search-fold.ts; web/tests/hadith.test.ts
+# Must match foldForSearch in packages/core/src/search/fold.ts; web/tests/hadith.test.ts
 # checks every exported row against it. Used only to build a matching index;
 # the displayed text is never folded.
 MARKS = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")

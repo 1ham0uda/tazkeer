@@ -3,7 +3,7 @@
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { usePrefs } from "./prefs";
 
-export type IconName = "clock" | "compass" | "calendar" | "gear" | "chevron-start" | "chevron-end" | "pin" | "search" | "check" | "sliders" | "bell";
+export type IconName = "clock" | "compass" | "calendar" | "gear" | "chevron-start" | "chevron-end" | "pin" | "search" | "check" | "sliders" | "bell" | "book" | "sun" | "moon" | "bookmark" | "grid" | "beads" | "reset" | "plus" | "minus" | "star" | "info" | "close";
 
 export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
   const { rtl, colors } = usePrefs();
@@ -51,6 +51,41 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
       )}
       {name === "check" && <Path d="m5 12.5 4.5 4.5L19 7.5" {...common} />}
       {name === "bell" && <Path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Zm4 2a2 2 0 0 0 4 0" {...common} />}
+      {name === "book" && <Path d="M12 6.5c-2-1.5-4.8-2-8-1.5v13c3.2-.5 6 0 8 1.5 2-1.5 4.8-2 8-1.5V5c-3.2-.5-6 0-8 1.5Zm0 0v13" {...common} />}
+      {name === "sun" && (
+        <>
+          <Circle cx={12} cy={12} r={4} {...common} />
+          <Path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" {...common} />
+        </>
+      )}
+      {name === "moon" && <Path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" {...common} />}
+      {name === "bookmark" && <Path d="M7 4h10v16l-5-3.5L7 20Z" {...common} />}
+      {name === "grid" && (
+        <>
+          <Rect x={4} y={4} width={6.5} height={6.5} rx={1.5} {...common} />
+          <Rect x={13.5} y={4} width={6.5} height={6.5} rx={1.5} {...common} />
+          <Rect x={4} y={13.5} width={6.5} height={6.5} rx={1.5} {...common} />
+          <Rect x={13.5} y={13.5} width={6.5} height={6.5} rx={1.5} {...common} />
+        </>
+      )}
+      {name === "beads" && (
+        <>
+          <Circle cx={12} cy={10} r={6} {...common} />
+          <Path d="M12 16v4.5M10.5 21h3" {...common} />
+          <Circle cx={12} cy={4} r={1} {...common} />
+        </>
+      )}
+      {name === "reset" && <Path d="M5 12a7 7 0 1 0 2.1-5M5 4.5V8h3.5" {...common} />}
+      {name === "plus" && <Path d="M12 5v14M5 12h14" {...common} />}
+      {name === "minus" && <Path d="M5 12h14" {...common} />}
+      {name === "star" && <Path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z" {...common} />}
+      {name === "info" && (
+        <>
+          <Circle cx={12} cy={12} r={8.5} {...common} />
+          <Path d="M12 11v5.5M12 7.8v.2" {...common} />
+        </>
+      )}
+      {name === "close" && <Path d="m6.5 6.5 11 11M17.5 6.5l-11 11" {...common} />}
       {name === "sliders" && <Path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4" {...common} />}
     </Svg>
   );
