@@ -21,6 +21,10 @@ The owner asked for the adhan to appear "like a phone call" at the prayer time. 
 - The alarm sounds are the whole adhan as CAF (IMA4) files, copied into the app bundle by the module's config plugin. Their sources and licences are in docs/03 §4.7.
 - No extra buttons yet (no "open the app" action). Custom buttons need App Intents compiled into the app target, which comes later if wanted.
 
+## Checked
+
+- 10 December 2026, iPhone simulator (iOS 27.2): a test alarm (`tazkeer://dev-alarm`, development builds only) fired at its time with the lock screen on. The owner heard the whole adhan and confirmed it works.
+
 ## Not done yet
 
 - Android full-screen adhan. It needs a native full-screen-intent notification and an activity, and a Google Play policy check.
