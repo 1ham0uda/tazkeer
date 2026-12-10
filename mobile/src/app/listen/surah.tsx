@@ -28,7 +28,7 @@ export default function ListenSurah() {
       <Back />
       <PageHeader
         icon="headphones"
-        title={locale === "ar" ? <SurahName name={title} size={28} header /> : title}
+        title={locale === "ar" ? <SurahName name={title} size={24} header /> : title}
         lead={fill(t.quran.ayahCount, { n: nf.format(info.ayahs) })}
       />
       <Row>

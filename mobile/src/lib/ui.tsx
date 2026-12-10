@@ -213,9 +213,8 @@ const styles = StyleSheet.create({
   topBar: { flexDirection: "row", alignItems: "center", paddingHorizontal: 14, paddingBottom: 8, borderBottomWidth: StyleSheet.hairlineWidth },
   backPill: { flexDirection: "row", alignItems: "center", gap: 2, alignSelf: "flex-start", minHeight: 40, paddingStart: 6, paddingEnd: 14, borderRadius: 999 },
   numberBadge: { width: 34, height: 34, borderRadius: 17, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
-  pageHeader: { borderWidth: 1, borderRadius: 20, padding: 16, paddingTop: 20, gap: 12, overflow: "hidden" },
-  pageAccent: { position: "absolute", top: 0, left: 0, right: 0, height: 4 },
-  pageIcon: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center" },
+  pageAccent: { width: 36, height: 3, borderRadius: 2, marginTop: 2 },
+  pageIcon: { width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center" },
   searchField: { flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1.5, borderRadius: 12, paddingHorizontal: 12 },
   listRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, minHeight: 52 },
   screen: { paddingHorizontal: 20, paddingBottom: 32, gap: 16 },
@@ -230,31 +229,37 @@ const styles = StyleSheet.create({
 });
 
 /**
- * The top of a page: an icon, the title and a short description, on a card
- * with a thin accent line, so a page never starts as loose text.
+ * The top of a page: a small icon beside the title, a short description and a
+ * short accent line under it. Light, so the page content stays first.
  */
 export function PageHeader({ icon, title, lead, children }: { icon?: IconName; title: ReactNode; lead?: ReactNode; children?: ReactNode }) {
   const { colors } = usePrefs();
   return (
-    <View style={StyleSheet.flatten([styles.pageHeader, { backgroundColor: colors.bgSurface, borderColor: colors.borderSubtle }])}>
-      <View style={StyleSheet.flatten([styles.pageAccent, { backgroundColor: colors.brandAccent }])} />
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+    <View style={{ gap: 6 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
         {icon && (
           <View style={StyleSheet.flatten([styles.pageIcon, { backgroundColor: colors.bgSubtle }])}>
-            <Icon name={icon} size={28} color={colors.brandPrimary} />
+            <Icon name={icon} size={20} color={colors.brandPrimary} />
           </View>
         )}
-        <View style={{ flex: 1, gap: 2 }}>
+        <View style={{ flex: 1 }}>
           {typeof title === "string" ? (
-            <Txt size="title" accessibilityRole="header" style={{ fontSize: 26, lineHeight: 36 }}>
+            <Txt accessibilityRole="header" style={{ fontSize: 24, lineHeight: 34, fontWeight: "700" }}>
               {title}
             </Txt>
           ) : (
             title
           )}
-          {typeof lead === "string" ? <Txt tone="secondary">{lead}</Txt> : lead}
         </View>
       </View>
+      {typeof lead === "string" ? (
+        <Txt tone="secondary" size="small">
+          {lead}
+        </Txt>
+      ) : (
+        lead
+      )}
+      <View style={StyleSheet.flatten([styles.pageAccent, { backgroundColor: colors.brandAccent }])} />
       {children}
     </View>
   );
