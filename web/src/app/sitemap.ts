@@ -21,7 +21,6 @@ function paths(): { path: string; priority: number; freq: MetadataRoute.Sitemap[
   for (const p of ["/prayer-times", "/qibla", "/hijri", "/quran", "/adhkar", "/hadith", "/names", "/listen", "/tasbih", "/tracker"]) add(p, 0.9);
   for (const p of ["/contact", "/credits", "/privacy", "/terms"]) add(p, 0.3, "yearly");
   if (quranAvailable()) {
-    for (const s of range(114)) add(`/quran/${s}`, 0.8);
     if (notesAvailable()) for (const s of range(114)) add(`/quran/${s}/tafsir`, 0.6);
     for (const p of range(604)) add(`/quran/page/${p}`, 0.5, "yearly");
     for (const s of range(114)) add(`/listen/surah/${s}`, 0.6);

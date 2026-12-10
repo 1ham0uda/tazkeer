@@ -1194,6 +1194,27 @@ details[open] > summary::before {
   font-size: 0.95rem;
 }
 
+/* A Mushaf page: a double frame in the accent colour, the page number at the foot. */
+.mushaf-frame {
+  border: 1.5px solid var(--color-brand-accent);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 4px var(--color-surface),
+    inset 0 0 0 5px color-mix(in srgb, var(--color-brand-accent) 50%, transparent);
+}
+
+.mushaf-page-no {
+  width: fit-content;
+  min-width: 2.5rem;
+  margin: var(--space-4) auto 0;
+  padding: 0.1rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-brand-accent) 60%, transparent);
+  border-radius: 999px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
 .page-surah-link + .page-surah-link::before {
   content: " · ";
 }

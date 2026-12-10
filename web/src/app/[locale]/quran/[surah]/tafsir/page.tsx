@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
-import { loadSurah, loadSurahList, quranAvailable } from "@/features/quran/content";
+import { loadSurah, loadSurahList, quranAvailable, surahHref } from "@/features/quran/content";
 import { loadNotes, loadNotesManifest, notesAvailable } from "@/features/quran/notes";
 import { NotesSource } from "@/features/quran/NotesSource";
 import { NotesToggles } from "@/features/quran/NotesToggles";
@@ -50,7 +50,7 @@ export default async function TafsirPage({ params }: { params: Params }) {
       <div className="container reader">
         <header className="surah-header">
           <p className="muted">
-            <Link href={`/${locale}/quran/${n}`}>
+            <Link href={surahHref(locale, n)}>
               <Icon name="arrow-start" size={16} /> {t.notes.backToSurah}
             </Link>
           </p>

@@ -80,7 +80,7 @@ export function AudioDock({ locale, t, surahNames }: { locale: string; t: Labels
       router.push(`/${page[1]}/quran/page/${Number(page[2]) + 1}`);
       return;
     }
-    const surah = /^\/(ar|en)\/(quran|listen\/reciter\/[a-z0-9-]+)\/(\d+)$/.exec(pathname);
+    const surah = /^\/(ar|en)\/(listen\/reciter\/[a-z0-9-]+)\/(\d+)$/.exec(pathname);
     if (surah && Number(surah[3]) !== pos.surah) router.push(`/${surah[1]}/${surah[2]}/${pos.surah}`);
   }, [s.pos, s.active, follow, pathname, router]);
 

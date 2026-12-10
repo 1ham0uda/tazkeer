@@ -44,5 +44,15 @@ export const loadPages = (): QuranPage[] => (pageIndex ??= buildPages(loadSurah)
 
 export const loadPage = (p: number) => loadPages()[p - 1];
 
+/**
+ * Where a surah (or one of its ayahs) is read: the Mushaf page that holds it,
+ * scrolled to the ayah. Reading is by page only (owner decision, 2026-12-10).
+ */
+export function surahHref(locale: string, surah: number, ayah = 1): string {
+  const ayahs = loadSurah(surah).ayahs;
+  const a = ayahs[ayah - 1] ?? ayahs[0];
+  return `/${locale}/quran/page/${a.p}#a${surah}-${a.n}`;
+}
+
 /** First page of each juz, for the index. */
 export const juzStartPages = () => juzStarts(loadPages());

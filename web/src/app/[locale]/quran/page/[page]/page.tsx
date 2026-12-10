@@ -9,7 +9,7 @@ import { QuranTextSize } from "@/features/quran/QuranTextSize";
 import { ReaderTools } from "@/features/quran/ReaderTools";
 import { PageReadToggle } from "@/features/tracker/PageReadToggle";
 import { SourceNote } from "@/features/quran/SourceNote";
-import { PAGE_COUNT, loadManifest, loadPage, loadSurah, loadSurahList, quranAvailable } from "@/features/quran/content";
+import { PAGE_COUNT, loadManifest, loadPage, loadSurah, loadSurahList, quranAvailable, surahHref } from "@/features/quran/content";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -81,7 +81,7 @@ export default async function MushafPage({ params }: { params: Params }) {
           <h1>{t.quran.pageN.replace("{n}", num.format(p))}</h1>
           <p className="muted">
             {data.segments.map((seg) => (
-              <Link key={seg.surah} href={`/${locale}/quran/${seg.surah}`} className="page-surah-link">
+              <Link key={seg.surah} href={surahHref(locale, seg.surah)} className="page-surah-link">
                 {t.quran.surah} {name(seg.surah)}
               </Link>
             ))}
@@ -96,7 +96,7 @@ export default async function MushafPage({ params }: { params: Params }) {
 
         {pager}
 
-        <div className="quran-page mushaf-page" lang="ar" dir="rtl">
+        <div className="quran-page mushaf-page mushaf-frame" lang="ar" dir="rtl">
           {data.segments.map((seg, i) => (
             <div key={seg.surah} className="page-segment">
               {seg.startsSurah && (
@@ -108,6 +108,9 @@ export default async function MushafPage({ params }: { params: Params }) {
               <AyahRun surah={seg.surah} ayahs={seg.ayahs} locale={locale} t={t.quran} skipJuzOn={i === 0 ? seg.ayahs[0].n : -1} />
             </div>
           ))}
+          <p className="mushaf-page-no" aria-hidden="true">
+            {num.format(p)}
+          </p>
         </div>
 
         <PageReadToggle page={p} label={t.tracker.pageRead} progress={t.tracker.pageReadProgress} />

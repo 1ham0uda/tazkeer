@@ -5,7 +5,7 @@ import { Fragment } from "react";
 import { Icon } from "@/components/Icon";
 import { NamesSource } from "@/features/names/NamesSource";
 import { findByPlain, loadName, loadNames, loadNamesManifest, namesAvailable, type QuranEvidence } from "@/features/names/content";
-import { loadSurahList } from "@/features/quran/content";
+import { loadSurahList, surahHref } from "@/features/quran/content";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -82,12 +82,12 @@ export default async function NamePage({ params }: { params: Params }) {
                       <p className="quran-text evidence-ayah" lang="ar" dir="rtl">
                         {q.ayahs.map((a) => (
                           <Fragment key={a.n}>
-                            <span>{a.text}</span> <span className="ayah-num">{`﴿${arNum.format(a.n)}﴾`}</span>{" "}
+                            <span>{a.text}</span>{"\u00A0"}<span className="ayah-num">{`﴿${arNum.format(a.n)}﴾`}</span>{" "}
                           </Fragment>
                         ))}
                       </p>
                       <p className="evidence-ref">
-                        <Link href={`/${locale}/quran/${q.s}#a${q.s}-${q.a}`}>
+                        <Link href={surahHref(locale, q.s!, q.a ?? 1)}>
                           {refLabel(q)} <Icon name="arrow-end" size={15} />
                         </Link>
                       </p>

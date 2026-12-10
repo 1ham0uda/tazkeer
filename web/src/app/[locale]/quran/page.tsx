@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { GoToPage } from "@/features/quran/GoToPage";
 import { quranSearchAvailable } from "@/features/quran/search";
-import { PAGE_COUNT, juzStartPages, loadSurahList, quranAvailable } from "@/features/quran/content";
+import { PAGE_COUNT, juzStartPages, loadSurahList, quranAvailable, surahHref } from "@/features/quran/content";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -54,7 +54,7 @@ export default async function QuranIndexPage({ params }: { params: Params }) {
         <ol className="surah-grid">
           {surahs.map((s) => (
             <li key={s.n}>
-              <Link href={`/${locale}/quran/${s.n}`} className="surah-card">
+              <Link href={surahHref(locale, s.n)} className="surah-card">
                 <span className="surah-num">{n.format(s.n)}</span>
                 <span className="surah-names">
                   <span className="surah-ar" lang="ar" dir="rtl">

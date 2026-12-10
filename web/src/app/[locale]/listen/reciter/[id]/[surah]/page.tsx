@@ -5,11 +5,7 @@ import { notFound } from "next/navigation";
 import { AudioSource } from "@/features/audio/AudioSource";
 import { ListenButton } from "@/features/audio/ListenButton";
 import { formatDuration } from "@/features/audio/model";
-import { AyahRun } from "@/features/quran/AyahRun";
-import { QuranTextSize } from "@/features/quran/QuranTextSize";
-import { ReaderTools } from "@/features/quran/ReaderTools";
-import { SourceNote } from "@/features/quran/SourceNote";
-import { loadManifest, loadSurah, loadSurahList, quranAvailable } from "@/features/quran/content";
+import { loadSurahList, quranAvailable, surahHref } from "@/features/quran/content";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { findReciter, loadAudioIndex, reciterSurahSeconds } from "@/server/audio";
@@ -33,7 +29,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return { title: `${t.quran.surah} ${locale === "ar" ? info.ar : info.tr} — ${locale === "ar" ? r.nameAr : r.nameEn}` };
 }
 
-/** One surah with one reciter: the text, with the ayah being recited highlighted. */
+/**
+ * One surah with one reciter. The text is read on the Mushaf pages (reading is
+ * by page only), where the ayah being recited is highlighted and pages turn.
+ */
 export default async function ListenSurahWithReciter({ params }: { params: Params }) {
   const { locale, id, surah } = await params;
   const r = findReciter(id);
@@ -43,7 +42,6 @@ export default async function ListenSurahWithReciter({ params }: { params: Param
   const a = t.audio;
   const list = loadSurahList();
   const info = list[n - 1];
-  const data = loadSurah(n);
   const secs = reciterSurahSeconds(r.id);
   const others = loadAudioIndex()!.reciters.filter((x) => x.id !== r.id);
   const name = (x: { nameAr: string; nameEn: string }) => (locale === "ar" ? x.nameAr : x.nameEn);
@@ -68,18 +66,14 @@ export default async function ListenSurahWithReciter({ params }: { params: Param
           </p>
           <div className="form-actions surah-actions">
             <ListenButton surah={n} reciter={r.id} label={a.listenSurah} primary />
+            <Link className="button" href={surahHref(locale, n)}>
+              {a.withText}
+            </Link>
             <Link className="button" href={`/${locale}/listen/surah/${n}`}>
               {a.otherReciters}
             </Link>
           </div>
-          <QuranTextSize smaller={t.quran.smaller} larger={t.quran.larger} label={t.quran.textSize} />
         </header>
-
-        <div className="quran-page" lang="ar" dir="rtl">
-          {data.bismillah && <p className="quran-text basmala">{data.bismillah}</p>}
-          <AyahRun surah={n} ayahs={data.ayahs} locale={locale} t={t.quran} skipJuzOn={1} />
-        </div>
-        <ReaderTools locale={locale} labels={t.quran.reader} surahNames={{ [n]: sName(info) }} reciter={r.id} />
 
         <nav className="surah-nav" aria-label={t.quran.surahNav}>
           {n > 1 ? (
@@ -108,7 +102,6 @@ export default async function ListenSurahWithReciter({ params }: { params: Param
           </p>
         )}
         <AudioSource t={a} terms={loadAudioIndex()!.source.terms} />
-        <SourceNote t={t.quran} manifest={loadManifest()} notice={data.notice} />
       </div>
     </section>
   );
