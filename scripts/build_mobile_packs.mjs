@@ -30,7 +30,7 @@ const fail = (msg) => {
 
 if (!existsSync(src)) fail(`missing ${src}; run the web content export first`);
 
-/** Bundled packs. Hadith (about 85 MB) is a download, not bundled. */
+/** Bundled packs. Hadith (about 50 MB without its search files) is a download; only its index is bundled, below. */
 const PACKS = {
   quran: (m) => m.quran.edition.edition_id,
   "quran-notes": (m) => `${m.notes.translation.edition_id}+${m.notes.tafsir.edition_id}`,
@@ -72,6 +72,25 @@ for (const [pack, edition] of Object.entries(PACKS)) {
     files: lines.length,
     sha256: sha256(lines.join("\n")),
   };
+}
+
+// Hadith: only the book and chapter index ships inside the app, so the list
+// shows before anything is downloaded. The chapter files are a download
+// (mobile/src/features/hadith/pack.ts), checked against the same manifest.
+{
+  const dir = path.join(src, "hadith");
+  const manifestPath = path.join(dir, "manifest.json");
+  if (!existsSync(manifestPath)) fail(`missing ${manifestPath}`);
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  const buf = readFileSync(path.join(dir, "index.json"));
+  const got = sha256(buf);
+  if (got !== manifest.files?.["index.json"]) fail(`hadith/index.json: sha256 ${got} does not match the manifest`);
+  mkdirSync(path.join(out, "hadith"), { recursive: true });
+  copyFileSync(path.join(dir, "index.json"), path.join(out, "hadith", "index.json"));
+  // The manifest without its file list (the app downloads the current one).
+  const { files: _files, ...meta } = manifest;
+  writeFileSync(path.join(out, "hadith", "manifest.json"), JSON.stringify(meta));
+  summary.packs["hadith-index"] = { edition: manifest.hadith.edition.edition_id, exportedAt: manifest.exportedAt, files: 1, sha256: got };
 }
 
 // Fonts (SIL OFL 1.1), checked against the Quran manifest.

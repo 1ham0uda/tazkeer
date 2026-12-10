@@ -7,6 +7,7 @@ export default function More() {
   const { t } = usePrefs();
   const items: { icon: IconName; title: string; href: Href }[] = [
     { icon: "calendar", title: t.hijri.page.title, href: "/hijri" },
+    { icon: "book", title: t.nav.hadith, href: "/hadith" },
     { icon: "star", title: t.nav.names, href: "/names" },
     { icon: "beads", title: t.nav.tasbih, href: "/tasbih" },
     { icon: "bell", title: t.app.alerts.title, href: "/alerts" },

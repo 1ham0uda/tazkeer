@@ -2,10 +2,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 /** Kutub al-Sittah as exported by scripts/export_web_sections.py (ADR 0009). */
-export type ChapterInfo = { i: number; ar: string; en: string; count: number; first: number; last: number };
-export type BookInfo = { slug: string; ar: string; en: string; authorAr: string; authorEn: string; count: number; chapters: ChapterInfo[] };
-/** `n` is the number in this edition (sequential per book), not the standard reference number. */
-export type Hadith = { n: number; ar: string; nr?: string; en?: string };
+import type { BookInfo, Hadith } from "@tazkeer/core/hadith/pack";
+export type { BookInfo, ChapterInfo, Hadith } from "@tazkeer/core/hadith/pack";
 type Edition = { edition_id: string; source_version: string; source_url: string; scholarly_status: string };
 export type HadithManifest = { exportedAt: string; hadith: { edition: Edition; originalSource: { name: string; url: string }; bookCount: number; hadithCount: number } };
 

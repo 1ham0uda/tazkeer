@@ -109,10 +109,16 @@ Each stage ends with something that runs on a phone, in both languages and both 
     - adhkar with a counter per item (morning/evening and after-prayer counted separately, like the website), Names of Allah, and tasbih;
     - a sources screen with every source's credit, Tanzil's full notice, the software licences and the checksums of the packs in the build.
   - Counts, tasbih, bookmarks and last place use the website's local formats, so account sync (M4) can carry them.
+  - Hadith download (2026-12-10):
+    - the website serves the hadith export unchanged at `/api/packs/hadith/<file>`, only `manifest.json` and the files it lists (shared rules in `packages/core/src/hadith/pack.ts`);
+    - the app bundles only the book and chapter index (44 KB); each book (5–12 MB, about 50 MB for all six) is downloaded when the user taps "Download";
+    - every file is checked against its sha256 in the current manifest before it is stored (SQLite on the phone), and checked again each time it is opened; a damaged book shows an error and is never shown altered;
+    - a book moves to a new version only when all its files are in, so the old version stays in use until then (rollback), and a stopped download resumes;
+    - screens: books (download, stop, update check, remove), chapters with go to number, and reading 40 per page with the English translation (labelled), share, and the same source, numbering, grading and review notes as the website;
+    - hadith search on the phone is not included yet: its index files add about 35 MB.
   - Left:
-    - hadith as a downloadable pack (about 85 MB): it needs the server to publish the pack files with the manifest, and the app to verify them before use;
-    - detecting and replacing a damaged downloaded pack (bundled packs are checked when the app is built and are protected by the app signature);
-    - checking Quran rendering on real iPhone and Android screens.
+    - hadith search on the phone (an optional extra download);
+    - checking Quran and hadith rendering, and the download, on real iPhone and Android phones.
 
 ### M4 — Account and sync
 - Same accounts as the website. The API gets token sessions for the app, kept in the phone's secure storage; browser cookies are unchanged.

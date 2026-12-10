@@ -11,7 +11,7 @@ import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { Back, Button, Card, Screen, Txt } from "@/lib/ui";
 
-const SITE = "https://tazkeer.app";
+import { SITE } from "@/lib/site";
 
 function LinkedText({ template, token, label, url }: { template: string; token: string; label: string; url: string }) {
   const { colors } = usePrefs();

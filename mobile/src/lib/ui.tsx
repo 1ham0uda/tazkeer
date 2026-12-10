@@ -1,18 +1,19 @@
 // Building blocks that follow the chosen language direction and theme.
 // The root layout sets style.direction, so switching Arabic/English applies at
 // once without restarting the app. Styles are passed as single objects.
-import type { ReactNode } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
+import type { ReactNode, RefObject } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon, type IconName } from "./icons";
 import { usePrefs } from "./prefs";
 
-export function Screen({ children, edgeTop = true }: { children: ReactNode; edgeTop?: boolean }) {
+export function Screen({ children, edgeTop = true, scrollRef }: { children: ReactNode; edgeTop?: boolean; scrollRef?: RefObject<ScrollViewInstance | null> }) {
   const { colors } = usePrefs();
   const insets = useSafeAreaInsets();
   return (
     <ScrollView
+      ref={scrollRef}
       style={{ flex: 1, backgroundColor: colors.bgPage }}
       contentContainerStyle={StyleSheet.flatten([styles.screen, { paddingTop: (edgeTop ? insets.top : 0) + 16 }])}
       keyboardShouldPersistTaps="handled"
