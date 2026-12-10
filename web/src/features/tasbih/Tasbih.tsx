@@ -1,5 +1,6 @@
 "use client";
 
+import { counterLabel } from "@tazkeer/core/tasbih/label";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { hasAuthHint } from "@/features/account/client";
@@ -72,7 +73,7 @@ export function Tasbih({ t, locale }: { t: T; locale: string }) {
         {items.map((x) => (
           <li key={x.id}>
             <button type="button" aria-pressed={x.id === current.id} onClick={() => setSelected(x.id)}>
-              {x.label}
+              {counterLabel(x, t.defaultLabel)}
             </button>
           </li>
         ))}
@@ -86,7 +87,10 @@ export function Tasbih({ t, locale }: { t: T; locale: string }) {
       {editing && (
         <CounterForm
           t={t}
-          initial={editing === "new" ? null : items.find((x) => x.id === editing) ?? null}
+          initial={(() => {
+            const it = editing === "new" ? null : items.find((x) => x.id === editing);
+            return it ? { ...it, label: counterLabel(it, t.defaultLabel) } : null;
+          })()}
           canDelete={editing !== "new" && items.length > 1}
           onCancel={() => setEditing(null)}
           onSave={(label, tgt) => {
@@ -124,7 +128,7 @@ export function Tasbih({ t, locale }: { t: T; locale: string }) {
           <span className="tasbih-count">
             <strong>{nf.format(target ? (roundJustDone ? target : inRound) : today)}</strong>
             {target && <small>/ {nf.format(target)}</small>}
-            <span className="tasbih-label">{current.label}</span>
+            <span className="tasbih-label">{counterLabel(current, t.defaultLabel)}</span>
           </span>
         </button>
         <p className="tasbih-status" aria-live="polite">

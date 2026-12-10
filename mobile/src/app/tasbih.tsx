@@ -1,5 +1,6 @@
 // Tasbih: named counters with today's count, rounds toward a target and a
 // running total, kept on this phone. Labels are the person's own words.
+import { counterLabel } from "@tazkeer/core/tasbih/label";
 import { useEffect, useState } from "react";
 import { Alert, Pressable, StyleSheet, Text, TextInput, Vibration, View } from "react-native";
 import { resetKeys, tap, tasbihKey, useCounts } from "@/features/counts/counts";
@@ -38,7 +39,7 @@ export default function TasbihScreen() {
 
   function startEdit(id: string | "new") {
     const it = id === "new" ? null : items.find((x) => x.id === id);
-    setLabel(it?.label ?? "");
+    setLabel(it ? counterLabel(it, s.defaultLabel) : "");
     setTarget(it ? it.target : 33);
     setEditing(id);
   }
@@ -65,7 +66,7 @@ export default function TasbihScreen() {
       {items.length > 1 && (
         <Row>
           {items.map((x) => (
-            <Choice key={x.id} label={x.label} selected={x.id === current.id} onPress={() => setSelected(x.id)} />
+            <Choice key={x.id} label={counterLabel(x, s.defaultLabel)} selected={x.id === current.id} onPress={() => setSelected(x.id)} />
           ))}
         </Row>
       )}
@@ -102,7 +103,7 @@ export default function TasbihScreen() {
             onPress={count}
             style={({ pressed }) => StyleSheet.flatten([styles.tap, { backgroundColor: colors.brandPrimary, borderColor: colors.brandAccent, transform: [{ scale: pressed ? 0.97 : 1 }] }])}
           >
-            <Text style={{ color: colors.onPrimary, fontSize: 18, fontWeight: "600" }}>{current.label}</Text>
+            <Text style={{ color: colors.onPrimary, fontSize: 18, fontWeight: "600" }}>{counterLabel(current, s.defaultLabel)}</Text>
             <Text style={{ color: colors.onPrimary, fontSize: 64, fontWeight: "700" }}>{nf.format(goal ? inRound : today)}</Text>
             {goal ? <Text style={{ color: colors.onPrimary, fontSize: 16 }}>{`/ ${nf.format(goal)}`}</Text> : null}
             <Text style={{ color: colors.onPrimary, fontSize: 15, marginTop: 6 }}>{roundJustDone ? s.roundDone : s.tap}</Text>
