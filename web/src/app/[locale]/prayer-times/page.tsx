@@ -26,7 +26,6 @@ export default async function PrayerTimesPage({ params }: { params: Params }) {
       <div className="container narrow">
         <h1>{t.prayer.title}</h1>
         <p className="lead">{t.prayer.lead}</p>
-        <DayStrip locale={locale} labels={t.tracker.glance} />
         <PrayerTimesTool
           t={t.prayer}
           h={t.hijri}
@@ -48,6 +47,7 @@ export default async function PrayerTimesPage({ params }: { params: Params }) {
             )
           }
         />
+        <DayStrip locale={locale} labels={t.tracker.glance} />
       </div>
     </section>
   );

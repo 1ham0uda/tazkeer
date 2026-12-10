@@ -117,8 +117,6 @@ function TimesView() {
         )}
       </View>
 
-      <DayStrip />
-
       {/* The day: arrows, or tap the date for a month calendar. */}
       <View style={StyleSheet.flatten([styles.dayBar, { backgroundColor: colors.bgSurface, borderColor: colors.borderSubtle }])}>
         <IconButton icon="chevron-start" label={p.prevDay} onPress={() => setDayOffset(dayOffset - 1)} />
@@ -199,6 +197,8 @@ function TimesView() {
           </Pressable>
         ))}
       </View>
+
+      <DayStrip />
 
       <Note>
         <Txt style={{ fontWeight: "600" }}>{p.estimateTitle}</Txt>
