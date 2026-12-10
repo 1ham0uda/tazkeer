@@ -150,6 +150,26 @@ The Egyptian General Authority of Survey states that its geodesy/calculation dep
 
 Reference: https://www.esa.gov.eg/praytimes.aspx
 
+### 4.7 Adhan recordings (notification sound and in-app playback)
+
+Status: **Blocked — no recording has a verified rights holder yet.** Review by the coding agent, 10 December 2026; not a rights approval (only a rights reviewer can clear a recording).
+
+What each recording needs before use (ADR 0019): the exact file, the muezzin's name, who made the recording, a licence from the person who owns the recording (not only an uploader's label), attribution text, and permission for: offline bundling in the app, use as a notification sound, and trimming (an iOS notification sound must be 30 seconds or shorter, so the notification would play the opening and a tap opens the full adhan). The adhan wording itself also needs scholarly review: some versions add phrases or follow a particular madhab, and the app should offer only versions the scholarly reviewer accepts.
+
+Checked 10 December 2026 (Wikimedia Commons API and Internet Archive metadata; no audio downloaded):
+
+| Recording | Licence as labelled | Finding |
+|---|---|---|
+| Commons: "Call to prayer by Sabah Fakhry.mp3" (1985, from YouTube) | "PD-Old", reason given: "Adhan has been in effect since c.622" | Rejected. The words are old; a 1985 performance and recording are not public domain. |
+| Commons: "The Adhan – Muslim Call to Prayer – Aaqib Azeez.mp3" (86 s) | CC0, "own work" of the uploader (Atcovi) | Candidate — verify. The file names a muezzin (Aaqib Azeez) who is not the stated author; needs confirmation from the uploader that they made the recording and that the muezzin agreed. |
+| Commons: Masjid al-Haram adhan videos (2012, 2013), from YouTube, CC BY 3.0 | CC BY 3.0 (YouTube licence reviewed on Commons) | Not suitable as is: crowd recordings of the Haram broadcast; the muezzin's performance and the broadcast are not the uploader's to license; heavy background noise. |
+| Internet Archive: "ICR Friday Prayer 1st Adhan … by Asim Javed" (2024, 3:40, WAV available) | CC0 | Candidate — verify. Muezzin named; uploader account not shown to be the muezzin or the mosque. Needs written confirmation from the muezzin or ICR. |
+| Internet Archive: "Adhan Recordings from Doha, Qatar" (2013–2014, five adhans) | Public Domain Mark | Not usable as is: the muezzin is not named and the recorder is unknown; the Public Domain Mark is for works already free of copyright, which a 2013 recording is not. |
+| Internet Archive: many re-uploads (Makkah, Quba Mosque muezzin, others) | Various marks set by uploaders | Rejected: uploaded by people who do not own the recordings. |
+| Cambridge World Oral Literature Project: Cairo muezzins (2010) | CC BY-NC-ND 3.0 | Not usable: no derivatives (cannot trim for the notification); non-commercial terms need review. |
+
+Recommended path (owner decision): obtain recordings with written permission directly, for example from a mosque's muezzin who agrees to record several adhans for Tazkeer under CC BY 4.0 (or a written licence covering the uses above), and confirm the two "Candidate — verify" uploads with their owners. Until then the app keeps the phone's notification sound.
+
 ## 5. Required internal source registry schema
 
 Every imported asset or dataset must have a record with at least:
