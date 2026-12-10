@@ -965,8 +965,9 @@ details[open] > summary::before {
   font-family: "Amiri Quran", serif;
   font-size: var(--quran-size, var(--quran-size-default));
   line-height: 2.3;
-  /* Natural spacing: justifying stretched the spaces between words and ayahs (owner, 2026-12-10). */
-  text-align: start;
+  /* Centred lines with natural spacing: justifying stretched the spaces
+     between words and ayahs, and the owner chose centred lines (2026-12-10). */
+  text-align: center;
   margin: 0;
   color: var(--color-text);
 }

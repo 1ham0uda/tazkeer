@@ -106,6 +106,7 @@ export function MushafBook({ page, total, pages, labels, numberLocale }: { page:
     const el = bookRef.current;
     if (!el || height === null) return;
     const fit = () => {
+      const found: { pageEl: HTMLElement; size: number }[] = [];
       el.querySelectorAll<HTMLElement>(".mushaf-page").forEach((pageEl) => {
         const body = pageEl.querySelector<HTMLElement>(".mushaf-body");
         const text = pageEl.querySelector<HTMLElement>(".mushaf-text");
@@ -126,6 +127,12 @@ export function MushafBook({ page, total, pages, labels, numberLocale }: { page:
           }
           fits(lo);
         }
+        found.push({ pageEl, size: fits(hi) ? hi : lo });
+      });
+      // Facing pages share the smaller size, so the open Mushaf looks even.
+      const shared = Math.min(...found.map((x) => x.size));
+      found.forEach(({ pageEl }) => {
+        pageEl.style.setProperty("--quran-size", `${shared}rem`);
         pageEl.classList.add("is-fitted");
       });
     };

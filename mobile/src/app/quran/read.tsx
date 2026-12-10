@@ -47,6 +47,9 @@ export default function Reader() {
   const [box, setBox] = useState({ w: 0, h: 0 });
   const [page, setPage] = useState(start);
   const [selected, setSelected] = useState<Selected | null>(null);
+  // The text size each page fitted at, so two facing pages can share one size.
+  const [fits, setFits] = useState<Record<string, number>>({});
+  const onFit = useCallback((key: string, size: number) => setFits((f) => (f[key] === size ? f : { ...f, [key]: size })), []);
   const [highlight, setHighlight] = useState<{ s: number; a: number } | null>(params.s && params.a ? { s: Number(params.s), a: Number(params.a) } : null);
   const nf = new Intl.NumberFormat(locale);
   const surahs = loadSurahList();
@@ -108,7 +111,12 @@ export default function Reader() {
             w={box.w}
             h={box.h}
             onTurn={setPage}
-            renderPage={(p, pw) => <PageView key={p} page={loadPage(p)} width={pw} height={box.h} highlight={highlight} playing={playing} onAyah={onAyah} />}
+            renderPage={(p, pw) => {
+              // Facing pages share the smaller of their two sizes, so the open Mushaf looks even.
+              const partner = spread ? (p % 2 === 1 ? p + 1 : p - 1) : 0;
+              const pairSize = partner >= 1 && partner <= PAGE_COUNT ? fits[`${partner}:${pw}:${box.h}`] : undefined;
+              return <PageView key={p} page={loadPage(p)} width={pw} height={box.h} highlight={highlight} playing={playing} onAyah={onAyah} pairSize={pairSize} onFit={onFit} />;
+            }}
           />
         )}
       </GestureHandlerRootView>
@@ -282,7 +290,7 @@ function Leaf({ n, spread, pw, h, cur, dir, progress, children }: { n: number; s
   );
 }
 
-const PageView = memo(function PageView({ page, width, height, highlight, playing, onAyah }: { page: QuranPage; width: number; height: number; highlight: { s: number; a: number } | null; playing: { s: number; a: number } | null; onAyah: (s: Selected) => void }) {
+const PageView = memo(function PageView({ page, width, height, highlight, playing, onAyah, pairSize, onFit }: { page: QuranPage; width: number; height: number; highlight: { s: number; a: number } | null; playing: { s: number; a: number } | null; onAyah: (s: Selected) => void; pairSize?: number; onFit?: (key: string, size: number) => void }) {
   const { colors, t, locale } = usePrefs();
   const surahs = loadSurahList();
   const nf = new Intl.NumberFormat(locale);
@@ -311,6 +319,11 @@ const PageView = memo(function PageView({ page, width, height, highlight, playin
       setReady(true);
     }
   }, [ready, room, content, size, key]);
+  useEffect(() => {
+    if (ready) onFit?.(key, size);
+  }, [ready, key, size, onFit]);
+  // Once fitted, a facing page with smaller text brings this one down to match.
+  const shown = ready && pairSize ? Math.min(size, pairSize) : size;
 
   return (
     <View style={{ width, height, backgroundColor: colors.bgPage }}>
@@ -325,21 +338,21 @@ const PageView = memo(function PageView({ page, width, height, highlight, playin
               contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }}
               onLayout={(e) => setRoom(e.nativeEvent.layout.height)}
             >
-              <View style={{ direction: "rtl", gap: size * 0.4, opacity: ready ? 1 : 0 }} onLayout={(e) => setContent({ h: e.nativeEvent.layout.height, size })}>
+              <View style={{ direction: "rtl", gap: shown * 0.4, opacity: ready ? 1 : 0 }} onLayout={(e) => setContent({ h: e.nativeEvent.layout.height, size: shown })}>
                 {page.segments.map((seg, i) => (
-                  <View key={seg.surah} style={{ gap: size * 0.3 }}>
+                  <View key={seg.surah} style={{ gap: shown * 0.3 }}>
                     {seg.startsSurah && (
                       <View style={StyleSheet.flatten([styles.surahHead, { borderColor: colors.brandAccent, backgroundColor: colors.bgSurface }])}>
-                        <Text style={{ fontFamily: QURAN_FONT, fontSize: size * 0.95, lineHeight: size * 1.7, color: colors.textPrimary, textAlign: "center" }}>
+                        <Text style={{ fontFamily: QURAN_FONT, fontSize: shown * 0.95, lineHeight: shown * 1.7, color: colors.textPrimary, textAlign: "center" }}>
                           {`${t.quran.surahAr} ${surahs[seg.surah - 1].ar}`}
                         </Text>
                         {locale === "en" && <Txt tone="secondary" size="small" style={{ textAlign: "center" }}>{`${surahs[seg.surah - 1].tr} · ${fill(t.quran.ayahCount, { n: nf.format(surahs[seg.surah - 1].ayahs) })}`}</Txt>}
                       </View>
                     )}
                     {seg.bismillah && (
-                      <Text style={{ fontFamily: QURAN_FONT, fontSize: size, lineHeight: size * 1.9, color: colors.textPrimary, textAlign: "center", writingDirection: "rtl" }}>{seg.bismillah}</Text>
+                      <Text style={{ fontFamily: QURAN_FONT, fontSize: shown, lineHeight: shown * 1.9, color: colors.textPrimary, textAlign: "center", writingDirection: "rtl" }}>{seg.bismillah}</Text>
                     )}
-                    <AyahRun surah={seg.surah} ayahs={seg.ayahs} size={size} highlight={highlight} playing={playing} onAyah={(x) => onAyah({ s: seg.surah, a: x.n, p: page.p })} skipJuzOn={i === 0 ? seg.ayahs[0].n : -1} />
+                    <AyahRun surah={seg.surah} ayahs={seg.ayahs} size={shown} highlight={highlight} playing={playing} onAyah={(x) => onAyah({ s: seg.surah, a: x.n, p: page.p })} skipJuzOn={i === 0 ? seg.ayahs[0].n : -1} />
                   </View>
                 ))}
               </View>
