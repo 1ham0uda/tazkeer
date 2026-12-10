@@ -23,6 +23,7 @@ Use three libraries, all MIT licensed and checked on npm on 10 December 2026:
 ## Status of testing
 
 - Typecheck and Metro bundles for iOS and Android pass, and the widget layouts are converted for each platform.
-- **Not built yet:** the iOS build stopped because the Mac's disk is full; Android needs the Android SDK, which is not installed. Neither the widgets, nor the haptics, nor the shortcuts have been seen running.
+- **iOS simulator build (10 December 2026):** builds and runs with the widget extension inside. Built with a local simulator signature (`CODE_SIGN_IDENTITY="-"`), so the app group works; the app wrote both widget timelines into `group.app.tazkeer` (next prayers with their times, today's khatma portion). Not yet seen: the widgets on the home screen (adding them needs a hand on the simulator), the haptics (the simulator has none) and the icon shortcuts.
+- Android: not built (no Android SDK on this Mac).
 - Haptics and shortcuts have no effect without a rebuilt app (the libraries do nothing when their native part is missing); the widget code loads only when the widget module is present, so older builds keep working.
 - A real iPhone needs the app group registered with the Apple developer account (owner).

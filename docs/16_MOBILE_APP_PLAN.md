@@ -185,7 +185,7 @@ Each stage ends with something that runs on a phone, in both languages and both 
   - Android: a Kotlin widget or a maintained library.
 - Small conveniences: haptic feedback on the tasbih and counter, and app shortcuts (prayer times, Qibla, continue reading).
 - Wearables and car integration stay for later (P2).
-- **10 December 2026 — written (ADR 0022, Proposed):** both widgets (`mobile/src/features/widgets/`, iOS and Android layouts), haptics on the tasbih and adhkar counters, and the icon shortcuts. The shared `upcomingPrayers` is in `packages/core/src/prayer/upcoming.ts` with a test. Not built or seen running yet: the iOS build needs free disk space, Android needs the SDK.
+- **10 December 2026 — written (ADR 0022, Proposed):** both widgets (`mobile/src/features/widgets/`, iOS and Android layouts), haptics on the tasbih and adhkar counters, and the icon shortcuts. The shared `upcomingPrayers` is in `packages/core/src/prayer/upcoming.ts` with a test. Built and run on the iOS simulator; the app writes both widget timelines to the app group. Still to see by hand: the widgets on the home screen, haptics and shortcuts (real iPhone); Android not built (no SDK). Simulator builds need a local signature (`CODE_SIGN_IDENTITY="-"`), or the app group and keychain are missing.
 
 ### M8 — Release
 - Accessibility with VoiceOver and TalkBack.
