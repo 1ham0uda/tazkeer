@@ -1194,6 +1194,193 @@ details[open] > summary::before {
   font-size: 0.95rem;
 }
 
+/*
+ * The Mushaf as a book (MushafBook): the page fits the window with no
+ * scrolling, two pages face each other on a wide screen, and a page turns
+ * like a book page.
+ */
+.mushaf-section {
+  padding-block: var(--space-3) var(--space-6);
+}
+
+.reader-book {
+  max-inline-size: 86rem;
+}
+
+.mushaf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.mushaf-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.reader-book .page-nav {
+  margin-block: var(--space-2);
+}
+
+.mushaf-book {
+  display: flex;
+  justify-content: center;
+  min-block-size: 26rem;
+}
+
+.mushaf-slot {
+  display: flex;
+  flex: 0 1 44rem;
+  min-inline-size: 0;
+}
+
+.mushaf-book.is-spread .mushaf-slot {
+  flex: 1 1 0;
+  max-inline-size: 42rem;
+}
+
+/* The spine between two facing pages. */
+.mushaf-book.is-spread .mushaf-slot + .mushaf-slot {
+  border-inline-start: 2px solid color-mix(in srgb, var(--color-brand-accent) 35%, transparent);
+}
+
+.mushaf-book .mushaf-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  min-block-size: 0;
+}
+
+.mushaf-body {
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Hidden until its text size is found, so a page never shows overflowing. */
+.mushaf-book .mushaf-page:not(.is-fitted) .mushaf-body {
+  visibility: hidden;
+}
+
+.mushaf-book .mushaf-page-no {
+  margin-block-start: var(--space-2);
+}
+
+.mushaf-footers {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.mushaf-footers.is-spread > * {
+  flex: 1 1 0;
+  max-inline-size: 42rem;
+  display: flex;
+  justify-content: center;
+}
+
+/*
+ * The page turn (View Transitions). The leaf lifts towards the reader about
+ * the spine and lands on the other side. Next: the left page is lifted onto
+ * the right one, as in a printed Mushaf; a single page is lifted about its
+ * right edge. Set by MushafBook on <html> while a page turns.
+ */
+html[data-turn]::view-transition-old(root),
+html[data-turn]::view-transition-new(root) {
+  animation: none;
+}
+
+html[data-turn]::view-transition-old(mushaf-right),
+html[data-turn]::view-transition-new(mushaf-right),
+html[data-turn]::view-transition-old(mushaf-left),
+html[data-turn]::view-transition-new(mushaf-left) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-turn]::view-transition-group(mushaf-right),
+html[data-turn]::view-transition-group(mushaf-left) {
+  animation-duration: 0.7s;
+}
+
+@keyframes leaf-out-right {
+  from { transform: perspective(2200px) rotateY(0deg); filter: brightness(1); }
+  to { transform: perspective(2200px) rotateY(92deg); filter: brightness(0.7); }
+}
+
+@keyframes leaf-in-right {
+  from { transform: perspective(2200px) rotateY(92deg); filter: brightness(0.7); }
+  to { transform: perspective(2200px) rotateY(0deg); filter: brightness(1); }
+}
+
+@keyframes leaf-half-out-right {
+  0% { transform: perspective(2200px) rotateY(0deg); filter: brightness(1); }
+  50%, 100% { transform: perspective(2200px) rotateY(90deg); filter: brightness(0.7); }
+}
+
+@keyframes leaf-half-in-left {
+  0%, 50% { transform: perspective(2200px) rotateY(-90deg); filter: brightness(0.7); }
+  100% { transform: perspective(2200px) rotateY(0deg); filter: brightness(1); }
+}
+
+@keyframes leaf-half-out-left {
+  0% { transform: perspective(2200px) rotateY(0deg); filter: brightness(1); }
+  50%, 100% { transform: perspective(2200px) rotateY(-90deg); filter: brightness(0.7); }
+}
+
+@keyframes leaf-half-in-right {
+  0%, 50% { transform: perspective(2200px) rotateY(90deg); filter: brightness(0.7); }
+  100% { transform: perspective(2200px) rotateY(0deg); filter: brightness(1); }
+}
+
+/* One page: next lifts the page off about its right edge; back lays the previous page down again. */
+html[data-turn="next"][data-spread="0"]::view-transition-old(mushaf-right) {
+  z-index: 1;
+  transform-origin: right center;
+  animation: leaf-out-right 0.6s ease-in both;
+}
+
+html[data-turn="prev"][data-spread="0"]::view-transition-new(mushaf-right) {
+  z-index: 1;
+  transform-origin: right center;
+  animation: leaf-in-right 0.6s ease-out both;
+}
+
+/* Two pages, next: the left page lifts over the spine and lands on the right. */
+html[data-turn="next"][data-spread="1"]::view-transition-old(mushaf-left) {
+  z-index: 1;
+  transform-origin: right center;
+  animation: leaf-half-out-right 0.7s linear both;
+}
+
+html[data-turn="next"][data-spread="1"]::view-transition-new(mushaf-right) {
+  z-index: 1;
+  transform-origin: left center;
+  animation: leaf-half-in-left 0.7s linear both;
+}
+
+/* Two pages, back: the right page lifts over the spine and lands on the left. */
+html[data-turn="prev"][data-spread="1"]::view-transition-old(mushaf-right) {
+  z-index: 1;
+  transform-origin: left center;
+  animation: leaf-half-out-left 0.7s linear both;
+}
+
+html[data-turn="prev"][data-spread="1"]::view-transition-new(mushaf-left) {
+  z-index: 1;
+  transform-origin: right center;
+  animation: leaf-half-in-right 0.7s linear both;
+}
+
 /* A Mushaf page: a double frame in the accent colour, the page number at the foot. */
 .mushaf-frame {
   border: 1.5px solid var(--color-brand-accent);

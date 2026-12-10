@@ -1,11 +1,9 @@
-import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ListenButton } from "@/features/audio/ListenButton";
 import { AyahRun } from "@/features/quran/AyahRun";
-import { PageFlip } from "@/features/quran/PageFlip";
-import { QuranTextSize } from "@/features/quran/QuranTextSize";
+import { MushafBook } from "@/features/quran/MushafBook";
 import { ReaderTools } from "@/features/quran/ReaderTools";
 import { PageReadToggle } from "@/features/tracker/PageReadToggle";
 import { SourceNote } from "@/features/quran/SourceNote";
@@ -44,78 +42,70 @@ export default async function MushafPage({ params }: { params: Params }) {
   const data = loadPage(p);
   const manifest = loadManifest();
   const num = new Intl.NumberFormat(locale);
-  const prev = p > 1 ? `/${locale}/quran/page/${p - 1}` : null;
-  const next = p < PAGE_COUNT ? `/${locale}/quran/page/${p + 1}` : null;
   const name = (s: number) => (locale === "ar" ? list[s - 1].ar : list[s - 1].tr);
-  const names = Object.fromEntries(data.segments.map((seg) => [seg.surah, name(seg.surah)]));
+  // The facing page of an open Mushaf (odd on the right, even on the left), shown on wide screens.
+  const partner = p % 2 === 1 ? p + 1 : p - 1;
+  const bookPages = [p, partner].filter((x) => x >= 1 && x <= PAGE_COUNT).sort((a, b) => a - b);
+  const names = Object.fromEntries(bookPages.flatMap((x) => loadPage(x).segments.map((seg) => [seg.surah, name(seg.surah)])));
   const firstSurah = data.segments[0].surah;
 
-  const pager = (
-    <nav className="page-nav" aria-label={t.quran.pageNav} dir="ltr">
-      {/* The Mushaf turns right to left: the next page sits on the left. */}
-      {next ? (
-        <Link href={next} rel="next" className="button">
-          <Icon name="arrow-left" /> <span dir="auto">{t.quran.nextPage}</span>
-        </Link>
-      ) : (
-        <span />
-      )}
-      <span className="page-nav-count" dir="auto">{t.quran.pageOf.replace("{n}", num.format(p)).replace("{total}", num.format(PAGE_COUNT))}</span>
-      {prev ? (
-        <Link href={prev} rel="prev" className="button">
-          <span dir="auto">{t.quran.prevPage}</span> <Icon name="arrow-right" />
-        </Link>
-      ) : (
-        <span />
-      )}
-    </nav>
-  );
+  const body = (n: number) => {
+    const d = loadPage(n);
+    return (
+      <div className="quran-page mushaf-page mushaf-frame" lang="ar" dir="rtl">
+        <div className="mushaf-body">
+          <div className="mushaf-text">
+            {d.segments.map((seg, i) => (
+              <div key={seg.surah} className="page-segment">
+                {seg.startsSurah && (
+                  <h2 className="surah-banner">
+                    {t.quran.surahAr} {list[seg.surah - 1].ar}
+                  </h2>
+                )}
+                {seg.bismillah && <p className="quran-text basmala">{seg.bismillah}</p>}
+                <AyahRun surah={seg.surah} ayahs={seg.ayahs} locale={locale} t={t.quran} skipJuzOn={i === 0 ? seg.ayahs[0].n : -1} />
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="mushaf-page-no" aria-hidden="true">
+          {num.format(n)}
+        </p>
+      </div>
+    );
+  };
 
   return (
-    <section className="section">
-      <div className="container reader">
-        <header className="surah-header">
-          <p className="muted">
+    <section className="section mushaf-section">
+      <div className="container reader reader-book">
+        <header className="mushaf-head">
+          <h1 className="mushaf-title">
             <Link href={`/${locale}/quran`}>{t.quran.title}</Link>
-          </p>
-          <h1>{t.quran.pageN.replace("{n}", num.format(p))}</h1>
-          <p className="muted">
+            <span aria-hidden="true"> · </span>
             {data.segments.map((seg) => (
               <Link key={seg.surah} href={surahHref(locale, seg.surah)} className="page-surah-link">
                 {t.quran.surah} {name(seg.surah)}
               </Link>
             ))}
-            {" · "}
-            {t.quran.juz.replace("{n}", num.format(data.juz))}
-          </p>
-          <div className="form-actions surah-actions">
-            <ListenButton surah={firstSurah} ayah={data.segments[0].ayahs[0].n} label={t.quran.listenPage} />
-          </div>
-          <QuranTextSize smaller={t.quran.smaller} larger={t.quran.larger} label={t.quran.textSize} />
+            <span className="muted">
+              {" · "}
+              {t.quran.juz.replace("{n}", num.format(data.juz))}
+            </span>
+          </h1>
+          <ListenButton surah={firstSurah} ayah={data.segments[0].ayahs[0].n} label={t.quran.listenPage} />
         </header>
 
-        {pager}
-
-        <div className="quran-page mushaf-page mushaf-frame" lang="ar" dir="rtl">
-          {data.segments.map((seg, i) => (
-            <div key={seg.surah} className="page-segment">
-              {seg.startsSurah && (
-                <h2 className="surah-banner">
-                  {t.quran.surahAr} {list[seg.surah - 1].ar}
-                </h2>
-              )}
-              {seg.bismillah && <p className="quran-text basmala">{seg.bismillah}</p>}
-              <AyahRun surah={seg.surah} ayahs={seg.ayahs} locale={locale} t={t.quran} skipJuzOn={i === 0 ? seg.ayahs[0].n : -1} />
-            </div>
-          ))}
-          <p className="mushaf-page-no" aria-hidden="true">
-            {num.format(p)}
-          </p>
-        </div>
-
-        <PageReadToggle page={p} label={t.tracker.pageRead} progress={t.tracker.pageReadProgress} />
-        {pager}
-        <PageFlip prev={prev} next={next} />
+        <MushafBook
+          page={p}
+          total={PAGE_COUNT}
+          numberLocale={locale}
+          labels={{ next: t.quran.nextPage, prev: t.quran.prevPage, pageOf: t.quran.pageOf, nav: t.quran.pageNav }}
+          pages={bookPages.map((n) => ({
+            p: n,
+            body: body(n),
+            footer: <PageReadToggle page={n} label={t.tracker.pageRead} progress={t.tracker.pageReadProgress} />,
+          }))}
+        />
         <ReaderTools locale={locale} labels={t.quran.reader} surahNames={names} />
         <SourceNote t={t.quran} manifest={manifest} notice={loadSurah(firstSurah).notice} />
       </div>
