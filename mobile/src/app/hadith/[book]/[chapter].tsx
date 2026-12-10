@@ -4,6 +4,7 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Share, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { Hadith } from "@tazkeer/core/hadith/pack";
 import { HadithSource } from "@/features/hadith/HadithSource";
 import { HadithPackError, loadChapter, type PackError } from "@/features/hadith/pack";
@@ -36,6 +37,7 @@ export default function HadithChapter() {
   const [part, setPart] = useState(1);
   const translation = showTranslation.use() ?? locale === "en";
   const scroll = useRef<ScrollViewInstance>(null);
+  const insets = useSafeAreaInsets();
 
   const version = state.status === "ready" ? state.installed.version : null;
   useEffect(() => {
@@ -100,7 +102,7 @@ export default function HadithChapter() {
           <View
             key={x.n}
             onLayout={(e) => {
-              if (x.n === target) scroll.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - 12), animated: false });
+              if (x.n === target) scroll.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - insets.top - 12), animated: false });
             }}
           >
             <Card style={x.n === target ? { borderColor: colors.brandAccent, borderWidth: 2 } : undefined}>
