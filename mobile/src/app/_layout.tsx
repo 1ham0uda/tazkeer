@@ -5,6 +5,7 @@ import * as SystemUI from "expo-system-ui";
 import { useEffect } from "react";
 import { View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { AlertsProvider } from "@/features/alerts/Alerts";
 import { PrayerPrefsProvider } from "@/features/prayer/PrayerPrefs";
 import { PrefsProvider, usePrefs } from "@/lib/prefs";
 
@@ -24,6 +25,7 @@ function Shell() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bgPage } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="prayer-settings" />
+        <Stack.Screen name="alerts" />
       </Stack>
     </View>
   );
@@ -34,7 +36,9 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <PrefsProvider>
         <PrayerPrefsProvider>
-          <Shell />
+          <AlertsProvider>
+            <Shell />
+          </AlertsProvider>
         </PrayerPrefsProvider>
       </PrefsProvider>
     </SafeAreaProvider>

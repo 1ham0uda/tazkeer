@@ -39,6 +39,7 @@ All are the versions Expo SDK 58 lists in its `bundledNativeModules.json`, so th
 | expo-splash-screen, expo-status-bar, expo-system-ui | 58.0.15, 58.0.6, 58.0.7 | MIT | Launch screen and system colours in light and dark | 2026-12-10 |
 | expo-location | 58.0.24 | MIT | Location for prayer times and Qibla (asked only when the person taps "use my location" or turns on the compass) and the compass heading. Foreground only; background location is blocked in the app config | 2026-12-10 |
 | react-native-svg | 15.16.0 | MIT | Qibla dial and line icons | 2026-12-10 |
+| expo-notifications | 58.1.11 | MIT | Prayer notifications scheduled on the phone. Local only: remote (push) notifications are disabled in the app config, so no push service or token is used | 2026-12-10 |
 | @react-native/metro-config (dev) | 0.88.2 | MIT | Matches React Native 0.88 (avoids a newer auto-installed peer) | 2026-12-10 |
 
 No analytics, crash reporting, push service, ads or remote config SDKs are included (AGENTS.md section 5).

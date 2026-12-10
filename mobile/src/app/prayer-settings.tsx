@@ -64,6 +64,7 @@ export default function PrayerSettings() {
               value={prefs.autoLocation}
               onValueChange={(v) => update({ ...prefs, autoLocation: v })}
               trackColor={{ true: colors.brandPrimary, false: colors.borderSubtle }}
+              ios_backgroundColor={colors.borderSubtle}
             />
           </View>
           <Txt tone="secondary" size="small">{p.autoLocationHint}</Txt>

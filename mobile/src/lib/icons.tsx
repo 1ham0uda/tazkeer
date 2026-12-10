@@ -3,7 +3,7 @@
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { usePrefs } from "./prefs";
 
-export type IconName = "clock" | "compass" | "calendar" | "gear" | "chevron-start" | "chevron-end" | "pin" | "search" | "check" | "sliders";
+export type IconName = "clock" | "compass" | "calendar" | "gear" | "chevron-start" | "chevron-end" | "pin" | "search" | "check" | "sliders" | "bell";
 
 export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
   const { rtl, colors } = usePrefs();
@@ -50,6 +50,7 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
         </>
       )}
       {name === "check" && <Path d="m5 12.5 4.5 4.5L19 7.5" {...common} />}
+      {name === "bell" && <Path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Zm4 2a2 2 0 0 0 4 0" {...common} />}
       {name === "sliders" && <Path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4" {...common} />}
     </Svg>
   );

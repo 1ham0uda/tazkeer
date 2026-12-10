@@ -59,6 +59,12 @@
             "image": "./assets/splash-icon-dark.png"
           }
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
       ]
     ],
     "experiments": {

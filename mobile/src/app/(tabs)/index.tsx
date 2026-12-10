@@ -136,6 +136,7 @@ function TimesView() {
         <Txt style={{ fontWeight: "600" }}>{p.estimateTitle}</Txt>
         <Txt>{fill(p.estimate, { method: p.methods[method], country })}</Txt>
       </Note>
+      <Button kind="primary" label={t.app.alerts.open} icon="bell" onPress={() => router.push("/alerts")} />
       <Button label={p.settings} icon="sliders" onPress={() => router.push("/prayer-settings")} />
 
       <Txt tone="secondary" size="small">

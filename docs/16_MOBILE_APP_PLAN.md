@@ -84,6 +84,14 @@ Each stage ends with something that runs on a phone, in both languages and both 
 - Sound: the system sound by default. A full adhan recording needs a cleared source first (see Gates).
 - Clear wording that the phone's system can delay notifications.
 - **Done when:** tested over several days on a real iPhone and Android phone, including after a restart and a time-zone change.
+- **Progress (10 December 2026):**
+  - Built: a "Prayer notifications" screen (from the prayer tab and settings) with a switch per prayer, a reminder before the prayer (5–30 minutes), and sound or silent.
+  - The schedule is planned by `packages/core/src/alerts/plan.ts` (unit-tested in `web/tests/alerts.test.ts`): at most 60 notifications and 14 days ahead, under the iOS limit of 64.
+  - It is rescheduled when the app opens, when the city or prayer settings change, and when the switches change; nothing is sent to a server (local notifications only, remote notifications disabled in the app config).
+  - Permission is asked when the first switch is turned on; if it is refused, the screen says so and links to the phone settings.
+  - The screen shows the date the schedule covers and says the phone's system can delay notifications.
+  - Checked on the iPhone simulator in Arabic and English (screens only; the simulator cannot grant notification permission without a tap).
+  - Left for the device tests: the Android exact-alarm permission and battery-saver guidance, delivery over several days, after a restart and after a time-zone change. Background refresh is not added yet: if the app is not opened for 14 days the notifications stop, and the screen shows the last covered date.
 
 ### M3 — Content on the phone (works with no connection)
 - Content packs are built by the same export scripts as the website, each with a version and a sha256 checksum. They are verified before use and kept with the previous version for rollback (`docs/05_TECHNICAL_ARCHITECTURE.md` §8).
@@ -141,7 +149,7 @@ Each stage ends with something that runs on a phone, in both languages and both 
 
 ## Known risks
 
-- **Changing app language:** switching between RTL and LTR inside the app needs a reload in React Native. The plan is a clean reload after the person confirms the change.
+- **Changing app language:** solved in M0 by setting the direction on the root view, so no reload is needed. If a native component ignores it later, the fallback is a clean reload after the person confirms.
 - **Widgets:** these need native code on both platforms. `expo-widgets` was iOS-only and in alpha as of SDK 55 (February 2026).
 - **Notification limits:** iOS allows 64 waiting notifications, and Android battery savers can delay alarms. We will not promise a notification arrives on time.
 - **Disk space:** the Android SDK and emulator need space this Mac does not comfortably have. A real Android phone is the lighter option.

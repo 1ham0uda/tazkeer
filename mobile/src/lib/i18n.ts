@@ -24,6 +24,25 @@ const arApp = {
   locationOff: "إذن الموقع مغلق لتطبيق تذكير. يمكنك تشغيله من إعدادات الهاتف، أو البحث عن مدينتك.",
   servicesOff: "خدمات الموقع مغلقة في الهاتف. شغّلها من الإعدادات، أو ابحث عن مدينتك.",
   calibrate: "دقة البوصلة منخفضة الآن. حرّك الهاتف في الهواء على شكل الرقم 8.",
+  alerts: {
+    title: "تنبيهات الصلاة",
+    open: "تنبيهات الصلاة",
+    lead: "تنبيه عند دخول وقت كل صلاة. تُجدول على هذا الهاتف، ولا يُرسل شيء إلى أي خادم.",
+    prayersLabel: "نبّهني عند",
+    before: "تذكير قبل الصلاة",
+    beforeNone: "بلا تذكير",
+    beforeN: "قبلها بـ {n}",
+    sound: "الصوت",
+    soundOn: "صوت التنبيه",
+    soundOff: "صامت",
+    denied: "التنبيهات مغلقة لتطبيق تذكير. شغّلها من إعدادات الهاتف.",
+    scheduledUntil: "مجدولة حتى {date}. افتح التطبيق كل بضعة أيام لتبقى الجدولة محدّثة.",
+    delayNote: "نظام الهاتف هو الذي يقرّر وقت ظهور التنبيهات، وقد يؤخرها أو يكتمها، مثلًا في وضع توفير البطارية أو التركيز. لا تعتمد عليها وحدها.",
+    adhanNote: "سيُضاف صوت الأذان كاملًا بعد اختيار تسجيل حقوقه واضحة، وحتى ذلك الحين يُستخدم صوت التنبيه في الهاتف.",
+    noLocation: "اختر مكانك أولًا من تبويب المواقيت.",
+    bodyTime: "حان وقت صلاة {prayer} · {time} · {place}",
+    bodyBefore: "صلاة {prayer} بعد {n} · {time}",
+  },
 };
 
 const enApp: typeof arApp = {
@@ -40,6 +59,25 @@ const enApp: typeof arApp = {
   locationOff: "Location access is off for Tazkeer. You can turn it on in the phone's settings, or search for your city.",
   servicesOff: "Location services are off on this phone. Turn them on in Settings, or search for your city.",
   calibrate: "Compass accuracy is low right now. Move the phone in a figure 8.",
+  alerts: {
+    title: "Prayer notifications",
+    open: "Prayer notifications",
+    lead: "A notification when each prayer time begins. They are scheduled on this phone; nothing is sent to a server.",
+    prayersLabel: "Notify me at",
+    before: "Reminder before the prayer",
+    beforeNone: "No reminder",
+    beforeN: "{n} before",
+    sound: "Sound",
+    soundOn: "Notification sound",
+    soundOff: "Silent",
+    denied: "Notifications are off for Tazkeer. Turn them on in the phone's settings.",
+    scheduledUntil: "Scheduled until {date}. Open the app every few days so the schedule stays up to date.",
+    delayNote: "The phone's system decides when notifications appear and can delay or silence them, for example in battery saver or Focus mode. Don't rely on them alone.",
+    adhanNote: "The full adhan sound will be added once a recording with clear rights is chosen; until then the phone's notification sound is used.",
+    noLocation: "Choose your location first, from the prayer times tab.",
+    bodyTime: "It is time for {prayer} · {time} · {place}",
+    bodyBefore: "{prayer} in {n} · {time}",
+  },
 };
 
 type Core = typeof arCore;
@@ -93,6 +131,13 @@ const en: typeof ar = {
 
 export const dictionaries = { ar, en } as const;
 export type Dictionary = typeof ar;
+
+/** "5 minutes" / "٥ دقائق": Arabic counted noun (3–10 takes the plural). */
+export function minutesText(n: number, locale: Locale): string {
+  const num = new Intl.NumberFormat(locale).format(n);
+  if (locale === "ar") return `${num} ${n >= 3 && n <= 10 ? "دقائق" : "دقيقة"}`;
+  return `${num} ${n === 1 ? "minute" : "minutes"}`;
+}
 
 /** Fills {name} placeholders, as on the website. */
 export const fill = (template: string, values: Record<string, string>) => template.replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? "");

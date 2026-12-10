@@ -3,7 +3,8 @@ import { Image, StyleSheet, View } from "react-native";
 import { themeChoices } from "@tazkeer/core/theme/theme";
 import { fill, languageNames, locales } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Card, Choice, Row, Screen, Txt } from "@/lib/ui";
+import { router } from "expo-router";
+import { Button, Card, Choice, Row, Screen, Txt } from "@/lib/ui";
 
 const marks = { light: require("../../../assets/splash-icon-light.png"), dark: require("../../../assets/splash-icon-dark.png") };
 
@@ -28,6 +29,7 @@ export default function Settings() {
           ))}
         </Row>
       </Card>
+      <Button label={t.app.alerts.open} icon="bell" onPress={() => router.push("/alerts")} />
       <View style={styles.about}>
         <Image source={marks[scheme]} style={styles.mark} accessibilityIgnoresInvertColors />
         <Txt size="large" style={styles.center}>{t.app.name}</Txt>
