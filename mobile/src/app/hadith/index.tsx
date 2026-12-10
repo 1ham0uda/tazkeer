@@ -2,9 +2,9 @@
 import { packVersion } from "@tazkeer/core/hadith/pack";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Alert, View } from "react-native";
+import { Alert, Switch, View } from "react-native";
 import { bundledBooks, bundledHadithManifest } from "@/content/hadith";
-import { cancelDownload, startDownload, useDownload } from "@/features/hadith/downloads";
+import { cancelDownload, startDownload, useDownload, withSearch } from "@/features/hadith/downloads";
 import { HadithSource } from "@/features/hadith/HadithSource";
 import { fetchManifest, HadithPackError, removeBook, useInstalled } from "@/features/hadith/pack";
 import { fill } from "@/lib/i18n";
@@ -12,7 +12,8 @@ import { usePrefs } from "@/lib/prefs";
 import { Back, Button, Card, Note, Row, Screen, Txt } from "@/lib/ui";
 
 export default function HadithBooks() {
-  const { t, locale } = usePrefs();
+  const { t, locale, colors } = usePrefs();
+  const search = withSearch.use();
   const p = t.app.hadithPack;
   const nf = new Intl.NumberFormat(locale);
   const installed = useInstalled();
@@ -43,6 +44,13 @@ export default function HadithBooks() {
       <Txt size="title" accessibilityRole="header">{t.hadith.title}</Txt>
       <Txt tone="secondary">{t.hadith.lead}</Txt>
       <Txt tone="secondary" size="small">{`${p.lead} ${p.size} ${p.resumeNote}`}</Txt>
+      {Object.values(installed ?? {}).some((v) => v.search) && (
+        <Button kind="primary" label={t.hadith.search.open} icon="search" onPress={() => router.push("/hadith/search")} />
+      )}
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+        <Txt style={{ flex: 1 }}>{p.includeSearch}</Txt>
+        <Switch value={search} onValueChange={(v) => withSearch.set(v)} trackColor={{ true: colors.brandPrimary, false: colors.borderSubtle }} ios_backgroundColor={colors.borderSubtle} />
+      </View>
       {anyInstalled && !active && <Button label={p.checkUpdate} icon="reset" onPress={() => void checkUpdate()} disabled={update.checking} />}
       {update.message && <Note>{update.message}</Note>}
 
@@ -55,7 +63,7 @@ export default function HadithBooks() {
             <Txt size="large">{name}</Txt>
             <Txt tone="secondary" size="small">{locale === "ar" ? b.authorAr : b.authorEn}</Txt>
             <Txt tone="secondary" size="small">
-              {`${fill(t.hadith.hadithCount, { n: nf.format(b.count) })} · ${mine ? p.onPhone : p.notOnPhone}`}
+              {`${fill(t.hadith.hadithCount, { n: nf.format(b.count) })} · ${mine ? p.onPhone : p.notOnPhone}${mine && !mine.search ? ` · ${p.noSearch}` : ""}`}
             </Txt>
             {downloading ? (
               <View style={{ gap: 8 }}>
@@ -65,7 +73,7 @@ export default function HadithBooks() {
             ) : (
               <Row>
                 {mine && <Button kind="primary" label={p.open} icon="book" onPress={() => router.push({ pathname: "/hadith/[book]", params: { book: b.slug } })} />}
-                {(!mine || update.stale.has(b.slug)) && (
+                {(!mine || update.stale.has(b.slug) || mine.search !== search) && (
                   <Button kind={mine ? "secondary" : "primary"} label={mine ? p.update : p.download} onPress={() => void startDownload(b.slug)} disabled={!!active} />
                 )}
                 {mine && <Button kind="link" label={p.remove} onPress={() => confirmRemove(b.slug, name)} />}

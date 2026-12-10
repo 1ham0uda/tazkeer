@@ -39,7 +39,7 @@ export function parsePackManifest(raw: unknown): PackManifest | null {
 /** A pack version id: the same edition can be exported again, so both are kept. */
 export const packVersion = (m: PackManifest) => `${m.hadith.edition.edition_id}@${m.exportedAt}`;
 
-/** The files one book needs: the shared index, then its chapter files in order. Search files are not included. */
+/** The files one book needs: the shared index, then its chapter files in order (search files: bookSearchFiles). */
 export function bookFiles(m: PackManifest, slug: string): string[] {
   const chapters = Object.keys(m.files)
     .map((f) => CHAPTER_FILE.exec(f))
@@ -48,6 +48,13 @@ export function bookFiles(m: PackManifest, slug: string): string[] {
     .sort((a, b) => a - b);
   return chapters.length ? ["index.json", ...chapters.map((c) => `${slug}/${c}.json`)] : [];
 }
+
+/**
+ * A book's search index files (folded text, line i = hadith i + 1), used only
+ * to find matches; results always show the original text from the chapter files.
+ */
+export const bookSearchFiles = (m: PackManifest, slug: string): string[] =>
+  [`search/${slug}.ar.txt`, `search/${slug}.en.txt`].filter((f) => Object.prototype.hasOwnProperty.call(m.files, f));
 
 /** True for a path the website may serve from the pack: manifest.json or a file listed in it. */
 export function isPackFile(m: Pick<PackManifest, "files">, file: string): boolean {

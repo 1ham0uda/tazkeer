@@ -2,7 +2,7 @@
 // The root layout sets style.direction, so switching Arabic/English applies at
 // once without restarting the app. Styles are passed as single objects.
 import type { ReactNode, RefObject } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon, type IconName } from "./icons";
@@ -190,3 +190,16 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", flexWrap: "wrap", gap: 10, alignItems: "center" },
   note: { borderRadius: 12, padding: 14, gap: 8 },
 });
+
+/** Small secondary text with one link in place of `token`. */
+export function LinkedText({ template, token, label, url }: { template: string; token: string; label: string; url: string }) {
+  const { colors } = usePrefs();
+  const [before, after] = template.split(token);
+  return (
+    <Txt tone="secondary" size="small">
+      {before}
+      <Text style={{ color: colors.link, textDecorationLine: "underline" }} onPress={() => void Linking.openURL(url)} accessibilityRole="link">{label}</Text>
+      {after}
+    </Txt>
+  );
+}

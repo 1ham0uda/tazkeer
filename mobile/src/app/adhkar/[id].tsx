@@ -1,8 +1,9 @@
 // One adhkar chapter with a tap counter per item. The text is shown unchanged;
 // repeat counts follow the source. Counts are kept on this phone for today.
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
-import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
+import { useRef, useState } from "react";
+import { Linking, Pressable, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AFTER_PRAYER, MORNING_EVENING, SESSIONS, adhkarManifest, loadCategory, type Dhikr, type SessionSlug } from "@/content/adhkar";
 import { countKey, resetKeys, tap, useCounts } from "@/features/counts/counts";
 import { ARABIC_FONT } from "@/features/quran/font";
@@ -14,7 +15,9 @@ import { Icon } from "@/lib/icons";
 const PRAYERS = ["fajr", "dhuhr", "asr", "maghrib", "isha"] as const;
 
 export default function AdhkarChapter() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, d: target } = useLocalSearchParams<{ id: string; d?: string }>();
+  const scroll = useRef<ScrollViewInstance>(null);
+  const insets = useSafeAreaInsets();
   const { t, locale, colors } = usePrefs();
   const a = t.adhkar;
   const nf = new Intl.NumberFormat(locale);
@@ -40,7 +43,7 @@ export default function AdhkarChapter() {
   const other = session === "morning" ? "evening" : "morning";
 
   return (
-    <Screen>
+    <Screen scrollRef={scroll}>
       <Back />
       <Txt size="title" accessibilityRole="header">{session ? a.sessionTitle[session] : locale === "ar" ? category.ar : category.en}</Txt>
       {session && <Txt tone="secondary">{fill(a.fromChapter, { chapter: locale === "ar" ? category.ar : category.en })}</Txt>}
@@ -68,7 +71,13 @@ export default function AdhkarChapter() {
         const count = countOf(d);
         const finished = count >= d.repeat;
         return (
-          <Card key={d.id} style={finished ? { opacity: 0.75 } : undefined}>
+          <View
+            key={d.id}
+            onLayout={(e) => {
+              if (String(d.id) === target) scroll.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - insets.top - 12), animated: false });
+            }}
+          >
+          <Card style={StyleSheet.flatten([finished ? { opacity: 0.75 } : {}, String(d.id) === target ? { borderColor: colors.brandAccent, borderWidth: 2 } : {}])}>
             <View style={styles.head}>
               <Txt tone="secondary" size="small" style={{ fontWeight: "700" }}>{nf.format(i + 1)}</Txt>
               <Txt tone="secondary" size="small">{repeatLabel(d.repeat)}</Txt>
@@ -104,6 +113,7 @@ export default function AdhkarChapter() {
               </Pressable>
             </View>
           </Card>
+          </View>
         );
       })}
 

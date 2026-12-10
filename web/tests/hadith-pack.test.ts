@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { bookFiles, chapterOf, isPackFile, packVersion, parsePackManifest, type BookInfo } from "@tazkeer/core/hadith/pack";
+import { bookFiles, bookSearchFiles, chapterOf, isPackFile, packVersion, parsePackManifest, type BookInfo } from "@tazkeer/core/hadith/pack";
 
 vi.mock("server-only", () => ({}));
 
@@ -29,6 +29,7 @@ describe("hadith pack", () => {
     const m = parsePackManifest(synthetic)!;
     expect(bookFiles(m, "test")).toEqual(["index.json", "test/2.json", "test/10.json"]);
     expect(bookFiles(m, "missing")).toEqual([]);
+    expect(bookSearchFiles(m, "test")).toEqual(["search/test.ar.txt"]);
   });
 
   it("serves only the manifest and listed files", () => {

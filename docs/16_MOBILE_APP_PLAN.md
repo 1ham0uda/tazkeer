@@ -115,10 +115,14 @@ Each stage ends with something that runs on a phone, in both languages and both 
     - every file is checked against its sha256 in the current manifest before it is stored (SQLite on the phone), and checked again each time it is opened; a damaged book shows an error and is never shown altered;
     - a book moves to a new version only when all its files are in, so the old version stays in use until then (rollback), and a stopped download resumes;
     - screens: books (download, stop, update check, remove), chapters with go to number, and reading 40 per page with the English translation (labelled), share, and the same source, numbering, grading and review notes as the website;
-    - hadith search on the phone is not included yet: its index files add about 35 MB.
-  - Left:
-    - hadith search on the phone (an optional extra download);
-    - checking Quran and hadith rendering, and the download, on real iPhone and Android phones.
+    - hadith search on the phone: each book's search files (about 35 MB for all six) download with it unless the user turns that off; they are checked by sha256 and stored as one row per hadith for matching only; results always show the checked original text.
+  - Website parity check (2026-12-10), so the app has everything the website has for stages M1–M3:
+    - Quran: surah view (Meccan/Medinan, ayah count, juz, text size, previous/next surah), the whole surah's tafsir and translation, go to page, "Juz n" labels in the text, and the Tanzil source note with its notice;
+    - one search across Quran, hadith, adhkar and Names, like the website's, but on the phone with no connection (adhkar and Names matching moved to `packages/core/src/search/sections.ts`, used by both);
+    - opening a search result goes to the exact ayah, hadith or dhikr;
+    - phone-only additions: the screen stays on while reading Quran and hadith, sharing a hadith through the phone's share sheet, and everything works offline.
+  - Waiting for later stages, as on the website: listening (M5) and the "read" marks and tracker (M6).
+  - Left: checking everything on real iPhone and Android phones (planned at the end).
 
 ### M4 — Account and sync
 - Same accounts as the website. The API gets token sessions for the app, kept in the phone's secure storage; browser cookies are unchanged.

@@ -33,7 +33,8 @@ function Shell() {
     // language, not the phone's, and changes without a restart.
     <View style={{ flex: 1, direction: rtl ? "rtl" : "ltr", backgroundColor: colors.bgPage }}>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bgPage } }}>
+      {/* iOS lets each screen set the status bar (react-native-screens), so the style is set here too. */}
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bgPage }, statusBarStyle: scheme === "dark" ? "light" : "dark" }}>
         <Stack.Screen name="(tabs)" />
       </Stack>
     </View>

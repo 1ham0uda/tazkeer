@@ -1,8 +1,8 @@
 // Quran index: continue reading, bookmarks, surahs and juz. Works offline.
 import { router } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
-import { loadJuzStarts, loadSurahList, pageOf } from "@/content/quran";
+import { StyleSheet, Text, TextInput, View } from "react-native";
+import { PAGE_COUNT, loadJuzStarts, loadSurahList } from "@/content/quran";
 import { QURAN_FONT } from "@/features/quran/font";
 import { bookmarks, lastPlace } from "@/features/quran/reading";
 import { fill } from "@/lib/i18n";
@@ -12,7 +12,12 @@ import { Button, Card, Choice, ListRow, Row, Screen, Txt, useArabicStyle } from 
 const openPage = (page: number, s?: number, a?: number) => router.push({ pathname: "/quran/read", params: { page: String(page), ...(s && a ? { s: String(s), a: String(a) } : {}) } });
 
 export default function QuranIndex() {
-  const { t, locale, colors } = usePrefs();
+  const { t, locale, colors, rtl } = usePrefs();
+  const [goTo, setGoTo] = useState("");
+  const goPage = () => {
+    const n = Number(goTo.trim().replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)));
+    if (Number.isInteger(n) && n >= 1 && n <= PAGE_COUNT) openPage(n);
+  };
   const q = t.quran;
   const nf = new Intl.NumberFormat(locale);
   const [view, setView] = useState<"surah" | "juz">("surah");
@@ -31,6 +36,20 @@ export default function QuranIndex() {
         <Button icon="search" label={q.search.open} onPress={() => router.push("/quran/search")} />
       </Row>
       {last && <Txt tone="secondary" size="small">{fill(t.app.reader.lastPlace, { surah: surahName(last.surah), page: nf.format(last.page) })}</Txt>}
+      <Row>
+        <TextInput
+          value={goTo}
+          onChangeText={setGoTo}
+          onSubmitEditing={goPage}
+          keyboardType="number-pad"
+          maxLength={3}
+          placeholder={`${q.goTo.label} (${nf.format(1)}–${nf.format(PAGE_COUNT)})`}
+          placeholderTextColor={colors.textSecondary}
+          accessibilityLabel={q.goTo.label}
+          style={StyleSheet.flatten([styles.input, { color: colors.textPrimary, borderColor: colors.controlOutline, textAlign: rtl ? "right" : "left" }])}
+        />
+        <Button label={q.goTo.go} onPress={goPage} disabled={!goTo.trim()} />
+      </Row>
 
       {marks.length > 0 && (
         <Card>
@@ -59,7 +78,7 @@ export default function QuranIndex() {
               <ListRow
                 key={s.n}
                 first={i === 0}
-                onPress={() => openPage(pageOf(s.n), s.n, 1)}
+                onPress={() => router.push({ pathname: "/quran/surah", params: { n: String(s.n) } })}
                 title={
                   <View style={styles.titleRow}>
                     <View style={StyleSheet.flatten([styles.num, { borderColor: colors.brandAccent }])}>
@@ -87,5 +106,6 @@ export default function QuranIndex() {
 
 const styles = StyleSheet.create({
   titleRow: { flexDirection: "row", alignItems: "center", gap: 12 },
+  input: { flex: 1, minWidth: 140, borderWidth: 1.5, borderRadius: 12, minHeight: 48, paddingHorizontal: 14, fontSize: 17 },
   num: { width: 34, height: 34, borderRadius: 17, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
 });

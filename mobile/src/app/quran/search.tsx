@@ -1,5 +1,5 @@
 // Quran search on the phone (no connection needed). Nothing typed is stored.
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { loadSurahList } from "@/content/quran";
@@ -12,8 +12,9 @@ import { Back, Card, Screen, Txt, useArabicStyle } from "@/lib/ui";
 export default function QuranSearch() {
   const { t, locale, colors, rtl } = usePrefs();
   const s = t.quran.search;
-  const [query, setQuery] = useState("");
-  const [submitted, setSubmitted] = useState("");
+  const { q } = useLocalSearchParams<{ q?: string }>();
+  const [query, setQuery] = useState(q ?? "");
+  const [submitted, setSubmitted] = useState(q ?? "");
   const [english, setEnglish] = useState(locale === "en");
   const result = useMemo(() => (submitted ? searchQuran(submitted, english) : null), [submitted, english]);
   const nf = new Intl.NumberFormat(locale);
@@ -34,7 +35,7 @@ export default function QuranSearch() {
         accessibilityLabel={s.label}
         returnKeyType="search"
         autoCorrect={false}
-        autoFocus
+        autoFocus={!q}
         style={StyleSheet.flatten([styles.input, { color: colors.textPrimary, borderColor: colors.controlOutline, backgroundColor: colors.bgSurface, textAlign: rtl ? "right" : "left" }])}
       />
       <View style={styles.switchRow}>

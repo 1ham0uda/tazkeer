@@ -6,6 +6,7 @@ import { Card, ListRow, Screen, Txt } from "@/lib/ui";
 export default function More() {
   const { t } = usePrefs();
   const items: { icon: IconName; title: string; href: Href }[] = [
+    { icon: "search", title: t.siteSearch.title, href: "/search" },
     { icon: "calendar", title: t.hijri.page.title, href: "/hijri" },
     { icon: "book", title: t.nav.hadith, href: "/hadith" },
     { icon: "star", title: t.nav.names, href: "/names" },

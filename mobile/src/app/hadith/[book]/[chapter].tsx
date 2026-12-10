@@ -1,6 +1,7 @@
 // One chapter of a downloaded hadith book, 40 hadiths per page as on the
 // website. The Arabic text and the English translation are shown unchanged;
 // the translation is labelled and never shown as the original.
+import { useKeepAwake } from "expo-keep-awake";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Share, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
@@ -23,6 +24,8 @@ const PART_SIZE = 40;
 const showTranslation = createStore<boolean | null>("tazkeer-hadith-reader-v1", (v) => (typeof v === "boolean" ? v : null));
 
 export default function HadithChapter() {
+  // The screen stays on while reading (a phone-only addition).
+  useKeepAwake();
   const params = useLocalSearchParams<{ book: string; chapter: string; n?: string }>();
   const slug = params.book;
   const chapterNo = Number(params.chapter);

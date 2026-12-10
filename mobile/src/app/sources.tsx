@@ -12,18 +12,7 @@ import { usePrefs } from "@/lib/prefs";
 import { Back, Button, Card, Screen, Txt } from "@/lib/ui";
 
 import { SITE } from "@/lib/site";
-
-function LinkedText({ template, token, label, url }: { template: string; token: string; label: string; url: string }) {
-  const { colors } = usePrefs();
-  const [before, after] = template.split(token);
-  return (
-    <Txt tone="secondary" size="small">
-      {before}
-      <Text style={{ color: colors.link, textDecorationLine: "underline" }} onPress={() => void Linking.openURL(url)}>{label}</Text>
-      {after}
-    </Txt>
-  );
-}
+import { LinkedText } from "@/lib/ui";
 
 export default function Sources() {
   const { t, locale, colors } = usePrefs();
