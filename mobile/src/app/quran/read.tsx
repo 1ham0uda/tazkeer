@@ -326,6 +326,15 @@ const PageView = memo(function PageView({ page, width, height, highlight, playin
   }, [ready, key, size, onFit]);
   // Once fitted, a facing page with smaller text brings this one down to match.
   const shown = ready && pairSize ? Math.min(size, pairSize) : size;
+  // A fitted page that later grows taller than its room (a late font, a
+  // remembered size from an older layout) is fitted again, so no line is cut.
+  const over = ready && !!room && !!content && content.size === shown && content.h > room + 1;
+  useEffect(() => {
+    if (over && size > MIN_SIZE) {
+      fitted.delete(key);
+      setReady(false);
+    }
+  }, [over, size, key]);
 
   return (
     <View style={{ width, height, backgroundColor: colors.bgPage }}>
@@ -333,9 +342,10 @@ const PageView = memo(function PageView({ page, width, height, highlight, playin
         {/* The page frame of a printed Mushaf: a double rule around the page, the page number at its foot. */}
         <View style={StyleSheet.flatten([styles.frameOuter, { borderColor: colors.brandAccent }])}>
           <View style={StyleSheet.flatten([styles.frameInner, { borderColor: `${colors.brandAccent}80`, backgroundColor: colors.bgSurface }])}>
-            {/* Not for scrolling (it is off): its content is laid out at full height, so the text can be measured against the room. */}
+            {/* Laid out at full height, so the text can be measured against the room. It scrolls only
+                if a page cannot fit even at the smallest size: then nothing is ever cut off. */}
             <ScrollView
-              scrollEnabled={false}
+              scrollEnabled={over}
               style={{ flex: 1 }}
               contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }}
               onLayout={(e) => setRoom(e.nativeEvent.layout.height)}

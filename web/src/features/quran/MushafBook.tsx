@@ -106,6 +106,9 @@ export function MushafBook({ page, total, pages, labels, numberLocale }: { page:
     const el = bookRef.current;
     if (!el || height === null) return;
     const fit = () => {
+      // Measure against the screen's room first.
+      el.style.height = `${height}px`;
+      el.style.minHeight = "";
       const found: { pageEl: HTMLElement; size: number }[] = [];
       el.querySelectorAll<HTMLElement>(".mushaf-page").forEach((pageEl) => {
         const body = pageEl.querySelector<HTMLElement>(".mushaf-body");
@@ -131,10 +134,20 @@ export function MushafBook({ page, total, pages, labels, numberLocale }: { page:
       });
       // Facing pages share the smaller size, so the open Mushaf looks even.
       const shared = Math.min(...found.map((x) => x.size));
+      let overflows = false;
       found.forEach(({ pageEl }) => {
         pageEl.style.setProperty("--quran-size", `${shared}rem`);
+        const body = pageEl.querySelector<HTMLElement>(".mushaf-body");
+        const text = pageEl.querySelector<HTMLElement>(".mushaf-text");
+        if (body && text && text.offsetHeight > body.clientHeight + 1) overflows = true;
         pageEl.classList.add("is-fitted");
       });
+      // A long page on a small screen does not fit even at the smallest size:
+      // then the frame grows with its text instead of cutting any line off.
+      if (overflows) {
+        el.style.height = "auto";
+        el.style.minHeight = `${height}px`;
+      }
     };
     // Fit again whenever the room or the text changes size. On a first visit
     // the Quran font arrives after the first fit and makes the text taller,
@@ -234,7 +247,7 @@ export function MushafBook({ page, total, pages, labels, numberLocale }: { page:
         </span>
         {button(prevP, "prev")}
       </nav>
-      <div ref={bookRef} className={`mushaf-book${spread ? " is-spread" : ""}`} dir="rtl" style={height ? { height } : undefined}>
+      <div ref={bookRef} className={`mushaf-book${spread ? " is-spread" : ""}`} dir="rtl">
         {shown.map((x, i) => (
           <div key={x.p} className="mushaf-slot" style={{ viewTransitionName: shown.length === 2 && i === 1 ? "mushaf-left" : "mushaf-right" }}>
             {x.body}
