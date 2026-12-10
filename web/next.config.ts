@@ -20,7 +20,9 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  "upgrade-insecure-requests",
+  // Production only: Safari also upgrades http://localhost, which would stop
+  // the local development site loading its styles and fonts on a phone check.
+  ...(process.env.NODE_ENV === "production" ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 
 const securityHeaders = [
@@ -39,6 +41,9 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(import.meta.dirname, ".."),
   poweredByHeader: false,
   reactStrictMode: true,
+  // Development only: lets the iPhone simulator's Safari open the local site
+  // by IP for the phone check before each deploy. Production ignores it.
+  allowedDevOrigins: ["127.0.0.1"],
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

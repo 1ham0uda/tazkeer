@@ -1194,6 +1194,7 @@ details[open] > summary::before {
 .page-nav-count {
   color: var(--color-muted);
   font-size: 0.95rem;
+  white-space: nowrap;
 }
 
 /*
@@ -1265,7 +1266,8 @@ details[open] > summary::before {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* "safe": if the text were ever taller than the room, it starts at the top and never loses its first lines. */
+  justify-content: safe center;
 }
 
 /* Hidden until its text size is found, so a page never shows overflowing. */

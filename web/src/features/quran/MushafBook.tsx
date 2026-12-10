@@ -136,11 +136,25 @@ export function MushafBook({ page, total, pages, labels, numberLocale }: { page:
         pageEl.classList.add("is-fitted");
       });
     };
+    // Fit again whenever the room or the text changes size. On a first visit
+    // the Quran font arrives after the first fit and makes the text taller,
+    // so font loading and each text block's own height are watched too.
+    let frame = 0;
+    const refit = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(fit);
+    };
     fit();
-    void document.fonts?.ready.then(fit);
-    const ro = new ResizeObserver(() => fit());
+    void document.fonts?.ready.then(refit);
+    document.fonts?.addEventListener?.("loadingdone", refit);
+    const ro = new ResizeObserver(refit);
     ro.observe(el);
-    return () => ro.disconnect();
+    el.querySelectorAll(".mushaf-text").forEach((b) => ro.observe(b));
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+      document.fonts?.removeEventListener?.("loadingdone", refit);
+    };
   }, [height, spread, page]);
 
   // Keyboard and swipe page turning.
