@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { Stack, useSegments } from "expo-router";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AlertsProvider } from "@/features/alerts/Alerts";
+import { PlayerBar } from "@/features/audio/PlayerBar";
 import { startSync } from "@/features/sync/engine";
 import { PrayerPrefsProvider } from "@/features/prayer/PrayerPrefs";
 import { PrefsProvider, usePrefs } from "@/lib/prefs";
@@ -23,6 +24,8 @@ function Shell() {
   const { colors, scheme, rtl } = usePrefs();
   // If a font fails to load, the system Arabic font is used rather than blocking the app.
   const [loaded, error] = useFonts(fonts);
+  // The tab screens show the player bar above the tab bar (tabs layout); other screens show it here.
+  const inTabs = useSegments()[0] === "(tabs)";
   const ready = loaded || !!error;
   // Account sync runs in the background when signed in (stage M4).
   useEffect(() => startSync(), []);
@@ -40,6 +43,7 @@ function Shell() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bgPage }, statusBarStyle: scheme === "dark" ? "light" : "dark" }}>
         <Stack.Screen name="(tabs)" />
       </Stack>
+      {!inTabs && <PlayerBar bottomInset />}
     </View>
   );
 }

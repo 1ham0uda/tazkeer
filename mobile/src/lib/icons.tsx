@@ -3,7 +3,7 @@
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { usePrefs } from "./prefs";
 
-export type IconName = "clock" | "compass" | "calendar" | "gear" | "chevron-start" | "chevron-end" | "pin" | "search" | "check" | "sliders" | "bell" | "book" | "sun" | "moon" | "bookmark" | "grid" | "beads" | "reset" | "plus" | "minus" | "star" | "info" | "close" | "user";
+export type IconName = "clock" | "compass" | "calendar" | "gear" | "chevron-start" | "chevron-end" | "pin" | "search" | "check" | "sliders" | "bell" | "book" | "sun" | "moon" | "bookmark" | "grid" | "beads" | "reset" | "plus" | "minus" | "star" | "info" | "close" | "user" | "play" | "pause" | "skip-next" | "skip-prev" | "headphones" | "download";
 
 export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
   const { rtl, colors } = usePrefs();
@@ -12,6 +12,19 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
   const common = { stroke, strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" accessible={false}>
+      {/* Media controls keep their usual orientation in both directions. */}
+      {name === "play" && <Path d="M7.5 5.5v13l11-6.5-11-6.5Z" {...common} />}
+      {name === "pause" && <Path d="M8.5 5.5v13M15.5 5.5v13" {...common} />}
+      {name === "skip-next" && <Path d="M5.5 6.5v11l8-5.5-8-5.5ZM18 6v12" {...common} />}
+      {name === "skip-prev" && <Path d="M18.5 6.5v11l-8-5.5 8-5.5ZM6 6v12" {...common} />}
+      {name === "headphones" && (
+        <>
+          <Path d="M4.5 16v-3.5a7.5 7.5 0 0 1 15 0V16" {...common} />
+          <Rect x={3.5} y={14} width={4} height={6} rx={1.5} {...common} />
+          <Rect x={16.5} y={14} width={4} height={6} rx={1.5} {...common} />
+        </>
+      )}
+      {name === "download" && <Path d="M12 4.5v10M7.5 10.5 12 15l4.5-4.5M5 19.5h14" {...common} />}
       {name === "user" && (
         <>
           <Circle cx={12} cy={8.5} r={3.5} {...common} />

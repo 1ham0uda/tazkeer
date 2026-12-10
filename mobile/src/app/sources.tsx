@@ -1,5 +1,6 @@
 // Sources and licences inside the app (ADR 0019): every content source is
-// credited as on the website's /credits page, with Tanzil's notice in full.
+// credited as on the website's /credits page, with Tanzil's notice in full,
+// and the recitations' source and terms.
 import { useState } from "react";
 import { Linking, StyleSheet, Text, View } from "react-native";
 import { adhkarManifest } from "@/content/adhkar";
@@ -23,8 +24,8 @@ export default function Sources() {
   const am = adhkarManifest().adhkar;
   const mm = namesManifest().names;
   const built = packs();
-  // Recitations are credited once the app plays them (stage M5).
-  const software = t.credits.software.filter(([, , , url]) => !url.includes("alquran.cloud"));
+  // The recitations are listed here with the other sources, as on the website (stage M5).
+  const software = t.credits.software;
 
   return (
     <Screen>
@@ -77,6 +78,13 @@ export default function Sources() {
           url="https://github.com/rn0x/Names_Of_Allah_Json"
         />
         <Txt tone="secondary" size="small">{t.names.reviewNote}</Txt>
+      </Card>
+
+      <Card>
+        <Txt style={styles.h}>{t.audio.title}</Txt>
+        <Txt tone="secondary" size="small">{t.audio.sourceText}</Txt>
+        <Txt tone="secondary" size="small">{t.audio.riwayaNote}</Txt>
+        <Button kind="link" label={t.audio.terms} onPress={() => void Linking.openURL("https://alquran.cloud/terms-and-conditions")} />
       </Card>
 
       <Txt size="large" accessibilityRole="header">{t.credits.softwareHeading}</Txt>

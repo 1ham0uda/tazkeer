@@ -1,9 +1,10 @@
-// The panel for one ayah: bookmark, tafsir and translation (shared by the
+// The panel for one ayah: bookmark, listen from here, tafsir and translation (shared by the
 // page reader and the surah view). Notes are shown unchanged, labelled.
 import { useMemo } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { loadNotes } from "@/content/notes";
+import { play } from "@/features/audio/player";
 import { bookmarks, isBookmarked, readerPrefs, toggleBookmark } from "@/features/quran/reading";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
@@ -36,6 +37,14 @@ export function AyahSheet({ selected, onClose, surahLabel }: { selected: Selecte
             </View>
             <Row>
               <Button kind={marked ? "primary" : "secondary"} icon="bookmark" label={marked ? r.unbookmark : r.bookmark} onPress={() => toggleBookmark(selected.s, selected.a, selected.p)} />
+              <Button
+                icon="headphones"
+                label={r.listen}
+                onPress={() => {
+                  void play({ surah: selected.s, ayah: selected.a });
+                  onClose();
+                }}
+              />
             </Row>
             <Row>
               <ToggleChip label={n.showTafsir} on={prefs.tafsir} onPress={() => readerPrefs.set({ ...prefs, tafsir: !prefs.tafsir })} />

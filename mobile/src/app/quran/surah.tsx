@@ -1,12 +1,14 @@
 // One surah, read continuously (as on the website's surah page): header with
 // Meccan/Medinan, ayah count and juz, the text verbatim with tap-for-ayah,
-// links to the page reader and the surah's tafsir, and surah navigation.
+// links to the page reader and the surah's tafsir, listening with the ayah
+// being recited tinted, and surah navigation.
 import { useKeepAwake } from "expo-keep-awake";
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { SURAH_COUNT } from "@tazkeer/core/quran/pages";
 import { loadSurah, loadSurahList } from "@/content/quran";
+import { play, useFollow, usePlaying } from "@/features/audio/player";
 import { AyahRun } from "@/features/quran/AyahRun";
 import { AyahSheet, type Selected } from "@/features/quran/AyahSheet";
 import { QURAN_FONT } from "@/features/quran/font";
@@ -30,6 +32,18 @@ export default function SurahView() {
   const info = list[n - 1];
   const data = loadSurah(n);
   const [selected, setSelected] = useState<Selected | null>(null);
+  const playing = usePlaying();
+  const follow = useFollow();
+  // When the recitation heard on this surah goes on to the next one, follow it (as the website does).
+  const heardHere = useRef(false);
+  useEffect(() => {
+    if (!playing) return;
+    if (playing.s === n) heardHere.current = true;
+    else if (heardHere.current && follow) {
+      heardHere.current = false;
+      router.replace({ pathname: "/quran/surah", params: { n: String(playing.s) } });
+    }
+  }, [playing, n, follow]);
   const prev = n > 1 ? list[n - 2] : null;
   const next = n < SURAH_COUNT ? list[n] : null;
   const name = (i: number) => (locale === "ar" ? list[i - 1].ar : list[i - 1].tr);
@@ -47,6 +61,7 @@ export default function SurahView() {
         {`${info.type === "Meccan" ? q.meccan : q.medinan} · ${fill(q.ayahCount, { n: nf.format(info.ayahs) })}${data.ayahs[0].juzStart ? ` · ${fill(q.juz, { n: nf.format(data.ayahs[0].juzStart) })}` : ""}`}
       </Txt>
       <Row>
+        <Button kind="primary" icon="headphones" label={t.audio.listenSurah} onPress={() => void play({ surah: n })} />
         <Button icon="book" label={q.readAsPages} onPress={() => router.push({ pathname: "/quran/read", params: { page: String(data.ayahs[0].p), s: String(n), a: "1" } })} />
         <Button label={q.notes.open} onPress={() => router.push({ pathname: "/quran/tafsir", params: { n: String(n) } })} />
       </Row>
@@ -66,6 +81,7 @@ export default function SurahView() {
           size={size}
           skipJuzOn={1}
           highlight={selected ? { s: selected.s, a: selected.a } : null}
+          playing={playing}
           onAyah={(a) => {
             setSelected({ s: n, a: a.n, p: a.p });
             saveLastPlace({ surah: n, ayah: a.n, page: a.p });

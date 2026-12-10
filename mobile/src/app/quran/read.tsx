@@ -1,15 +1,17 @@
 // The Mushaf by Madani page. Pages turn right-to-left like a printed Mushaf
 // whatever the app language. The text is shown exactly as stored; ayah
-// numbers are display annotations. Tapping an ayah opens bookmark, tafsir and
-// translation. Works with no connection.
+// numbers are display annotations. Tapping an ayah opens bookmark, listening,
+// tafsir and translation. While a recitation plays, its ayah is tinted and the
+// page turns with it (unless "follow" is off). Works with no connection.
 import { useKeepAwake } from "expo-keep-awake";
 import { router, useLocalSearchParams } from "expo-router";
-import { memo, useCallback, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { PAGE_COUNT, loadPage, loadSurahList, type QuranPage } from "@/content/quran";
+import { PAGE_COUNT, loadPage, loadSurah, loadSurahList, type QuranPage } from "@/content/quran";
 import { loadNotes } from "@/content/notes";
 import { QURAN_FONT } from "@/features/quran/font";
+import { play, useFollow, usePlaying } from "@/features/audio/player";
 import { AyahRun } from "@/features/quran/AyahRun";
 import { AyahSheet, type Selected } from "@/features/quran/AyahSheet";
 import { TEXT_SIZES, bookmarks, isBookmarked, readerPrefs, saveLastPlace, toggleBookmark } from "@/features/quran/reading";
@@ -38,6 +40,18 @@ export default function Reader() {
   const nf = new Intl.NumberFormat(locale);
   const surahs = loadSurahList();
   const current = loadPage(page);
+  const list = useRef<FlatList<number>>(null);
+  const playing = usePlaying();
+  const follow = useFollow();
+  const pageRef = useRef(page);
+  pageRef.current = page;
+
+  // Follow the recitation: turn to the page of the ayah being recited (as the website does).
+  const playingPage = playing ? loadSurah(playing.s).ayahs[playing.a - 1]?.p : undefined;
+  useEffect(() => {
+    if (!follow || !playingPage || playingPage === pageRef.current) return;
+    list.current?.scrollToIndex({ index: playingPage - 1, animated: true });
+  }, [follow, playingPage]);
   const firstSeg = current.segments[0];
   const surahLabel = (n: number) => (locale === "ar" ? `${t.quran.surahAr} ${surahs[n - 1].ar}` : surahs[n - 1].tr);
 
@@ -57,8 +71,8 @@ export default function Reader() {
 
   const size = TEXT_SIZES[prefs.size];
   const renderItem = useCallback(
-    ({ item }: { item: number }) => <PageView page={loadPage(item)} width={width} size={size} highlight={highlight} onAyah={onAyah} />,
-    [width, size, highlight, onAyah],
+    ({ item }: { item: number }) => <PageView page={loadPage(item)} width={width} size={size} highlight={highlight} playing={playing} onAyah={onAyah} />,
+    [width, size, highlight, playing, onAyah],
   );
 
   return (
@@ -75,12 +89,14 @@ export default function Reader() {
             {fill(t.quran.juz, { n: nf.format(current.juz) })} · {fill(t.quran.pageOf, { n: nf.format(page), total: nf.format(PAGE_COUNT) })}
           </Txt>
         </Pressable>
+        <IconButton icon="headphones" label={t.audio.listenPage} onPress={() => void play({ surah: firstSeg.surah, ayah: firstSeg.ayahs[0].n })} />
         <IconButton icon="minus" label={t.quran.smaller} disabled={prefs.size === 0} onPress={() => readerPrefs.set({ ...prefs, size: prefs.size - 1 })} />
         <IconButton icon="plus" label={t.quran.larger} disabled={prefs.size === TEXT_SIZES.length - 1} onPress={() => readerPrefs.set({ ...prefs, size: prefs.size + 1 })} />
       </View>
       {/* Left-to-right container, inverted: page 1 sits on the right and the next page comes from the left. */}
       <View style={{ flex: 1, direction: "ltr" }}>
         <FlatList
+          ref={list}
           data={pages}
           keyExtractor={String}
           horizontal
@@ -94,7 +110,7 @@ export default function Reader() {
           maxToRenderPerBatch={2}
           onViewableItemsChanged={onViewable}
           viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
-          extraData={`${size}:${highlight?.s}:${highlight?.a}`}
+          extraData={`${size}:${highlight?.s}:${highlight?.a}:${playing?.s}:${playing?.a}`}
           renderItem={renderItem}
         />
       </View>
@@ -103,7 +119,7 @@ export default function Reader() {
   );
 }
 
-const PageView = memo(function PageView({ page, width, size, highlight, onAyah }: { page: QuranPage; width: number; size: number; highlight: { s: number; a: number } | null; onAyah: (s: Selected) => void }) {
+const PageView = memo(function PageView({ page, width, size, highlight, playing, onAyah }: { page: QuranPage; width: number; size: number; highlight: { s: number; a: number } | null; playing: { s: number; a: number } | null; onAyah: (s: Selected) => void }) {
   const { colors, t, locale } = usePrefs();
   const surahs = loadSurahList();
   const nf = new Intl.NumberFormat(locale);
@@ -123,7 +139,7 @@ const PageView = memo(function PageView({ page, width, size, highlight, onAyah }
             {seg.bismillah && (
               <Text style={{ fontFamily: QURAN_FONT, fontSize: size, lineHeight: size * 1.9, color: colors.textPrimary, textAlign: "center", writingDirection: "rtl" }}>{seg.bismillah}</Text>
             )}
-            <AyahRun surah={seg.surah} ayahs={seg.ayahs} size={size} highlight={highlight} onAyah={(x) => onAyah({ s: seg.surah, a: x.n, p: page.p })} skipJuzOn={i === 0 ? seg.ayahs[0].n : -1} />
+            <AyahRun surah={seg.surah} ayahs={seg.ayahs} size={size} highlight={highlight} playing={playing} onAyah={(x) => onAyah({ s: seg.surah, a: x.n, p: page.p })} skipJuzOn={i === 0 ? seg.ayahs[0].n : -1} />
           </View>
         ))}
       </View>

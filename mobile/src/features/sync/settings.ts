@@ -2,9 +2,11 @@
 // size, tafsir/translation shown, and the Hijri adjustment. Each field has its
 // own time and copies merge field by field (packages/core/src/sync/settings.ts),
 // so changing one setting here never undoes a different one changed elsewhere.
-// Listening fields (reciter, ...) arrive with recitation in stage M5; fields
-// this app does not use yet are kept and passed back unchanged.
-import { mergeSettings, parseSettings, type Settings, type SettingValues } from "@tazkeer/core/sync/settings";
+// Listening choices (reciter, going on to the next surah, following the page,
+// last place heard) are set directly in the document by the player (stage M5).
+import { mergeSettings, parseSettings, type SettingKey, type Settings, type SettingValues } from "@tazkeer/core/sync/settings";
+import { signedIn } from "@/features/account/session";
+import { markDirty } from "./dirty";
 import { readerPrefs } from "@/features/quran/reading";
 import { writeText } from "@/lib/kv";
 import { HIJRI_KEY, THEME_KEY, readHijriOffset, readTheme, reloadPrefs } from "@/lib/prefs";
@@ -34,8 +36,9 @@ function localValues(): Local {
  */
 export function settingsDoc(): Settings {
   const cur = doc.get();
-  const first = Object.keys(cur).length === 0;
   const local = localValues();
+  // No display field yet (first run, or after signing out): the phone's values get time 1.
+  const first = Object.keys(local).every((k) => !(k in cur));
   const next: Record<string, { v: unknown; t: number }> = { ...(cur as Record<string, { v: unknown; t: number }>) };
   let changed = false;
   for (const [k, v] of Object.entries(local)) {
@@ -65,4 +68,34 @@ export function applySettings(remote: Settings) {
   reloadPrefs();
 }
 
-export const clearSettingsDoc = () => doc.set({});
+/** A choice kept only in the document (the listening fields). */
+export function getAccountSetting<K extends SettingKey>(k: K): SettingValues[K] | undefined {
+  return doc.get()[k]?.v as SettingValues[K] | undefined;
+}
+
+/** Changes one listening choice; it follows the account when signed in. */
+export function setAccountSetting<K extends SettingKey>(k: K, v: SettingValues[K]) {
+  const cur = doc.get();
+  if (JSON.stringify(cur[k]?.v) === JSON.stringify(v)) return;
+  doc.set({ ...cur, [k]: { v, t: Date.now() } } as Settings);
+  if (signedIn()) markDirty("settings");
+}
+
+export const subscribeSettingsDoc = doc.subscribe;
+
+/** The same, in a component: re-renders when the document changes. */
+export function useAccountSetting<K extends SettingKey>(k: K): SettingValues[K] | undefined {
+  return doc.use()[k]?.v as SettingValues[K] | undefined;
+}
+
+/**
+ * After signing out. The last place heard is private and goes; the reciter and
+ * playback choices stay on the phone like the theme, with time 1, so the next
+ * account's own choices win when it signs in.
+ */
+export function clearSettingsDoc() {
+  const cur = doc.get();
+  const keep: Record<string, { v: unknown; t: number }> = {};
+  for (const k of ["reciter", "continueNext", "follow"] as const) if (cur[k]) keep[k] = { v: cur[k]!.v, t: 1 };
+  doc.set(keep as Settings);
+}

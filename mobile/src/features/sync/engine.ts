@@ -1,6 +1,6 @@
 // Account sync on the phone (stage M4), with the website's documents and rules
 // (ADR 0008, 0010, 0015): today's counts, tasbih, prayer choices, settings,
-// Quran bookmarks and the last reading place.
+// Quran bookmarks, the last reading place and listening time (stage M5).
 //
 // - Whole documents: the newer copy wins. Changes not yet sent from this
 //   phone are merged instead of dropped (counts: larger value per key;
@@ -18,6 +18,7 @@ import { countsName, maxMerge, mergeTasbih, parseCounts, parseTasbih, type Count
 import { AppState } from "react-native";
 import { useSyncExternalStore } from "react";
 import { api } from "@/features/account/api";
+import { syncListening } from "@/features/audio/listening";
 import { signedIn } from "@/features/account/session";
 import { countsToday, setCountsFromAccount } from "@/features/counts/counts";
 import { applyPrayerFromAccount, prayerUpdatedAt, readPrayerPrefs } from "@/features/prayer/PrayerPrefs";
@@ -147,6 +148,8 @@ async function syncPosition() {
 }
 
 const RUNNERS: Record<DocName, (join: boolean) => Promise<void>> = {
+  // Listening time is added up by the account, so joining needs no special case.
+  listening: () => syncListening((msg) => new Offline(msg)),
   counts: syncCounts,
   tasbih: syncTasbih,
   prayer: syncPrayer,

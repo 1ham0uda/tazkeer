@@ -1,5 +1,6 @@
 import type { ColorValue } from "react-native";
-import { Tabs } from "expo-router/tabs";
+import { BottomTabBar, Tabs } from "expo-router/tabs";
+import { PlayerBar } from "@/features/audio/PlayerBar";
 import { Icon, type IconName } from "@/lib/icons";
 import { usePrefs } from "@/lib/prefs";
 
@@ -9,6 +10,13 @@ export default function TabsLayout() {
   const { t, colors, scheme } = usePrefs();
   return (
     <Tabs
+      // The recitation player bar sits just above the tab bar.
+      tabBar={(props) => (
+        <>
+          <PlayerBar />
+          <BottomTabBar {...props} />
+        </>
+      )}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: scheme === "dark" ? colors.brandAccent : colors.brandPrimary,

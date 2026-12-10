@@ -11,6 +11,8 @@ import { clearTasbih } from "@/features/tasbih/store";
 import { emptyPrefs } from "@tazkeer/core/prayer/prefs";
 import { api } from "./api";
 import { clearSession, markExpired, saveSession, updateAccount, type AccountUser } from "./session";
+import { forgetListening } from "@/features/audio/listening";
+import { stop as stopRecitation } from "@/features/audio/player";
 
 export type Me = AccountUser & { verified: boolean; reminders: boolean; unreadReplies: number };
 type AuthReply = { email: string; displayName: string; token?: string };
@@ -46,6 +48,8 @@ export async function requestReset(email: string, locale: Locale): Promise<strin
  * stay. Downloaded content stays.
  */
 function forgetPrivateData() {
+  stopRecitation();
+  forgetListening();
   clearCounts();
   clearTasbih();
   bookmarks.set([]);

@@ -12,6 +12,7 @@ export default function More() {
     { icon: "search", title: t.siteSearch.title, href: "/search" },
     { icon: "user", title: account ? fill(t.account.greeting, { name: account.displayName }) : t.account.logIn, href: "/account" },
     { icon: "calendar", title: t.hijri.page.title, href: "/hijri" },
+    { icon: "headphones", title: t.audio.title, href: "/listen" },
     { icon: "book", title: t.nav.hadith, href: "/hadith" },
     { icon: "star", title: t.nav.names, href: "/names" },
     { icon: "beads", title: t.nav.tasbih, href: "/tasbih" },

@@ -44,6 +44,8 @@ All are the versions Expo SDK 58 lists in its `bundledNativeModules.json`, so th
 | expo-crypto | 58.0.9 | MIT | sha256 of downloaded hadith files, checked against the pack manifest before storing and when opening (native, no network use) | 2026-12-10 |
 | expo-keep-awake | 58.0.4 | MIT | Keeps the screen on while a Quran or hadith reading screen is open; already part of the Expo SDK (a dependency of `expo`), now listed directly | 2026-12-10 |
 | expo-secure-store | 58.0.4 | MIT | Keeps the account session token in the Keychain / Keystore (ADR 0020); nothing else is stored there | 2026-12-10 |
+| expo-audio | 58.0.12 | MIT | Recitation playback in the app (M5): the system playlist (AVQueuePlayer / ExoPlayer) joins ayahs, background audio and lock-screen controls. Chosen over react-native-track-player 4.1.2 (last release 2024, new-architecture support unclear on RN 0.88). Playback only: no microphone permission | 2026-12-10 |
+| expo-file-system | 58.0.17 | MIT | Stores recitations downloaded for offline listening and checks each file's sha256 natively | 2026-12-10 |
 | @react-native/metro-config (dev) | 0.88.2 | MIT | Matches React Native 0.88 (avoids a newer auto-installed peer) | 2026-12-10 |
 
 No analytics, crash reporting, push service, ads or remote config SDKs are included (AGENTS.md section 5).

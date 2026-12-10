@@ -55,3 +55,11 @@ At the owner's request the tracker shows listening time: the total, each reciter
 ## Update — 9 December 2026: continuous playback
 
 The owner heard a break between ayahs with Sudais, Maher and Ajamy. Measurement showed those files end while the voice still sounds, so switching between audio elements leaves a click and a short gap. At normal speed the player now decodes each ayah with Web Audio and schedules the next on the exact sample where the current ends, with an 8 ms fade at the join; only near-digital silence (below about -74 dBFS) at the file edges is passed over. The stored files are unchanged and nothing audible is removed. The owner then asked for it on every reciter and for the speed setting to be removed (Web Audio would change the pitch at other speeds), so playback is always at normal speed. The option is on by default and can be switched off in the player settings; behaviour with the iPhone screen locked has not been tested yet.
+
+## Update — 10 December 2026: the mobile app (stage M5)
+
+- The app plays the same files from the Tazkeer server, with the same reciter ids, numbering and order of play (`packages/core/src/audio/model.ts`).
+- **Offline listening.** Users can download single surahs or a reciter's whole Quran to the phone (ADR 0019). This is the owner's reading of the source terms ("stream, embed and download the recitations for personal and educational use"); it is not a rights clearance. Files are stored unchanged and each is checked against the size and sha256 recorded by the fetch script, through `/api/audio/reciters/<id>/surah/<n>`.
+- The reciter, "go on to the next surah", "follow the page" and the last place heard follow the account like on the website (ADR 0015). Listening time follows the account the same way: the phone sends only time not yet sent, and the account adds it up.
+- The phone adds a speed choice (0.75–1.5×; the system keeps the pitch). The website's "continuous playback" switch is not needed: the system playlist already joins ayahs without a break.
+- Still to check on real phones: playback with the screen locked on iOS and Android, lock-screen controls, and joins between ayahs for the reciters whose files end while the voice still sounds.

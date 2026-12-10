@@ -34,6 +34,7 @@ export default function QuranIndex() {
       <Row>
         <Button kind="primary" icon="book" label={last ? t.app.reader.continue : q.startReading} onPress={() => (last ? openPage(last.page, last.surah, last.ayah) : openPage(1))} />
         <Button icon="search" label={q.search.open} onPress={() => router.push("/quran/search")} />
+        <Button icon="headphones" label={t.audio.title} onPress={() => router.push("/listen")} />
       </Row>
       {last && <Txt tone="secondary" size="small">{fill(t.app.reader.lastPlace, { surah: surahName(last.surah), page: nf.format(last.page) })}</Txt>}
       <Row>

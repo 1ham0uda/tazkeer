@@ -2,8 +2,8 @@
 // Kept across restarts, so a change made with no connection is sent later.
 import { createStore } from "@/lib/store";
 
-export type DocName = "counts" | "tasbih" | "prayer" | "settings" | "bookmarks" | "position";
-const NAMES: DocName[] = ["counts", "tasbih", "prayer", "settings", "bookmarks", "position"];
+export type DocName = "counts" | "tasbih" | "prayer" | "settings" | "bookmarks" | "position" | "listening";
+const NAMES: DocName[] = ["counts", "tasbih", "prayer", "settings", "bookmarks", "position", "listening"];
 
 const dirty = createStore<DocName[]>("tazkeer-sync-dirty-v1", (v) => (Array.isArray(v) ? NAMES.filter((n) => v.includes(n)) : []));
 const listeners = new Set<(n: DocName) => void>();

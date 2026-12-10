@@ -144,6 +144,15 @@ Each stage ends with something that runs on a phone, in both languages and both 
 - Ayah highlighting and page turning in the Mushaf; repeat and speed.
 - Library choice (expo-audio or react-native-track-player) is made at the start of this stage, after checking both against these needs.
 - **Done when:** a whole surah plays with the screen locked on both platforms, and downloaded surahs play offline.
+- Progress (2026-12-10):
+  - library: expo-audio (its playlist uses AVQueuePlayer / ExoPlayer, which join ayahs without a break, play in the background and drive the lock screen); react-native-track-player was set aside (last release 2024, new-architecture support unclear on RN 0.88);
+  - player: one player for the whole app, with the website's order of play from `packages/core` (basmala, repeat each ayah, repeat a passage to memorise, go on to the next surah, missing files skipped and counted); a player bar above the tab bar and at the bottom of other screens, with a settings sheet (reciter, repeat, passage, next surah, follow the page, speed);
+  - Quran: "Listen to the surah" on the surah screen, "Listen to the page" in the page reader, "Listen from this ayah" in the ayah panel; the ayah being recited is tinted, the page turns with it, and the surah screen follows into the next surah;
+  - listening screens like the website's: carry on from the last ayah heard, reciters with lengths, surahs, a reciter's surahs, a surah's reciters, and the source notice; the recitations are credited on the sources screen;
+  - phone-only: download single surahs or a whole Quran per reciter for offline listening (each file checked by sha256; stops resume), playback speed, playback with the screen locked and lock-screen controls;
+  - sync: reciter, next-surah and follow choices, the last place heard and listening time follow the account (time is added up, never overwritten);
+  - server: `/api/audio/reciters/<id>/surah/<n>` (files, sizes and sha256 for one surah) and lengths, sizes and source in `/api/audio/reciters`;
+  - left: listening on the simulator end to end, then on real phones with the screen locked (iOS and Android).
 
 ### M6 — Tracker and plans
 - Tracker screens, khatma plans with today's portion, fasting and qada, and listening statistics.
