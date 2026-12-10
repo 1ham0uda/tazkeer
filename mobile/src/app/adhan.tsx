@@ -5,9 +5,10 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { isMuezzin, muezzinById, DEFAULT_MUEZZIN, type MuezzinId } from "@tazkeer/core/alerts/adhan";
 import { playAdhan, stopAdhan } from "@/features/alerts/adhanAudio";
+import { PlayButton } from "@/features/alerts/PlayButton";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Button, Card, PageHeader, Screen, Txt } from "@/lib/ui";
+import { Back, Card, PageHeader, Screen, Txt } from "@/lib/ui";
 
 export default function AdhanScreen() {
   const { t, locale } = usePrefs();
@@ -15,11 +16,13 @@ export default function AdhanScreen() {
   const params = useLocalSearchParams<{ prayer?: string; muezzin?: string }>();
   const chosen: MuezzinId = isMuezzin(params.muezzin) ? params.muezzin : DEFAULT_MUEZZIN;
   const prayer = typeof params.prayer === "string" && params.prayer in t.prayer.names ? params.prayer : "dhuhr";
-  const [playing, setPlaying] = useState<MuezzinId | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
 
   async function start() {
-    const r = await playAdhan(chosen, prayer, () => setPlaying(null));
-    setPlaying(r.muezzin);
+    const r = await playAdhan(chosen, prayer, () => setPlaying(false));
+    setNote(r.note ? r.note[locale] : null);
+    setPlaying(true);
   }
 
   useEffect(() => {
@@ -29,23 +32,31 @@ export default function AdhanScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const m = muezzinById(playing ?? chosen);
+  const m = muezzinById(chosen);
   const name = t.prayer.names[prayer as keyof typeof t.prayer.names];
   return (
     <Screen>
       <Back />
       <PageHeader icon="prayer" title={fill(a.adhanTitle, { prayer: name })} />
       <Card>
-        <Txt size="large">{m.name[locale]}</Txt>
-        <Txt tone="secondary" size="small">{m.place[locale]}</Txt>
-        {prayer === "fajr" && playing && playing !== chosen && <Txt tone="secondary" size="small">{a.fajrFallback}</Txt>}
-        <View style={{ marginTop: 8 }}>
-          {playing ? (
-            <Button label={a.adhanStop} onPress={() => { stopAdhan(); setPlaying(null); }} />
-          ) : (
-            <Button label={a.adhanPlay} onPress={() => void start()} />
-          )}
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+          <PlayButton
+            size={56}
+            playing={playing}
+            label={playing ? a.adhanStop : a.adhanPlay}
+            onPress={() => {
+              if (playing) {
+                stopAdhan();
+                setPlaying(false);
+              } else void start();
+            }}
+          />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Txt size="large">{m.name[locale]}</Txt>
+            <Txt tone="secondary" size="small">{m.place[locale]}</Txt>
+          </View>
         </View>
+        {note && <Txt tone="secondary" size="small">{note}</Txt>}
       </Card>
     </Screen>
   );

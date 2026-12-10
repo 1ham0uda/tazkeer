@@ -41,7 +41,7 @@ export function PlayerBar({ bottomInset = false }: { bottomInset?: boolean }) {
   const a = t.audio;
   const reciter = reciters.list.find((r) => r.id === s.reciter);
   const sub = [reciterName(reciter, locale), s.settings.range ? fill(a.rangeActive, { from: nf.format(s.settings.range.from), to: nf.format(s.settings.range.to) }) : ""].filter(Boolean).join(" · ");
-  const message = s.error === "unavailable" ? a.unavailable : s.error === "slow" ? t.app.audio.slow : s.skipped > 0 ? fill(a.skipped, { n: nf.format(s.skipped) }) : "";
+  const message = s.error === "unavailable" ? a.unavailable : s.error === "failed" ? t.app.audio.failed : s.error === "slow" ? t.app.audio.slow : s.skipped > 0 ? fill(a.skipped, { n: nf.format(s.skipped) }) : "";
 
   return (
     <View

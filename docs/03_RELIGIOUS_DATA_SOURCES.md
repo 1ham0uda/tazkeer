@@ -152,20 +152,23 @@ Reference: https://www.esa.gov.eg/praytimes.aspx
 
 ### 4.7 Adhan recordings (notification sound and in-app playback)
 
-Status: **Candidate — verify, in the app by owner decision (10 December 2026).** The owner chose to ship the four recordings below, labelled free by their uploaders, with full credit on the app's sources screen, while rights are still unverified. This is an owner product decision, not a rights approval: none of the recordings has a verified rights holder, and a rights reviewer still has to clear each one (or it is removed). Review by the coding agent, 10 December 2026.
+Status: **Candidate — verify, in the app by owner decision (10 December 2026).** The owner asked for the adhans of Masjid al-Haram, the Prophet's Mosque and well-known muezzins, with full credit on the app's sources screen, and accepted that rights are unverified. This is an owner product decision, not a rights approval: no recording has a verified rights holder, and a rights reviewer still has to clear each one (or it is removed). Search and review by the coding agent, 10 December 2026.
 
-In the app (downloaded 10 December 2026; built by `scripts/build_adhan_audio.sh` into `mobile/assets/adhan/`: a full AAC copy for playback and an opening of 29 seconds or less for the notification; words and order unchanged):
+Search (10 December 2026): Wikimedia Commons (API), Internet Archive (advanced search, metadata API) and the web. No official licence from the General Authority for the Affairs of the Two Holy Mosques was found for the broadcast adhans. Recordings from well-known muezzins outside the Haramain (for example Mishary Alafasy) were found only as re-uploads with no licence, and were not used. The Internet Archive holds many recordings of the Haramain broadcast, several credited to www.haramainrecordings.com, with a public-domain or Creative Commons label; those below were chosen (named muezzin, a whole adhan, Fajr recordings for Fajr).
 
-| Id | Muezzin | Source | Licence as labelled | Risk noted |
-|---|---|---|---|---|
-| harak | Sheikh Abdulnasser Harak (Egypt) | archive.org item `adhan-from-egypt-abdulnasser-harak`, file "Adhan from Egypt Abdulnasser Harak.mp3" | Public Domain Mark 1.0 | High: a well-known broadcast muezzin; the uploader ("Summernight") is not shown to own the recording, and the PD mark is likely wrong. |
-| doha | A muezzin in Doha, Qatar (not named) | archive.org item `adhan.recordings.from.doha.qatar`, files 01_Fajr (Fajr) and 02_Dhuhr (all other prayers) | Public Domain Mark 1.0 | Medium: recorder unknown; a 2013 recording is not public domain. Only recording with the Fajr wording, so it is used for Fajr when the chosen muezzin has none. |
-| asim | Asim Javed (Islamic Center of Richardson) | archive.org item `icr-friday-prayer-1st-adhan-17th-may-2024-9th-dhul-qadah-1445-by-asim-javed` (mp3) | CC0 1.0 | Medium: uploader not shown to be the muezzin or ICR. |
-| aaqib | Aaqib Azeez | Wikimedia Commons "File:The Adhan - Muslim Call to Prayer - Aaqib Azeez.mp3" (sha1 971bced4b0bf6067358afc78cac6e9d219226c19) | CC0 1.0 ("own work" of uploader Atcovi) | Medium: muezzin is not the stated author. |
+In the app (downloaded 10 December 2026, the item's 512 kb MP4 derivative; built by `scripts/build_adhan_audio.sh` into `mobile/assets/adhan/`: the adhan itself cut from the broadcast, as AAC for playback, and its opening, 29 seconds or less, for the notification; words and order unchanged):
 
-Downloaded files, sha256: harak `38a60f60e31b87fd6ea52886faeb4d3e97ad151a85dd4ff8a0fd335c00d4c648`; doha Fajr `a64afe612048e2e068d9475cf481f34acc1fe3c7f34de700bebe6779fa3d1bc0`; doha Dhuhr `106b6c632799eb1da7e87782b3cf160e27a76dde086f9557e920cdcb1883dc3b`; asim `22052fc7f331ba8cf0e8bbbc3cf7346a9f4eef22af3fadf188aaf62bea5a076a`; aaqib `0faa59e2028bbb2f60a670b53ec89ffcf628f3c195b43fb41d9bdbc99000c1b3`. The adhan wording in each still needs scholarly review.
+| File | Muezzin | Internet Archive item | Licence as labelled |
+|---|---|---|---|
+| mulla | Sheikh Ali Ahmed Mulla, Masjid al-Haram (Isha, 14 Oct 2010) | `IshaAzan14thOct2010ByAliAhmedMullah` | CC BY 3.0 |
+| naif | Sheikh Naif Fida, Masjid al-Haram (Maghrib, 2 Feb 2011) | `2ndFeb2011MakkahMaghribAzanBySheikhNaif` | CC0 1.0 |
+| makkah-fajr | Masjid al-Haram, Fajr (14 Jul 2008, muezzin not named; credited to www.haramainrecordings.com). Used for Fajr with both Makkah muezzins. | `MakkahFajrAzan14thJuly2008.wmv` | Public domain (CC "publicdomain" licence page) |
+| faisal | Sheikh Faisal Nouman, the Prophet's Mosque (Maghrib, 1 Aug 2009) | `MadinahAzanByFaisalNoman` | Public domain |
+| faisal-fajr | Sheikh Faisal Nouman, the Prophet's Mosque (Fajr) | `MadinahFajrAzan` | CC0 1.0 |
 
-The more famous recordings asked for (Masjid al-Haram, Masjid an-Nabawi, well-known reciters' adhans) were not added: every free-labelled copy found is a re-upload by someone who does not own it. Takedown path: the sources screen asks owners who object to contact us; remove the file from `packages/core/src/alerts/adhan.ts`, `mobile/assets/adhan/` and app.json, and ship an update.
+Risk: high. These are recordings of the official broadcast; the uploaders are not shown to hold rights in the broadcast or the muezzins' performances, so the labels are likely not valid licences. Removed on the owner's request the same day: the four earlier recordings (Abdulnasser Harak, Doha, Asim Javed, Aaqib Azeez). The adhan wording in each still needs scholarly review. Takedown path: the sources screen asks owners who object to contact us; remove the file from `packages/core/src/alerts/adhan.ts`, `mobile/assets/adhan/` and app.json, and ship an update.
+
+Downloaded files (512 kb MP4), sha256: mulla `d0080182774a13dca9a7b6dcf28811732f03bb3192f3a36a52eb7e84b9e30364`; naif `f8fd0be7a2ce3475a80f7edb0d6db1042922824f6b9434b2eaaaa41b602390d1`; faisal `f60462e1f18e4361c9d89748f12c8018ad2e224e6b5859d1f97dbc94c93888ad`; faisal-fajr `03ff4646d3bb3e7a89467e705a6c9cd1bbf8b443bc7e74105c151dab34fc2dc0`; makkah-fajr `29e4a669136c140c7d1180454d41946ed89fe32685d01509a33e79ca30bfc047`. Cut points (seconds, in the build script) were found from loudness per second: 12 parts per adhan and 14 for Fajr, matching the adhan's sections; not checked by listening.
 
 Earlier status (kept for the record): Blocked — no recording has a verified rights holder yet.
 

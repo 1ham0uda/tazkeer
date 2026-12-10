@@ -3,7 +3,7 @@
 // and the recitations' source and terms.
 import { useState } from "react";
 import { Linking, StyleSheet, Text, View } from "react-native";
-import { muezzins } from "@tazkeer/core/alerts/adhan";
+import { adhanSources, muezzins } from "@tazkeer/core/alerts/adhan";
 import { adhkarManifest } from "@/content/adhkar";
 import { namesManifest } from "@/content/names";
 import { notesManifest } from "@/content/notes";
@@ -91,9 +91,12 @@ export default function Sources() {
       <Card>
         <Txt style={styles.h}>{t.app.alerts.adhanSources}</Txt>
         {muezzins.map((m) => (
-          <View key={m.id} style={{ gap: 2, paddingVertical: 4 }}>
-            <Text style={{ color: colors.link, textDecorationLine: "underline", fontSize: 16 }} onPress={() => void Linking.openURL(m.source)}>{`${m.name[locale]} · ${m.place[locale]}`}</Text>
-            <Text style={{ color: colors.textSecondary, fontSize: 13, textDecorationLine: "underline" }} onPress={() => void Linking.openURL(m.licenceUrl)}>{m.licence}</Text>
+          <Txt key={m.id} size="small">{`${m.name[locale]} · ${m.place[locale]}`}</Txt>
+        ))}
+        {adhanSources.map((a) => (
+          <View key={a.file} style={{ gap: 2, paddingVertical: 4 }}>
+            <Text style={{ color: colors.link, textDecorationLine: "underline", fontSize: 15, writingDirection: "ltr", textAlign: locale === "ar" ? "right" : "left" }} onPress={() => void Linking.openURL(a.url)}>{a.title}</Text>
+            <Text style={{ color: colors.textSecondary, fontSize: 13, textDecorationLine: "underline", textAlign: locale === "ar" ? "right" : "left" }} onPress={() => void Linking.openURL(a.licenceUrl)}>{`Internet Archive · ${a.licence}`}</Text>
           </View>
         ))}
         <Txt tone="secondary" size="small">{t.app.alerts.adhanSourcesNote}</Txt>

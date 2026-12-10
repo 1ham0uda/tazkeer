@@ -106,27 +106,31 @@ export default function AdhkarChapter() {
               </View>
             ) : null}
             <View style={styles.actions}>
-              {count > 0 && <IconButton icon="reset" label={a.resetItem} onPress={() => resetKeys([keyOf(d)])} />}
               <Pressable
                 accessibilityRole="button"
                 accessibilityState={{ disabled: finished }}
                 accessibilityLabel={fill(a.tapLabel, { n: nf.format(i + 1), count: nf.format(count), total: nf.format(d.repeat) })}
                 disabled={finished}
                 onPress={() => onTap(d)}
-                style={({ pressed }) => StyleSheet.flatten([styles.counter, { backgroundColor: finished ? colors.bgSubtle : colors.brandPrimary, opacity: pressed ? 0.8 : 1 }])}
+                style={({ pressed }) => StyleSheet.flatten([styles.counter, { backgroundColor: finished ? colors.bgSubtle : colors.brandPrimary, opacity: pressed ? 0.85 : 1 }])}
               >
+                {/* Fills as the count goes up. */}
+                {!finished && count > 0 && (
+                  <View pointerEvents="none" style={[styles.fill, { width: `${(count / d.repeat) * 100}%`, backgroundColor: colors.brandAccent }]} />
+                )}
                 {finished ? (
-                  <>
+                  <View style={styles.counterRow}>
                     <Icon name="check" size={20} color={colors.textPrimary} />
-                    <Text style={{ color: colors.textPrimary, fontWeight: "700", fontSize: 16 }}>{a.done}</Text>
-                  </>
+                    <Text style={[styles.counterLabel, { color: colors.textPrimary, fontWeight: "700", fontSize: 16 }]}>{a.done}</Text>
+                  </View>
                 ) : (
-                  <>
-                    <Text style={{ color: colors.onPrimary, fontWeight: "700", fontSize: 20 }}>{`${nf.format(count)} / ${nf.format(d.repeat)}`}</Text>
-                    <Text style={{ color: colors.onPrimary, fontSize: 13 }}>{a.tap}</Text>
-                  </>
+                  <View style={styles.counterRow}>
+                    <Text style={[styles.counterNum, { color: colors.onPrimary }]}>{`${nf.format(count)} / ${nf.format(d.repeat)}`}</Text>
+                    <Text style={[styles.counterLabel, { color: colors.onPrimary }]}>{a.tap}</Text>
+                  </View>
                 )}
               </Pressable>
+              {count > 0 && <IconButton icon="reset" label={a.resetItem} onPress={() => resetKeys([keyOf(d)])} />}
             </View>
           </Card>
           </View>
@@ -160,6 +164,11 @@ const styles = StyleSheet.create({
   bar: { flexDirection: "row", alignItems: "center", gap: 8 },
   meter: { height: 6, borderRadius: 3, overflow: "hidden" },
   head: { flexDirection: "row", justifyContent: "space-between" },
-  actions: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 12 },
-  counter: { minWidth: 120, minHeight: 56, borderRadius: 16, alignItems: "center", justifyContent: "center", paddingHorizontal: 16, flexDirection: "row", gap: 8, flexWrap: "wrap" },
+  actions: { flexDirection: "row", alignItems: "center", gap: 10, marginTop: 4 },
+  counter: { flex: 1, height: 54, borderRadius: 14, overflow: "hidden", alignItems: "center", justifyContent: "center" },
+  fill: { position: "absolute", top: 0, bottom: 0, start: 0, opacity: 0.35 },
+  counterRow: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10 },
+  // Same line height for both texts, so they sit on one centre line.
+  counterNum: { fontSize: 20, lineHeight: 26, fontWeight: "700", includeFontPadding: false, fontVariant: ["tabular-nums"] },
+  counterLabel: { fontSize: 14, lineHeight: 26, includeFontPadding: false },
 });

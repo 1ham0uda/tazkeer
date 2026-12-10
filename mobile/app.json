@@ -66,10 +66,9 @@
         {
           "enableRemoteNotifications": false,
           "sounds": [
-            "./assets/adhan/adhan_harak.wav",
-            "./assets/adhan/adhan_doha.wav",
-            "./assets/adhan/adhan_asim.wav",
-            "./assets/adhan/adhan_aaqib.wav"
+            "./assets/adhan/adhan_mulla.wav",
+            "./assets/adhan/adhan_naif.wav",
+            "./assets/adhan/adhan_faisal.wav"
           ]
         }
       ],

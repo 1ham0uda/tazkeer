@@ -81,7 +81,7 @@ Each stage ends with something that runs on a phone, in both languages and both 
 - A switch for each prayer, an optional reminder before the prayer, silent or sound.
 - Scheduled on the phone for the coming days. iOS keeps at most 64 waiting notifications, so the schedule is a rolling window, refreshed when the app opens or runs in the background, and recalculated when the city or settings change.
 - Android: exact-alarm permission and battery-saver guidance, explained at the point of need.
-- Sound: the adhan by default (four muezzins to choose from, owner decision of 10 December 2026, rights still Candidate — verify in docs/03 §4.7), or the system sound, or silent.
+- Sound: the adhan by default (three muezzins of the Haramain to choose from (Ali Ahmed Mulla, Naif Fida, Faisal Nouman), owner decision of 10 December 2026, rights still Candidate — verify in docs/03 §4.7), or the system sound, or silent.
 - Clear wording that the phone's system can delay notifications.
 - **Done when:** tested over several days on a real iPhone and Android phone, including after a restart and a time-zone change.
 - **Progress (10 December 2026):**
@@ -91,7 +91,7 @@ Each stage ends with something that runs on a phone, in both languages and both 
   - Permission is asked when the first switch is turned on; if it is refused, the screen says so and links to the phone settings.
   - The screen shows the date the schedule covers and says the phone's system can delay notifications.
   - Checked on the iPhone simulator in Arabic and English (screens only; the simulator cannot grant notification permission without a tap).
-  - Adhan (10 December 2026): sound choices are adhan / notification sound / silent; four muezzins with a preview, credited on the sources screen. The notification plays the adhan's opening (29 s, `adhan_<id>.wav`, registered through the expo-notifications plugin; iOS refuses longer sounds) and a tap within 30 minutes opens the adhan screen with the full recording; Fajr uses a recording with the Fajr wording. Reminders before the prayer keep the normal sound. Android gets one channel per muezzin, since a channel's sound cannot change. The sound files need a native rebuild (`npx expo prebuild` and `npx expo run:ios`); the adhan screen and the preview work after a reload.
+  - Adhan (10 December 2026): sound choices are adhan / notification sound / silent; three muezzins of the Haramain with a play button like the player's, credited on the sources screen. The notification plays the adhan's opening (29 s, `adhan_<id>.wav`, registered through the expo-notifications plugin; iOS refuses longer sounds) and a tap within 30 minutes opens the adhan screen with the full recording; Fajr uses a recording with the Fajr wording. A build without the sound files uses the phone's sound instead of logging an error per notification. Reminders before the prayer keep the normal sound. Android gets one channel per muezzin, since a channel's sound cannot change. The sound files need a native rebuild (`npx expo prebuild` and `npx expo run:ios`); the adhan screen and the preview work after a reload.
   - Left for the device tests: the Android exact-alarm permission and battery-saver guidance, delivery over several days, after a restart and after a time-zone change. Background refresh is not added yet: if the app is not opened for 14 days the notifications stop, and the screen shows the last covered date.
 
 ### M3 — Content on the phone (works with no connection)

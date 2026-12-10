@@ -6,6 +6,7 @@ import { muezzins, type MuezzinId } from "@tazkeer/core/alerts/adhan";
 import { alertPrayers, beforeChoices, type AlertPrayer } from "@tazkeer/core/alerts/plan";
 import { useAlerts } from "@/features/alerts/Alerts";
 import { playAdhan, stopAdhan } from "@/features/alerts/adhanAudio";
+import { PlayButton } from "@/features/alerts/PlayButton";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { fill, minutesText } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
@@ -113,7 +114,7 @@ export default function AlertsScreen() {
                     <Txt tone="secondary" size="small">{m.place[locale]}</Txt>
                   </View>
                 </Pressable>
-                <Button kind="link" label={preview === m.id ? a.previewStop : a.preview} onPress={() => void togglePreview(m.id)} />
+                <PlayButton size={40} playing={preview === m.id} label={`${preview === m.id ? a.previewStop : a.preview}: ${m.name[locale]}`} onPress={() => void togglePreview(m.id)} />
               </View>
             );
           })}

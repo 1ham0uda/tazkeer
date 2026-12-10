@@ -33,7 +33,8 @@ export type PlayerState = {
   settings: Settings;
   /** Ayahs skipped because this reciter's file is missing. */
   skipped: number;
-  error: "unavailable" | "slow" | null;
+  /** unavailable: no reciters; slow: streaming stalls; failed: the player refused the file. */
+  error: "unavailable" | "slow" | "failed" | null;
   /** True once playback started (shows the player bar). */
   active: boolean;
 };
@@ -112,7 +113,12 @@ function fill() {
     const { pos, skipped } = nextPlayable(queue[queue.length - 1], s.settings, missingOf(s.reciter));
     if (!pos) break;
     if (skipped) set({ skipped: store.get().skipped + skipped });
-    enqueue(pos);
+    try {
+      enqueue(pos);
+    } catch {
+      queue.pop();
+      break;
+    }
   }
 }
 
@@ -138,10 +144,16 @@ async function startQueue(pos: Position | null, skipped = 0) {
   }
   set({ pos, loading: true, error: null, active: true, skipped: store.get().skipped + skipped });
   ayahLengths(store.get().reciter!);
-  enqueue(pos);
-  fill();
-  p.playbackRate = speedStore.get();
-  p.play();
+  try {
+    enqueue(pos);
+    fill();
+    p.playbackRate = speedStore.get();
+    p.play();
+  } catch {
+    // Said at once, not after a 15-second wait that looks like a slow connection.
+    set({ playing: false, loading: false, error: "failed" });
+    return;
+  }
   if (!lockScreenOn) {
     p.setActiveForLockScreen(true, undefined, { showNextTrack: true, showPreviousTrack: true });
     lockScreenOn = true;
@@ -194,7 +206,7 @@ function onStatus(st: AudioPlaylistStatus) {
   if (loading && !bufferingSince) bufferingSince = Date.now();
   if (!loading) bufferingSince = 0;
   const slow = loading && bufferingSince && Date.now() - bufferingSince > 15_000 ? "slow" : null;
-  const patch: Partial<PlayerState> = { playing: st.playing && !finished, loading: loading && !finished, error: s.error === "unavailable" ? s.error : slow };
+  const patch: Partial<PlayerState> = { playing: st.playing && !finished, loading: loading && !finished, error: s.error === "unavailable" || s.error === "failed" ? s.error : slow };
   if (patch.playing !== s.playing || patch.loading !== s.loading || patch.error !== s.error) set(patch);
   if (finished) flushListening();
 }
@@ -238,8 +250,15 @@ export async function currentReciter(): Promise<string | null> {
 
 // ---- Actions -------------------------------------------------------------------
 
+/** Other sounds in the app (the adhan) register here, so only one plays at a time. */
+let stopOthers: (() => void) | null = null;
+export const setStopOthers = (fn: () => void) => {
+  stopOthers = fn;
+};
+
 /** Plays from an ayah (the basmala first at the top of a surah). */
 export async function play(opts: { surah: number; ayah?: number; reciter?: string; settings?: Partial<Settings> }) {
+  stopOthers?.();
   applyPrefs();
   set({ active: true, loading: true, error: null });
   let list = await loadReciters();

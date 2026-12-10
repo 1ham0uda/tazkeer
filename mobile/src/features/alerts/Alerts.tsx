@@ -9,7 +9,7 @@ import { AppState, Platform } from "react-native";
 import { ALERTS_STORAGE_KEY, anyAlertOn, coveredUntil, parseAlertPrefs, planAlerts, type AlertPrefs } from "@tazkeer/core/alerts/plan";
 import { formatTime } from "@tazkeer/core/prayer/calc";
 import { countryDefault } from "@tazkeer/core/prayer/defaults";
-import { adhanChannel, clipName } from "@/features/alerts/adhanAudio";
+import { adhanChannel, clipName, hasClip } from "@/features/alerts/adhanAudio";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { fill, minutesText } from "@/lib/i18n";
 import { readText, writeText } from "@/lib/kv";
@@ -62,7 +62,7 @@ async function ensureChannels(t: { soundOn: string; soundOff: string; adhan: str
 /** Sound and Android channel for one notification: the adhan only at the prayer time itself. */
 function soundFor(prefs: AlertPrefs, kind: "time" | "before"): { sound: string | boolean; channelId: string } {
   if (prefs.sound === "silent") return { sound: false, channelId: CHANNEL_SILENT };
-  if (prefs.sound === "adhan" && kind === "time") return { sound: clipName(prefs.muezzin), channelId: adhanChannel(prefs.muezzin) };
+  if (prefs.sound === "adhan" && kind === "time" && hasClip(prefs.muezzin)) return { sound: clipName(prefs.muezzin), channelId: adhanChannel(prefs.muezzin) };
   return { sound: true, channelId: CHANNEL_SOUND };
 }
 
@@ -114,7 +114,7 @@ export function AlertsProvider({ children }: { children: ReactNode }) {
       const plan = planAlerts(new Date(), loc, settings, prefs);
       const a = t.app.alerts;
       const place = loc.source === "gps" ? fill(t.prayer.nearLabel, { city: loc.name }) : loc.name;
-      const signature = JSON.stringify([locale, prefs.sound, prefs.muezzin, place, plan.map((p) => `${p.id}@${p.fireAt.getTime()}`)]);
+      const signature = JSON.stringify([locale, prefs.sound, prefs.muezzin, hasClip(prefs.muezzin), place, plan.map((p) => `${p.id}@${p.fireAt.getTime()}`)]);
       const scheduled = await Notifications.getAllScheduledNotificationsAsync();
       if (signature === readText(SIGNATURE_KEY) && scheduled.filter((n) => !n.identifier.startsWith("khatma:")).length === plan.length) return;
 

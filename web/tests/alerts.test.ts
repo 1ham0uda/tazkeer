@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { MAX_SCHEDULED, defaultAlertPrefs, parseAlertPrefs, planAlerts, type AlertPrefs } from "@tazkeer/core/alerts/plan";
-import { fullAdhan, muezzins } from "@tazkeer/core/alerts/adhan";
+import { adhanSources, fullAdhan, muezzins } from "@tazkeer/core/alerts/adhan";
 import { computeDay } from "@tazkeer/core/prayer/calc";
 
 const cairo = { lat: 30.06, lon: 31.25, timeZone: "Africa/Cairo" };
 const settings = { method: "Egyptian", madhab: "shafi", highLatitude: "auto" } as const;
-const allOn: AlertPrefs = { on: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true }, before: 0, sound: "sound", muezzin: "harak" };
+const allOn: AlertPrefs = { on: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true }, before: 0, sound: "sound", muezzin: "mulla" };
 
 describe("prayer alert planning", () => {
   it("plans nothing when every prayer is off", () => {
@@ -50,28 +50,33 @@ describe("prayer alert planning", () => {
       on: { fajr: true, dhuhr: false, asr: false, maghrib: false, isha: false },
       before: 0,
       sound: "adhan",
-      muezzin: "harak",
+      muezzin: "mulla",
     });
     expect(parseAlertPrefs({ before: 15, sound: "silent" }).before).toBe(15);
     // Saved before the adhan existed: the phone's sound stays chosen.
     expect(parseAlertPrefs({ sound: "sound" }).sound).toBe("sound");
-    expect(parseAlertPrefs({ sound: "adhan", muezzin: "doha" }).muezzin).toBe("doha");
-    expect(parseAlertPrefs({ sound: "adhan", muezzin: "nobody" }).muezzin).toBe("harak");
+    expect(parseAlertPrefs({ sound: "adhan", muezzin: "faisal" }).muezzin).toBe("faisal");
+    expect(parseAlertPrefs({ sound: "adhan", muezzin: "harak" }).muezzin).toBe("mulla");
   });
 });
 
 describe("adhan choice", () => {
-  it("credits every recording with a source and licence", () => {
+  it("credits every bundled recording with a source and licence", () => {
+    const files = new Set(adhanSources.map((a) => a.file));
     for (const m of muezzins) {
-      expect(m.source).toMatch(/^https:\/\//);
-      expect(m.licenceUrl).toMatch(/^https:\/\/creativecommons\.org\//);
       expect(m.name.ar && m.name.en).toBeTruthy();
+      expect(files.has(m.full) && files.has(m.fajr)).toBe(true);
+    }
+    for (const a of adhanSources) {
+      expect(a.url).toMatch(/^https:\/\/archive\.org\/details\//);
+      expect(a.licenceUrl).toMatch(/^https:\/\/creativecommons\.org\//);
     }
   });
 
   it("uses a Fajr recording for Fajr", () => {
-    expect(fullAdhan("harak", "dhuhr")).toEqual({ muezzin: "harak", fajr: false });
-    expect(fullAdhan("harak", "fajr")).toEqual({ muezzin: "doha", fajr: true });
-    expect(fullAdhan("doha", "fajr")).toEqual({ muezzin: "doha", fajr: true });
+    expect(fullAdhan("mulla", "dhuhr")).toEqual({ file: "mulla", note: null });
+    expect(fullAdhan("mulla", "fajr").file).toBe("makkah-fajr");
+    expect(fullAdhan("mulla", "fajr").note).not.toBeNull();
+    expect(fullAdhan("faisal", "fajr")).toEqual({ file: "faisal-fajr", note: null });
   });
 });
