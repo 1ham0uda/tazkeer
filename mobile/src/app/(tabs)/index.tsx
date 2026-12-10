@@ -18,7 +18,7 @@ import { DayStrip } from "@/features/tracker/Glance";
 import { TrackCheck } from "@/features/tracker/TrackCheck";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Button, Card, IconButton, Note, Screen, Txt, PageHeader } from "@/lib/ui";
+import { Button, Card, IconButton, Note, Screen, Txt, PageHeader, useSideInsets } from "@/lib/ui";
 
 function formatDuration(ms: number, locale: string): string {
   const total = Math.max(0, Math.round(ms / 60_000));
@@ -51,6 +51,9 @@ export default function PrayerTimes() {
 function TimesView() {
   const { prefs, update, now, refresh, moved, dismissMoved } = usePrayerPrefs();
   const { t, locale, colors, hijriOffset, scheme } = usePrefs();
+  // The card already sits about 34 pt in from the edge; the place line keeps clear of a side camera.
+  const side = useSideInsets();
+  const clear = { paddingLeft: Math.max(0, side.paddingLeft - 34), paddingRight: Math.max(0, side.paddingRight - 34) };
   const p = t.prayer;
   const h = t.hijri;
   const [dayOffset, setDayOffset] = useState(0);
@@ -93,7 +96,7 @@ function TimesView() {
       {/* The place and the next prayer, on the brand colour. */}
       <View style={StyleSheet.flatten([styles.hero, { backgroundColor: colors.brandPrimary }])}>
         {next && <SkyBackdrop today={times} dark={scheme === "dark"} cardColor={colors.brandPrimary} />}
-        <Pressable accessibilityRole="button" accessibilityLabel={`${place}، ${country} · ${p.change}`} onPress={() => update({ ...prefs, location: null })} style={styles.place}>
+        <Pressable accessibilityRole="button" accessibilityLabel={`${place}، ${country} · ${p.change}`} onPress={() => update({ ...prefs, location: null })} style={[styles.place, clear]}>
           <Icon name="pin" size={18} color={onBrand} />
           <Text style={{ color: onBrand, fontSize: 15, fontWeight: "600", flexShrink: 1 }} numberOfLines={1}>
             {`${place}${locale === "ar" ? "، " : ", "}${country}`}
