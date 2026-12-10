@@ -53,6 +53,12 @@ export default function Reader() {
     if (!follow || !playingPage || playingPage === pageRef.current) return;
     list.current?.scrollToIndex({ index: playingPage - 1, animated: true });
   }, [follow, playingPage]);
+  // A link to another page while the reader is open (the same screen gets new
+  // params): turn to that page, and mark its ayah when one is given.
+  useEffect(() => {
+    if (start !== pageRef.current) list.current?.scrollToIndex({ index: start - 1, animated: false });
+    if (params.s && params.a) setHighlight({ s: Number(params.s), a: Number(params.a) });
+  }, [start, params.s, params.a]);
   const firstSeg = current.segments[0];
   const surahLabel = (n: number) => (locale === "ar" ? `${t.quran.surahAr} ${surahs[n - 1].ar}` : surahs[n - 1].tr);
 
@@ -80,16 +86,12 @@ export default function Reader() {
     <View style={{ flex: 1, backgroundColor: colors.bgPage, paddingTop: insets.top }}>
       <View style={StyleSheet.flatten([styles.bar, { borderColor: colors.borderSubtle }])}>
         <IconButton icon="chevron-start" label={t.app.back} onPress={() => router.back()} />
-        <Pressable
-          style={{ flex: 1, alignItems: "center" }}
-          accessibilityRole="link"
-          onPress={() => router.push({ pathname: "/quran/surah", params: { n: String(firstSeg.surah) } })}
-        >
-          <Txt style={{ fontWeight: "700", textAlign: "center", textDecorationLine: "underline" }} numberOfLines={1}>{surahLabel(firstSeg.surah)}</Txt>
-          <Txt tone="secondary" size="small" style={{ textAlign: "center" }}>
+        <View style={{ flex: 1, alignItems: "center" }} accessibilityRole="header">
+          <Txt style={{ fontWeight: "700", textAlign: "center" }} numberOfLines={1}>{surahLabel(firstSeg.surah)}</Txt>
+          <Txt tone="secondary" size="small" style={{ textAlign: "center" }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
             {fill(t.quran.juz, { n: nf.format(current.juz) })} · {fill(t.quran.pageOf, { n: nf.format(page), total: nf.format(PAGE_COUNT) })}
           </Txt>
-        </Pressable>
+        </View>
         <IconButton icon="headphones" label={t.audio.listenPage} onPress={() => void play({ surah: firstSeg.surah, ayah: firstSeg.ayahs[0].n })} />
         <IconButton icon="minus" label={t.quran.smaller} disabled={prefs.size === 0} onPress={() => readerPrefs.set({ ...prefs, size: prefs.size - 1 })} />
         <IconButton icon="plus" label={t.quran.larger} disabled={prefs.size === TEXT_SIZES.length - 1} onPress={() => readerPrefs.set({ ...prefs, size: prefs.size + 1 })} />
@@ -126,6 +128,9 @@ const PageView = memo(function PageView({ page, width, size, highlight, playing,
   const nf = new Intl.NumberFormat(locale);
   return (
     <ScrollView style={{ width }} contentContainerStyle={styles.page}>
+      {/* The page frame of a printed Mushaf: a double rule around the page, the page number at its foot. */}
+      <View style={StyleSheet.flatten([styles.frameOuter, { borderColor: colors.brandAccent }])}>
+      <View style={StyleSheet.flatten([styles.frameInner, { borderColor: `${colors.brandAccent}80`, backgroundColor: colors.bgSurface }])}>
       <View style={{ direction: "rtl", gap: 12 }}>
         {page.segments.map((seg, i) => (
           <View key={seg.surah} style={{ gap: 10 }}>
@@ -144,6 +149,11 @@ const PageView = memo(function PageView({ page, width, size, highlight, playing,
           </View>
         ))}
       </View>
+      <View style={StyleSheet.flatten([styles.pageNo, { borderColor: `${colors.brandAccent}99` }])} accessibilityLabel={fill(t.quran.pageOf, { n: nf.format(page.p), total: nf.format(PAGE_COUNT) })}>
+        <Text style={{ color: colors.textSecondary, fontSize: 14, fontVariant: ["tabular-nums"] }}>{nf.format(page.p)}</Text>
+      </View>
+      </View>
+      </View>
       <PageReadToggle page={page.p} />
     </ScrollView>
   );
@@ -151,6 +161,9 @@ const PageView = memo(function PageView({ page, width, size, highlight, playing,
 
 const styles = StyleSheet.create({
   bar: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth },
-  page: { paddingHorizontal: 18, paddingVertical: 16 },
+  page: { paddingHorizontal: 10, paddingTop: 10, paddingBottom: 24, gap: 12 },
+  frameOuter: { borderWidth: 1.5, borderRadius: 14, padding: 3 },
+  frameInner: { borderWidth: 1, borderRadius: 11, paddingHorizontal: 14, paddingTop: 14, paddingBottom: 10, gap: 10 },
+  pageNo: { alignSelf: "center", minWidth: 40, height: 28, paddingHorizontal: 10, borderRadius: 14, borderWidth: 1, alignItems: "center", justifyContent: "center", marginTop: 4 },
   surahHead: { borderWidth: 1, borderRadius: 12, paddingVertical: 8, gap: 2 },
 });

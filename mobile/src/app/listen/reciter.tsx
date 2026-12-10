@@ -1,5 +1,6 @@
 // One reciter: every surah with its length, to play (with the text) or to
 // download for listening with no connection (a phone-only addition).
+import { openSurah } from "@/features/quran/open";
 import { formatDuration } from "@tazkeer/core/audio/model";
 import { router, useLocalSearchParams } from "expo-router";
 import { Alert, Pressable, View } from "react-native";
@@ -46,7 +47,7 @@ export default function ReciterScreen() {
 
   const listen = (n: number) => {
     void play({ surah: n, reciter: r.id });
-    router.push({ pathname: "/quran/surah", params: { n: String(n) } });
+    openSurah(n);
   };
   const confirm = (title: string, onYes: () => void) =>
     Alert.alert(title, undefined, [

@@ -1,4 +1,5 @@
 // Quran index: continue reading, bookmarks, surahs and juz. Works offline.
+import { openSurah } from "@/features/quran/open";
 import { router } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
@@ -79,7 +80,7 @@ export default function QuranIndex() {
               <ListRow
                 key={s.n}
                 first={i === 0}
-                onPress={() => router.push({ pathname: "/quran/surah", params: { n: String(s.n) } })}
+                onPress={() => openSurah(s.n)}
                 title={
                   <View style={styles.titleRow}>
                     <View style={StyleSheet.flatten([styles.num, { borderColor: colors.brandAccent }])}>

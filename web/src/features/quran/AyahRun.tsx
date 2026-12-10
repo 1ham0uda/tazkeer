@@ -20,7 +20,9 @@ export function AyahRun({ surah, ayahs, locale, t, skipJuzOn }: { surah: number;
           )}
           <span id={`a${surah}-${a.n}`} className="ayah" data-s={surah} data-a={a.n} data-p={a.p}>
             {a.text}
-          </span>{" "}
+          </span>
+          {/* A no-break space keeps the ayah number on the line where its ayah ends (display only; the text is unchanged). */}
+          {"\u00A0"}
           <button type="button" className="ayah-num" data-s={surah} data-a={a.n} data-p={a.p} aria-label={t.ayahLabel.replace("{n}", String(a.n))}>
             {"﴿"}
             {arNum.format(a.n)}

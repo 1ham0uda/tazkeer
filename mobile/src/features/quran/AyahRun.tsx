@@ -23,7 +23,8 @@ export function AyahRun({ surah, ayahs, size, highlight, playing, onAyah, skipJu
             ) : null}
             <Text onPress={() => onAyah(a)} accessibilityRole="button" accessibilityHint={fill(t.quran.ayahLabel, { n: String(a.n) })} style={now ? { backgroundColor: `${colors.brandAccent}55` } : on ? { backgroundColor: colors.bgSubtle } : undefined}>
               {a.text}
-              <Text style={{ color: colors.brandAccent }}>{` ${ayahMarker(a.n)} `}</Text>
+              {/* A no-break space keeps the ayah number on the line where its ayah ends (display only; the text is unchanged). */}
+              <Text style={{ color: colors.brandAccent }}>{`\u00A0${ayahMarker(a.n)} `}</Text>
             </Text>
           </Text>
         );

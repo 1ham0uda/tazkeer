@@ -1,4 +1,5 @@
 // One surah: choose a reciter (as on the website's /listen/surah/n).
+import { openSurah } from "@/features/quran/open";
 import { formatDuration } from "@tazkeer/core/audio/model";
 import { SURAH_COUNT } from "@tazkeer/core/quran/pages";
 import { router, useLocalSearchParams } from "expo-router";
@@ -32,7 +33,7 @@ export default function ListenSurah() {
         lead={fill(t.quran.ayahCount, { n: nf.format(info.ayahs) })}
       />
       <Row>
-        <Button icon="book" label={a.withText} onPress={() => router.push({ pathname: "/quran/surah", params: { n: String(n) } })} />
+        <Button icon="book" label={a.withText} onPress={() => openSurah(n)} />
       </Row>
       <Txt tone="secondary">{a.surahLead}</Txt>
       <Card>
@@ -48,7 +49,7 @@ export default function ListenSurah() {
               subtitle={sub}
               onPress={() => {
                 void play({ surah: n, reciter: r.id });
-                router.push({ pathname: "/quran/surah", params: { n: String(n) } });
+                openSurah(n);
               }}
             />
           );

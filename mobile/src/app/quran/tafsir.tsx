@@ -1,6 +1,7 @@
 // A surah's tafsir (al-Muyassar) and English translation (Rowwad), ayah by
 // ayah, as on the website's tafsir page. Notes are shown unchanged and
 // labelled; the translation is never presented as the Arabic text.
+import { openSurah } from "@/features/quran/open";
 import { router, useLocalSearchParams } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import { SURAH_COUNT } from "@tazkeer/core/quran/pages";
@@ -67,7 +68,7 @@ export default function SurahTafsir() {
         );
       })}
 
-      <Button label={q.notes.backToSurah} icon="chevron-start" onPress={() => router.replace({ pathname: "/quran/surah", params: { n: String(n) } })} />
+      <Button label={q.notes.backToSurah} icon="chevron-start" onPress={() => (router.canGoBack() ? router.back() : openSurah(n, undefined, "replace"))} />
       <NotesSourceNote />
     </Screen>
   );
