@@ -1,6 +1,6 @@
 # 0021 — Adhan as a full-screen alarm (iOS AlarmKit)
 
-- Status: Proposed. The owner asked to start this work on 10 December 2026. Device tests and owner approval are still to come.
+- Status: Approved by the project owner (10 December 2026: "موافق"). Device tests are still to come (see "Not done yet").
 - Date: 2026-12-10
 
 ## Context
