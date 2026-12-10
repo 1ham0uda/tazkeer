@@ -23,10 +23,11 @@ export function applyResolvedTheme(theme: "light" | "dark") {
 
 /**
  * Runs before first paint so the page never flashes the wrong theme.
- * Theme is independent of language, country and location.
+ * Theme is independent of language, country and location. Light until the
+ * reader picks otherwise (owner's choice, 10 December 2026).
  */
 export const themeBootScript = `(function(){try{var c=localStorage.getItem(${JSON.stringify(
   THEME_STORAGE_KEY,
-)});if(c!=="light"&&c!=="dark")c="system";var d=c==="dark"||(c==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var t=d?"dark":"light";document.documentElement.setAttribute("data-theme",t);var m=document.createElement("meta");m.name="theme-color";m.content=${JSON.stringify(
+)});if(c!=="light"&&c!=="dark"&&c!=="system")c="light";var d=c==="dark"||(c==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var t=d?"dark":"light";document.documentElement.setAttribute("data-theme",t);var m=document.createElement("meta");m.name="theme-color";m.content=${JSON.stringify(
   THEME_BAR_COLORS,
 )}[t];document.head.appendChild(m);}catch(e){}})();`;

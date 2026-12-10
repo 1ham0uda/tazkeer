@@ -223,3 +223,8 @@ Each stage ends with something that runs on a phone, in both languages and both 
 - https://expo.dev/changelog/sdk-55
 - https://docs.expo.dev/versions/latest/sdk/audio/
 - https://pub.dev/packages/adhan_dart
+
+**10 December 2026 — sky behind the countdown, light by default, new photos.**
+- A faint sky behind the next-prayer countdown follows the place's own day from today's times (`packages/core/src/prayer/sky.ts`, shared by the app and the site): dawn, sunrise, the sun on its arc, golden afternoon, sunset, dusk, and a crescent with stars at night. Decorative and hidden from screen readers; still when less motion is asked for.
+- The theme is light until the user picks dark (app and site); a saved choice is kept.
+- Site photos: the hero is now the Kaaba (Richard Mortel, CC BY 2.0) under a cream veil in the light theme; the adhkar card is an Ottoman carnelian tasbih (Vyacheslav Kirillin, CC BY-SA 4.0). Both are recorded in `web/src/assets/images/credits.json`.

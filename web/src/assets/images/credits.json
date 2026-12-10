@@ -1,18 +1,18 @@
 [
   {
-    "file": "hero-badshahi-sunset.jpg",
+    "file": "hero-kaaba-mecca.jpg",
     "slot": "hero",
-    "title": "Silhouette of Badshahi Mosque at sunset",
-    "author": "Siraj Ul Hassan",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Silhouette_of_Badshahi_Mosque_at_sunset.jpg",
+    "title": "The Ka'ba, Great Mosque of Mecca, Saudi Arabia (4)",
+    "author": "Richard Mortel",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:The_Ka%27ba,_Great_Mosque_of_Mecca,_Saudi_Arabia_(4).jpg",
     "sourceSite": "Wikimedia Commons",
-    "originalSha1": "d4a2f80feaf3d8c0e41800a55e8d8d65f3612ff8",
-    "fileSha256": "c6ba51ce829b21bbf712ed3faa7742767879cb7160400a2c6ca358f4775664f0",
-    "changes": "Resized to 2000px wide by the Wikimedia thumbnailer; displayed cropped.",
-    "retrieved": "2026-12-08",
-    "checks": "No identifiable people in close view; no readable religious text."
+    "originalSha1": "f1d57993329a69b5e64d4d68c8d44869764c4d99",
+    "fileSha256": "6a1044010af2ab211554fd29fa3b8d60a506c596eac2b87effa50ed06a70d13a",
+    "changes": "Resized to 2000px wide from the Wikimedia thumbnail; displayed cropped.",
+    "retrieved": "2026-12-10",
+    "checks": "Pilgrims only at a distance, none identifiable in close view; the embroidered calligraphy on the cover is part of the photographed building, not rendered text."
   },
   {
     "file": "prayer-new-mosque-istanbul.jpg",
@@ -75,19 +75,19 @@
     "checks": "No identifiable people in close view; no readable religious text."
   },
   {
-    "file": "adhkar-misbaha.jpg",
+    "file": "adhkar-tasbih-carnelian.jpg",
     "slot": "adhkar",
-    "title": "Misbaha 00 (12)",
-    "author": "لا روسا",
+    "title": "Gabashi tasbih, Rarities of Muslim culture (2021-07-06) 02",
+    "author": "Vyacheslav Kirillin",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Misbaha_00_(12).JPG",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Gabashi_tasbih,_Rarities_of_Muslim_culture_(2021-07-06)_02.jpg",
     "sourceSite": "Wikimedia Commons",
-    "originalSha1": "2ba1361e8529e8c26cff4b5aeef4c59092eab833",
-    "fileSha256": "6339e764e3d898e89b9cf353e39baa0769433886df09b3e4c6d04a6b2ea3ca25",
-    "changes": "Resized to 960px wide by the Wikimedia thumbnailer; displayed cropped.",
-    "retrieved": "2026-12-08",
-    "checks": "No identifiable people in close view; no readable religious text."
+    "originalSha1": "5c7ab9045b0c4306c3eec35148f921251b3ea9b3",
+    "fileSha256": "43fcb292be34bdb631a153b5f97a80801d97f3249789158c8834808124413d7a",
+    "changes": "Resized to 960px wide and cropped to remove the museum label; displayed cropped.",
+    "retrieved": "2026-12-10",
+    "checks": "No people; museum label cropped out; no religious text."
   },
   {
     "file": "names-lantern-crescent.jpg",

@@ -9,6 +9,7 @@ import { prayerKeys, type MadhabKey, type MethodKey } from "@tazkeer/core/prayer
 import { PRAYERS } from "@tazkeer/core/tracker/definitions";
 import { countryName } from "@/features/prayer/cities";
 import { Countdown } from "@/features/prayer/Countdown";
+import { SkyBackdrop } from "@/features/prayer/SkyBackdrop";
 import { DayPicker, dayDiff } from "@/features/prayer/DayPicker";
 import { Icon } from "@/lib/icons";
 import { LocationChooser } from "@/features/prayer/LocationChooser";
@@ -49,7 +50,7 @@ export default function PrayerTimes() {
 
 function TimesView() {
   const { prefs, update, now, refresh, moved, dismissMoved } = usePrayerPrefs();
-  const { t, locale, colors, hijriOffset } = usePrefs();
+  const { t, locale, colors, hijriOffset, scheme } = usePrefs();
   const p = t.prayer;
   const h = t.hijri;
   const [dayOffset, setDayOffset] = useState(0);
@@ -91,6 +92,7 @@ function TimesView() {
 
       {/* The place and the next prayer, on the brand colour. */}
       <View style={StyleSheet.flatten([styles.hero, { backgroundColor: colors.brandPrimary }])}>
+        {next && <SkyBackdrop today={times} dark={scheme === "dark"} cardColor={colors.brandPrimary} />}
         <Pressable accessibilityRole="button" accessibilityLabel={`${place}، ${country} · ${p.change}`} onPress={() => update({ ...prefs, location: null })} style={styles.place}>
           <Icon name="pin" size={18} color={onBrand} />
           <Text style={{ color: onBrand, fontSize: 15, fontWeight: "600", flexShrink: 1 }} numberOfLines={1}>
@@ -218,7 +220,7 @@ function TimesView() {
 
 const styles = StyleSheet.create({
   center: { textAlign: "center" },
-  hero: { borderRadius: 24, padding: 18, gap: 14 },
+  hero: { borderRadius: 24, padding: 18, gap: 14, overflow: "hidden" },
   place: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "stretch" },
   heroButton: { borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 18, minHeight: 42, justifyContent: "center" },
   dayBar: { flexDirection: "row", alignItems: "center", gap: 6, borderWidth: 1, borderRadius: 18, padding: 6 },

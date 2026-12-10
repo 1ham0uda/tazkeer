@@ -265,6 +265,21 @@ a {
   color: #F3EDE7;
 }
 
+/* Light theme: the photo shows through a warm cream veil, with plum text. */
+[data-theme="light"] .hero {
+  color: #30252D;
+}
+
+[data-theme="light"] .hero .lead {
+  color: #503C4B;
+}
+
+[data-theme="light"] .hero-overlay {
+  background:
+    radial-gradient(60% 70% at 50% 50%, rgb(243 237 231 / 0.82), rgb(243 237 231 / 0.5) 75%),
+    linear-gradient(rgb(243 237 231 / 0.15), rgb(243 237 231 / 0.45));
+}
+
 .hero-inner {
   max-inline-size: 44rem;
   margin-inline: auto;
@@ -592,6 +607,98 @@ details[open] > summary::before {
 
 .next-prayer p {
   margin: 0;
+}
+
+/*
+ * The faint sky behind the countdown (SkyBackdrop): a glow on the horizon in
+ * the colour of the hour, the sun on its arc by day, a crescent and stars by
+ * night. Kept light so the time on top stays easy to read.
+ */
+.next-prayer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --glow: #f3c98b;
+  --glow-strength: 0.32;
+}
+
+.sky[data-phase="dawn"] { --glow: #f2b3a3; --glow-strength: 0.34; }
+.sky[data-phase="sunrise"] { --glow: #f7c07a; --glow-strength: 0.4; }
+.sky[data-phase="day"] { --glow: #f7e2b2; --glow-strength: 0.22; }
+.sky[data-phase="afternoon"] { --glow: #f0bf72; --glow-strength: 0.3; }
+.sky[data-phase="sunset"] { --glow: #ef8f5f; --glow-strength: 0.42; }
+.sky[data-phase="dusk"] { --glow: #b77fa4; --glow-strength: 0.38; }
+.sky[data-phase="night"] { --glow: #6d5a8c; --glow-strength: 0.3; }
+
+.sky-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 70% at var(--sun-x) 100%, color-mix(in srgb, var(--glow) calc(var(--glow-strength) * 100%), transparent), transparent 70%);
+  animation: sky-breathe 9s ease-in-out infinite alternate;
+}
+
+.sky-sun {
+  position: absolute;
+  /* Physical left, like the glow's position, so the two always match. */
+  left: var(--sun-x);
+  top: var(--sun-y);
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: -1.3rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--glow) 75%, white) 0 38%, color-mix(in srgb, var(--glow) 35%, transparent) 40%, transparent 70%);
+  opacity: 0.55;
+  animation: sky-breathe 6s ease-in-out infinite alternate;
+}
+
+.sky-moon {
+  position: absolute;
+  inset-inline-end: 9%;
+  top: 14%;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  box-shadow: inset 0.45rem -0.2rem 0 0 rgb(255 248 235 / 0.55);
+  transform: rotate(-20deg);
+}
+
+.sky-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgb(255 248 235 / 0.7);
+  animation: sky-twinkle 4.5s ease-in-out infinite;
+}
+
+.sky[data-phase="dusk"] .sky-star {
+  opacity: 0.5;
+}
+
+/* In dark theme the card is light (accent): darker marks read better there. */
+[data-theme="dark"] .sky-star { background: rgb(48 37 45 / 0.45); }
+[data-theme="dark"] .sky-moon { box-shadow: inset 0.45rem -0.2rem 0 0 rgb(48 37 45 / 0.4); }
+
+@keyframes sky-breathe {
+  from { opacity: 0.75; }
+  to { opacity: 1; }
+}
+
+@keyframes sky-twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-glow, .sky-sun, .sky-star { animation: none; }
 }
 
 .next-label {

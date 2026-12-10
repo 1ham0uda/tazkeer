@@ -34,13 +34,12 @@ function Icon({ choice }: { choice: ThemeChoice }) {
 
 /**
  * One button that switches between light and dark, so every press visibly
- * changes the page. Until it is first pressed the site follows the device
- * ("auto"). Independent of language and location.
+ * changes the page. Until it is first pressed the site is light. Independent of language and location.
  */
 export function ThemeButton({ labels, template }: Props) {
   // Follows the account (ADR 0015); a change from another device is applied here too.
   const saved = useSettingMaybe("theme");
-  const choice = saved ?? "system";
+  const choice = saved ?? "light";
   useEffect(() => {
     if (saved) apply(saved);
   }, [saved]);
@@ -61,7 +60,7 @@ export function ThemeButton({ labels, template }: Props) {
     apply(next);
   }
 
-  const resolved = saved ? resolveTheme(saved, typeof window !== "undefined" && prefersDark()) : null;
+  const resolved = resolveTheme(choice, typeof window !== "undefined" && prefersDark());
   const next: ThemeChoice = resolved === "dark" ? "light" : "dark";
   const label = template.replace("{current}", labels[choice]).replace("{next}", labels[next]);
   return (

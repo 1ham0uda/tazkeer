@@ -20,7 +20,8 @@ const reloaders = new Set<() => void>();
 export const reloadPrefs = () => reloaders.forEach((r) => r());
 export const readTheme = (): ThemeChoice => {
   const saved = readText(THEME_KEY);
-  return isThemeChoice(saved) ? saved : "system";
+  // Light until the user picks otherwise (owner's choice, 10 December 2026).
+  return isThemeChoice(saved) ? saved : "light";
 };
 export const readHijriOffset = (): number => {
   const saved = Number(readText(HIJRI_KEY));

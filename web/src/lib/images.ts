@@ -1,8 +1,8 @@
 import type { StaticImageData } from "next/image";
 import credits from "@/assets/images/credits.json";
-import adhkar from "@/assets/images/adhkar-misbaha.jpg";
+import adhkar from "@/assets/images/adhkar-tasbih-carnelian.jpg";
 import hadith from "@/assets/images/hadith-al-azhar-courtyard.jpg";
-import hero from "@/assets/images/hero-badshahi-sunset.jpg";
+import hero from "@/assets/images/hero-kaaba-mecca.jpg";
 import hijri from "@/assets/images/hijri-crescent-dusk.jpg";
 import names from "@/assets/images/names-lantern-crescent.jpg";
 import prayer from "@/assets/images/prayer-new-mosque-istanbul.jpg";

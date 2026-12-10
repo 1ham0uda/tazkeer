@@ -12,6 +12,7 @@ import { countryDefault } from "./defaults";
 import { highLatitudeKeys, methodKeys, prayerKeys, type HighLatitudeKey, type MadhabKey, type MethodKey } from "./methods";
 import type { PrayerPrefs } from "./storage";
 import { Countdown } from "./Countdown";
+import { SkyBackdrop } from "./SkyBackdrop";
 import { Icon } from "@/components/Icon";
 import { TrackCheck } from "@/features/tracker/TrackCheck";
 import { PRAYERS } from "@/features/tracker/definitions";
@@ -172,6 +173,7 @@ function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOf
 
       {next && (
         <section className="next-prayer" aria-live="polite">
+          <SkyBackdrop today={times} />
           <p className="next-label">{t.next}</p>
           <p className="next-name">{t.names[next.key]}</p>
           <Countdown target={next.at} locale={locale} labels={t.countdown} onElapsed={refresh} />
