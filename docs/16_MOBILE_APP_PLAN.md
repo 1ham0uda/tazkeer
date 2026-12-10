@@ -131,11 +131,12 @@ Each stage ends with something that runs on a phone, in both languages and both 
 - Sign-out clears the private data on the phone, as on the web.
 - **Done when:** a change on the phone appears on the website and the other way round, including after time offline.
 - Progress (2026-12-10):
-  - server: app sessions with bearer tokens (ADR 0020, proposed); tested against a local copy of the website (sign-up, sign-in, documents, bookmarks, a request with an Origin being refused, sign-out of one session, account deletion);
+  - server: app sessions with bearer tokens (ADR 0020, approved 10 December 2026); tested against a local copy of the website (sign-up, sign-in, documents, bookmarks, a request with an Origin being refused, sign-out of one session, account deletion);
   - app: log in, create an account, password-reset link, name, password, reminder emails, sign-out and account deletion in the app; messages open on the website;
   - sync: today's counts, tasbih, prayer choices (coordinates rounded to about 1 km), settings (theme, text size, notes shown, Hijri adjustment), bookmarks and the last reading place, with the website's rules; changes made offline are kept and sent later (after a change, when the app returns, and every minute while something waits);
   - waiting for later stages: tracker and fasting (M6) and listening time (M5) sync when those features arrive in the app;
-  - left: end-to-end checks on the simulator and real phones.
+  - checked on the iOS simulator against a local copy of the website: first sign-in merges the phone and the account both ways (bookmarks, reading place, tasbih lists, theme and text size; rounded location sent up); a bookmark added with the server down stayed queued, was sent once the server was back, and the queue emptied;
+  - left: checks on real iOS and Android phones, and the same round against the live website.
 
 ### M5 — Recitation audio
 - Streaming from the project server, plus per-surah downloads for offline listening, where the terms allow it (ADR 0012).

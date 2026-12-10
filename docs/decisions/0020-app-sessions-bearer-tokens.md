@@ -1,6 +1,6 @@
 # 0020 — App sessions with bearer tokens
 
-- Status: Proposed (implements stage M4 of `docs/16_MOBILE_APP_PLAN.md`, ADR 0018); waiting for owner approval.
+- Status: Approved by the project owner (10 December 2026: "ماشي، انا موافق، ما عنديش مشكلة"). Implements stage M4 of `docs/16_MOBILE_APP_PLAN.md`, ADR 0018.
 - Date: 2026-12-10
 
 ## Context
