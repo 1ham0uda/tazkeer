@@ -8,13 +8,13 @@ import { Txt } from "@/lib/ui";
 import { useTrackerList } from "./store";
 import { TrackCheck } from "./TrackCheck";
 
-export function PageReadToggle({ page }: { page: number }) {
+export function PageReadToggle({ page, compact }: { page: number; compact?: boolean }) {
   const { t, locale } = usePrefs();
   const { list } = useTrackerList();
   const k = khatma(list);
   const nf = new Intl.NumberFormat(locale);
   return (
-    <View style={{ alignItems: "center", gap: 6, paddingTop: 20 }}>
+    <View style={{ alignItems: "center", gap: compact ? 2 : 6, paddingTop: compact ? 8 : 20 }}>
       <TrackCheck entry={{ kind: "quran_page", ref: String(page), period: `k${k.current}`, on: localDate() }} label={t.tracker.pageRead} />
       <Txt tone="secondary" size="small">
         {fill(t.tracker.pageReadProgress, { percent: nf.format(k.percent), n: nf.format(k.pagesRead) })}
