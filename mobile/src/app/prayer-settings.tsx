@@ -8,7 +8,7 @@ import { countryName } from "@/features/prayer/cities";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Button, Card, RadioRow, Screen, Txt } from "@/lib/ui";
+import { Back, Button, Card, RadioRow, Screen, Txt, PageHeader } from "@/lib/ui";
 
 export default function PrayerSettings() {
   const { prefs, update } = usePrayerPrefs();
@@ -21,7 +21,7 @@ export default function PrayerSettings() {
   return (
     <Screen>
       <Back />
-      <Txt size="title" accessibilityRole="header">{p.settings}</Txt>
+      <PageHeader icon="sliders" title={p.settings} />
 
       <Card>
         <Txt size="large" accessibilityRole="header">{p.method}</Txt>

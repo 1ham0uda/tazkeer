@@ -18,7 +18,7 @@ import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { SITE } from "@/lib/site";
 import { createStore } from "@/lib/store";
-import { Back, Button, Card, Choice, Note, Row, Screen, Txt, useArabicStyle } from "@/lib/ui";
+import { Back, Button, Card, Choice, Note, Row, Screen, Txt, useArabicStyle, PageHeader } from "@/lib/ui";
 
 /** Hadiths per page inside a chapter, as on the website (web/src/features/hadith/content.ts). */
 const PART_SIZE = 40;
@@ -109,8 +109,7 @@ export default function HadithChapter() {
     <Screen scrollRef={scroll}>
       <Back />
       <Txt tone="secondary">{bookName}</Txt>
-      <Txt size="title" accessibilityRole="header">{locale === "ar" ? chapter.ar : chapter.en}</Txt>
-      <Txt tone="secondary" size="small">{fill(h.range, { first: nf.format(chapter.first), last: nf.format(chapter.last) })}</Txt>
+      <PageHeader title={locale === "ar" ? chapter.ar : chapter.en} lead={fill(h.range, { first: nf.format(chapter.first), last: nf.format(chapter.last) })} />
       <Row>
         <Choice label={t.app.hadithPack.showTranslation} selected={translation} onPress={() => showTranslation.set(!translation)} />
       </Row>

@@ -9,7 +9,7 @@ import { HadithSource } from "@/features/hadith/HadithSource";
 import { fetchManifest, HadithPackError, removeBook, useInstalled } from "@/features/hadith/pack";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Button, Card, Note, Row, Screen, Txt } from "@/lib/ui";
+import { Back, Button, Card, Note, Row, Screen, Txt, PageHeader } from "@/lib/ui";
 
 export default function HadithBooks() {
   const { t, locale, colors } = usePrefs();
@@ -41,8 +41,7 @@ export default function HadithBooks() {
   return (
     <Screen>
       <Back />
-      <Txt size="title" accessibilityRole="header">{t.hadith.title}</Txt>
-      <Txt tone="secondary">{t.hadith.lead}</Txt>
+      <PageHeader icon="book" title={t.hadith.title} lead={t.hadith.lead} />
       <Txt tone="secondary" size="small">{`${p.lead} ${p.size} ${p.resumeNote}`}</Txt>
       <Button kind="primary" label={t.hadith.search.open} icon="search" onPress={() => router.push("/hadith/search")} />
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>

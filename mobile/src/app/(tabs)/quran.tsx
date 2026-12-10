@@ -7,7 +7,7 @@ import { QURAN_FONT } from "@/features/quran/font";
 import { bookmarks, lastPlace } from "@/features/quran/reading";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Button, Card, Choice, ListRow, Row, Screen, Txt, useArabicStyle } from "@/lib/ui";
+import { Button, Card, Choice, ListRow, Row, Screen, Txt, useArabicStyle, PageHeader } from "@/lib/ui";
 import { SurahName } from "@/features/quran/SurahName";
 
 const openPage = (page: number, s?: number, a?: number) => router.push({ pathname: "/quran/read", params: { page: String(page), ...(s && a ? { s: String(s), a: String(a) } : {}) } });
@@ -30,8 +30,7 @@ export default function QuranIndex() {
 
   return (
     <Screen>
-      <Txt size="title" accessibilityRole="header">{q.title}</Txt>
-      <Txt tone="secondary">{q.lead}</Txt>
+      <PageHeader icon="book" title={q.title} lead={q.lead} />
       <Row>
         <Button kind="primary" icon="book" label={last ? t.app.reader.continue : q.startReading} onPress={() => (last ? openPage(last.page, last.surah, last.ayah) : openPage(1))} />
         <Button icon="search" label={q.search.open} onPress={() => router.push("/quran/search")} />

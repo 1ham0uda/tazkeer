@@ -11,7 +11,8 @@ import { lastListened, play } from "@/features/audio/player";
 import { loadReciters, reciterName, recitersStore, useReciters } from "@/features/audio/reciters";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Button, Card, ListRow, Note, Screen, Txt } from "@/lib/ui";
+import { Button, Card, ListRow, Note, Screen, SearchField, Txt, PageHeader } from "@/lib/ui";
+import { nameFilter } from "@tazkeer/core/audio/find";
 import { SurahName } from "@/features/quran/SurahName";
 
 export default function Listen() {
@@ -24,6 +25,10 @@ export default function Listen() {
   const nf = new Intl.NumberFormat(locale, { useGrouping: false });
   const name = (n: number) => (locale === "ar" ? surahs[n - 1].ar : surahs[n - 1].tr);
   const last = lastListened();
+  const [query, setQuery] = useState("");
+  const match = nameFilter(query);
+  const shownReciters = match ? list.filter((r) => match([r.nameAr, r.nameEn])) : list;
+  const shownSurahs = match ? surahs.filter((s) => match([s.ar, s.tr, s.en], s.n)) : surahs;
   const lastReciter = last ? list.find((r) => r.id === last.reciter) : undefined;
 
   useEffect(() => {
@@ -34,8 +39,7 @@ export default function Listen() {
 
   return (
     <Screen>
-      <Txt size="title" accessibilityRole="header">{a.title}</Txt>
-      <Txt tone="secondary">{a.lead}</Txt>
+      <PageHeader icon="headphones" title={a.title} lead={a.lead} />
       {state === "loading" && !list.length && <ActivityIndicator />}
       {state === "offline" && <Note>{t.app.audio.offline}</Note>}
 
@@ -51,9 +55,11 @@ export default function Listen() {
         <Txt>{a.empty}</Txt>
       ) : (
         <>
-          <Txt size="large" accessibilityRole="header">{a.reciters}</Txt>
-          <Card>
-            {list.map((r, i) => {
+          <SearchField value={query} onChange={setQuery} placeholder={a.searchPlaceholder} label={a.searchLabel} />
+          {match && shownReciters.length === 0 && shownSurahs.length === 0 && <Txt tone="secondary">{a.searchNone}</Txt>}
+          {shownReciters.length > 0 && <Txt size="large" accessibilityRole="header">{a.reciters}</Txt>}
+          {shownReciters.length > 0 && <Card>
+            {shownReciters.map((r, i) => {
               const total = r.surahSeconds?.reduce((x, y) => x + y, 0) ?? 0;
               const used = bytesOnPhone(downloads, r.id);
               const sub = [a.styles[r.style as keyof typeof a.styles] ?? r.style, total ? fill(a.total, { d: formatDuration(total, locale) }) : "", used ? fill(t.app.audio.downloads.used, { size: formatBytes(used, locale) }) : ""]
@@ -61,14 +67,14 @@ export default function Listen() {
                 .join(" · ");
               return <ListRow key={r.id} first={i === 0} icon="headphones" title={reciterName(r, locale)} subtitle={sub} onPress={() => router.push({ pathname: "/listen/reciter", params: { id: r.id } })} />;
             })}
-          </Card>
+          </Card>}
 
-          <Txt size="large" accessibilityRole="header">{a.surahs}</Txt>
-          <Card>
-            {surahs.map((s, i) => (
-              <ListRow key={s.n} first={i === 0} title={<SurahName number={`${nf.format(s.n)}.`} name={name(s.n)} />} onPress={() => router.push({ pathname: "/listen/surah", params: { n: String(s.n) } })} />
+          {shownSurahs.length > 0 && <Txt size="large" accessibilityRole="header">{a.surahs}</Txt>}
+          {shownSurahs.length > 0 && <Card>
+            {shownSurahs.map((s, i) => (
+              <ListRow key={s.n} first={i === 0} number={nf.format(s.n)} title={<SurahName name={name(s.n)} />} onPress={() => router.push({ pathname: "/listen/surah", params: { n: String(s.n) } })} />
             ))}
-          </Card>
+          </Card>}
         </>
       )}
       <AudioSourceNote />

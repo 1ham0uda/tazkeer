@@ -10,7 +10,7 @@ import { packs } from "@/content/packs";
 import { loadSurah, quranManifest } from "@/content/quran";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Button, Card, Screen, Txt } from "@/lib/ui";
+import { Back, Button, Card, Screen, Txt, PageHeader } from "@/lib/ui";
 
 import { SITE } from "@/lib/site";
 import { LinkedText } from "@/lib/ui";
@@ -30,7 +30,7 @@ export default function Sources() {
   return (
     <Screen>
       <Back />
-      <Txt size="title" accessibilityRole="header">{t.credits.title}</Txt>
+      <PageHeader icon="info" title={t.credits.title} />
       <Txt size="large" accessibilityRole="header">{t.credits.contentHeading}</Txt>
 
       <Card>

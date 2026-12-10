@@ -2,7 +2,7 @@
 // The root layout sets style.direction, so switching Arabic/English applies at
 // once without restarting the app. Styles are passed as single objects.
 import { Children, isValidElement, type ReactNode, type RefObject } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon, type IconName } from "./icons";
@@ -185,7 +185,7 @@ export function useArabicStyle(): TextStyle {
 }
 
 /** A tappable row in a list, with an optional icon and a trailing chevron. */
-export function ListRow({ title, subtitle, onPress, icon, trailing, first }: { title: ReactNode; subtitle?: ReactNode; onPress: () => void; icon?: IconName; trailing?: ReactNode; first?: boolean }) {
+export function ListRow({ title, subtitle, onPress, icon, trailing, first, number }: { title: ReactNode; subtitle?: ReactNode; onPress: () => void; icon?: IconName; trailing?: ReactNode; first?: boolean; number?: string }) {
   const { colors } = usePrefs();
   return (
     <Pressable
@@ -194,6 +194,11 @@ export function ListRow({ title, subtitle, onPress, icon, trailing, first }: { t
       style={({ pressed }) => StyleSheet.flatten([styles.listRow, { borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderColor: colors.borderSubtle, opacity: pressed ? 0.7 : 1 }])}
     >
       {icon && <Icon name={icon} size={24} color={colors.brandAccent} />}
+      {number !== undefined && (
+        <View style={StyleSheet.flatten([styles.numberBadge, { borderColor: colors.brandAccent }])}>
+          <Text style={{ color: colors.textPrimary, fontSize: 13, fontWeight: "600" }}>{number}</Text>
+        </View>
+      )}
       <View style={{ flex: 1, gap: 2 }}>
         {typeof title === "string" ? <Txt style={{ fontWeight: "600" }}>{title}</Txt> : title}
         {typeof subtitle === "string" ? <Txt tone="secondary" size="small">{subtitle}</Txt> : subtitle}
@@ -207,6 +212,11 @@ export function ListRow({ title, subtitle, onPress, icon, trailing, first }: { t
 const styles = StyleSheet.create({
   topBar: { flexDirection: "row", alignItems: "center", paddingHorizontal: 14, paddingBottom: 8, borderBottomWidth: StyleSheet.hairlineWidth },
   backPill: { flexDirection: "row", alignItems: "center", gap: 2, alignSelf: "flex-start", minHeight: 40, paddingStart: 6, paddingEnd: 14, borderRadius: 999 },
+  numberBadge: { width: 34, height: 34, borderRadius: 17, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
+  pageHeader: { borderWidth: 1, borderRadius: 20, padding: 16, paddingTop: 20, gap: 12, overflow: "hidden" },
+  pageAccent: { position: "absolute", top: 0, left: 0, right: 0, height: 4 },
+  pageIcon: { width: 56, height: 56, borderRadius: 28, alignItems: "center", justifyContent: "center" },
+  searchField: { flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1.5, borderRadius: 12, paddingHorizontal: 12 },
   listRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, minHeight: 52 },
   screen: { paddingHorizontal: 20, paddingBottom: 32, gap: 16 },
   card: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 8 },
@@ -218,6 +228,58 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", flexWrap: "wrap", gap: 10, alignItems: "center" },
   note: { borderRadius: 12, padding: 14, gap: 8 },
 });
+
+/**
+ * The top of a page: an icon, the title and a short description, on a card
+ * with a thin accent line, so a page never starts as loose text.
+ */
+export function PageHeader({ icon, title, lead, children }: { icon?: IconName; title: ReactNode; lead?: ReactNode; children?: ReactNode }) {
+  const { colors } = usePrefs();
+  return (
+    <View style={StyleSheet.flatten([styles.pageHeader, { backgroundColor: colors.bgSurface, borderColor: colors.borderSubtle }])}>
+      <View style={StyleSheet.flatten([styles.pageAccent, { backgroundColor: colors.brandAccent }])} />
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+        {icon && (
+          <View style={StyleSheet.flatten([styles.pageIcon, { backgroundColor: colors.bgSubtle }])}>
+            <Icon name={icon} size={28} color={colors.brandPrimary} />
+          </View>
+        )}
+        <View style={{ flex: 1, gap: 2 }}>
+          {typeof title === "string" ? (
+            <Txt size="title" accessibilityRole="header" style={{ fontSize: 26, lineHeight: 36 }}>
+              {title}
+            </Txt>
+          ) : (
+            title
+          )}
+          {typeof lead === "string" ? <Txt tone="secondary">{lead}</Txt> : lead}
+        </View>
+      </View>
+      {children}
+    </View>
+  );
+}
+
+/** A search box with an icon, in the reading direction. */
+export function SearchField({ value, onChange, placeholder, label }: { value: string; onChange: (v: string) => void; placeholder: string; label: string }) {
+  const { colors, rtl } = usePrefs();
+  return (
+    <View style={StyleSheet.flatten([styles.searchField, { borderColor: colors.controlOutline, backgroundColor: colors.bgSurface }])}>
+      <Icon name="search" size={20} color={colors.textSecondary} />
+      <TextInput
+        value={value}
+        onChangeText={onChange}
+        placeholder={placeholder}
+        placeholderTextColor={colors.textSecondary}
+        accessibilityLabel={label}
+        autoCorrect={false}
+        clearButtonMode="while-editing"
+        returnKeyType="search"
+        style={{ flex: 1, fontSize: 17, color: colors.textPrimary, textAlign: rtl ? "right" : "left", minHeight: 48 }}
+      />
+    </View>
+  );
+}
 
 /** Small secondary text with one link in place of `token`. */
 export function LinkedText({ template, token, label, url }: { template: string; token: string; label: string; url: string }) {

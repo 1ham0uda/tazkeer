@@ -17,6 +17,7 @@ export type ReaderLabels = {
   saveFailed: string;
   tafsir: string;
   listen: string;
+  listenOnly: string;
 };
 
 const key = (p: { surah: number; ayah: number }) => `${p.surah}:${p.ayah}`;
@@ -160,6 +161,19 @@ export function ReaderTools({ locale, labels, surahNames, reciter }: { locale: s
             }}
           >
             {labels.listen}
+          </button>
+        )}
+        {hasAudio && (
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              // Only this ayah, once (the basmala first at the top of a surah).
+              void play({ surah: selected.surah, ayah: selected.ayah, reciter, settings: { range: { surah: selected.surah, from: selected.ayah, to: selected.ayah, loops: 1 } } });
+              setSelected(null);
+            }}
+          >
+            {labels.listenOnly}
           </button>
         )}
         <Link className="button" href={`/${locale}/quran/${selected.surah}/tafsir#t${selected.surah}-${selected.ayah}`}>

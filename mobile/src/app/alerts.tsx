@@ -7,7 +7,7 @@ import { useAlerts } from "@/features/alerts/Alerts";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { fill, minutesText } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Button, Card, Choice, Note, Row, Screen, Txt } from "@/lib/ui";
+import { Back, Button, Card, Choice, Note, Row, Screen, Txt, PageHeader } from "@/lib/ui";
 
 export default function AlertsScreen() {
   const { t, locale, colors } = usePrefs();
@@ -28,8 +28,7 @@ export default function AlertsScreen() {
   return (
     <Screen>
       <Back />
-      <Txt size="title" accessibilityRole="header">{a.title}</Txt>
-      <Txt tone="secondary">{a.lead}</Txt>
+      <PageHeader icon="bell" title={a.title} lead={a.lead} />
 
       {!prayer.location && (
         <Note tone="warning">

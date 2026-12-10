@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AudioSource } from "@/features/audio/AudioSource";
+import { ListenBrowser } from "@/features/audio/ListenBrowser";
 import { ResumeListening } from "@/features/audio/ResumeListening";
 import { formatDuration } from "@/features/audio/model";
 import { loadSurahList, quranAvailable } from "@/features/quran/content";
@@ -28,7 +28,6 @@ export default async function ListenPage({ params }: { params: Params }) {
   const reciters = index?.reciters ?? [];
   const surahs = loadSurahList();
   const names = surahs.map((s) => (locale === "ar" ? s.ar : s.tr));
-  const num = new Intl.NumberFormat(locale);
 
   return (
     <section className="section">
@@ -37,41 +36,25 @@ export default async function ListenPage({ params }: { params: Params }) {
         <p className="lead">{a.lead}</p>
         {reciters.length > 0 && <ResumeListening locale={locale} label={a.resume} template={a.resumeText} surahNames={names} />}
 
-        <h2>{a.reciters}</h2>
         {reciters.length === 0 ? (
           <p>{a.empty}</p>
         ) : (
-          <ul className="reciter-grid">
-            {reciters.map((r) => {
+          <ListenBrowser
+            locale={locale}
+            labels={{ reciters: a.reciters, surahs: a.surahs, searchLabel: a.searchLabel, searchPlaceholder: a.searchPlaceholder, searchNone: a.searchNone }}
+            reciters={reciters.map((r) => {
               const secs = reciterSurahSeconds(r.id);
               const total = secs ? secs.reduce((x, y) => x + y, 0) : 0;
-              return (
-                <li key={r.id}>
-                  <Link className="reciter-card" href={`/${locale}/listen/reciter/${r.id}`}>
-                    <strong>{locale === "ar" ? r.nameAr : r.nameEn}</strong>
-                    <span className="muted">{a.styles[r.style as keyof typeof a.styles] ?? r.style}</span>
-                    {total > 0 && <span className="muted">{a.total.replace("{d}", formatDuration(total, locale))}</span>}
-                  </Link>
-                </li>
-              );
+              return {
+                id: r.id,
+                name: locale === "ar" ? r.nameAr : r.nameEn,
+                names: [r.nameAr, r.nameEn],
+                style: a.styles[r.style as keyof typeof a.styles] ?? r.style,
+                total: total > 0 ? a.total.replace("{d}", formatDuration(total, locale)) : null,
+              };
             })}
-          </ul>
-        )}
-
-        {reciters.length > 0 && (
-          <>
-            <h2>{a.surahs}</h2>
-            <ul className="listen-surah-grid">
-              {surahs.map((s) => (
-                <li key={s.n}>
-                  <Link href={`/${locale}/listen/surah/${s.n}`}>
-                    <span className="listen-num">{num.format(s.n)}</span>
-                    <span className={locale === "ar" ? "surah-name" : undefined}>{names[s.n - 1]}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </>
+            surahs={surahs.map((s) => ({ n: s.n, name: names[s.n - 1], names: [s.ar, s.tr, s.en] }))}
+          />
         )}
 
         {index && <AudioSource t={a} terms={index.source.terms} />}

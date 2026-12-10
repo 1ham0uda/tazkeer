@@ -158,6 +158,7 @@
     "prevDay": "Previous day",
     "nextDay": "Next day",
     "backToToday": "Back to today",
+    "pickDay": "Pick a day on the calendar",
     "next": "Next prayer",
     "inTime": "in {duration}",
     "names": {
@@ -359,7 +360,8 @@
       "close": "Close",
       "saveFailed": "Could not save. Please try again.",
       "tafsir": "Tafsir and translation",
-      "listen": "Listen from this ayah"
+      "listen": "Listen from this ayah",
+      "listenOnly": "Listen to this ayah only"
     },
     "notes": {
       "title": "Tafsir and translation",
@@ -874,6 +876,9 @@
     "updated": "Last updated: 8 December 2026"
   },
   "audio": {
+    "searchLabel": "Search for a reciter or surah",
+    "searchPlaceholder": "For example: Alafasy or Al-Kahf",
+    "searchNone": "No reciter or surah by that name.",
     "title": "Listen",
     "lead": "Complete Quran recitations, ayah by ayah. Pick a reciter and then a surah, or a surah and then a reciter.",
     "reciters": "Reciters",

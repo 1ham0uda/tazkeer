@@ -18,7 +18,7 @@ import { ARABIC_FONT, QURAN_FONT } from "@/features/quran/font";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { SnipText } from "@/lib/SnipText";
-import { Back, Button, Card, Screen, Txt, useArabicStyle } from "@/lib/ui";
+import { Back, Button, Card, Screen, Txt, useArabicStyle, PageHeader } from "@/lib/ui";
 
 const LIMIT = { quran: 4, hadith: 4, adhkar: 5, names: 6 };
 
@@ -80,8 +80,7 @@ export default function SiteSearch() {
   return (
     <Screen>
       <Back />
-      <Txt size="title" accessibilityRole="header">{s.title}</Txt>
-      <Txt tone="secondary">{s.lead}</Txt>
+      <PageHeader icon="search" title={s.title} lead={s.lead} />
       <TextInput
         value={query}
         onChangeText={setQuery}

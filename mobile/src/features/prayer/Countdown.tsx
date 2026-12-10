@@ -5,7 +5,7 @@ import { usePrefs } from "@/lib/prefs";
 
 type Labels = { hours: string; minutes: string; seconds: string };
 
-export function Countdown({ target, labels, onElapsed }: { target: Date; labels: Labels; onElapsed: () => void }) {
+export function Countdown({ target, labels, onElapsed, onBrand = false }: { target: Date; labels: Labels; onElapsed: () => void; onBrand?: boolean }) {
   const { locale, colors } = usePrefs();
   const [now, setNow] = useState(() => Date.now());
 
@@ -44,10 +44,10 @@ export function Countdown({ target, labels, onElapsed }: { target: Date; labels:
     <View style={styles.row} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       {parts.map(([value, label], i) => (
         <View key={label} style={styles.part}>
-          {i > 0 && <Text style={StyleSheet.flatten([styles.sep, { color: colors.textSecondary }])}>:</Text>}
+          {i > 0 && <Text style={StyleSheet.flatten([styles.sep, { color: onBrand ? colors.onPrimary : colors.textSecondary, opacity: onBrand ? 0.7 : 1 }])}>:</Text>}
           <View style={styles.unit}>
-            <Text style={StyleSheet.flatten([styles.value, { color: colors.textPrimary }])}>{two.format(value)}</Text>
-            <Text style={StyleSheet.flatten([styles.label, { color: colors.textSecondary }])}>{label}</Text>
+            <Text style={StyleSheet.flatten([styles.value, { color: onBrand ? colors.onPrimary : colors.textPrimary }])}>{two.format(value)}</Text>
+            <Text style={StyleSheet.flatten([styles.label, { color: onBrand ? colors.onPrimary : colors.textSecondary, opacity: onBrand ? 0.8 : 1 }])}>{label}</Text>
           </View>
         </View>
       ))}

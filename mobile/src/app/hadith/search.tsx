@@ -11,7 +11,7 @@ import { bundledBooks } from "@/content/hadith";
 import { ARABIC_FONT } from "@/features/quran/font";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Button, Card, Choice, Note, Row, Screen, Txt, useArabicStyle } from "@/lib/ui";
+import { Back, Button, Card, Choice, Note, Row, Screen, Txt, useArabicStyle, PageHeader } from "@/lib/ui";
 
 type Result =
   | { mode: "local"; words: string[]; matches: Match[]; hits: SearchHit[]; total: number; offline: boolean }
@@ -92,7 +92,7 @@ export default function HadithSearch() {
   return (
     <Screen>
       <Back />
-      <Txt size="title" accessibilityRole="header">{s.title}</Txt>
+      <PageHeader icon="search" title={s.title} />
         <>
           <TextInput
             value={query}

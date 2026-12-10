@@ -7,7 +7,7 @@ import { HadithSource } from "@/features/hadith/HadithSource";
 import { useBook } from "@/features/hadith/useBook";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Button, Card, ListRow, Note, Row, Screen, Txt } from "@/lib/ui";
+import { Back, Button, Card, ListRow, Note, Row, Screen, Txt, PageHeader } from "@/lib/ui";
 
 export default function HadithBook() {
   const { book: slug } = useLocalSearchParams<{ book: string }>();
@@ -43,8 +43,7 @@ export default function HadithBook() {
   return (
     <Screen>
       <Back />
-      <Txt size="title" accessibilityRole="header">{locale === "ar" ? book.ar : book.en}</Txt>
-      <Txt tone="secondary">{`${locale === "ar" ? book.authorAr : book.authorEn} · ${fill(h.hadithCount, { n: nf.format(book.count) })}`}</Txt>
+      <PageHeader icon="book" title={locale === "ar" ? book.ar : book.en} lead={`${locale === "ar" ? book.authorAr : book.authorEn} · ${fill(h.hadithCount, { n: nf.format(book.count) })}`} />
       {source.online && (
         <Note>
           <Txt>{t.app.hadithPack.onlineNote}</Txt>

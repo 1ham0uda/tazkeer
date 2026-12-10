@@ -23,7 +23,7 @@ import { clearTracker, mark, useTrackerList } from "@/features/tracker/store";
 import { summarizeListening } from "@tazkeer/core/audio/listening-data";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Button, Card, Choice, IconButton, ListRow, Note, Row, Screen, Txt } from "@/lib/ui";
+import { Back, Button, Card, Choice, IconButton, ListRow, Note, Row, Screen, Txt, PageHeader } from "@/lib/ui";
 
 const inRamadan = (date: string) => {
   const [y, m, d] = date.split("-").map(Number);
@@ -106,8 +106,7 @@ export default function Tracker() {
   return (
     <Screen>
       <Back />
-      <Txt size="title" accessibilityRole="header">{tr.title}</Txt>
-      <Txt tone="secondary">{tr.lead}</Txt>
+      <PageHeader icon="check" title={tr.title} lead={tr.lead} />
 
       {account ? (
         <Txt tone="secondary" size="small" accessibilityRole="text">

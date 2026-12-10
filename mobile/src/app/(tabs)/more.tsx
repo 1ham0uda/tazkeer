@@ -6,7 +6,7 @@ import { useAccount } from "@/features/account/session";
 import { fill } from "@/lib/i18n";
 import { Icon, type IconName } from "@/lib/icons";
 import { usePrefs } from "@/lib/prefs";
-import { Card, ListRow, Screen, Txt } from "@/lib/ui";
+import { Card, ListRow, Screen, Txt, PageHeader } from "@/lib/ui";
 
 type Item = { icon: IconName; title: string; href: Href };
 
@@ -43,7 +43,7 @@ export default function More() {
 
   return (
     <Screen>
-      <Txt size="title" accessibilityRole="header">{t.app.more}</Txt>
+      <PageHeader icon="grid" title={t.app.more} />
 
       <Pressable
         accessibilityRole="button"

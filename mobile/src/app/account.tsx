@@ -24,7 +24,7 @@ import { syncNow, useSyncStatus } from "@/features/sync/engine";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { SITE } from "@/lib/site";
-import { Back, Button, Card, Choice, Note, Row, Screen, Txt } from "@/lib/ui";
+import { Back, Button, Card, Choice, Note, Row, Screen, Txt, PageHeader } from "@/lib/ui";
 
 type Mode = "login" | "signup" | "forgot";
 
@@ -82,7 +82,7 @@ function SignedOut() {
   return (
     <>
       <Back />
-      <Txt size="title" accessibilityRole="header">{mode === "signup" ? a.signupTitle : mode === "forgot" ? a.forgotTitle : a.loginTitle}</Txt>
+      <PageHeader icon="user" title={mode === "signup" ? a.signupTitle : mode === "forgot" ? a.forgotTitle : a.loginTitle} />
       {expired && <Note tone="warning">{t.app.account.expired}</Note>}
       <Txt tone="secondary">{mode === "signup" ? a.signupLead : mode === "forgot" ? a.forgotLead : a.loginLead}</Txt>
       <Row>
@@ -163,8 +163,7 @@ function SignedIn() {
   return (
     <>
       <Back />
-      <Txt size="title" accessibilityRole="header">{fill(a.greeting, { name: account.displayName })}</Txt>
-      <Txt tone="secondary">{account.email}</Txt>
+      <PageHeader icon="user" title={fill(a.greeting, { name: account.displayName })} lead={account.email} />
       {expired && <Note tone="warning">{p.expired}</Note>}
       {me && !me.verified && (
         <Card>

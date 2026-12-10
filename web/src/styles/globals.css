@@ -569,6 +569,19 @@ details[open] > summary::before {
   margin: 0;
 }
 
+/* The date input covers the calendar button, so a tap anywhere on it opens the picker. */
+.day-pick {
+  position: relative;
+  overflow: hidden;
+}
+
+.day-pick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
 .next-prayer {
   border-radius: var(--radius);
   padding: var(--space-4);

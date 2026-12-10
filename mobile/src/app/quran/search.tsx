@@ -7,7 +7,7 @@ import { MAX_HITS, searchQuran } from "@/content/search";
 import { QURAN_FONT } from "@/features/quran/font";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Card, Screen, Txt, useArabicStyle } from "@/lib/ui";
+import { Back, Card, Screen, Txt, useArabicStyle, PageHeader } from "@/lib/ui";
 
 export default function QuranSearch() {
   const { t, locale, colors, rtl } = usePrefs();
@@ -25,7 +25,7 @@ export default function QuranSearch() {
   return (
     <Screen>
       <Back />
-      <Txt size="title" accessibilityRole="header">{s.title}</Txt>
+      <PageHeader icon="search" title={s.title} />
       <TextInput
         value={query}
         onChangeText={setQuery}

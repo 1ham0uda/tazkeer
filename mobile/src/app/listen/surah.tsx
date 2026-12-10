@@ -9,7 +9,7 @@ import { play } from "@/features/audio/player";
 import { reciterName, useReciters } from "@/features/audio/reciters";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Button, Card, ListRow, Row, Screen, Txt } from "@/lib/ui";
+import { Back, Button, Card, ListRow, Row, Screen, Txt, PageHeader } from "@/lib/ui";
 import { SurahName } from "@/features/quran/SurahName";
 
 export default function ListenSurah() {
@@ -26,8 +26,11 @@ export default function ListenSurah() {
   return (
     <Screen>
       <Back />
-      {locale === "ar" ? <SurahName name={title} size={30} header /> : <Txt size="title" accessibilityRole="header">{title}</Txt>}
-      <Txt tone="secondary">{fill(t.quran.ayahCount, { n: nf.format(info.ayahs) })}</Txt>
+      <PageHeader
+        icon="headphones"
+        title={locale === "ar" ? <SurahName name={title} size={28} header /> : title}
+        lead={fill(t.quran.ayahCount, { n: nf.format(info.ayahs) })}
+      />
       <Row>
         <Button icon="book" label={a.withText} onPress={() => router.push({ pathname: "/quran/surah", params: { n: String(n) } })} />
       </Row>

@@ -1,7 +1,7 @@
 // Prayer times: computed on the phone from packages/core (same code as the website).
 import { router } from "expo-router";
 import { useMemo, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { formatHijri, toHijri } from "@tazkeer/core/hijri/hijri";
 import { addDays, computeDay, dateInZone, formatTime, nextPrayer, type YMD } from "@tazkeer/core/prayer/calc";
 import { countryDefault } from "@tazkeer/core/prayer/defaults";
@@ -9,12 +9,14 @@ import { prayerKeys, type MadhabKey, type MethodKey } from "@tazkeer/core/prayer
 import { PRAYERS } from "@tazkeer/core/tracker/definitions";
 import { countryName } from "@/features/prayer/cities";
 import { Countdown } from "@/features/prayer/Countdown";
+import { DayPicker, dayDiff } from "@/features/prayer/DayPicker";
+import { Icon } from "@/lib/icons";
 import { LocationChooser } from "@/features/prayer/LocationChooser";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { TrackCheck } from "@/features/tracker/TrackCheck";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Button, Card, IconButton, Note, Screen, Txt } from "@/lib/ui";
+import { Button, Card, IconButton, Note, Screen, Txt, PageHeader } from "@/lib/ui";
 
 function formatDuration(ms: number, locale: string): string {
   const total = Math.max(0, Math.round(ms / 60_000));
@@ -37,7 +39,7 @@ export default function PrayerTimes() {
   if (!prefs.location)
     return (
       <Screen>
-        <Txt size="title" accessibilityRole="header">{t.prayer.title}</Txt>
+        <PageHeader icon="clock" title={t.prayer.title} />
         <LocationChooser onChoose={(location) => update({ ...prefs, location })} />
       </Screen>
     );
@@ -50,6 +52,7 @@ function TimesView() {
   const p = t.prayer;
   const h = t.hijri;
   const [dayOffset, setDayOffset] = useState(0);
+  const [picking, setPicking] = useState(false);
   const loc = prefs.location!;
   const defaults = countryDefault(loc.countryCode);
   const method: MethodKey = prefs.method ?? defaults.method;
@@ -69,6 +72,13 @@ function TimesView() {
   const hijri = toHijri(ymd, hijriOffset);
   const dateLabel = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: loc.timeZone }).format(dateInstant);
 
+  const pickDay = (d: YMD) => {
+    setDayOffset(dayDiff(todayYmd, d));
+    setPicking(false);
+  };
+  const place = loc.source === "gps" ? fill(p.nearLabel, { city: loc.name }) : loc.name;
+  const onBrand = colors.onPrimary;
+
   return (
     <Screen>
       {moved && (
@@ -77,16 +87,45 @@ function TimesView() {
           <Button kind="link" label={p.dismiss} onPress={dismissMoved} />
         </Note>
       )}
-      <Card>
-        <Txt size="large">
-          {loc.source === "gps" ? fill(p.nearLabel, { city: loc.name }) : loc.name}
-          <Txt tone="secondary">{(locale === "ar" ? "، " : ", ") + country}</Txt>
-        </Txt>
-        <View style={styles.dayNav}>
-          <IconButton icon="chevron-start" label={p.prevDay} onPress={() => setDayOffset(dayOffset - 1)} />
-          <View style={{ flex: 1, alignItems: "center" }}>
+
+      {/* The place and the next prayer, on the brand colour. */}
+      <View style={StyleSheet.flatten([styles.hero, { backgroundColor: colors.brandPrimary }])}>
+        <Pressable accessibilityRole="button" accessibilityLabel={`${place}، ${country} · ${p.change}`} onPress={() => update({ ...prefs, location: null })} style={styles.place}>
+          <Icon name="pin" size={18} color={onBrand} />
+          <Text style={{ color: onBrand, fontSize: 15, fontWeight: "600", flexShrink: 1 }} numberOfLines={1}>
+            {`${place}${locale === "ar" ? "، " : ", "}${country}`}
+          </Text>
+          <Text style={{ color: onBrand, opacity: 0.75, fontSize: 13, textDecorationLine: "underline" }}>{p.change}</Text>
+        </Pressable>
+        {next ? (
+          <View style={{ alignItems: "center", gap: 2 }}>
+            <Text style={{ color: onBrand, opacity: 0.8, fontSize: 15 }}>{p.next}</Text>
+            <Text style={{ color: onBrand, fontSize: 32, lineHeight: 42, fontWeight: "700" }}>{p.names[next.key]}</Text>
+            <Countdown target={next.at} labels={p.countdown} onElapsed={refresh} onBrand />
+            <Text style={{ color: onBrand, opacity: 0.85, fontSize: 15, textAlign: "center" }}>
+              {formatTime(next.at, loc.timeZone, locale)} · {fill(p.inTime, { duration: formatDuration(next.at.getTime() - now.getTime(), locale) })}
+            </Text>
+          </View>
+        ) : (
+          <View style={{ alignItems: "center", gap: 8 }}>
+            <Text style={{ color: onBrand, fontSize: 22, fontWeight: "700", textAlign: "center" }}>{dateLabel}</Text>
+            <Pressable accessibilityRole="button" onPress={() => setDayOffset(0)} style={[styles.heroButton, { borderColor: onBrand }]}>
+              <Text style={{ color: onBrand, fontWeight: "600" }}>{p.backToToday}</Text>
+            </Pressable>
+          </View>
+        )}
+      </View>
+
+      {/* The day: arrows, or tap the date for a month calendar. */}
+      <View style={StyleSheet.flatten([styles.dayBar, { backgroundColor: colors.bgSurface, borderColor: colors.borderSubtle }])}>
+        <IconButton icon="chevron-start" label={p.prevDay} onPress={() => setDayOffset(dayOffset - 1)} />
+        <Pressable accessibilityRole="button" accessibilityHint={t.hijri.page.title} onPress={() => setPicking(true)} style={({ pressed }) => [styles.dayCenter, { opacity: pressed ? 0.7 : 1 }]}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+            <Icon name="calendar" size={18} color={colors.brandAccent} />
+            <Txt style={{ fontWeight: "600", textAlign: "center" }}>{dateLabel}</Txt>
+          </View>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
             {dayOffset === 0 && <Txt size="small" style={StyleSheet.flatten([styles.badge, { backgroundColor: colors.bgSubtle }])}>{p.today}</Txt>}
-            <Txt style={styles.center}>{dateLabel}</Txt>
             {hijri && (
               <Txt tone="secondary" size="small" style={styles.center}>
                 {formatHijri(hijri, h.months, h.format, locale)}
@@ -94,25 +133,10 @@ function TimesView() {
               </Txt>
             )}
           </View>
-          <IconButton icon="chevron-end" label={p.nextDay} onPress={() => setDayOffset(dayOffset + 1)} />
-        </View>
-        {dayOffset !== 0 && <Button kind="link" label={p.backToToday} onPress={() => setDayOffset(0)} />}
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
-          <Button label={p.change} icon="pin" onPress={() => update({ ...prefs, location: null })} />
-          <Button label={t.app.tabs.qibla} icon="compass" onPress={() => router.push("/qibla")} />
-        </View>
-      </Card>
-
-      {next && (
-        <Card style={{ alignItems: "center", backgroundColor: colors.bgSubtle }}>
-          <Txt tone="secondary" style={styles.center}>{p.next}</Txt>
-          <Txt size="title" style={styles.center}>{p.names[next.key]}</Txt>
-          <Countdown target={next.at} labels={p.countdown} onElapsed={refresh} />
-          <Txt tone="secondary" style={styles.center}>
-            {formatTime(next.at, loc.timeZone, locale)} · {fill(p.inTime, { duration: formatDuration(next.at.getTime() - now.getTime(), locale) })}
-          </Txt>
-        </Card>
-      )}
+        </Pressable>
+        <IconButton icon="chevron-end" label={p.nextDay} onPress={() => setDayOffset(dayOffset + 1)} />
+      </View>
+      <DayPicker key={picking ? dayStr : "closed"} visible={picking} today={todayYmd} selected={ymd} onPick={pickDay} onClose={() => setPicking(false)} />
 
       <Card style={{ paddingVertical: 4 }}>
         {prayerKeys.map((k, i) => {
@@ -124,11 +148,12 @@ function TimesView() {
               style={StyleSheet.flatten([
                 styles.timeRow,
                 i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.borderSubtle },
-                isNext && { backgroundColor: colors.bgSubtle, borderRadius: 10 },
+                isNext && { backgroundColor: colors.bgSubtle, borderRadius: 12, borderTopWidth: 0 },
               ])}
             >
-              <Txt tone={k === "sunrise" ? "secondary" : "primary"} style={{ flex: 1, fontWeight: isNext ? "700" : "400" }}>{p.names[k]}</Txt>
-              <Txt tone={k === "sunrise" ? "secondary" : "primary"} style={{ fontWeight: isNext ? "700" : "600", fontVariant: ["tabular-nums"] }}>
+              <View style={StyleSheet.flatten([styles.dot, { backgroundColor: isNext ? colors.brandAccent : "transparent" }])} />
+              <Txt tone={k === "sunrise" ? "secondary" : "primary"} style={{ flex: 1, fontWeight: isNext ? "700" : "500" }}>{p.names[k]}</Txt>
+              <Txt tone={k === "sunrise" ? "secondary" : "primary"} style={{ fontSize: 19, fontWeight: isNext ? "700" : "600", fontVariant: ["tabular-nums"] }}>
                 {at ? formatTime(at, loc.timeZone, locale) : p.unavailableTime}
               </Txt>
               {(PRAYERS as readonly string[]).includes(k) && (
@@ -147,12 +172,35 @@ function TimesView() {
       </Card>
       {anyMissing && <Txt tone="secondary">{p.polarNote}</Txt>}
 
+      {/* Shortcuts. */}
+      <View style={styles.tiles}>
+        {(
+          [
+            ["compass", t.app.tabs.qibla, "/qibla"],
+            ["bell", t.app.alerts.title, "/alerts"],
+            ["sliders", p.settings, "/prayer-settings"],
+          ] as const
+        ).map(([icon, label, href]) => (
+          <Pressable
+            key={href}
+            accessibilityRole="button"
+            onPress={() => router.push(href)}
+            style={({ pressed }) => StyleSheet.flatten([styles.tile, { backgroundColor: colors.bgSurface, borderColor: colors.borderSubtle, opacity: pressed ? 0.75 : 1 }])}
+          >
+            <View style={StyleSheet.flatten([styles.tileIcon, { backgroundColor: colors.bgSubtle }])}>
+              <Icon name={icon} size={24} color={colors.brandPrimary} />
+            </View>
+            <Txt size="small" style={{ fontWeight: "600", textAlign: "center" }} numberOfLines={2}>
+              {label}
+            </Txt>
+          </Pressable>
+        ))}
+      </View>
+
       <Note>
         <Txt style={{ fontWeight: "600" }}>{p.estimateTitle}</Txt>
         <Txt>{fill(p.estimate, { method: p.methods[method], country })}</Txt>
       </Note>
-      <Button kind="primary" label={t.app.alerts.open} icon="bell" onPress={() => router.push("/alerts")} />
-      <Button label={p.settings} icon="sliders" onPress={() => router.push("/prayer-settings")} />
 
       <Txt tone="secondary" size="small">
         {fill(p.timeZone, { tz: loc.timeZone })}
@@ -167,6 +215,15 @@ function TimesView() {
 
 const styles = StyleSheet.create({
   center: { textAlign: "center" },
+  hero: { borderRadius: 24, padding: 18, gap: 14 },
+  place: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "stretch" },
+  heroButton: { borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 18, minHeight: 42, justifyContent: "center" },
+  dayBar: { flexDirection: "row", alignItems: "center", gap: 6, borderWidth: 1, borderRadius: 18, padding: 6 },
+  dayCenter: { flex: 1, alignItems: "center", gap: 4, paddingVertical: 4 },
+  dot: { width: 6, height: 6, borderRadius: 3 },
+  tiles: { flexDirection: "row", gap: 10 },
+  tile: { flex: 1, alignItems: "center", gap: 8, borderWidth: 1, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 6 },
+  tileIcon: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
   dayNav: { flexDirection: "row", alignItems: "center", gap: 8 },
   badge: { borderRadius: 999, paddingHorizontal: 10, overflow: "hidden", fontWeight: "600" },
   timeRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 14, paddingHorizontal: 8, minHeight: 52 },

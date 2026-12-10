@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { loadNames } from "@/content/names";
 import { ARABIC_FONT } from "@/features/quran/font";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Card, ListRow, Screen, Txt, useArabicStyle } from "@/lib/ui";
+import { Back, Card, ListRow, Screen, Txt, useArabicStyle, PageHeader } from "@/lib/ui";
 
 export default function Names() {
   const { t, locale, colors } = usePrefs();
@@ -13,8 +13,7 @@ export default function Names() {
   return (
     <Screen>
       <Back />
-      <Txt size="title" accessibilityRole="header">{t.names.title}</Txt>
-      <Txt tone="secondary">{t.names.lead}</Txt>
+      <PageHeader icon="star" title={t.names.title} lead={t.names.lead} />
       {locale === "en" && <Txt tone="secondary" size="small">{t.names.arabicOnly}</Txt>}
       <Card>
         {loadNames().map((n, i) => (

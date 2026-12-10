@@ -11,7 +11,7 @@ import { reciterName, useReciters } from "@/features/audio/reciters";
 import { Icon } from "@/lib/icons";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Button, Card, ListRow, Note, Row, Screen, Txt } from "@/lib/ui";
+import { Back, Button, Card, ListRow, Note, Row, Screen, Txt, PageHeader } from "@/lib/ui";
 import { SurahName } from "@/features/quran/SurahName";
 
 export default function ReciterScreen() {
@@ -57,8 +57,7 @@ export default function ReciterScreen() {
   return (
     <Screen>
       <Back />
-      <Txt size="title" accessibilityRole="header">{name}</Txt>
-      <Txt tone="secondary">{[a.styles[r.style as keyof typeof a.styles] ?? r.style, total ? fill(a.total, { d: formatDuration(total, locale) }) : ""].filter(Boolean).join(" · ")}</Txt>
+      <PageHeader icon="headphones" title={name} lead={[a.styles[r.style as keyof typeof a.styles] ?? r.style, total ? fill(a.total, { d: formatDuration(total, locale) }) : ""].filter(Boolean).join(" · ")} />
       <Txt tone="secondary">{a.reciterLead}</Txt>
 
       <Card>

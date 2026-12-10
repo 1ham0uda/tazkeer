@@ -129,6 +129,27 @@ function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOf
             <button type="button" className="icon-button" onClick={() => setDayOffset(dayOffset + 1)} aria-label={t.nextDay} title={t.nextDay}>
               <Icon name="chevron-end" />
             </button>
+            {/* Any day: the browser's own date picker (as the app's calendar). */}
+            <label className="icon-button day-pick" title={t.pickDay}>
+              <Icon name="calendar" />
+              <span className="visually-hidden">{t.pickDay}</span>
+              <input
+                type="date"
+                value={dayStr}
+                onClick={(e) => {
+                  try {
+                    e.currentTarget.showPicker();
+                  } catch {
+                    // older browsers open it themselves
+                  }
+                }}
+                onChange={(e) => {
+                  const [y, m, d] = e.target.value.split("-").map(Number);
+                  if (!y || !m || !d) return;
+                  setDayOffset(Math.round((Date.UTC(y, m - 1, d) - Date.UTC(todayYmd.year, todayYmd.month - 1, todayYmd.day)) / 86_400_000));
+                }}
+              />
+            </label>
           </div>
           {hijri && (
             <p className="hijri-label">

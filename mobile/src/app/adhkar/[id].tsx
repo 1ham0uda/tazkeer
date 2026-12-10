@@ -12,7 +12,7 @@ import { TrackCheck } from "@/features/tracker/TrackCheck";
 import { isDone, mark, useTrackerState } from "@/features/tracker/store";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Button, Card, Choice, IconButton, Row, Screen, Txt, useArabicStyle } from "@/lib/ui";
+import { Back, Button, Card, Choice, IconButton, Row, Screen, Txt, useArabicStyle, PageHeader } from "@/lib/ui";
 import { Icon } from "@/lib/icons";
 
 const PRAYERS = ["fajr", "dhuhr", "asr", "maghrib", "isha"] as const;
@@ -61,8 +61,8 @@ export default function AdhkarChapter() {
   return (
     <Screen scrollRef={scroll}>
       <Back />
-      <Txt size="title" accessibilityRole="header">{session ? a.sessionTitle[session] : locale === "ar" ? category.ar : category.en}</Txt>
-      {session && <Txt tone="secondary">{fill(a.fromChapter, { chapter: locale === "ar" ? category.ar : category.en })}</Txt>}
+      <PageHeader icon={session === "evening" ? "moon" : session === "morning" ? "sun" : isAfterPrayer ? "prayer" : category.id === WAKING ? "sunrise" : category.id === SLEEP ? "sleep" : "book"} title={session ? a.sessionTitle[session] : locale === "ar" ? category.ar : category.en} />
+      {session && <Txt tone="secondary" size="small">{fill(a.fromChapter, { chapter: locale === "ar" ? category.ar : category.en })}</Txt>}
       {isAfterPrayer && (
         <View style={{ gap: 8 }}>
           <Txt tone="secondary">{a.prayerPicker}</Txt>

@@ -45,6 +45,15 @@ export function AyahSheet({ selected, onClose, surahLabel }: { selected: Selecte
                   onClose();
                 }}
               />
+              <Button
+                icon="play"
+                label={r.listenOnly}
+                onPress={() => {
+                  // Only this ayah, once (the basmala first at the top of a surah).
+                  void play({ surah: selected.s, ayah: selected.a, settings: { range: { surah: selected.s, from: selected.a, to: selected.a, loops: 1 } } });
+                  onClose();
+                }}
+              />
             </Row>
             <Row>
               <ToggleChip label={n.showTafsir} on={prefs.tafsir} onPress={() => readerPrefs.set({ ...prefs, tafsir: !prefs.tafsir })} />

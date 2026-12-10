@@ -5,7 +5,7 @@ import { Alert, Pressable, StyleSheet, Text, TextInput, Vibration, View } from "
 import { resetKeys, tap, tasbihKey, useCounts } from "@/features/counts/counts";
 import { addCounter, addToTotal, editCounter, ensureDefault, removeCounter, useTasbihList } from "@/features/tasbih/store";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Button, Card, Choice, Row, Screen, Txt } from "@/lib/ui";
+import { Back, Button, Card, Choice, Row, Screen, Txt, PageHeader } from "@/lib/ui";
 
 const TARGETS = [null, 33, 100, 1000] as const;
 
@@ -60,8 +60,7 @@ export default function TasbihScreen() {
   return (
     <Screen>
       <Back />
-      <Txt size="title" accessibilityRole="header">{s.title}</Txt>
-      <Txt tone="secondary">{s.lead}</Txt>
+      <PageHeader icon="beads" title={s.title} lead={s.lead} />
 
       {items.length > 1 && (
         <Row>
