@@ -92,7 +92,9 @@ export function MushafBook({ page, total, pages, labels, numberLocale }: { page:
       const el = bookRef.current;
       if (!el) return;
       const top = el.getBoundingClientRect().top + window.scrollY;
-      setHeight(Math.max(420, Math.floor(window.innerHeight - top - 12)));
+      // On a phone the browser's own bar floats over the bottom of the page.
+      const bottom = window.matchMedia("(pointer: coarse)").matches ? 76 : 12;
+      setHeight(Math.max(420, Math.floor(window.innerHeight - top - bottom)));
     };
     measure();
     window.addEventListener("resize", measure);

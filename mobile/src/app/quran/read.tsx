@@ -9,8 +9,10 @@
 // it lifting from its edge and folding over the spine.
 import { useKeepAwake } from "expo-keep-awake";
 import { router, useLocalSearchParams } from "expo-router";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Animated, PanResponder, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent } from "react-native";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { ScrollView, StyleSheet, Text, View, type LayoutChangeEvent } from "react-native";
+import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
+import Animated, { Easing, runOnJS, useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PAGE_COUNT, loadPage, loadSurah, loadSurahList, type QuranPage } from "@/content/quran";
 import { loadNotes } from "@/content/notes";
@@ -86,7 +88,7 @@ export default function Reader() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.bgPage, paddingTop: insets.top }}>
       <View style={StyleSheet.flatten([styles.bar, { borderColor: colors.borderSubtle }])}>
-        <IconButton icon="chevron-start" label={t.app.back} onPress={() => router.back()} />
+        <IconButton icon="chevron-start" label={t.app.back} onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/quran"))} />
         <View style={{ flex: 1, alignItems: "center" }} accessibilityRole="header">
           <Txt style={{ fontWeight: "700", textAlign: "center" }} numberOfLines={1}>{surahLabel(firstSeg.surah)}</Txt>
           <Txt tone="secondary" size="small" style={{ textAlign: "center" }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
@@ -95,7 +97,7 @@ export default function Reader() {
         </View>
         <IconButton icon="headphones" label={t.audio.listenPage} onPress={() => void play({ surah: firstSeg.surah, ayah: firstSeg.ayahs[0].n })} />
       </View>
-      <View
+      <GestureHandlerRootView
         style={{ flex: 1, direction: "ltr", overflow: "hidden" }}
         onLayout={(e: LayoutChangeEvent) => setBox({ w: Math.floor(e.nativeEvent.layout.width), h: Math.floor(e.nativeEvent.layout.height) })}
       >
@@ -109,7 +111,7 @@ export default function Reader() {
             renderPage={(p, pw) => <PageView key={p} page={loadPage(p)} width={pw} height={box.h} highlight={highlight} playing={playing} onAyah={onAyah} />}
           />
         )}
-      </View>
+      </GestureHandlerRootView>
       <AyahSheet selected={selected} onClose={() => setSelected(null)} surahLabel={surahLabel} />
     </View>
   );
@@ -124,149 +126,159 @@ const SPREAD_MIN_WIDTH = 560;
  * lifting the left page and laying it over the right one (finger from left
  * to right), as in a printed Mushaf; the other way goes back. A turning page
  * lifts towards the reader, shows its back past the middle, and lands on the
- * other side. It follows the finger, and finishes or falls back on release.
+ * other side. It follows the finger and finishes or falls back on release.
+ *
+ * Smoothness: the drag and the turn run on the UI thread (Reanimated and
+ * Gesture Handler), and the pages near the open one stay mounted. Each page
+ * works out its own place in the turn (open, under, turning, landing) from
+ * the open page, the direction and the progress, so nothing is rebuilt when
+ * a turn starts or ends.
  */
 function Book({ page, spread, w, h, onTurn, renderPage }: { page: number; spread: boolean; w: number; h: number; onTurn: (p: number) => void; renderPage: (p: number, width: number) => React.ReactNode }) {
   const { colors } = usePrefs();
   const step = spread ? 2 : 1;
   const first = spread ? page - ((page - 1) % 2) : page;
-  // 1 = turning to the next page(s), -1 = back, 0 = still.
-  const [dir, setDir] = useState<0 | 1 | -1>(0);
-  const drag = useRef(new Animated.Value(0)).current;
-  const state = useRef({ first, dir, step });
-  state.current = { first, dir, step };
   const pw = spread ? w / 2 : w;
-
-  const canGo = (d: 1 | -1) => (d === 1 ? first + step <= PAGE_COUNT : first > 1);
-  const finish = (d: 1 | -1, done: boolean) => {
-    Animated.timing(drag, { toValue: done ? 1 : 0, duration: done ? 260 : 200, useNativeDriver: true }).start(() => {
-      // The page and the still state change together, so nothing flickers.
-      if (done) onTurn(Math.min(PAGE_COUNT, Math.max(1, state.current.first + d * state.current.step)));
-      setDir(0);
-      drag.setValue(0);
-    });
-  };
-  const responder = useRef(
-    PanResponder.create({
-      // Only a sideways drag turns the page; a tap still opens the ayah.
-      onMoveShouldSetPanResponderCapture: (_, g) => Math.abs(g.dx) > 12 && Math.abs(g.dx) > Math.abs(g.dy) * 1.5,
-      onPanResponderGrant: () => drag.setValue(0),
-      onPanResponderMove: (_, g) => {
-        let d = state.current.dir;
-        if (!d) {
-          const want: 1 | -1 = g.dx > 0 ? 1 : -1;
-          if (!canGoRef.current(want)) return;
-          d = want;
-          setDir(want);
-        }
-        drag.setValue(Math.min(1, Math.max(0, (d * g.dx) / turnWidth.current)));
-      },
-      onPanResponderRelease: (_, g) => {
-        const d = state.current.dir;
-        if (!d) return;
-        const p = (d * g.dx) / turnWidth.current;
-        finish(d, p > 0.35 || d * g.vx > 0.5);
-      },
-      onPanResponderTerminate: () => state.current.dir && finish(state.current.dir, false),
-    }),
-  ).current;
-  const canGoRef = useRef(canGo);
-  canGoRef.current = canGo;
-  const turnWidth = useRef(pw);
-  turnWidth.current = pw;
-
-  const page_ = (p: number | null, left: number) =>
-    p && p >= 1 && p <= PAGE_COUNT ? <View style={{ position: "absolute", top: 0, left, width: pw, height: h }}>{renderPage(p, pw)}</View> : null;
-
-  // Where each page sits: spread pages are [right, left]; a single page fills the box.
-  const R = pw; // the right half's left edge
-  let under: React.ReactNode = null;
-  let flip: React.ReactNode = null;
-  const fromRest = (d: 1 | -1) => {
-    if (!spread) {
-      // Single page: the spine is the right edge.
-      if (d === 1) {
-        under = page_(first + 1, 0);
-        flip = <Leaf front={renderPage(first, pw)} hinge="right" width={pw} height={h} drag={drag} from={0} to={180} left={0} />;
-      } else {
-        under = page_(first, 0);
-        flip = <Leaf front={renderPage(first - 1, pw)} hinge="right" width={pw} height={h} drag={drag} from={180} to={0} left={0} />;
-      }
-      return;
+  // The open page (the right page of a spread), the turn's direction (1 next, -1 back, 0 still) and its progress (0–1).
+  const cur = useSharedValue(first);
+  const dir = useSharedValue(0);
+  const progress = useSharedValue(0);
+  useEffect(() => {
+    // A jump (a link, the recitation, folding the phone) moves the book at once.
+    if (cur.value !== first) {
+      cur.value = first;
+      dir.value = 0;
+      progress.value = 0;
     }
-    if (d === 1) {
-      // The left page lifts over the spine onto the right page.
-      under = (
-        <>
-          {page_(first, R)}
-          {page_(first + 3, 0)}
-        </>
-      );
-      flip = <Leaf front={renderPage(first + 1, pw)} back={renderPage(first + 2, pw)} hinge="right" width={pw} height={h} drag={drag} from={0} to={180} left={0} />;
-    } else {
-      // The right page lifts over the spine onto the left page.
-      under = (
-        <>
-          {page_(first + 1, 0)}
-          {page_(first - 2, R)}
-        </>
-      );
-      flip = <Leaf front={renderPage(first, pw)} back={renderPage(first - 1, pw)} hinge="left" width={pw} height={h} drag={drag} from={0} to={180} left={R} />;
-    }
-  };
-  if (dir) fromRest(dir);
+  }, [first, cur, dir, progress]);
+
+  const pan = useMemo(
+    () =>
+      Gesture.Pan()
+        .activeOffsetX([-12, 12])
+        .failOffsetY([-18, 18])
+        .onUpdate((e) => {
+          "worklet";
+          if (dir.value === 0) {
+            const want = e.translationX > 0 ? 1 : -1;
+            const ok = want === 1 ? cur.value + step <= PAGE_COUNT : cur.value > 1;
+            if (!ok) return;
+            dir.value = want;
+          }
+          progress.value = Math.min(1, Math.max(0, (dir.value * e.translationX) / pw));
+        })
+        .onFinalize((e) => {
+          "worklet";
+          const d = dir.value;
+          if (d === 0) return;
+          const done = progress.value > 0.35 || d * e.velocityX > 500;
+          progress.value = withTiming(done ? 1 : 0, { duration: done ? 300 : 220, easing: Easing.out(Easing.cubic) }, (finished) => {
+            if (!finished) return;
+            if (done) {
+              // The turned-to page becomes the open one in the same frame, so nothing flickers.
+              const next = Math.min(PAGE_COUNT, Math.max(1, cur.value + d * step));
+              cur.value = next;
+              runOnJS(onTurn)(next);
+            }
+            dir.value = 0;
+            progress.value = 0;
+          });
+        }),
+    [cur, dir, progress, step, pw, onTurn],
+  );
+
+  // The pages kept ready: the open ones and two turns either way.
+  const near: number[] = [];
+  for (let p = first - 2 * step; p <= first + 2 * step + (spread ? 1 : 0); p++) if (p >= 1 && p <= PAGE_COUNT) near.push(p);
 
   return (
-    <View style={{ width: w, height: h }} {...responder.panHandlers}>
-      {dir === 0 ? (
-        <>
-          {page_(first, spread ? R : 0)}
-          {spread && page_(first + 1, 0)}
-          {/* The pages next to these, laid out unseen so their text size is ready before they are turned to. */}
-          <View pointerEvents="none" style={{ position: "absolute", opacity: 0, zIndex: -1 }}>
-            {(spread ? [first - 2, first - 1, first + 2, first + 3] : [first - 1, first + 1]).map((p) =>
-              p >= 1 && p <= PAGE_COUNT ? <View key={p} style={{ position: "absolute", width: pw, height: h }}>{renderPage(p, pw)}</View> : null,
-            )}
-          </View>
-        </>
-      ) : (
-        <>
-          {under}
-          {flip}
-        </>
-      )}
-      {spread && <View pointerEvents="none" style={[styles.spine, { left: pw - 1, height: h, backgroundColor: `${colors.brandAccent}55` }]} />}
-    </View>
+    <GestureDetector gesture={pan}>
+      <View style={{ width: w, height: h }}>
+        {near.map((p) => (
+          <Leaf key={p} n={p} spread={spread} pw={pw} h={h} cur={cur} dir={dir} progress={progress}>
+            {renderPage(p, pw)}
+          </Leaf>
+        ))}
+        {spread && <View pointerEvents="none" style={[styles.spine, { left: pw - 1, height: h, backgroundColor: `${colors.brandAccent}55`, zIndex: 10 }]} />}
+      </View>
+    </GestureDetector>
   );
 }
 
 /**
- * One turning leaf: its front face, and the page printed on its back. It
- * turns about its hinge edge, towards the reader: front visible to 90°,
- * then the back.
+ * One page of the book. Its place follows the open page: on a spread, odd
+ * pages sit on the right half and turn about their left edge (the spine),
+ * even pages on the left half about their right edge; a single page turns
+ * about its right edge. Turning towards the reader is a positive angle about
+ * a right hinge and a negative one about a left hinge; past 90° a page shows
+ * its back (hidden), and the page printed on that back lands instead.
  */
-function Leaf({ front, back, hinge, width, height, drag, from, to, left }: { front: React.ReactNode; back?: React.ReactNode; hinge: "left" | "right"; width: number; height: number; drag: Animated.Value; from: number; to: number; left: number }) {
-  const { colors } = usePrefs();
-  const deg = drag.interpolate({ inputRange: [0, 1], outputRange: [from, to] });
-  // Turning towards the reader: about a right hinge the free edge comes forward with a positive angle.
-  const sign = hinge === "right" ? 1 : -1;
-  const angle = deg.interpolate({ inputRange: [0, 180], outputRange: ["0deg", `${sign * 180}deg`] });
-  const shift = hinge === "right" ? width / 2 : -width / 2;
-  const transform = [{ perspective: width * 4 }, { translateX: shift }, { rotateY: angle }, { translateX: -shift }];
-  const frontShade = deg.interpolate({ inputRange: [0, 90, 180], outputRange: [0, 0.35, 0.35] });
-  const backShade = deg.interpolate({ inputRange: [0, 90, 180], outputRange: [0.35, 0.35, 0] });
-  const face = { position: "absolute" as const, top: 0, left, width, height, backfaceVisibility: "hidden" as const };
+function Leaf({ n, spread, pw, h, cur, dir, progress, children }: { n: number; spread: boolean; pw: number; h: number; cur: SharedValue<number>; dir: SharedValue<number>; progress: SharedValue<number>; children: React.ReactNode }) {
+  const right = spread && n % 2 === 1;
+  const hingeRight = !right;
+  const shift = hingeRight ? pw / 2 : -pw / 2;
+  const style = useAnimatedStyle(() => {
+    const f = cur.value;
+    const d = dir.value;
+    const a = progress.value * 180;
+    // angle: about the hinge, towards the reader; z: stacking; show: drawn at all.
+    let angle = 0;
+    let z = -1;
+    let show = false;
+    if (!spread) {
+      if (n === f) {
+        angle = d === 1 ? a : 0;
+        z = 2;
+        show = true;
+      } else if (n === f + 1) {
+        z = 1;
+        show = d === 1;
+      } else if (n === f - 1 && d === -1) {
+        angle = 180 - a;
+        z = 3;
+        show = true;
+      }
+    } else if (n === f) {
+      angle = d === -1 ? -a : 0;
+      z = 2;
+      show = true;
+    } else if (n === f + 1) {
+      angle = d === 1 ? a : 0;
+      z = 2;
+      show = true;
+    } else if (n === f + 2 && d === 1) {
+      angle = a - 180;
+      z = 3;
+      show = true;
+    } else if (n === f - 1 && d === -1) {
+      angle = 180 - a;
+      z = 3;
+      show = true;
+    } else if ((n === f + 3 && d === 1) || (n === f - 2 && d === -1)) {
+      z = 1;
+      show = true;
+    }
+    return {
+      opacity: show ? 1 : 0,
+      zIndex: z,
+      transform: [{ perspective: pw * 4 }, { translateX: shift }, { rotateY: `${angle}deg` }, { translateX: -shift }],
+    };
+  });
+  const shade = useAnimatedStyle(() => {
+    const d = dir.value;
+    if (d === 0) return { opacity: 0 };
+    const a = progress.value * 180;
+    // Darkest when the page stands on its edge.
+    return { opacity: 0.3 * Math.sin((Math.min(a, 180) * Math.PI) / 180) };
+  });
   return (
-    <>
-      <Animated.View pointerEvents="none" style={[face, { transform }]}>
-        {front}
-        <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: "#000", opacity: frontShade }]} />
-      </Animated.View>
-      <Animated.View pointerEvents="none" style={[face, { transform: [...transform, { rotateY: "180deg" }] }]}>
-        {back ?? <View style={{ flex: 1, backgroundColor: colors.bgSurface }} />}
-        <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: "#000", opacity: backShade }]} />
-      </Animated.View>
-    </>
+    <Animated.View
+      pointerEvents="box-none"
+      style={[{ position: "absolute", top: 0, left: right ? pw : 0, width: pw, height: h, backfaceVisibility: "hidden" }, style]}
+    >
+      {children}
+      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: "#000" }, shade]} />
+    </Animated.View>
   );
 }
 

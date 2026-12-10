@@ -11,7 +11,7 @@ export function AyahRun({ surah, ayahs, size, highlight, playing, onAyah, skipJu
   const { colors, t, locale } = usePrefs();
   const nf = new Intl.NumberFormat(locale);
   return (
-    <Text style={{ fontFamily: QURAN_FONT, fontSize: size, lineHeight: size * 2, color: colors.textPrimary, textAlign: "justify", writingDirection: "rtl" }}>
+    <Text style={{ fontFamily: QURAN_FONT, fontSize: size, lineHeight: size * 2, color: colors.textPrimary, textAlign: "right", writingDirection: "rtl" }}>
       {ayahs.map((a) => {
         const on = highlight?.s === surah && highlight.a === a.n;
         // The ayah being recited: a warm tint of the accent colour (a display mark only; the text is unchanged).
