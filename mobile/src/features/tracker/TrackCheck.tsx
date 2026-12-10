@@ -24,11 +24,16 @@ export function TrackCheck({ entry, label, a11yLabel, disabled = false, compact 
       style={({ pressed }) =>
         StyleSheet.flatten([
           compact ? styles.compact : styles.chip,
-          { borderColor: done ? colors.brandPrimary : colors.borderSubtle, backgroundColor: done ? colors.brandPrimary : "transparent", opacity: off ? 0.4 : pressed ? 0.75 : 1 },
+          { borderColor: done ? colors.brandPrimary : compact ? colors.controlOutline : colors.borderSubtle, backgroundColor: done ? colors.brandPrimary : "transparent", opacity: off ? 0.4 : pressed ? 0.75 : 1 },
         ])
       }
     >
-      <Icon name="check" size={compact ? 18 : 18} color={done ? colors.onPrimary : colors.textSecondary} />
+      {/* Not done: an empty circle, so nothing looks already checked. */}
+      {done ? (
+        <Icon name="check" size={18} color={colors.onPrimary} />
+      ) : compact ? null : (
+        <View style={{ width: 16, height: 16, borderRadius: 8, borderWidth: 1.5, borderColor: colors.controlOutline }} />
+      )}
       {!compact && <Text style={{ color: done ? colors.onPrimary : colors.textPrimary, fontSize: 15, fontWeight: "600" }}>{label}</Text>}
     </Pressable>
   );

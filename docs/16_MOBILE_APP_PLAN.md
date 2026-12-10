@@ -122,6 +122,8 @@ Each stage ends with something that runs on a phone, in both languages and both 
     - opening a search result goes to the exact ayah, hadith or dhikr;
     - phone-only additions: the screen stays on while reading Quran and hadith, sharing a hadith through the phone's share sheet, and everything works offline.
   - Later stages added, as on the website: listening (M5) and the "read" marks and tracker (M6).
+  - Update (2026-12-10, owner request): hadith books can also be read online without downloading. Each file comes from the same pack, is checked against the manifest's sha256 before it is shown, and is kept in memory only. Search uses the phone for downloaded books with search files, and the website's search (`POST /api/hadith/search`, not kept) when a searched book is not downloaded; with no connection it falls back to downloaded books.
+  - App layout (2026-12-10, owner review): Listening became a tab (prayer, Quran, listening, adhkar, more); Qibla moved to a screen reached from the prayer times and More (five tabs is the platform limit); a redesigned tab bar; More grouped into sections; a fixed top bar with a clear back button on every inner screen; empty circles for "I prayed" until marked; icons for after-prayer, waking and sleep adhkar; Arabic surah names in the Mushaf font, as on the website.
   - Left: checking everything on real iPhone and Android phones (planned at the end).
 
 ### M4 — Account and sync

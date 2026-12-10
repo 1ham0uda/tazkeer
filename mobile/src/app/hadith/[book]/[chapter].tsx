@@ -45,12 +45,15 @@ export default function HadithChapter() {
   const scroll = useRef<ScrollViewInstance>(null);
   const insets = useSafeAreaInsets();
 
-  const version = state.status === "ready" ? state.installed.version : null;
+  const version = state.status === "ready" ? state.source.version : null;
+  const online = state.status === "ready" && state.source.online;
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!version) return;
     let live = true;
     setHadiths(null);
-    loadChapter(slug, version, chapterNo)
+    setFailure(null);
+    loadChapter(slug, version, chapterNo, online)
       .then((list) => {
         if (!live) return;
         setHadiths(list);
@@ -61,21 +64,31 @@ export default function HadithChapter() {
     return () => {
       live = false;
     };
-  }, [slug, version, chapterNo, target]);
+  }, [slug, version, online, chapterNo, target, attempt]);
 
   if (state.status !== "ready" || failure) {
     const code = failure ?? (state.status === "error" ? state.code : null);
     return (
       <Screen>
         <Back />
-        {code && <Note tone="warning">{t.app.hadithPack.errors[code]}</Note>}
+        {code && <Note tone="warning">{code === "offline" ? t.app.hadithPack.readOffline : t.app.hadithPack.errors[code]}</Note>}
+        {(code === "offline" || code === "server") && (
+          <Button
+            label={t.app.hadithPack.retry}
+            onPress={() => {
+              setFailure(null);
+              if (state.status === "ready") setAttempt((n) => n + 1);
+              else state.retry();
+            }}
+          />
+        )}
         {state.status === "missing" && <Note>{t.app.hadithPack.notOnPhone}</Note>}
         {(code || state.status === "missing") && <Button label={h.back} onPress={() => router.replace("/hadith")} />}
       </Screen>
     );
   }
 
-  const { book, installed } = state;
+  const { book } = state;
   const index = book.chapters.findIndex((c) => c.i === chapterNo);
   const chapter = book.chapters[index];
   if (!chapter) return <Screen><Back /></Screen>;
@@ -139,7 +152,7 @@ export default function HadithChapter() {
         {part > 1 ? <Button label={h.prevPart} icon="chevron-start" onPress={() => goPart(part - 1)} /> : prev && <Button label={h.prevChapter} icon="chevron-start" onPress={() => goChapter(prev.i)} />}
         {part < parts ? <Button label={h.nextPart} icon="chevron-end" onPress={() => goPart(part + 1)} /> : next && <Button label={h.nextChapter} icon="chevron-end" onPress={() => goChapter(next.i)} />}
       </Row>
-      <HadithSource meta={installed.manifest} />
+      <HadithSource meta={state.source.manifest} />
     </Screen>
   );
 }

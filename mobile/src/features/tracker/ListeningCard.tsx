@@ -6,6 +6,7 @@ import { router } from "expo-router";
 import { useMemo, useState } from "react";
 import { Alert, Pressable, StyleSheet, View } from "react-native";
 import { loadSurahList } from "@/content/quran";
+import { SurahName } from "@/features/quran/SurahName";
 import { clearListening, useListeningRecord } from "@/features/audio/listening";
 import { reciterName, useReciters } from "@/features/audio/reciters";
 import { fill } from "@/lib/i18n";
@@ -41,7 +42,7 @@ export function useDuration() {
   }, [locale, and]);
 }
 
-type Row = { key: string; title: string; seconds: number; sub: string; items: { key: string; title: string; seconds: number; reciter: string; surah: number }[] };
+type Row = { key: string; title: string; isSurah: boolean; seconds: number; sub: string; items: { key: string; title: string; isSurah: boolean; seconds: number; reciter: string; surah: number }[] };
 
 export function ListeningCard({ today }: { today: string }) {
   const { t, locale } = usePrefs();
@@ -64,16 +65,18 @@ export function ListeningCard({ today }: { today: string }) {
   const byReciter: Row[] = summary.reciters.map((r) => ({
     key: r.id,
     title: name(r.id),
+    isSurah: false,
     seconds: r.seconds,
     sub: fill(l.surahsCount, { n: num.format(r.surahs.length) }),
-    items: r.surahs.map((s) => ({ key: String(s.surah), title: surahName(s.surah), seconds: s.seconds, reciter: r.id, surah: s.surah })),
+    items: r.surahs.map((s) => ({ key: String(s.surah), title: surahName(s.surah), isSurah: true, seconds: s.seconds, reciter: r.id, surah: s.surah })),
   }));
   const bySurah: Row[] = summary.surahs.map((s) => ({
     key: String(s.surah),
     title: surahName(s.surah),
+    isSurah: true,
     seconds: s.seconds,
     sub: fill(l.recitersCount, { n: num.format(s.reciters.length) }),
-    items: s.reciters.map((r) => ({ key: r.id, title: name(r.id), seconds: r.seconds, reciter: r.id, surah: s.surah })),
+    items: s.reciters.map((r) => ({ key: r.id, title: name(r.id), isSurah: false, seconds: r.seconds, reciter: r.id, surah: s.surah })),
   }));
   const hasAny = Object.keys(data.old).length > 0 || Object.values(data.days).some((b) => Object.keys(b).length > 0);
 
@@ -141,7 +144,7 @@ function Bars({ title, rows, fmt }: { title: string; rows: Row[]; fmt: (s: numbe
         <View key={r.key} style={{ gap: 4 }}>
           <Pressable accessibilityRole="button" accessibilityState={{ expanded: open === r.key }} onPress={() => setOpen(open === r.key ? null : r.key)} style={{ gap: 4 }}>
             <View style={styles.head}>
-              <Txt style={{ flex: 1 }}>{r.title}</Txt>
+              <View style={{ flex: 1 }}>{r.isSurah ? <SurahName name={r.title} /> : <Txt>{r.title}</Txt>}</View>
               <Txt tone="secondary">{fmt(r.seconds)}</Txt>
             </View>
             <Meter value={Math.max(0.015, r.seconds / max)} />
@@ -153,7 +156,7 @@ function Bars({ title, rows, fmt }: { title: string; rows: Row[]; fmt: (s: numbe
             <View style={[styles.sub, { borderColor: colors.borderSubtle }]}>
               {r.items.map((i) => (
                 <Pressable key={i.key} accessibilityRole="link" onPress={() => router.push({ pathname: "/listen/reciter", params: { id: i.reciter } })} style={styles.head}>
-                  <Txt style={{ flex: 1 }}>{i.title}</Txt>
+                  <View style={{ flex: 1 }}>{i.isSurah ? <SurahName name={i.title} /> : <Txt>{i.title}</Txt>}</View>
                   <Txt tone="secondary">{fmt(i.seconds)}</Txt>
                 </Pressable>
               ))}

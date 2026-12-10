@@ -1,17 +1,23 @@
-// Hadith search on the phone, over downloaded books with search files.
-// Nothing typed is stored or sent.
+// Hadith search: on the phone over downloaded books with search files; when
+// the search covers a book that is not downloaded, through the website (the
+// query goes in a POST body and is not kept). Offline, downloaded books only.
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Switch, Text, TextInput, View } from "react-native";
-import { HadithPackError, useInstalled } from "@/features/hadith/pack";
-import { findMatches, loadHits, PAGE, type Match, type SearchHit } from "@/features/hadith/search";
+import { HadithPackError, useInstalled, type PackError } from "@/features/hadith/pack";
+import { queryWords } from "@tazkeer/core/search/lines";
+import { findMatches, loadHits, PAGE, searchOnline, type Match, type SearchHit } from "@/features/hadith/search";
 import { bundledBooks } from "@/content/hadith";
 import { ARABIC_FONT } from "@/features/quran/font";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { Back, Button, Card, Choice, Note, Row, Screen, Txt, useArabicStyle } from "@/lib/ui";
 
-type Result = { words: string[]; matches: Match[]; hits: SearchHit[] } | "short" | null;
+type Result =
+  | { mode: "local"; words: string[]; matches: Match[]; hits: SearchHit[]; total: number; offline: boolean }
+  | { mode: "online"; hits: SearchHit[]; total: number; page: number }
+  | "short"
+  | null;
 
 export default function HadithSearch() {
   const { t, locale, colors, rtl } = usePrefs();
@@ -27,39 +33,57 @@ export default function HadithSearch() {
   const [english, setEnglish] = useState(locale === "en");
   const [result, setResult] = useState<Result>(null);
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<PackError | null>(null);
   const names = Object.fromEntries(bundledBooks().map((b) => [b.slug, locale === "ar" ? b.ar : b.en]));
   const scope = searchable.filter(([slug]) => !book || slug === book);
   const scopeKey = scope.map(([slug, v]) => `${slug}@${v.version}`).join(",");
+  // Local when every book searched is on the phone with its search files; otherwise the website.
+  const allLocal = book ? scope.length === 1 : searchable.length === bundledBooks().length;
 
   useEffect(() => {
     if (!submitted) return setResult(null);
     let live = true;
     setBusy(true);
-    setFailed(false);
+    setFailed(null);
     (async () => {
-      const found = await findMatches(submitted, scope, english);
-      if (!found) return live && setResult("short");
-      const hits = await loadHits(found.matches.slice(0, PAGE), found.words);
-      if (live) setResult({ ...found, hits });
+      if (!queryWords(submitted)) return live && setResult("short");
+      const local = async (offline: boolean) => {
+        const found = await findMatches(submitted, scope, english);
+        if (!found) return live && setResult("short");
+        const hits = await loadHits(found.matches.slice(0, PAGE), found.words);
+        if (live) setResult({ mode: "local", ...found, hits, total: found.matches.length, offline });
+      };
+      if (allLocal) return local(false);
+      try {
+        const r = await searchOnline(submitted, book, english, 0);
+        if (live) setResult({ mode: "online", ...r, page: 0 });
+      } catch (e) {
+        if (!(e instanceof HadithPackError && e.code === "offline")) throw e;
+        await local(true);
+      }
     })()
-      .catch((e) => live && (setFailed(true), e instanceof HadithPackError || console.warn(e)))
+      .catch((e) => live && (setFailed(e instanceof HadithPackError ? e.code : "damaged"), e instanceof HadithPackError || console.warn(e)))
       .finally(() => live && setBusy(false));
     return () => {
       live = false;
     };
     // scopeKey stands for `scope`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [submitted, english, scopeKey]);
+  }, [submitted, english, scopeKey, book, allLocal]);
 
   const more = async () => {
     if (!result || result === "short") return;
     setBusy(true);
     try {
-      const next = await loadHits(result.matches.slice(result.hits.length, result.hits.length + PAGE), result.words);
-      setResult({ ...result, hits: [...result.hits, ...next] });
-    } catch {
-      setFailed(true);
+      if (result.mode === "online") {
+        const r = await searchOnline(submitted, book, english, result.page + 1);
+        setResult({ ...result, hits: [...result.hits, ...r.hits], page: result.page + 1 });
+      } else {
+        const next = await loadHits(result.matches.slice(result.hits.length, result.hits.length + PAGE), result.words);
+        setResult({ ...result, hits: [...result.hits, ...next] });
+      }
+    } catch (e) {
+      setFailed(e instanceof HadithPackError ? e.code : "damaged");
     } finally {
       setBusy(false);
     }
@@ -69,9 +93,6 @@ export default function HadithSearch() {
     <Screen>
       <Back />
       <Txt size="title" accessibilityRole="header">{s.title}</Txt>
-      {searchable.length === 0 ? (
-        <Note>{t.app.hadithPack.searchNeedsDownload}</Note>
-      ) : (
         <>
           <TextInput
             value={query}
@@ -85,31 +106,31 @@ export default function HadithSearch() {
             autoFocus={!q}
             style={StyleSheet.flatten([styles.input, { color: colors.textPrimary, borderColor: colors.controlOutline, backgroundColor: colors.bgSurface, textAlign: rtl ? "right" : "left" }])}
           />
-          {searchable.length > 1 && (
-            <View style={{ gap: 8 }}>
-              <Txt tone="secondary" size="small">{s.bookLabel}</Txt>
-              <Row>
-                <Choice label={s.allBooks} selected={!book} onPress={() => setBook(null)} />
-                {searchable.map(([slug]) => (
-                  <Choice key={slug} label={names[slug] ?? slug} selected={book === slug} onPress={() => setBook(slug)} />
-                ))}
-              </Row>
-            </View>
-          )}
+          <View style={{ gap: 8 }}>
+            <Txt tone="secondary" size="small">{s.bookLabel}</Txt>
+            <Row>
+              <Choice label={s.allBooks} selected={!book} onPress={() => setBook(null)} />
+              {bundledBooks().map((b) => (
+                <Choice key={b.slug} label={names[b.slug] ?? b.slug} selected={book === b.slug} onPress={() => setBook(b.slug)} />
+              ))}
+            </Row>
+          </View>
           <View style={styles.switchRow}>
             <Txt style={{ flex: 1 }}>{t.app.reader.includeEnglish}</Txt>
             <Switch value={english} onValueChange={setEnglish} trackColor={{ true: colors.brandPrimary, false: colors.borderSubtle }} ios_backgroundColor={colors.borderSubtle} />
           </View>
-          {searchable.length < bundledBooks().length && <Txt tone="secondary" size="small">{t.app.hadithPack.searchOnlyDownloaded}</Txt>}
+          <Txt tone="secondary" size="small">{t.app.hadithPack.searchWhere}</Txt>
         </>
-      )}
 
       {busy && !result && <Txt tone="secondary">{s.loading}</Txt>}
-      {failed && <Note tone="warning">{t.app.hadithPack.errors.damaged}</Note>}
+      {failed && <Note tone="warning">{t.app.hadithPack.errors[failed]}</Note>}
+      {result && result !== "short" && result.mode === "local" && result.offline && (
+        <Note tone="warning">{scope.length ? t.app.hadithPack.searchOffline : t.app.hadithPack.searchOfflineNone}</Note>
+      )}
       {result === "short" && <Txt tone="secondary">{s.tooShort}</Txt>}
       {result && result !== "short" && (
         <>
-          <Txt tone="secondary" accessibilityLiveRegion="polite">{result.matches.length ? fill(s.total, { n: nf.format(result.matches.length) }) : s.none}</Txt>
+          <Txt tone="secondary" accessibilityLiveRegion="polite">{result.total ? fill(s.total, { n: nf.format(result.total) }) : s.none}</Txt>
           {result.hits.length > 0 && (
             <Card>
               {result.hits.map((h, i) => (
@@ -145,7 +166,7 @@ export default function HadithSearch() {
               ))}
             </Card>
           )}
-          {result.hits.length < result.matches.length && <Button label={s.more} onPress={() => void more()} disabled={busy} />}
+          {result.hits.length < result.total && <Button label={s.more} onPress={() => void more()} disabled={busy} />}
         </>
       )}
       <Txt tone="secondary" size="small">{s.note}</Txt>

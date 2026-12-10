@@ -3,7 +3,7 @@
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { usePrefs } from "./prefs";
 
-export type IconName = "clock" | "compass" | "calendar" | "gear" | "chevron-start" | "chevron-end" | "pin" | "search" | "check" | "sliders" | "bell" | "book" | "sun" | "moon" | "bookmark" | "grid" | "beads" | "reset" | "plus" | "minus" | "star" | "info" | "close" | "user" | "play" | "pause" | "skip-next" | "skip-prev" | "headphones" | "download";
+export type IconName = "clock" | "compass" | "calendar" | "gear" | "chevron-start" | "chevron-end" | "pin" | "search" | "check" | "sliders" | "bell" | "book" | "sun" | "moon" | "bookmark" | "grid" | "beads" | "reset" | "plus" | "minus" | "star" | "info" | "close" | "user" | "play" | "pause" | "skip-next" | "skip-prev" | "headphones" | "download" | "prayer" | "sunrise" | "sleep";
 
 export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
   const { rtl, colors } = usePrefs();
@@ -77,6 +77,12 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
           <Path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" {...common} />
         </>
       )}
+      {/* After-prayer adhkar: a mihrab arch. */}
+      {name === "prayer" && <Path d="M5 20.5V11a7 7 0 0 1 14 0v9.5M3.5 20.5h17M12 4V2.5M9.5 20.5V16a2.5 2.5 0 0 1 5 0v4.5" {...common} />}
+      {/* Waking: the sun rising over the horizon. */}
+      {name === "sunrise" && <Path d="M3 19h18M6.5 19a5.5 5.5 0 0 1 11 0M12 3.5v5M9.5 6 12 3.5 14.5 6M4.3 13.2l1.5.9M19.7 13.2l-1.5.9" {...common} />}
+      {/* Sleep: a crescent with a small z. */}
+      {name === "sleep" && <Path d="M17.5 15.5A7 7 0 0 1 8.5 6.5a7 7 0 1 0 9 9ZM14.5 3.5h4l-4 4.5h4" {...common} />}
       {name === "moon" && <Path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10Z" {...common} />}
       {name === "bookmark" && <Path d="M7 4h10v16l-5-3.5L7 20Z" {...common} />}
       {name === "grid" && (

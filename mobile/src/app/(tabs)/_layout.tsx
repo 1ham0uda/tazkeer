@@ -1,10 +1,11 @@
 import type { ColorValue } from "react-native";
-import { BottomTabBar, Tabs } from "expo-router/tabs";
+import { Tabs } from "expo-router/tabs";
 import { PlayerBar } from "@/features/audio/PlayerBar";
+import { TabBar } from "@/features/nav/TabBar";
 import { Icon, type IconName } from "@/lib/icons";
 import { usePrefs } from "@/lib/prefs";
 
-const tab = (icon: IconName) => ({ color }: { color: ColorValue }) => <Icon name={icon} size={26} color={String(color)} />;
+const tab = (icon: IconName) => ({ color }: { color: ColorValue }) => <Icon name={icon} size={24} color={String(color)} />;
 
 export default function TabsLayout() {
   const { t, colors, scheme } = usePrefs();
@@ -14,7 +15,7 @@ export default function TabsLayout() {
       tabBar={(props) => (
         <>
           <PlayerBar />
-          <BottomTabBar {...props} />
+          <TabBar {...props} />
         </>
       )}
       screenOptions={{
@@ -28,8 +29,8 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="index" options={{ title: t.app.tabs.prayer, tabBarIcon: tab("clock") }} />
       <Tabs.Screen name="quran" options={{ title: t.app.tabs.quran, tabBarIcon: tab("book") }} />
+      <Tabs.Screen name="listen" options={{ title: t.app.tabs.listen, tabBarIcon: tab("headphones") }} />
       <Tabs.Screen name="adhkar" options={{ title: t.app.tabs.adhkar, tabBarIcon: tab("sun") }} />
-      <Tabs.Screen name="qibla" options={{ title: t.app.tabs.qibla, tabBarIcon: tab("compass") }} />
       <Tabs.Screen name="more" options={{ title: t.app.tabs.more, tabBarIcon: tab("grid") }} />
     </Tabs>
   );

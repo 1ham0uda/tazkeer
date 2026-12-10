@@ -22,13 +22,15 @@ export default function HadithBook() {
     return (
       <Screen>
         <Back />
-        {state.status === "error" && <Note tone="warning">{t.app.hadithPack.errors[state.code]}</Note>}
+        {state.status === "loading" && <Txt tone="secondary">{t.tracker.loading}</Txt>}
+        {state.status === "error" && <Note tone="warning">{state.code === "offline" ? t.app.hadithPack.readOffline : t.app.hadithPack.errors[state.code]}</Note>}
+        {state.status === "error" && (state.code === "offline" || state.code === "server") && <Button label={t.app.hadithPack.retry} onPress={state.retry} />}
         {state.status === "missing" && <Note>{t.app.hadithPack.notOnPhone}</Note>}
         {state.status !== "loading" && <Button label={h.back} onPress={() => router.replace("/hadith")} />}
       </Screen>
     );
   }
-  const { book, installed } = state;
+  const { book, source } = state;
   const open = (chapter: number, n?: number) =>
     router.push({ pathname: "/hadith/[book]/[chapter]", params: { book: slug, chapter: String(chapter), ...(n ? { n: String(n) } : {}) } });
   const goTo = () => {
@@ -43,6 +45,12 @@ export default function HadithBook() {
       <Back />
       <Txt size="title" accessibilityRole="header">{locale === "ar" ? book.ar : book.en}</Txt>
       <Txt tone="secondary">{`${locale === "ar" ? book.authorAr : book.authorEn} · ${fill(h.hadithCount, { n: nf.format(book.count) })}`}</Txt>
+      {source.online && (
+        <Note>
+          <Txt>{t.app.hadithPack.onlineNote}</Txt>
+          <Button kind="link" icon="download" label={t.app.hadithPack.download} onPress={() => router.push("/hadith")} />
+        </Note>
+      )}
 
       <Card>
         <Txt style={{ fontWeight: "600" }}>{h.goTo}</Txt>
@@ -79,7 +87,7 @@ export default function HadithBook() {
           />
         ))}
       </Card>
-      <HadithSource meta={installed.manifest} />
+      <HadithSource meta={source.manifest} />
     </Screen>
   );
 }

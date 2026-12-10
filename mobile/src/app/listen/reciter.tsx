@@ -12,6 +12,7 @@ import { Icon } from "@/lib/icons";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { Back, Button, Card, ListRow, Note, Row, Screen, Txt } from "@/lib/ui";
+import { SurahName } from "@/features/quran/SurahName";
 
 export default function ReciterScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -94,7 +95,7 @@ export default function ReciterScreen() {
               key={s.n}
               first={i === 0}
               icon={now ? "headphones" : undefined}
-              title={`${nf.format(s.n)}. ${sName(s.n)}`}
+              title={<SurahName number={`${nf.format(s.n)}.`} name={sName(s.n)} />}
               subtitle={sub}
               onPress={() => listen(s.n)}
               trailing={

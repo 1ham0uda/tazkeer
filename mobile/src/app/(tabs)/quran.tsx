@@ -8,6 +8,7 @@ import { bookmarks, lastPlace } from "@/features/quran/reading";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { Button, Card, Choice, ListRow, Row, Screen, Txt, useArabicStyle } from "@/lib/ui";
+import { SurahName } from "@/features/quran/SurahName";
 
 const openPage = (page: number, s?: number, a?: number) => router.push({ pathname: "/quran/read", params: { page: String(page), ...(s && a ? { s: String(s), a: String(a) } : {}) } });
 
@@ -60,7 +61,7 @@ export default function QuranIndex() {
               key={`${b.s}:${b.a}`}
               first={i === 0}
               icon="bookmark"
-              title={fill(q.search.ayahRef, { surah: surahName(b.s), ayah: nf.format(b.a) })}
+              title={fill(q.search.ayahRef, { surah: locale === "ar" ? surahs[b.s - 1].ar : surahs[b.s - 1].tr, ayah: nf.format(b.a) })}
               subtitle={fill(q.pageN, { n: nf.format(b.p) })}
               onPress={() => openPage(b.p, b.s, b.a)}
             />
@@ -86,7 +87,7 @@ export default function QuranIndex() {
                       <Text style={{ color: colors.textPrimary, fontSize: 13, fontWeight: "600" }}>{nf.format(s.n)}</Text>
                     </View>
                     <View style={{ flex: 1 }}>
-                      <Txt style={{ fontWeight: "600" }}>{locale === "ar" ? s.ar : `${s.tr} · ${s.en}`}</Txt>
+                      <SurahName name={locale === "ar" ? s.ar : `${s.tr} · ${s.en}`} size={22} />
                       <Txt tone="secondary" size="small">
                         {s.type === "Meccan" ? q.meccan : q.medinan} · {fill(q.ayahCount, { n: nf.format(s.ayahs) })}
                       </Txt>

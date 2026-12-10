@@ -20,7 +20,7 @@ export default function QuranSearch() {
   const nf = new Intl.NumberFormat(locale);
   const surahs = loadSurahList();
   const ar = useArabicStyle();
-  const surahName = (n: number) => (locale === "ar" ? `${t.quran.surahAr} ${surahs[n - 1].ar}` : surahs[n - 1].tr);
+  const surahName = (n: number) => (locale === "ar" ? surahs[n - 1].ar : surahs[n - 1].tr) // the template adds "سورة";
 
   return (
     <Screen>

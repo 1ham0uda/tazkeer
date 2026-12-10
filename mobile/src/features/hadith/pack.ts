@@ -9,7 +9,11 @@
 //   resumes from the files already checked.
 // - Each file is checked again when it is opened, so damaged storage shows a
 //   clear error with a re-download, never altered text.
-// Only the website is contacted, and only when the user taps download.
+// - A book that is not downloaded can be read online: the same files are
+//   fetched one at a time, checked against the manifest the same way, and kept
+//   in memory only.
+// Only the website is contacted: when the user taps download, or opens a book
+// that is not on the phone.
 import { bookFiles, bookSearchFiles, packVersion, parsePackManifest, PACK_PATH, type BookInfo, type Hadith, type PackManifest } from "@tazkeer/core/hadith/pack";
 import { CryptoDigestAlgorithm, digestStringAsync } from "expo-crypto";
 import { openDatabaseAsync, type SQLiteDatabase } from "expo-sqlite";
@@ -222,8 +226,53 @@ export async function installedBook(slug: string, version: string): Promise<Book
   return index.books.find((b) => b.slug === slug) ?? null;
 }
 
-export async function loadChapter(slug: string, version: string, chapter: number): Promise<Hadith[]> {
-  return (await read<{ hadiths: Hadith[] }>(version, `${slug}/${chapter}.json`)).hadiths;
+export async function loadChapter(slug: string, version: string, chapter: number, online = false): Promise<Hadith[]> {
+  const file = `${slug}/${chapter}.json`;
+  return (await (online ? readOnline<{ hadiths: Hadith[] }>(file) : read<{ hadiths: Hadith[] }>(version, file))).hadiths;
+}
+
+// ---- Reading online (book not downloaded) ------------------------------------
+
+const MANIFEST_MAX_AGE = 10 * 60_000;
+let online: { manifest: PackManifest; at: number } | null = null;
+const onlineCache = new Map<string, unknown>();
+
+/** The website's manifest, kept in memory for a few minutes. */
+export async function onlineManifest(): Promise<PackManifest> {
+  if (online && Date.now() - online.at < MANIFEST_MAX_AGE) return online.manifest;
+  const manifest = await fetchManifest();
+  if (online && packVersion(online.manifest) !== packVersion(manifest)) onlineCache.clear();
+  online = { manifest, at: Date.now() };
+  return manifest;
+}
+
+/** One pack file from the website, checked against the manifest before use; never stored on the phone. */
+async function readOnline<T>(file: string): Promise<T> {
+  const manifest = await onlineManifest();
+  const key = `${packVersion(manifest)}/${file}`;
+  if (onlineCache.has(key)) return onlineCache.get(key) as T;
+  const sha = manifest.files[file];
+  if (!sha) throw new HadithPackError("server");
+  const body = await get(file);
+  if ((await sha256(body)) !== sha) throw new HadithPackError("checksum");
+  let value: T;
+  try {
+    value = JSON.parse(body) as T;
+  } catch {
+    throw new HadithPackError("server");
+  }
+  if (onlineCache.size > 16) onlineCache.delete(onlineCache.keys().next().value!);
+  onlineCache.set(key, value);
+  return value;
+}
+
+/** A book's index read online, with the manifest's source details. */
+export async function onlineBook(slug: string): Promise<{ book: BookInfo; version: string; manifest: Omit<PackManifest, "files"> } | null> {
+  const manifest = await onlineManifest();
+  const index = await readOnline<{ books: BookInfo[] }>("index.json");
+  const book = index.books.find((b) => b.slug === slug);
+  const { files: _files, ...meta } = manifest;
+  return book ? { book, version: packVersion(manifest), manifest: meta } : null;
 }
 
 // ---- Search ------------------------------------------------------------------

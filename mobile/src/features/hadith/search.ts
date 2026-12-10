@@ -1,11 +1,13 @@
 // Hadith search on the phone, over the downloaded books that include search
 // files. Same rules as the website (web/src/features/hadith/search.ts): all
 // words must appear; Arabic is always searched, English when asked; results
-// quote a verbatim excerpt of the original. Queries are not stored or sent.
+// quote a verbatim excerpt of the original. Local queries are not stored or
+// sent; books that are not downloaded are searched through the website.
 import { chapterOf } from "@tazkeer/core/hadith/pack";
 import { excerpt, locateInOriginal } from "@tazkeer/core/search/fold";
 import { queryWords } from "@tazkeer/core/search/lines";
-import { installedBook, loadChapter, matchLines, type Installed } from "./pack";
+import { api } from "@/features/account/api";
+import { HadithPackError, installedBook, loadChapter, matchLines, type Installed } from "./pack";
 
 export const PAGE = 20;
 export type Match = { slug: string; version: string; n: number; lang: "ar" | "en" };
@@ -40,4 +42,21 @@ export async function loadHits(matches: Match[], words: string[]): Promise<Searc
     out.push({ ...m, chapter: c.i, ...excerpt(original, locateInOriginal(original, longest)) });
   }
   return out;
+}
+
+// ---- Online (books not downloaded) --------------------------------------------
+
+/**
+ * The website's hadith search (the same index and rules as above). The query
+ * goes in a POST body, never in a URL, and the website does not keep it.
+ */
+export async function searchOnline(query: string, book: string | null, english: boolean, page: number): Promise<{ total: number; hits: SearchHit[] }> {
+  const r = await api<{ total: number; hits: { book: string; n: number; chapter: number; lang: "ar" | "en"; text: string; hl: [number, number] | null; cutStart: boolean; cutEnd: boolean }[] }>("/api/hadith/search", {
+    method: "POST",
+    auth: false,
+    body: { q: query, book: book ?? undefined, page, lang: english ? "en" : "ar" },
+  });
+  if (!r.ok) throw new HadithPackError(r.status === 0 ? "offline" : "server");
+  const hits = (r.data?.hits ?? []).map((h) => ({ slug: h.book, version: "", n: h.n, lang: h.lang, chapter: h.chapter, text: h.text, hl: h.hl, cutStart: h.cutStart, cutEnd: h.cutEnd }));
+  return { total: r.data?.total ?? 0, hits };
 }

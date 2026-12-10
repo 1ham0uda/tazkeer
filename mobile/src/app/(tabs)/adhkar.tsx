@@ -3,7 +3,7 @@ import { router } from "expo-router";
 import { useMemo, useState } from "react";
 import { StyleSheet, TextInput } from "react-native";
 import { matches } from "@tazkeer/core/search/fold";
-import { FEATURED, MORNING_EVENING, SESSIONS, loadCategories, loadCategory } from "@/content/adhkar";
+import { AFTER_PRAYER, FEATURED, MORNING_EVENING, SESSIONS, SLEEP, WAKING, loadCategories, loadCategory } from "@/content/adhkar";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { Card, ListRow, Screen, Txt } from "@/lib/ui";
@@ -29,7 +29,7 @@ export default function AdhkarIndex() {
         ))}
         {FEATURED.map((id) => {
           const c = loadCategory(id);
-          return c ? <ListRow key={id} title={title(c)} subtitle={count(c.items.length)} onPress={() => router.push({ pathname: "/adhkar/[id]", params: { id: String(id) } })} /> : null;
+          return c ? <ListRow key={id} icon={id === AFTER_PRAYER ? "prayer" : id === WAKING ? "sunrise" : id === SLEEP ? "sleep" : undefined} title={title(c)} subtitle={count(c.items.length)} onPress={() => router.push({ pathname: "/adhkar/[id]", params: { id: String(id) } })} /> : null;
         })}
       </Card>
       <Txt size="large" accessibilityRole="header">{a.allChapters}</Txt>

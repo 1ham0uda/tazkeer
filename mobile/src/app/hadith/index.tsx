@@ -44,9 +44,7 @@ export default function HadithBooks() {
       <Txt size="title" accessibilityRole="header">{t.hadith.title}</Txt>
       <Txt tone="secondary">{t.hadith.lead}</Txt>
       <Txt tone="secondary" size="small">{`${p.lead} ${p.size} ${p.resumeNote}`}</Txt>
-      {Object.values(installed ?? {}).some((v) => v.search) && (
-        <Button kind="primary" label={t.hadith.search.open} icon="search" onPress={() => router.push("/hadith/search")} />
-      )}
+      <Button kind="primary" label={t.hadith.search.open} icon="search" onPress={() => router.push("/hadith/search")} />
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <Txt style={{ flex: 1 }}>{p.includeSearch}</Txt>
         <Switch value={search} onValueChange={(v) => withSearch.set(v)} trackColor={{ true: colors.brandPrimary, false: colors.borderSubtle }} ios_backgroundColor={colors.borderSubtle} />
@@ -63,7 +61,7 @@ export default function HadithBooks() {
             <Txt size="large">{name}</Txt>
             <Txt tone="secondary" size="small">{locale === "ar" ? b.authorAr : b.authorEn}</Txt>
             <Txt tone="secondary" size="small">
-              {`${fill(t.hadith.hadithCount, { n: nf.format(b.count) })} · ${mine ? p.onPhone : p.notOnPhone}${mine && !mine.search ? ` · ${p.noSearch}` : ""}`}
+              {`${fill(t.hadith.hadithCount, { n: nf.format(b.count) })} · ${mine ? p.onPhone : `${p.notOnPhone} · ${p.readsOnline}`}${mine && !mine.search ? ` · ${p.noSearch}` : ""}`}
             </Txt>
             {downloading ? (
               <View style={{ gap: 8 }}>
@@ -72,9 +70,9 @@ export default function HadithBooks() {
               </View>
             ) : (
               <Row>
-                {mine && <Button kind="primary" label={p.open} icon="book" onPress={() => router.push({ pathname: "/hadith/[book]", params: { book: b.slug } })} />}
+                <Button kind="primary" label={mine ? p.open : p.read} icon="book" onPress={() => router.push({ pathname: "/hadith/[book]", params: { book: b.slug } })} />
                 {(!mine || update.stale.has(b.slug) || mine.search !== search) && (
-                  <Button kind={mine ? "secondary" : "primary"} label={mine ? p.update : p.download} onPress={() => void startDownload(b.slug)} disabled={!!active} />
+                  <Button label={mine ? p.update : p.download} icon={mine ? undefined : "download"} onPress={() => void startDownload(b.slug)} disabled={!!active} />
                 )}
                 {mine && <Button kind="link" label={p.remove} onPress={() => confirmRemove(b.slug, name)} />}
               </Row>

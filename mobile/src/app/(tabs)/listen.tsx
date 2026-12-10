@@ -1,5 +1,5 @@
 // Listening (as on the website's /listen): carry on from the last ayah heard,
-// then choose a reciter and a surah, or a surah and a reciter.
+// then choose a reciter and a surah, or a surah and a reciter. A tab of its own.
 import { formatDuration } from "@tazkeer/core/audio/model";
 import { router } from "expo-router";
 import { useEffect, useState } from "react";
@@ -11,7 +11,8 @@ import { lastListened, play } from "@/features/audio/player";
 import { loadReciters, reciterName, recitersStore, useReciters } from "@/features/audio/reciters";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Back, Button, Card, ListRow, Note, Screen, Txt } from "@/lib/ui";
+import { Button, Card, ListRow, Note, Screen, Txt } from "@/lib/ui";
+import { SurahName } from "@/features/quran/SurahName";
 
 export default function Listen() {
   const { t, locale } = usePrefs();
@@ -33,7 +34,6 @@ export default function Listen() {
 
   return (
     <Screen>
-      <Back />
       <Txt size="title" accessibilityRole="header">{a.title}</Txt>
       <Txt tone="secondary">{a.lead}</Txt>
       {state === "loading" && !list.length && <ActivityIndicator />}
@@ -66,7 +66,7 @@ export default function Listen() {
           <Txt size="large" accessibilityRole="header">{a.surahs}</Txt>
           <Card>
             {surahs.map((s, i) => (
-              <ListRow key={s.n} first={i === 0} title={`${nf.format(s.n)}. ${name(s.n)}`} onPress={() => router.push({ pathname: "/listen/surah", params: { n: String(s.n) } })} />
+              <ListRow key={s.n} first={i === 0} title={<SurahName number={`${nf.format(s.n)}.`} name={name(s.n)} />} onPress={() => router.push({ pathname: "/listen/surah", params: { n: String(s.n) } })} />
             ))}
           </Card>
         </>

@@ -13,8 +13,9 @@ export const languageNames: Record<Locale, string> = { ar: "العربية", en:
 const arApp = {
   name: "تذكير",
   tagline: "رفيقك اليومي للصلاة والقرآن والأذكار",
-  tabs: { prayer: "المواقيت", quran: "القرآن", adhkar: "الأذكار", qibla: "القبلة", more: "المزيد", hijri: "الهجري", settings: "الإعدادات" },
+  tabs: { prayer: "المواقيت", quran: "القرآن", listen: "الاستماع", adhkar: "الأذكار", qibla: "القبلة", more: "المزيد", hijri: "الهجري", settings: "الإعدادات" },
   more: "المزيد",
+  moreSections: { daily: "يومك", library: "المكتبة", setup: "الإعدادات والتنبيهات", about: "عن التطبيق" },
   report: "أبلغ عن خطأ",
   reader: {
     continue: "تابع القراءة",
@@ -75,7 +76,15 @@ const arApp = {
     },
   },
   hadithPack: {
-    lead: "تُنزَّل كتب الحديث من موقع تذكير، كتابًا كتابًا، ثم تقرؤها على الهاتف دون اتصال. يُتحقق من بصمة كل ملف قبل حفظه.",
+    lead: "اقرأ كتب الحديث من موقع تذكير وأنت متصل، أو نزّل الكتاب لتقرأه وتبحث فيه دون اتصال. يُتحقق من بصمة كل ملف قبل عرضه أو حفظه.",
+    read: "اقرأ",
+    readsOnline: "يُقرأ مع الاتصال",
+    onlineNote: "تقرأ هذا الكتاب من الموقع، فيحتاج اتصالًا. نزّله لتقرأه وتبحث فيه دون اتصال.",
+    readOffline: "لا يوجد اتصال بالإنترنت، وهذا الكتاب غير منزَّل. اتصل بالإنترنت أو نزّل الكتاب لتقرأه دون اتصال.",
+    retry: "حاول مرة أخرى",
+    searchWhere: "يُبحث في الكتب المنزلة مع ملفات البحث على هاتفك، وفي غيرها عبر موقع تذكير؛ ويُرسل نص البحث وحده ولا يُحفظ.",
+    searchOffline: "لا يوجد اتصال بالإنترنت، فيُبحث في الكتب المنزلة مع ملفات البحث فقط.",
+    searchOfflineNone: "لا يوجد اتصال بالإنترنت. نزّل كتابًا مع ملفات البحث لتبحث فيه دون اتصال.",
     size: "حجم الكتب الستة معًا نحو ٥٠ ميغابايت، ونحو ٨٥ ميغابايت مع ملفات البحث.",
     includeSearch: "نزّل ملفات البحث مع كل كتاب (لتبحث فيه دون اتصال)",
     searchNeedsDownload: "نزّل كتابًا على الأقل مع ملفات البحث لتبحث فيه على هاتفك.",
@@ -94,7 +103,7 @@ const arApp = {
     upToDate: "الكتب المنزلة هي أحدث نسخة.",
     updateAvailable: "توجد نسخة أحدث من الموقع. نزّل الكتاب مرة أخرى لتحديثه، وتبقى النسخة الحالية حتى يكتمل التنزيل.",
     update: "حدّث",
-    privacy: "لا يُرسل التطبيق إلى الموقع شيئًا غير طلب الملفات نفسها.",
+    privacy: "لا يُرسل التطبيق إلى الموقع إلا طلب الملفات نفسها، ونص البحث عند البحث في كتاب غير منزَّل، ولا يُحفظ أي منهما.",
     showTranslation: "اعرض الترجمة الإنجليزية",
     share: "مشاركة",
     errors: {
@@ -154,8 +163,9 @@ const arApp = {
 const enApp: typeof arApp = {
   name: "Tazkeer",
   tagline: "Your daily companion for prayer, Quran and adhkar",
-  tabs: { prayer: "Prayer", quran: "Quran", adhkar: "Adhkar", qibla: "Qibla", more: "More", hijri: "Hijri", settings: "Settings" },
+  tabs: { prayer: "Prayer", quran: "Quran", listen: "Listen", adhkar: "Adhkar", qibla: "Qibla", more: "More", hijri: "Hijri", settings: "Settings" },
   more: "More",
+  moreSections: { daily: "Your day", library: "Library", setup: "Settings and alerts", about: "About" },
   report: "Report an error",
   reader: {
     continue: "Continue reading",
@@ -216,7 +226,15 @@ const enApp: typeof arApp = {
     },
   },
   hadithPack: {
-    lead: "The hadith books are downloaded from the Tazkeer website, one book at a time, then read on your phone with no connection. Every file's fingerprint is checked before it is saved.",
+    lead: "Read the hadith books from the Tazkeer website while you are online, or download a book to read and search it with no connection. Every file's fingerprint is checked before it is shown or saved.",
+    read: "Read",
+    readsOnline: "reads online",
+    onlineNote: "You are reading this book from the website, so it needs a connection. Download it to read and search it offline.",
+    readOffline: "There is no internet connection and this book is not downloaded. Connect, or download the book to read it offline.",
+    retry: "Try again",
+    searchWhere: "Downloaded books with search files are searched on your phone; other books through the Tazkeer website, which receives only the search text and does not keep it.",
+    searchOffline: "There is no internet connection, so only downloaded books with search files are searched.",
+    searchOfflineNone: "There is no internet connection. Download a book with its search files to search it offline.",
     size: "The six books together are about 50 MB, or about 85 MB with the search files.",
     includeSearch: "Download the search files with each book (to search it offline)",
     searchNeedsDownload: "Download at least one book with its search files to search on your phone.",
@@ -235,7 +253,7 @@ const enApp: typeof arApp = {
     upToDate: "The downloaded books are the latest version.",
     updateAvailable: "A newer version is on the website. Download the book again to update it; the current version stays until the download is complete.",
     update: "Update",
-    privacy: "The app sends the website nothing except the requests for the files themselves.",
+    privacy: "The app sends the website only the requests for the files themselves, and the search text when searching a book that is not downloaded; neither is kept.",
     showTranslation: "Show the English translation",
     share: "Share",
     errors: {

@@ -1,7 +1,7 @@
 // Building blocks that follow the chosen language direction and theme.
 // The root layout sets style.direction, so switching Arabic/English applies at
 // once without restarting the app. Styles are passed as single objects.
-import type { ReactNode, RefObject } from "react";
+import { Children, isValidElement, type ReactNode, type RefObject } from "react";
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -11,15 +11,26 @@ import { usePrefs } from "./prefs";
 export function Screen({ children, edgeTop = true, scrollRef }: { children: ReactNode; edgeTop?: boolean; scrollRef?: RefObject<ScrollViewInstance | null> }) {
   const { colors } = usePrefs();
   const insets = useSafeAreaInsets();
+  // A <Back /> placed first becomes a fixed bar above the scrolling content.
+  const items = Children.toArray(children);
+  const bar = isValidElement(items[0]) && items[0].type === Back;
+  const content = bar ? items.slice(1) : items;
   return (
-    <ScrollView
-      ref={scrollRef}
-      style={{ flex: 1, backgroundColor: colors.bgPage }}
-      contentContainerStyle={StyleSheet.flatten([styles.screen, { paddingTop: (edgeTop ? insets.top : 0) + 16 }])}
-      keyboardShouldPersistTaps="handled"
-    >
-      {children}
-    </ScrollView>
+    <View style={{ flex: 1, backgroundColor: colors.bgPage }}>
+      {bar && (
+        <View style={StyleSheet.flatten([styles.topBar, { paddingTop: insets.top + 6, backgroundColor: colors.bgSurface, borderColor: colors.borderSubtle }])}>
+          <BackPill />
+        </View>
+      )}
+      <ScrollView
+        ref={scrollRef}
+        style={{ flex: 1 }}
+        contentContainerStyle={StyleSheet.flatten([styles.screen, { paddingTop: (edgeTop && !bar ? insets.top : 0) + 16 }])}
+        keyboardShouldPersistTaps="handled"
+      >
+        {content}
+      </ScrollView>
+    </View>
   );
 }
 
@@ -143,10 +154,25 @@ export function Note({ children, tone = "info" }: { children: ReactNode; tone?: 
   );
 }
 
-/** Back to the previous screen. */
+/** Back to the previous screen. First in a <Screen>, it becomes the fixed top bar. */
 export function Back() {
-  const { t } = usePrefs();
-  return <Button kind="link" icon="chevron-start" label={t.app.back} onPress={() => router.back()} />;
+  return <BackPill />;
+}
+
+function BackPill() {
+  const { t, colors } = usePrefs();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t.app.back}
+      onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))}
+      hitSlop={8}
+      style={({ pressed }) => StyleSheet.flatten([styles.backPill, { backgroundColor: colors.bgSubtle, opacity: pressed ? 0.7 : 1 }])}
+    >
+      <Icon name="chevron-start" size={22} color={colors.textPrimary} />
+      <Text style={{ color: colors.textPrimary, fontSize: 16, fontWeight: "600" }}>{t.app.back}</Text>
+    </Pressable>
+  );
 }
 
 /**
@@ -179,6 +205,8 @@ export function ListRow({ title, subtitle, onPress, icon, trailing, first }: { t
 }
 
 const styles = StyleSheet.create({
+  topBar: { flexDirection: "row", alignItems: "center", paddingHorizontal: 14, paddingBottom: 8, borderBottomWidth: StyleSheet.hairlineWidth },
+  backPill: { flexDirection: "row", alignItems: "center", gap: 2, alignSelf: "flex-start", minHeight: 40, paddingStart: 6, paddingEnd: 14, borderRadius: 999 },
   listRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, minHeight: 52 },
   screen: { paddingHorizontal: 20, paddingBottom: 32, gap: 16 },
   card: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 8 },

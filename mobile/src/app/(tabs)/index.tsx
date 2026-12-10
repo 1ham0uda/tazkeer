@@ -97,7 +97,10 @@ function TimesView() {
           <IconButton icon="chevron-end" label={p.nextDay} onPress={() => setDayOffset(dayOffset + 1)} />
         </View>
         {dayOffset !== 0 && <Button kind="link" label={p.backToToday} onPress={() => setDayOffset(0)} />}
-        <Button label={p.change} icon="pin" onPress={() => update({ ...prefs, location: null })} />
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+          <Button label={p.change} icon="pin" onPress={() => update({ ...prefs, location: null })} />
+          <Button label={t.app.tabs.qibla} icon="compass" onPress={() => router.push("/qibla")} />
+        </View>
       </Card>
 
       {next && (

@@ -13,7 +13,7 @@ import { Dial } from "@/features/qibla/Dial";
 import { Icon } from "@/lib/icons";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Button, Card, Note, Screen, Txt } from "@/lib/ui";
+import { Back, Button, Card, Note, Screen, Txt } from "@/lib/ui";
 
 type State = "checking" | "needs-permission" | "starting" | "on" | "unavailable" | "denied" | "blocked";
 const FACING_TOLERANCE = 5;
@@ -25,6 +25,7 @@ export default function Qibla() {
   if (!loc)
     return (
       <Screen>
+        <Back />
         <Txt size="title" accessibilityRole="header">{t.qibla.title}</Txt>
         <LocationChooser onChoose={(location) => update({ ...prefs, location })} />
       </Screen>
@@ -121,6 +122,7 @@ function QiblaView({ lat, lon, place, country, onChange }: { lat: number; lon: n
 
   return (
     <Screen>
+      <Back />
       <Card>
         <Txt size="large">
           {place}

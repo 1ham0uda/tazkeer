@@ -74,7 +74,7 @@ export default function SiteSearch() {
   const r = result && result !== "short" ? result : null;
   const empty = !!r && !r.quran?.total && !r.hadith?.total && !r.adhkar.length && !r.names.length;
   const count = (n: number) => fill(s.count, { n: nf.format(n) });
-  const surahName = (n: number) => (locale === "ar" ? `${t.quran.surahAr} ${surahs[n - 1].ar}` : surahs[n - 1].tr);
+  const surahName = (n: number) => (locale === "ar" ? surahs[n - 1].ar : surahs[n - 1].tr) // the template adds "سورة";
   const ltrText = { writingDirection: "ltr" as const, textAlign: (rtl ? "right" : "left") as "right" | "left", fontSize: 16, lineHeight: 24, color: colors.textPrimary };
 
   return (
