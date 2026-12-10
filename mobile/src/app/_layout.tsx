@@ -5,7 +5,7 @@ import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
 import { useEffect } from "react";
 import { View } from "react-native";
-import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AdhanOpener } from "@/features/alerts/AdhanOpener";
 import { AlertsProvider } from "@/features/alerts/Alerts";
 import { PlayerBar } from "@/features/audio/PlayerBar";
@@ -24,9 +24,6 @@ const fonts = {
 
 function Shell() {
   const { colors, scheme, rtl } = usePrefs();
-  // Some phones keep the camera at a side, not the top (the foldable iPhone
-  // reports it on the right): the whole app keeps clear of the side insets.
-  const insets = useSafeAreaInsets();
   // If a font fails to load, the system Arabic font is used rather than blocking the app.
   const [loaded, error] = useFonts(fonts);
   // The tab screens show the player bar above the tab bar (tabs layout); other screens show it here.
@@ -42,7 +39,7 @@ function Shell() {
   return (
     // Direction for the whole app (screens and tab bar) follows the app
     // language, not the phone's, and changes without a restart.
-    <View style={{ flex: 1, direction: rtl ? "rtl" : "ltr", backgroundColor: colors.bgPage, paddingLeft: insets.left, paddingRight: insets.right }}>
+    <View style={{ flex: 1, direction: rtl ? "rtl" : "ltr", backgroundColor: colors.bgPage }}>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       {/* iOS lets each screen set the status bar (react-native-screens), so the style is set here too. */}
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bgPage }, statusBarStyle: scheme === "dark" ? "light" : "dark" }}>

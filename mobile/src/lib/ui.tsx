@@ -8,6 +8,17 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon, type IconName } from "./icons";
 import { usePrefs } from "./prefs";
 
+/**
+ * Some phones keep the camera at a side, not the top: the foldable iPhone
+ * reports it on the right. Only the bars and page titles keep clear of it
+ * (their buttons would sit under the camera); pages, backgrounds and the
+ * tab bar still use the whole width.
+ */
+export function useSideInsets(): { paddingLeft: number; paddingRight: number } {
+  const insets = useSafeAreaInsets();
+  return { paddingLeft: insets.left, paddingRight: insets.right };
+}
+
 export function Screen({ children, edgeTop = true, scrollRef }: { children: ReactNode; edgeTop?: boolean; scrollRef?: RefObject<ScrollViewInstance | null> }) {
   const { colors } = usePrefs();
   const insets = useSafeAreaInsets();
@@ -18,7 +29,7 @@ export function Screen({ children, edgeTop = true, scrollRef }: { children: Reac
   return (
     <View style={{ flex: 1, backgroundColor: colors.bgPage }}>
       {bar && (
-        <View style={StyleSheet.flatten([styles.topBar, { paddingTop: insets.top + 6, backgroundColor: colors.bgSurface, borderColor: colors.borderSubtle }])}>
+        <View style={StyleSheet.flatten([styles.topBar, { paddingTop: insets.top + 6, paddingLeft: 14 + insets.left, paddingRight: 14 + insets.right, backgroundColor: colors.bgSurface, borderColor: colors.borderSubtle }])}>
           <BackPill />
         </View>
       )}
@@ -234,8 +245,12 @@ const styles = StyleSheet.create({
  */
 export function PageHeader({ icon, title, lead, children, trailing }: { icon?: IconName; title: ReactNode; lead?: ReactNode; children?: ReactNode; trailing?: ReactNode }) {
   const { colors } = usePrefs();
+  const side = useSideInsets();
+  // With the camera at the side, the status bar sits beside the title and
+  // reaches a little below it: leave that room before the page's content.
+  const below = side.paddingLeft || side.paddingRight ? 22 : 0;
   return (
-    <View style={{ gap: 6 }}>
+    <View style={{ gap: 6, ...side, paddingBottom: below }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
         {icon && (
           <View style={StyleSheet.flatten([styles.pageIcon, { backgroundColor: colors.bgSubtle }])}>

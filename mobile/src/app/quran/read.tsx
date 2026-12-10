@@ -90,7 +90,7 @@ export default function Reader() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bgPage, paddingTop: insets.top }}>
-      <View style={StyleSheet.flatten([styles.bar, { borderColor: colors.borderSubtle }])}>
+      <View style={StyleSheet.flatten([styles.bar, { borderColor: colors.borderSubtle, paddingLeft: 12 + insets.left, paddingRight: 12 + insets.right }])}>
         <IconButton icon="chevron-start" label={t.app.back} onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/quran"))} />
         <View style={{ flex: 1, alignItems: "center" }} accessibilityRole="header">
           <Txt style={{ fontWeight: "700", textAlign: "center" }} numberOfLines={1}>{surahLabel(firstSeg.surah)}</Txt>
