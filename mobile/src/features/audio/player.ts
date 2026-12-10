@@ -98,7 +98,10 @@ async function ensurePlaylist(): Promise<AudioPlaylist> {
 
 function enqueue(pos: Position) {
   queue.push(pos);
-  playlist!.add(audioUri(store.get().reciter!, fileOf(pos)));
+  // The playlist's add() takes { uri } only: expo-audio 58.0.12 passes it to
+  // native code without turning a plain string into a source, and a string
+  // throws, so nothing ever played (it looked like a slow connection).
+  playlist!.add({ uri: audioUri(store.get().reciter!, fileOf(pos)) });
 }
 
 /** Keeps AHEAD ayahs queued after the one playing. */
