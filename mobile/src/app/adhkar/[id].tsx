@@ -11,6 +11,7 @@ import { ARABIC_FONT } from "@/features/quran/font";
 import { TrackCheck } from "@/features/tracker/TrackCheck";
 import { isDone, mark, useTrackerState } from "@/features/tracker/store";
 import { fill } from "@/lib/i18n";
+import { complete, tick } from "@/lib/haptics";
 import { usePrefs } from "@/lib/prefs";
 import { Back, Button, Card, Choice, IconButton, Row, Screen, Txt, useArabicStyle, PageHeader } from "@/lib/ui";
 import { Icon } from "@/lib/icons";
@@ -45,6 +46,8 @@ export default function AdhkarChapter() {
   const onTap = (d: Dhikr) => {
     // Read the counts tap() returns, not this render's: taps can come faster than renders.
     const next = tap(keyOf(d), d.repeat);
+    if ((next[keyOf(d)] ?? 0) === d.repeat) complete();
+    else tick();
     const finished = category.items.every((x) => Math.min(next[keyOf(x)] ?? 0, x.repeat) >= x.repeat);
     if (finished && trackEntry && !isDone(tracker.entries, trackEntry)) mark(trackEntry, true);
   };

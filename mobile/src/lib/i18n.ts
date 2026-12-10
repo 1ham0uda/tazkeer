@@ -29,6 +29,15 @@ const arApp = {
   },
   adhkarCounts: "العدّاد محفوظ على هذا الهاتف، ويبدأ من جديد كل يوم.",
   tasbihLocal: "محفوظ على هذا الهاتف.",
+  widgets: {
+    prayerName: "الصلاة القادمة",
+    khatmaName: "وِرد الختمة",
+    noPlace: "افتح التطبيق واختر مكانك",
+    nextPage: "الصفحة التالية {p}",
+    khatmaPercent: "{n}٪ من الختمة",
+    noKhatma: "ابدأ ختمة من التطبيق",
+  },
+  shortcuts: { prayer: "المواقيت", qibla: "القبلة", read: "تابع القراءة", readAt: "صفحة {p}" },
   account: {
     syncTitle: "المزامنة مع حسابك",
     syncWhat: "يُحفظ في حسابك ويظهر على الموقع وعلى أي هاتف تدخل منه: العلامات المرجعية وآخر موضع قراءة، وعدادات الأذكار والسبحة، ومكانك (مقرّبًا لنحو كيلومتر) واختيارات المواقيت، والمظهر وحجم خط المصحف والتفسير المعروض وتعديل التاريخ الهجري، والقارئ وآخر موضع استماع ومدة الاستماع.",
@@ -200,6 +209,15 @@ const enApp: typeof arApp = {
   },
   adhkarCounts: "The counter is kept on this phone and starts again each day.",
   tasbihLocal: "Saved on this phone.",
+  widgets: {
+    prayerName: "Next prayer",
+    khatmaName: "Khatma portion",
+    noPlace: "Open the app and choose your place",
+    nextPage: "Next page {p}",
+    khatmaPercent: "{n}% of the khatma",
+    noKhatma: "Start a khatma in the app",
+  },
+  shortcuts: { prayer: "Prayer times", qibla: "Qibla", read: "Continue reading", readAt: "Page {p}" },
   account: {
     syncTitle: "Sync with your account",
     syncWhat: "Kept in your account and shown on the website and any phone you sign in on: bookmarks and your last reading place, adhkar and tasbih counts, your location (rounded to about a kilometre) and prayer-time choices, appearance, Mushaf text size, the notes shown and the Hijri adjustment, and your reciter, last place heard and listening time.",

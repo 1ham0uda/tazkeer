@@ -10,6 +10,7 @@ import { AdhanOpener } from "@/features/alerts/AdhanOpener";
 import { AlertsProvider } from "@/features/alerts/Alerts";
 import { PlayerBar } from "@/features/audio/PlayerBar";
 import { KhatmaReminderSync } from "@/features/tracker/KhatmaReminder";
+import { WidgetSync } from "@/features/widgets/WidgetSync";
 import { startSync } from "@/features/sync/engine";
 import { PrayerPrefsProvider } from "@/features/prayer/PrayerPrefs";
 import { PrefsProvider, usePrefs } from "@/lib/prefs";
@@ -47,6 +48,7 @@ function Shell() {
       </Stack>
       {!inTabs && <PlayerBar bottomInset />}
       <KhatmaReminderSync />
+      <WidgetSync />
       <AdhanOpener />
     </View>
   );

@@ -2,9 +2,10 @@
 // running total, kept on this phone. Labels are the person's own words.
 import { counterLabel } from "@tazkeer/core/tasbih/label";
 import { useEffect, useState } from "react";
-import { Alert, Pressable, StyleSheet, Text, TextInput, Vibration, View } from "react-native";
+import { Alert, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { resetKeys, tap, tasbihKey, useCounts } from "@/features/counts/counts";
 import { addCounter, addToTotal, editCounter, ensureDefault, removeCounter, useTasbihList } from "@/features/tasbih/store";
+import { complete, tick } from "@/lib/haptics";
 import { usePrefs } from "@/lib/prefs";
 import { Back, Button, Card, Choice, Row, Screen, Txt, PageHeader } from "@/lib/ui";
 
@@ -34,7 +35,8 @@ export default function TasbihScreen() {
   function count() {
     const next = tap(tasbihKey(current.id))[tasbihKey(current.id)];
     addToTotal(current.id, 1);
-    if (goal && next % goal === 0) Vibration.vibrate(120);
+    if (goal && next % goal === 0) complete();
+    else tick();
   }
 
   function startEdit(id: string | "new") {

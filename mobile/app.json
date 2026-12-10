@@ -102,7 +102,55 @@
             "adhan_full_makkah_fajr": "./assets/adhan/makkah-fajr.m4a"
           }
         }
-      ]
+      ],
+      [
+        "expo-widgets",
+        {
+          "enableAndroid": true,
+          "widgets": [
+            {
+              "name": "PrayerWidget",
+              "displayName": "الصلاة القادمة · Next prayer",
+              "description": "الصلاة القادمة والوقت الباقي عليها · The next prayer and the time left",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium",
+                  "accessoryRectangular",
+                  "accessoryInline"
+                ]
+              },
+              "android": {
+                "minWidth": 110,
+                "minHeight": 110,
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "resizeMode": "both"
+              }
+            },
+            {
+              "name": "KhatmaWidget",
+              "displayName": "وِرد الختمة · Khatma portion",
+              "description": "ورد اليوم من خطة الختمة · Today's portion of your khatma plan",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium",
+                  "accessoryRectangular"
+                ]
+              },
+              "android": {
+                "minWidth": 110,
+                "minHeight": 110,
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "resizeMode": "both"
+              }
+            }
+          ]
+        }
+      ],
+      "expo-quick-actions"
     ],
     "experiments": {
       "typedRoutes": true
