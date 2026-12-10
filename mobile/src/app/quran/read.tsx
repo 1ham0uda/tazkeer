@@ -92,12 +92,14 @@ export default function Reader() {
     <View style={{ flex: 1, backgroundColor: colors.bgPage, paddingTop: insets.top }}>
       <View style={StyleSheet.flatten([styles.bar, { borderColor: colors.borderSubtle, paddingLeft: 12 + insets.left, paddingRight: 12 + insets.right }])}>
         <IconButton icon="chevron-start" label={t.app.back} onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)/quran"))} />
-        <View style={{ flex: 1, alignItems: "center" }} accessibilityRole="header">
+        {/* The title is centred on the screen itself (over the fold of an open foldable), not between the buttons. */}
+        <View style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, alignItems: "center", justifyContent: "center", paddingHorizontal: 64 + Math.max(insets.left, insets.right) }} accessibilityRole="header" pointerEvents="none">
           <Txt style={{ fontWeight: "700", textAlign: "center" }} numberOfLines={1}>{surahLabel(firstSeg.surah)}</Txt>
           <Txt tone="secondary" size="small" style={{ textAlign: "center" }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
             {fill(t.quran.juz, { n: nf.format(current.juz) })} · {fill(t.quran.pageOf, { n: pageLabel, total: nf.format(PAGE_COUNT) })}
           </Txt>
         </View>
+        <View style={{ flex: 1 }} />
         <IconButton icon="headphones" label={t.audio.listenPage} onPress={() => void play({ surah: firstSeg.surah, ayah: firstSeg.ayahs[0].n })} />
       </View>
       <GestureHandlerRootView
