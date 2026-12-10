@@ -7,6 +7,7 @@ import { alertPrayers, beforeChoices, type AlertPrayer } from "@tazkeer/core/ale
 import { useAlerts } from "@/features/alerts/Alerts";
 import { playAdhan, stopAdhan } from "@/features/alerts/adhanAudio";
 import { PlayButton } from "@/features/alerts/PlayButton";
+import { alarmAuthorization, alarmsSupported, requestAlarmAuthorization, type AlarmAuth } from "../../modules/tazkeer-alarm";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { fill, minutesText } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
@@ -20,6 +21,22 @@ export default function AlertsScreen() {
   const blocked = permission === "blocked" || permission === "denied";
   const [preview, setPreview] = useState<MuezzinId | null>(null);
   useEffect(() => () => stopAdhan(), []);
+  // Full-screen alarms exist on iOS 26 and later only (AlarmKit).
+  const canAlarm = alarmsSupported();
+  const [alarmAuth, setAlarmAuth] = useState<AlarmAuth>("unavailable");
+  useEffect(() => {
+    if (canAlarm) void alarmAuthorization().then(setAlarmAuth);
+  }, [canAlarm]);
+
+  async function chooseStyle(style: "notification" | "alarm") {
+    if (style === "alarm" && alarmAuth !== "authorized") {
+      // Asked here, when the person picks the alarm (point of need).
+      const r = await requestAlarmAuthorization();
+      setAlarmAuth(r);
+      if (r !== "authorized") return;
+    }
+    update({ ...prefs, style });
+  }
 
   async function togglePreview(id: MuezzinId) {
     if (preview === id) {
@@ -92,6 +109,23 @@ export default function AlertsScreen() {
         </Row>
         {prefs.sound === "adhan" && <Txt tone="secondary" size="small">{a.adhanNote}</Txt>}
       </Card>
+
+      {canAlarm && prefs.sound !== "silent" && (
+        <Card>
+          <Txt size="large" accessibilityRole="header">{a.styleLabel}</Txt>
+          <Row>
+            <Choice label={a.styleNotification} selected={prefs.style !== "alarm" || alarmAuth !== "authorized"} onPress={() => void chooseStyle("notification")} />
+            <Choice label={a.styleAlarm} selected={prefs.style === "alarm" && alarmAuth === "authorized"} onPress={() => void chooseStyle("alarm")} />
+          </Row>
+          {prefs.style === "alarm" && alarmAuth === "authorized" && <Txt tone="secondary" size="small">{a.styleAlarmNote}</Txt>}
+          {alarmAuth === "denied" && (
+            <>
+              <Txt tone="secondary" size="small">{a.styleAlarmDenied}</Txt>
+              <Button kind="link" label={t.app.openSettings} onPress={() => void Linking.openSettings()} />
+            </>
+          )}
+        </Card>
+      )}
 
       {prefs.sound === "adhan" && (
         <Card>

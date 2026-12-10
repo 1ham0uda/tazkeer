@@ -82,6 +82,19 @@
           "enableBackgroundRecording": false,
           "enableBackgroundPlayback": true
         }
+      ],
+      [
+        "./modules/tazkeer-alarm/app.plugin.js",
+        {
+          "sounds": [
+            "./assets/adhan/alarm/adhan_full_mulla.caf",
+            "./assets/adhan/alarm/adhan_full_naif.caf",
+            "./assets/adhan/alarm/adhan_full_faisal.caf",
+            "./assets/adhan/alarm/adhan_full_faisal_fajr.caf",
+            "./assets/adhan/alarm/adhan_full_makkah_fajr.caf"
+          ],
+          "usage": "The adhan can ring as a full-screen alarm at each prayer time, like the Clock app's alarms. Alarms are set on this phone only."
+        }
       ]
     ],
     "experiments": {

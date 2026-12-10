@@ -107,6 +107,9 @@ export const muezzins: readonly Muezzin[] = [
   },
 ];
 
+/** The alarm sound file for a recording (iOS bundle; built by scripts/build_adhan_audio.sh). */
+export const alarmSound = (file: AdhanFile) => `adhan_full_${file.replace("-", "_")}.caf`;
+
 export const DEFAULT_MUEZZIN: MuezzinId = "mulla";
 
 export const isMuezzin = (v: unknown): v is MuezzinId => (muezzinIds as readonly unknown[]).includes(v);

@@ -24,6 +24,12 @@ export type AlertPrefs = {
   sound: "adhan" | "sound" | "silent";
   /** Whose adhan, when sound is "adhan". */
   muezzin: MuezzinId;
+  /**
+   * "alarm" rings the whole adhan as a full-screen alarm at the prayer time
+   * (iOS 26+ AlarmKit, where the phone has it); "notification" is a banner.
+   * Reminders before the prayer are always notifications.
+   */
+  style: "notification" | "alarm";
 };
 
 export const ALERTS_STORAGE_KEY = "tazkeer-alerts-v1";
@@ -33,6 +39,7 @@ export const defaultAlertPrefs: AlertPrefs = {
   before: 0,
   sound: "adhan",
   muezzin: DEFAULT_MUEZZIN,
+  style: "notification",
 };
 
 export function parseAlertPrefs(value: unknown): AlertPrefs {
@@ -45,6 +52,7 @@ export function parseAlertPrefs(value: unknown): AlertPrefs {
     // Saved before the adhan existed: "sound" stays the phone's sound.
     sound: v.sound === "silent" || v.sound === "sound" ? v.sound : "adhan",
     muezzin: isMuezzin(v.muezzin) ? v.muezzin : DEFAULT_MUEZZIN,
+    style: v.style === "alarm" ? "alarm" : "notification",
   };
 }
 

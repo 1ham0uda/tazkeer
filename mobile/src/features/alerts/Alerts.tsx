@@ -10,6 +10,8 @@ import { ALERTS_STORAGE_KEY, anyAlertOn, coveredUntil, parseAlertPrefs, planAler
 import { formatTime } from "@tazkeer/core/prayer/calc";
 import { countryDefault } from "@tazkeer/core/prayer/defaults";
 import { adhanChannel, clipName, hasClip } from "@/features/alerts/adhanAudio";
+import { alarmAuthorization, alarmsSupported, cancelAlarms, replaceAlarms } from "../../../modules/tazkeer-alarm";
+import { alarmSound, fullAdhan } from "@tazkeer/core/alerts/adhan";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { fill, minutesText } from "@/lib/i18n";
 import { readText, writeText } from "@/lib/kv";
@@ -19,6 +21,8 @@ const SIGNATURE_KEY = "tazkeer.alerts.signature";
 const UNTIL_KEY = "tazkeer.alerts.until";
 const CHANNEL_SOUND = "prayer";
 const CHANNEL_SILENT = "prayer-silent";
+/** Full-screen alarms kept waiting at once (about four days of prayers). */
+const MAX_ALARMS = 20;
 
 // Show the notification even when the app is open.
 Notifications.setNotificationHandler({
@@ -68,7 +72,7 @@ function soundFor(prefs: AlertPrefs, kind: "time" | "before"): { sound: string |
 
 export function AlertsProvider({ children }: { children: ReactNode }) {
   const { prefs: prayer } = usePrayerPrefs();
-  const { t, locale } = usePrefs();
+  const { t, locale, colors } = usePrefs();
   const [prefs, setPrefs] = useState<AlertPrefs>(() => {
     try {
       return parseAlertPrefs(JSON.parse(readText(ALERTS_STORAGE_KEY) ?? "null"));
@@ -103,6 +107,7 @@ export function AlertsProvider({ children }: { children: ReactNode }) {
       if (perm !== "granted" || !loc || !anyAlertOn(prefs)) {
         if (readText(SIGNATURE_KEY)) {
           await cancelPrayerAlerts();
+          await cancelAlarms();
           writeText(SIGNATURE_KEY, "");
           writeText(UNTIL_KEY, "");
           setUntil(null);
@@ -111,16 +116,42 @@ export function AlertsProvider({ children }: { children: ReactNode }) {
       }
       const defaults = countryDefault(loc.countryCode);
       const settings = { method: prayer.method ?? defaults.method, madhab: prayer.madhab ?? defaults.madhab, highLatitude: prayer.highLatitude };
-      const plan = planAlerts(new Date(), loc, settings, prefs);
+      let plan = planAlerts(new Date(), loc, settings, prefs);
+      // The prayer times ring as full-screen alarms when chosen and allowed (iOS 26+);
+      // otherwise everything is a notification.
+      const useAlarms = prefs.style === "alarm" && prefs.sound !== "silent" && alarmsSupported() && (await alarmAuthorization()) === "authorized";
+      if (useAlarms) {
+        const times = plan.filter((p) => p.kind === "time");
+        if (times.length > MAX_ALARMS) {
+          const end = times[MAX_ALARMS].fireAt.getTime();
+          plan = plan.filter((p) => p.fireAt.getTime() < end);
+        }
+      }
+      const notify = useAlarms ? plan.filter((p) => p.kind === "before") : plan;
       const a = t.app.alerts;
       const place = loc.source === "gps" ? fill(t.prayer.nearLabel, { city: loc.name }) : loc.name;
-      const signature = JSON.stringify([locale, prefs.sound, prefs.muezzin, hasClip(prefs.muezzin), place, plan.map((p) => `${p.id}@${p.fireAt.getTime()}`)]);
+      const signature = JSON.stringify([locale, prefs.sound, prefs.muezzin, useAlarms, hasClip(prefs.muezzin), place, plan.map((p) => `${p.id}@${p.fireAt.getTime()}`)]);
       const scheduled = await Notifications.getAllScheduledNotificationsAsync();
-      if (signature === readText(SIGNATURE_KEY) && scheduled.filter((n) => !n.identifier.startsWith("khatma:")).length === plan.length) return;
+      if (signature === readText(SIGNATURE_KEY) && scheduled.filter((n) => !n.identifier.startsWith("khatma:")).length === notify.length) return;
 
       await ensureChannels(a, prefs);
       await cancelPrayerAlerts();
-      for (const p of plan) {
+      if (useAlarms) {
+        await replaceAlarms(
+          plan
+            .filter((p) => p.kind === "time")
+            .map((p) => ({
+              epochSeconds: p.fireAt.getTime() / 1000,
+              title: fill(a.adhanTitle, { prayer: t.prayer.names[p.prayer] }),
+              stopLabel: a.alarmStop,
+              sound: prefs.sound === "adhan" ? alarmSound(fullAdhan(prefs.muezzin, p.prayer).file) : "",
+            })),
+          colors.brandPrimary,
+        );
+      } else {
+        await cancelAlarms();
+      }
+      for (const p of notify) {
         const name = t.prayer.names[p.prayer];
         const time = formatTime(p.prayerAt, loc.timeZone, locale);
         const snd = soundFor(prefs, p.kind);
@@ -146,7 +177,7 @@ export function AlertsProvider({ children }: { children: ReactNode }) {
     } finally {
       busy.current = false;
     }
-  }, [prayer, prefs, t, locale]);
+  }, [prayer, prefs, t, locale, colors.brandPrimary]);
 
   useEffect(() => {
     void reschedule();

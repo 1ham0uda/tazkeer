@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { MAX_SCHEDULED, defaultAlertPrefs, parseAlertPrefs, planAlerts, type AlertPrefs } from "@tazkeer/core/alerts/plan";
-import { adhanSources, fullAdhan, muezzins } from "@tazkeer/core/alerts/adhan";
+import { adhanSources, alarmSound, fullAdhan, muezzins } from "@tazkeer/core/alerts/adhan";
 import { computeDay } from "@tazkeer/core/prayer/calc";
 
 const cairo = { lat: 30.06, lon: 31.25, timeZone: "Africa/Cairo" };
 const settings = { method: "Egyptian", madhab: "shafi", highLatitude: "auto" } as const;
-const allOn: AlertPrefs = { on: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true }, before: 0, sound: "sound", muezzin: "mulla" };
+const allOn: AlertPrefs = { on: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true }, before: 0, sound: "sound", muezzin: "mulla", style: "notification" };
 
 describe("prayer alert planning", () => {
   it("plans nothing when every prayer is off", () => {
@@ -51,7 +51,9 @@ describe("prayer alert planning", () => {
       before: 0,
       sound: "adhan",
       muezzin: "mulla",
+      style: "notification",
     });
+    expect(parseAlertPrefs({ style: "alarm" }).style).toBe("alarm");
     expect(parseAlertPrefs({ before: 15, sound: "silent" }).before).toBe(15);
     // Saved before the adhan existed: the phone's sound stays chosen.
     expect(parseAlertPrefs({ sound: "sound" }).sound).toBe("sound");
@@ -71,6 +73,11 @@ describe("adhan choice", () => {
       expect(a.url).toMatch(/^https:\/\/archive\.org\/details\//);
       expect(a.licenceUrl).toMatch(/^https:\/\/creativecommons\.org\//);
     }
+  });
+
+  it("names alarm sounds as the build script writes them", () => {
+    expect(alarmSound("makkah-fajr")).toBe("adhan_full_makkah_fajr.caf");
+    expect(alarmSound("mulla")).toBe("adhan_full_mulla.caf");
   });
 
   it("uses a Fajr recording for Fajr", () => {

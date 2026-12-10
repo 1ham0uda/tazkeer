@@ -1,6 +1,7 @@
 {
   "ios": {
     "CFBundleDisplayName": "Tazkeer",
-    "NSLocationWhenInUseUsageDescription": "Your location is used on this phone to calculate prayer times and the Qibla direction, and for the compass heading. It is not sent anywhere."
+    "NSLocationWhenInUseUsageDescription": "Your location is used on this phone to calculate prayer times and the Qibla direction, and for the compass heading. It is not sent anywhere.",
+    "NSAlarmKitUsageDescription": "The adhan can ring as a full-screen alarm at each prayer time, like the Clock app's alarms. Alarms are set on this phone only."
   }
 }
