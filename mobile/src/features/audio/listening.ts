@@ -8,8 +8,9 @@
 // each other. Time kept before signing in joins the account once.
 import { addListening, addTo, emptyListening, isEmptyListening, KEEP_DAYS, parseListeningValue, type Buckets, type ListeningData } from "@tazkeer/core/audio/listening-data";
 import { api } from "@/features/account/api";
-import { signedIn } from "@/features/account/session";
+import { signedIn, useAccount } from "@/features/account/session";
 import { markDirty } from "@/features/sync/dirty";
+import { useMemo, useSyncExternalStore } from "react";
 import { createStore } from "@/lib/store";
 
 const parse = (v: unknown) => parseListeningValue(v);
@@ -73,6 +74,16 @@ export const subscribeListening = (l: () => void) => {
   };
 };
 
+/** The record in a component; re-renders when it changes or the user signs in or out. */
+export function useListeningRecord(): ListeningData {
+  const account = useAccount();
+  const g = useSyncExternalStore(guest.subscribe, guest.get);
+  const u = useSyncExternalStore(unsent.subscribe, unsent.get);
+  const r = useSyncExternalStore(remote.subscribe, remote.get);
+  const signed = !!account;
+  return useMemo(() => (signed ? addListening(r, u) : g), [signed, g, u, r]);
+}
+
 // ---- Account sync (called by the sync engine) ----------------------------------
 
 /** Sends unsent time (and, once, time from before signing in), then fetches the account's totals. */
@@ -108,4 +119,14 @@ export function forgetListening() {
   unsent.set(emptyListening());
   remote.set(emptyListening());
   guest.set(emptyListening());
+}
+
+/** The "clear" button in the tracker: the account's time when signed in, the phone's otherwise. */
+export async function clearListening(): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (signedIn()) {
+    const r = await api("/api/listening", { method: "DELETE" });
+    if (!r.ok) return { ok: false, error: r.error };
+  }
+  forgetListening();
+  return { ok: true };
 }

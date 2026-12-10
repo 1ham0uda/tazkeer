@@ -5,7 +5,8 @@ import { api, hasAuthHint } from "@/features/account/client";
 import { localDate } from "@/features/tracker/definitions";
 import { addListening, addTo as add, emptyListening, isEmptyListening, KEEP_DAYS, parseListeningValue, type Buckets, type ListeningData } from "./listening-data";
 
-export type { Buckets, ListeningData } from "./listening-data";
+export type { Buckets, ListeningData, ListeningSummary } from "./listening-data";
+export { durationParts, summarizeListening } from "./listening-data";
 
 /**
  * Listening time by day, reciter and surah: wall-clock time while audio actually plays.
@@ -191,50 +192,4 @@ function current(): ListeningData | null {
 export function useListening(): ListeningData | null {
   const v = useSyncExternalStore(subscribe, () => version, () => -1);
   return useMemo(() => (v === -1 ? null : current()), [v]);
-}
-
-// --- summaries -----------------------------------------------------------------
-
-export type ListeningSummary = {
-  total: number;
-  reciters: { id: string; seconds: number; surahs: { surah: number; seconds: number }[] }[];
-  surahs: { surah: number; seconds: number; reciters: { id: string; seconds: number }[] }[];
-};
-
-/** Totals between two dates (inclusive), or over everything when no range is given. */
-export function summarizeListening(d: ListeningData, range?: { from: string; to: string }): ListeningSummary {
-  const all: Buckets = {};
-  if (!range) for (const [k, s] of Object.entries(d.old)) add(all, k, s);
-  for (const [day, b] of Object.entries(d.days)) {
-    if (range && (day < range.from || day > range.to)) continue;
-    for (const [k, s] of Object.entries(b)) add(all, k, s);
-  }
-  const byReciter = new Map<string, Map<number, number>>();
-  const bySurah = new Map<number, Map<string, number>>();
-  let total = 0;
-  for (const [k, s] of Object.entries(all)) {
-    const [id, n] = k.split("|");
-    const surah = Number(n);
-    total += s;
-    if (!byReciter.has(id)) byReciter.set(id, new Map());
-    byReciter.get(id)!.set(surah, (byReciter.get(id)!.get(surah) ?? 0) + s);
-    if (!bySurah.has(surah)) bySurah.set(surah, new Map());
-    bySurah.get(surah)!.set(id, (bySurah.get(surah)!.get(id) ?? 0) + s);
-  }
-  const sum = (m: Map<unknown, number>) => [...m.values()].reduce((a, b) => a + b, 0);
-  return {
-    total,
-    reciters: [...byReciter]
-      .map(([id, m]) => ({ id, seconds: sum(m), surahs: [...m].map(([surah, seconds]) => ({ surah, seconds })).sort((a, b) => b.seconds - a.seconds) }))
-      .sort((a, b) => b.seconds - a.seconds),
-    surahs: [...bySurah]
-      .map(([surah, m]) => ({ surah, seconds: sum(m), reciters: [...m].map(([id, seconds]) => ({ id, seconds })).sort((a, b) => b.seconds - a.seconds) }))
-      .sort((a, b) => b.seconds - a.seconds),
-  };
-}
-
-/** "2 h 5 min" style parts; under a minute shows seconds. */
-export function durationParts(seconds: number): { h: number; m: number; s: number } {
-  const t = Math.round(seconds);
-  return { h: Math.floor(t / 3600), m: Math.floor((t % 3600) / 60), s: t % 60 };
 }

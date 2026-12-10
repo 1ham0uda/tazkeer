@@ -122,6 +122,14 @@ const arApp = {
   locationOff: "إذن الموقع مغلق لتطبيق تذكير. يمكنك تشغيله من إعدادات الهاتف، أو البحث عن مدينتك.",
   servicesOff: "خدمات الموقع مغلقة في الهاتف. شغّلها من الإعدادات، أو ابحث عن مدينتك.",
   calibrate: "دقة البوصلة منخفضة الآن. حرّك الهاتف في الهواء على شكل الرقم 8.",
+  khatmaReminder: {
+    label: "ذكّرني بورد اليوم",
+    lead: "تنبيه هادئ في الوقت الذي تختاره، فيه ما بقي من ورد اليوم. لا يظهر إذا أتممت ورد اليوم، ويُجدول على هذا الهاتف فقط.",
+    time: "الوقت",
+    earlier: "أبكر",
+    later: "أبعد",
+    denied: "التنبيهات مغلقة لتطبيق تذكير. شغّلها من إعدادات الهاتف.",
+  },
   alerts: {
     title: "تنبيهات الصلاة",
     open: "تنبيهات الصلاة",
@@ -255,6 +263,14 @@ const enApp: typeof arApp = {
   locationOff: "Location access is off for Tazkeer. You can turn it on in the phone's settings, or search for your city.",
   servicesOff: "Location services are off on this phone. Turn them on in Settings, or search for your city.",
   calibrate: "Compass accuracy is low right now. Move the phone in a figure 8.",
+  khatmaReminder: {
+    label: "Remind me of today's portion",
+    lead: "A quiet notification at the time you choose, with what is left of today's portion. It doesn't appear once today's portion is read, and it is scheduled on this phone only.",
+    time: "Time",
+    earlier: "Earlier",
+    later: "Later",
+    denied: "Notifications are off for Tazkeer. Turn them on in the phone's settings.",
+  },
   alerts: {
     title: "Prayer notifications",
     open: "Prayer notifications",
@@ -285,6 +301,8 @@ function forPhone(core: Core, phone: {
   compassUnavailable: string;
   needPermission: string;
   adjustHint: string;
+  trackerClear: string;
+  listeningNote: string;
 }) {
   return {
     ...core,
@@ -296,6 +314,7 @@ function forPhone(core: Core, phone: {
     },
     qibla: { ...core.qibla, compassUnavailable: phone.compassUnavailable, needPermission: phone.needPermission },
     hijri: { ...core.hijri, adjust: { ...core.hijri.adjust, hint: phone.adjustHint } },
+    tracker: { ...core.tracker, clearConfirm: phone.trackerClear, listening: { ...core.tracker.listening, localNote: phone.listeningNote } },
   };
 }
 
@@ -308,6 +327,8 @@ const ar = {
     compassUnavailable: "لا تتوفر بوصلة على هذا الهاتف. استخدم الدرجة المكتوبة مع أي بوصلة.",
     needPermission: "لعرض اتجاه القبلة على بوصلة هاتفك، اضغط الزر ثم اسمح بالوصول إلى الموقع. يستخدمه الهاتف لمعرفة اتجاهه، ولا يُرسل إلى أي جهة.",
     adjustHint: "إذا بدأ الشهر في بلدك (بالرؤية مثلًا) في يوم مختلف عن تقويم أم القرى، عدّل التاريخ هنا. يُطبَّق على كل التواريخ الهجرية في التطبيق.",
+    trackerClear: "سيُحذف كل ما سجّلته على هذا الهاتف نهائيًا.",
+    listeningNote: "إذا سجّلت الدخول تُحفظ مدة الاستماع في حسابك وتُجمع من كل أجهزتك؛ وإلا تبقى على هذا الهاتف. تُحسب الدقائق التي يعمل فيها الصوت فعلًا.",
   }),
   app: arApp,
 };
@@ -321,6 +342,8 @@ const en: typeof ar = {
     compassUnavailable: "No compass is available on this phone. Use the degrees shown with any compass.",
     needPermission: "To show the Qibla on your phone's compass, tap the button and allow location access. The phone uses it to know its heading; it is not sent anywhere.",
     adjustHint: "If the month in your country (for example by moon sighting) starts on a different day than the Umm al-Qura calendar, adjust it here. It applies to every Hijri date in the app.",
+    trackerClear: "Everything you recorded on this phone will be deleted permanently.",
+    listeningNote: "When you are signed in, listening time is saved in your account and added up from all your devices; otherwise it stays on this phone. Only the minutes the audio actually plays are counted.",
   }),
   app: enApp,
 };

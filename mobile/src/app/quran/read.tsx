@@ -16,6 +16,7 @@ import { AyahRun } from "@/features/quran/AyahRun";
 import { AyahSheet, type Selected } from "@/features/quran/AyahSheet";
 import { TEXT_SIZES, bookmarks, isBookmarked, readerPrefs, saveLastPlace, toggleBookmark } from "@/features/quran/reading";
 import { fill } from "@/lib/i18n";
+import { PageReadToggle } from "@/features/tracker/PageReadToggle";
 import { usePrefs } from "@/lib/prefs";
 import { Button, IconButton, Row, Txt, useArabicStyle } from "@/lib/ui";
 
@@ -143,6 +144,7 @@ const PageView = memo(function PageView({ page, width, size, highlight, playing,
           </View>
         ))}
       </View>
+      <PageReadToggle page={page.p} />
     </ScrollView>
   );
 });

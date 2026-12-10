@@ -8,6 +8,7 @@ import { View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AlertsProvider } from "@/features/alerts/Alerts";
 import { PlayerBar } from "@/features/audio/PlayerBar";
+import { KhatmaReminderSync } from "@/features/tracker/KhatmaReminder";
 import { startSync } from "@/features/sync/engine";
 import { PrayerPrefsProvider } from "@/features/prayer/PrayerPrefs";
 import { PrefsProvider, usePrefs } from "@/lib/prefs";
@@ -44,6 +45,7 @@ function Shell() {
         <Stack.Screen name="(tabs)" />
       </Stack>
       {!inTabs && <PlayerBar bottomInset />}
+      <KhatmaReminderSync />
     </View>
   );
 }

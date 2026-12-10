@@ -43,6 +43,12 @@ async function readPermission(): Promise<Permission> {
   return p.canAskAgain ? (p.status === "undetermined" ? "unknown" : "denied") : "blocked";
 }
 
+/** Cancels the prayer notifications only; other reminders (the khatma plan's, ids "khatma:…") stay. */
+async function cancelPrayerAlerts() {
+  const all = await Notifications.getAllScheduledNotificationsAsync();
+  await Promise.all(all.filter((n) => !n.identifier.startsWith("khatma:")).map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)));
+}
+
 async function ensureChannels(t: { soundOn: string; soundOff: string }) {
   if (Platform.OS !== "android") return;
   await Notifications.setNotificationChannelAsync(CHANNEL_SOUND, { name: t.soundOn, importance: Notifications.AndroidImportance.HIGH, sound: "default" });
@@ -85,7 +91,7 @@ export function AlertsProvider({ children }: { children: ReactNode }) {
       const loc = prayer.location;
       if (perm !== "granted" || !loc || !anyAlertOn(prefs)) {
         if (readText(SIGNATURE_KEY)) {
-          await Notifications.cancelAllScheduledNotificationsAsync();
+          await cancelPrayerAlerts();
           writeText(SIGNATURE_KEY, "");
           writeText(UNTIL_KEY, "");
           setUntil(null);
@@ -99,10 +105,10 @@ export function AlertsProvider({ children }: { children: ReactNode }) {
       const place = loc.source === "gps" ? fill(t.prayer.nearLabel, { city: loc.name }) : loc.name;
       const signature = JSON.stringify([locale, prefs.sound, place, plan.map((p) => `${p.id}@${p.fireAt.getTime()}`)]);
       const scheduled = await Notifications.getAllScheduledNotificationsAsync();
-      if (signature === readText(SIGNATURE_KEY) && scheduled.length === plan.length) return;
+      if (signature === readText(SIGNATURE_KEY) && scheduled.filter((n) => !n.identifier.startsWith("khatma:")).length === plan.length) return;
 
       await ensureChannels(a);
-      await Notifications.cancelAllScheduledNotificationsAsync();
+      await cancelPrayerAlerts();
       for (const p of plan) {
         const name = t.prayer.names[p.prayer];
         const time = formatTime(p.prayerAt, loc.timeZone, locale);

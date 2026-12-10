@@ -13,6 +13,8 @@ import { api } from "./api";
 import { clearSession, markExpired, saveSession, updateAccount, type AccountUser } from "./session";
 import { forgetListening } from "@/features/audio/listening";
 import { stop as stopRecitation } from "@/features/audio/player";
+import { clearFasting } from "@/features/tracker/fasting";
+import { clearTracker } from "@/features/tracker/store";
 
 export type Me = AccountUser & { verified: boolean; reminders: boolean; unreadReplies: number };
 type AuthReply = { email: string; displayName: string; token?: string };
@@ -50,6 +52,8 @@ export async function requestReset(email: string, locale: Locale): Promise<strin
 function forgetPrivateData() {
   stopRecitation();
   forgetListening();
+  clearTracker();
+  clearFasting();
   clearCounts();
   clearTasbih();
   bookmarks.set([]);

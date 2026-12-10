@@ -1,6 +1,7 @@
 // Account sync on the phone (stage M4), with the website's documents and rules
 // (ADR 0008, 0010, 0015): today's counts, tasbih, prayer choices, settings,
-// Quran bookmarks, the last reading place and listening time (stage M5).
+// Quran bookmarks, the last reading place, listening time (stage M5), and the
+// tracker record and qada count (stage M6).
 //
 // - Whole documents: the newer copy wins. Changes not yet sent from this
 //   phone are merged instead of dropped (counts: larger value per key;
@@ -14,11 +15,13 @@
 // Nothing is sent while signed out.
 import { parsePrefsValue, type PrayerPrefs } from "@tazkeer/core/prayer/prefs";
 import { parseSettings } from "@tazkeer/core/sync/settings";
-import { countsName, maxMerge, mergeTasbih, parseCounts, parseTasbih, type Counts, type Tasbih } from "@tazkeer/core/sync/state";
+import { countsName, maxMerge, mergeTasbih, parseCounts, parseFasting, parseTasbih, type Counts, type Fasting, type Tasbih } from "@tazkeer/core/sync/state";
 import { AppState } from "react-native";
 import { useSyncExternalStore } from "react";
 import { api } from "@/features/account/api";
 import { syncListening } from "@/features/audio/listening";
+import { fastingDoc, setFastingFromAccount } from "@/features/tracker/fasting";
+import { syncTracker } from "@/features/tracker/store";
 import { signedIn } from "@/features/account/session";
 import { countsToday, setCountsFromAccount } from "@/features/counts/counts";
 import { applyPrayerFromAccount, prayerUpdatedAt, readPrayerPrefs } from "@/features/prayer/PrayerPrefs";
@@ -96,6 +99,17 @@ async function syncPrayer() {
   }
 }
 
+async function syncFasting() {
+  const remote = await getState<Fasting>("fasting");
+  const local = fastingDoc();
+  clearDirty("fasting");
+  if (remote.updatedAt > local.updatedAt) setFastingFromAccount(remote.data ? parseFasting(remote.data) : null, remote.updatedAt);
+  else if (local.updatedAt > remote.updatedAt && local.value) {
+    const newer = await putState("fasting", local.value, local.updatedAt);
+    if (newer) setFastingFromAccount(newer.data ? parseFasting(newer.data) : null, newer.updatedAt);
+  }
+}
+
 async function syncSettings() {
   const remote = await getState<unknown>("settings");
   applySettings(parseSettings(remote.data) ?? {});
@@ -150,6 +164,9 @@ async function syncPosition() {
 const RUNNERS: Record<DocName, (join: boolean) => Promise<void>> = {
   // Listening time is added up by the account, so joining needs no special case.
   listening: () => syncListening((msg) => new Offline(msg)),
+  // The tracker sends its queue in order, then takes the account's copy (like the website).
+  tracker: () => syncTracker((msg) => new Offline(msg)),
+  fasting: syncFasting,
   counts: syncCounts,
   tasbih: syncTasbih,
   prayer: syncPrayer,

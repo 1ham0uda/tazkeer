@@ -11,6 +11,7 @@ export default function More() {
   const items: { icon: IconName; title: string; href: Href }[] = [
     { icon: "search", title: t.siteSearch.title, href: "/search" },
     { icon: "user", title: account ? fill(t.account.greeting, { name: account.displayName }) : t.account.logIn, href: "/account" },
+    { icon: "check", title: t.nav.tracker, href: "/tracker" },
     { icon: "calendar", title: t.hijri.page.title, href: "/hijri" },
     { icon: "headphones", title: t.audio.title, href: "/listen" },
     { icon: "book", title: t.nav.hadith, href: "/hadith" },

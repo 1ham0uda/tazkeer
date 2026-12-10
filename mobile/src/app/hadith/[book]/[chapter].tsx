@@ -7,7 +7,10 @@ import { useEffect, useRef, useState } from "react";
 import { Share, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { Hadith } from "@tazkeer/core/hadith/pack";
+import { hadithId } from "@tazkeer/core/hadith/ids";
+import { localDate } from "@tazkeer/core/tracker/definitions";
 import { HadithSource } from "@/features/hadith/HadithSource";
+import { TrackCheck } from "@/features/tracker/TrackCheck";
 import { HadithPackError, loadChapter, type PackError } from "@/features/hadith/pack";
 import { useBook } from "@/features/hadith/useBook";
 import { ARABIC_FONT } from "@/features/quran/font";
@@ -112,6 +115,7 @@ export default function HadithChapter() {
               <View style={styles.head}>
                 <Txt tone="secondary" size="small" style={{ flex: 1 }}>{fill(h.copyNumber, { n: nf.format(x.n) })}</Txt>
                 <Button kind="link" label={t.app.hadithPack.share} onPress={() => share(x)} />
+                <TrackCheck entry={{ kind: "hadith", ref: hadithId(slug, x.n), period: "", on: localDate() }} label={h.read} a11yLabel={fill(h.readLabel, { n: nf.format(x.n) })} />
               </View>
               <Text selectable style={StyleSheet.flatten([ar, { fontFamily: ARABIC_FONT, fontSize: 22, lineHeight: 42, color: colors.textPrimary }])}>{x.ar}</Text>
               {translation && (

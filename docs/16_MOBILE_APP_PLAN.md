@@ -121,7 +121,7 @@ Each stage ends with something that runs on a phone, in both languages and both 
     - one search across Quran, hadith, adhkar and Names, like the website's, but on the phone with no connection (adhkar and Names matching moved to `packages/core/src/search/sections.ts`, used by both);
     - opening a search result goes to the exact ayah, hadith or dhikr;
     - phone-only additions: the screen stays on while reading Quran and hadith, sharing a hadith through the phone's share sheet, and everything works offline.
-  - Waiting for later stages, as on the website: listening (M5) and the "read" marks and tracker (M6).
+  - Later stages added, as on the website: listening (M5) and the "read" marks and tracker (M6).
   - Left: checking everything on real iPhone and Android phones (planned at the end).
 
 ### M4 — Account and sync
@@ -134,7 +134,7 @@ Each stage ends with something that runs on a phone, in both languages and both 
   - server: app sessions with bearer tokens (ADR 0020, approved 10 December 2026); tested against a local copy of the website (sign-up, sign-in, documents, bookmarks, a request with an Origin being refused, sign-out of one session, account deletion);
   - app: log in, create an account, password-reset link, name, password, reminder emails, sign-out and account deletion in the app; messages open on the website;
   - sync: today's counts, tasbih, prayer choices (coordinates rounded to about 1 km), settings (theme, text size, notes shown, Hijri adjustment), bookmarks and the last reading place, with the website's rules; changes made offline are kept and sent later (after a change, when the app returns, and every minute while something waits);
-  - waiting for later stages: tracker and fasting (M6) and listening time (M5) sync when those features arrive in the app;
+  - tracker and fasting (M6) and listening time (M5) sync since those stages;
   - checked on the iOS simulator against a local copy of the website: first sign-in merges the phone and the account both ways (bookmarks, reading place, tasbih lists, theme and text size; rounded location sent up); a bookmark added with the server down stayed queued, was sent once the server was back, and the queue emptied;
   - left: checks on real iOS and Android phones, and the same round against the live website.
 
@@ -158,6 +158,13 @@ Each stage ends with something that runs on a phone, in both languages and both 
 - Tracker screens, khatma plans with today's portion, fasting and qada, and listening statistics.
 - Optional local reminder for the day's khatma portion, with the same gentle rules as the reminder emails (ADR 0017), on the phone instead of by email.
 - **Done when:** the same record shows the same numbers on the phone and on the website.
+- Progress (2026-12-10):
+  - tracker screen like the website's: the day (prayers, daily and after-prayer adhkar, fasts, pages, hadith and tasbih counts), Quran progress with the khatma and its plan, hadith books read, Ramadan and qada fasts, listening time by reciter and by surah, and totals over the week, month and a prayer calendar; all from `packages/core` (the listening summary moved there from the website so both use the same code);
+  - marks where the user reads, as on the website: "I prayed" on the prayer times (only once the time has begun), the adhkar session (recorded by itself when every dhikr is done), "I read this page" under each Mushaf page, and "Read" on each hadith;
+  - sync: the tracker and fasting documents follow the account with the website's rules (marks queued offline and sent in batches; the newer fasting record wins); signing out removes them from the phone;
+  - phone-only: an optional daily reminder for the khatma plan at a chosen time, scheduled on the phone, saying what is left of today's portion and skipped once it is read; permission is asked when it is turned on; it never claims delivery is guaranteed. Prayer notifications no longer cancel it (they keep up to 60 of iOS's 64 slots, so the reminder covers the next three days and is redone when the app opens and when a page is marked);
+  - wording that said "this browser" says "this phone" in the app;
+  - checked: typecheck, and every changed screen builds in Metro; left: the screens on the simulator and real phones, and the same record on the phone and the website side by side.
 
 ### M7 — Phone-only extras
 - Home-screen widgets: next prayer with countdown, and today's khatma portion.

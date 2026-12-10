@@ -6,10 +6,12 @@ import { formatHijri, toHijri } from "@tazkeer/core/hijri/hijri";
 import { addDays, computeDay, dateInZone, formatTime, nextPrayer, type YMD } from "@tazkeer/core/prayer/calc";
 import { countryDefault } from "@tazkeer/core/prayer/defaults";
 import { prayerKeys, type MadhabKey, type MethodKey } from "@tazkeer/core/prayer/methods";
+import { PRAYERS } from "@tazkeer/core/tracker/definitions";
 import { countryName } from "@/features/prayer/cities";
 import { Countdown } from "@/features/prayer/Countdown";
 import { LocationChooser } from "@/features/prayer/LocationChooser";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
+import { TrackCheck } from "@/features/tracker/TrackCheck";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { Button, Card, IconButton, Note, Screen, Txt } from "@/lib/ui";
@@ -60,6 +62,7 @@ function TimesView() {
   const times = useMemo(() => computeDay(loc.lat, loc.lon, ymd, settings), [loc.lat, loc.lon, key, settings]); // eslint-disable-line react-hooks/exhaustive-deps
   const tomorrow = useMemo(() => computeDay(loc.lat, loc.lon, addDays(ymd, 1), settings), [loc.lat, loc.lon, key, settings]); // eslint-disable-line react-hooks/exhaustive-deps
   const next = dayOffset === 0 ? nextPrayer(now, times, tomorrow) : null;
+  const dayStr = `${ymd.year}-${String(ymd.month).padStart(2, "0")}-${String(ymd.day).padStart(2, "0")}`;
   const country = countryName(loc.countryCode, locale);
   const anyMissing = prayerKeys.some((k) => times[k] === null);
   const dateInstant = times.dhuhr ?? new Date(Date.UTC(ymd.year, ymd.month - 1, ymd.day, 12));
@@ -115,7 +118,6 @@ function TimesView() {
           return (
             <View
               key={k}
-              accessible
               style={StyleSheet.flatten([
                 styles.timeRow,
                 i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.borderSubtle },
@@ -126,6 +128,16 @@ function TimesView() {
               <Txt tone={k === "sunrise" ? "secondary" : "primary"} style={{ fontWeight: isNext ? "700" : "600", fontVariant: ["tabular-nums"] }}>
                 {at ? formatTime(at, loc.timeZone, locale) : p.unavailableTime}
               </Txt>
+              {(PRAYERS as readonly string[]).includes(k) && (
+                <TrackCheck
+                  compact
+                  entry={{ kind: "prayer", ref: k, period: dayStr, on: dayStr }}
+                  label={fill(t.tracker.markPrayed, { prayer: p.names[k] })}
+                  // Only once the prayer's time has begun (as the website).
+                  disabled={dayOffset > 0 || (dayOffset === 0 && (!at || at.getTime() > now.getTime()))}
+                />
+              )}
+              {k === "sunrise" && <View style={{ width: 36 }} />}
             </View>
           );
         })}
@@ -154,5 +166,5 @@ const styles = StyleSheet.create({
   center: { textAlign: "center" },
   dayNav: { flexDirection: "row", alignItems: "center", gap: 8 },
   badge: { borderRadius: 999, paddingHorizontal: 10, overflow: "hidden", fontWeight: "600" },
-  timeRow: { flexDirection: "row", alignItems: "center", paddingVertical: 14, paddingHorizontal: 8, minHeight: 52 },
+  timeRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 14, paddingHorizontal: 8, minHeight: 52 },
 });

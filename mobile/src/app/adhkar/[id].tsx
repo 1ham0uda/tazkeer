@@ -4,9 +4,12 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useRef, useState } from "react";
 import { Linking, Pressable, StyleSheet, Text, View, type ScrollViewInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { AFTER_PRAYER, MORNING_EVENING, SESSIONS, adhkarManifest, loadCategory, type Dhikr, type SessionSlug } from "@/content/adhkar";
+import { localDate, type AdhkarRef } from "@tazkeer/core/tracker/definitions";
+import { AFTER_PRAYER, MORNING_EVENING, SESSIONS, SLEEP, WAKING, adhkarManifest, loadCategory, type Dhikr, type SessionSlug } from "@/content/adhkar";
 import { countKey, resetKeys, tap, useCounts } from "@/features/counts/counts";
 import { ARABIC_FONT } from "@/features/quran/font";
+import { TrackCheck } from "@/features/tracker/TrackCheck";
+import { isDone, mark, useTrackerState } from "@/features/tracker/store";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { Back, Button, Card, Choice, IconButton, Row, Screen, Txt, useArabicStyle } from "@/lib/ui";
@@ -25,13 +28,26 @@ export default function AdhkarChapter() {
   const counts = useCounts();
   const session = (SESSIONS as readonly string[]).includes(id) ? (id as SessionSlug) : null;
   const category = loadCategory(session ? MORNING_EVENING : Number(id));
-  const [prayer, setPrayer] = useState<(typeof PRAYERS)[number]>("fajr");
+  const tracker = useTrackerState();
+  const today = localDate();
+  // After-prayer: by default the first prayer whose adhkar are not yet recorded today (as the website).
+  const [chosen, setPrayer] = useState<(typeof PRAYERS)[number] | null>(null);
+  const prayer = chosen ?? PRAYERS.find((p) => !isDone(tracker.entries, { kind: "adhkar", ref: `after_${p}`, period: today })) ?? "fajr";
   if (!category) return <Screen><Back /></Screen>;
   const isAfterPrayer = category.id === AFTER_PRAYER;
   const sessionKey = session ?? (isAfterPrayer ? prayer : "");
   const keyOf = (d: Dhikr) => countKey(category.id, sessionKey, d.id);
   const countOf = (d: Dhikr) => Math.min(counts[keyOf(d)] ?? 0, d.repeat);
   const done = category.items.filter((d) => countOf(d) >= d.repeat).length;
+  const ref: AdhkarRef | undefined = session ?? (isAfterPrayer ? (`after_${prayer}` as AdhkarRef) : category.id === WAKING ? "waking" : category.id === SLEEP ? "sleep" : undefined);
+  const trackEntry = ref ? ({ kind: "adhkar", ref, period: today, on: today } as const) : null;
+  const trackName = ref ? t.tracker.adhkar[ref] : "";
+  const onTap = (d: Dhikr) => {
+    // Read the counts tap() returns, not this render's: taps can come faster than renders.
+    const next = tap(keyOf(d), d.repeat);
+    const finished = category.items.every((x) => Math.min(next[keyOf(x)] ?? 0, x.repeat) >= x.repeat);
+    if (finished && trackEntry && !isDone(tracker.entries, trackEntry)) mark(trackEntry, true);
+  };
   const repeatLabel = (n: number) => (n === 1 ? a.repeatOnce : n === 2 ? a.repeatTwice : fill(a.repeat, { n: nf.format(n) }));
   const m = adhkarManifest().adhkar;
   const [before, after] = fill(a.source, {
@@ -96,7 +112,7 @@ export default function AdhkarChapter() {
                 accessibilityState={{ disabled: finished }}
                 accessibilityLabel={fill(a.tapLabel, { n: nf.format(i + 1), count: nf.format(count), total: nf.format(d.repeat) })}
                 disabled={finished}
-                onPress={() => tap(keyOf(d), d.repeat)}
+                onPress={() => onTap(d)}
                 style={({ pressed }) => StyleSheet.flatten([styles.counter, { backgroundColor: finished ? colors.bgSubtle : colors.brandPrimary, opacity: pressed ? 0.8 : 1 }])}
               >
                 {finished ? (
@@ -117,7 +133,13 @@ export default function AdhkarChapter() {
         );
       })}
 
-      {done === category.items.length && <Txt style={{ fontWeight: "600" }}>{a.allDone}</Txt>}
+      {done === category.items.length && <Txt style={{ fontWeight: "600" }}>{trackEntry ? fill(a.allDoneTracked, { session: trackName }) : a.allDone}</Txt>}
+      {trackEntry && (
+        <Row>
+          <TrackCheck entry={trackEntry} label={fill(a.markTracker, { session: trackName })} />
+          <Button kind="link" label={a.trackerLink} onPress={() => router.push("/tracker")} />
+        </Row>
+      )}
       {session && <Button icon={other === "morning" ? "sun" : "moon"} label={a.sessionTitle[other]} onPress={() => router.replace({ pathname: "/adhkar/[id]", params: { id: other } })} />}
       <Txt tone="secondary" size="small">{t.app.adhkarCounts}</Txt>
       <View style={{ gap: 6 }}>
