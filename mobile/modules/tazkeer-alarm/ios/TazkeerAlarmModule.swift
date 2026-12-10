@@ -14,6 +14,8 @@ struct AdhanAlarm: Record {
   @Field var stopLabel: String = ""
   /** A sound file in the app bundle (caf/wav). */
   @Field var sound: String = ""
+  /// Android only (its notification channel); unused here.
+  @Field var channel: String = ""
 }
 
 #if canImport(AlarmKit)

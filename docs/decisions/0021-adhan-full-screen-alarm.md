@@ -21,13 +21,25 @@ The owner asked for the adhan to appear "like a phone call" at the prayer time. 
 - The alarm sounds are the whole adhan as CAF (IMA4) files, copied into the app bundle by the module's config plugin. Their sources and licences are in docs/03 §4.7.
 - No extra buttons yet (no "open the app" action). Custom buttons need App Intents compiled into the app target, which comes later if wanted.
 
+## Android (added 10 December 2026, owner asked to start it) — Proposed
+
+- Same choice and same JavaScript API, in the same local module (`mobile/modules/tazkeer-alarm/android`, Kotlin, no new dependency).
+- At the prayer time an exact alarm (`AlarmManager.setAlarmClock`) posts an alarm notification. Its channel plays the whole adhan through the alarm stream, so it is heard on silent. It opens a full-screen page over the lock screen with the prayer name and a Stop button. There is one channel per recording, because a channel's sound is fixed. The adhan plays once, without looping.
+- Permissions, all asked for when the alarm is picked:
+  - notifications;
+  - "Alarms & reminders" (`SCHEDULE_EXACT_ALARM`). Android has no prompt for it, so the app opens the system page and checks again on return. `USE_EXACT_ALARM` is not used, because Google Play keeps it for alarm-clock and calendar apps.
+  - Full screen (`USE_FULL_SCREEN_INTENT`): since Android 14, Play grants it by default only to calling and alarm apps. If it is off, the adhan still rings in full as a notification, and the screen offers a link to allow full screen. The Play Console declaration for this permission must be filled in before release.
+- The waiting alarms are kept on the phone and set again after a restart, an app update, or when the exact-alarm permission is given back.
+- The full adhan files are copied into `res/raw` by the module's config plugin (`androidSounds` in app.json).
+- **Not built or run yet.** There is no Android SDK on the development Mac (Android testing deferred, see docs/16). Needs: a first build, then a test on an Android 14+ phone (locked and unlocked, silent mode, Do Not Disturb, after a restart).
+
 ## Checked
 
 - 10 December 2026, iPhone simulator (iOS 27.2): a test alarm (`tazkeer://dev-alarm`, development builds only) fired at its time with the lock screen on. The owner heard the whole adhan and confirmed it works.
 
 ## Not done yet
 
-- Android full-screen adhan. It needs a native full-screen-intent notification and an activity, and a Google Play policy check.
+- Android: written, not yet built or tested (see the Android section).
 - Tests on real iPhones: alarms when the app has been closed for days, after a restart, and after a time-zone change. Also: how AlarmKit treats a sound longer than the alert, whether it repeats or stops when the file ends.
 
 ## Consequences

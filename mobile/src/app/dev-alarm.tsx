@@ -17,7 +17,7 @@ export default function DevAlarm() {
 
   async function ring() {
     if (!__DEV__) return setStatus("Development builds only.");
-    if (!alarmsSupported()) return setStatus("AlarmKit is not available here (iOS 26+).");
+    if (!alarmsSupported()) return setStatus("Full-screen alarms are not available here (iOS 26+ or Android 8+).");
     const auth = await requestAlarmAuthorization();
     if (auth !== "authorized") return setStatus(`Alarm permission: ${auth}`);
     const n = await replaceAlarms(

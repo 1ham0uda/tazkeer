@@ -93,7 +93,14 @@
             "./assets/adhan/alarm/adhan_full_faisal_fajr.caf",
             "./assets/adhan/alarm/adhan_full_makkah_fajr.caf"
           ],
-          "usage": "The adhan can ring as a full-screen alarm at each prayer time, like the Clock app's alarms. Alarms are set on this phone only."
+          "usage": "The adhan can ring as a full-screen alarm at each prayer time, like the Clock app's alarms. Alarms are set on this phone only.",
+          "androidSounds": {
+            "adhan_full_mulla": "./assets/adhan/mulla.m4a",
+            "adhan_full_naif": "./assets/adhan/naif.m4a",
+            "adhan_full_faisal": "./assets/adhan/faisal.m4a",
+            "adhan_full_faisal_fajr": "./assets/adhan/faisal-fajr.m4a",
+            "adhan_full_makkah_fajr": "./assets/adhan/makkah-fajr.m4a"
+          }
         }
       ]
     ],

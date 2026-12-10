@@ -117,7 +117,7 @@ export function AlertsProvider({ children }: { children: ReactNode }) {
       const defaults = countryDefault(loc.countryCode);
       const settings = { method: prayer.method ?? defaults.method, madhab: prayer.madhab ?? defaults.madhab, highLatitude: prayer.highLatitude };
       let plan = planAlerts(new Date(), loc, settings, prefs);
-      // The prayer times ring as full-screen alarms when chosen and allowed (iOS 26+);
+      // The prayer times ring as full-screen alarms when chosen and allowed (iOS 26+, Android 8+);
       // otherwise everything is a notification.
       const useAlarms = prefs.style === "alarm" && prefs.sound !== "silent" && alarmsSupported() && (await alarmAuthorization()) === "authorized";
       if (useAlarms) {
@@ -144,6 +144,7 @@ export function AlertsProvider({ children }: { children: ReactNode }) {
               epochSeconds: p.fireAt.getTime() / 1000,
               title: fill(a.adhanTitle, { prayer: t.prayer.names[p.prayer] }),
               stopLabel: a.alarmStop,
+              channel: a.alarmChannel,
               sound: prefs.sound === "adhan" ? alarmSound(fullAdhan(prefs.muezzin, p.prayer).file) : "",
             })),
           colors.brandPrimary,

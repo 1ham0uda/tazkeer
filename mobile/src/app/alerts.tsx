@@ -1,13 +1,13 @@
 // Prayer notification choices. Permission is asked only when the first prayer
 // is switched on (point of need); the system can still delay notifications.
-import { useEffect, useState } from "react";
-import { Linking, Pressable, Switch, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { AppState, Linking, Platform, Pressable, Switch, View } from "react-native";
 import { muezzins, type MuezzinId } from "@tazkeer/core/alerts/adhan";
 import { alertPrayers, beforeChoices, type AlertPrayer } from "@tazkeer/core/alerts/plan";
 import { useAlerts } from "@/features/alerts/Alerts";
 import { playAdhan, stopAdhan } from "@/features/alerts/adhanAudio";
 import { PlayButton } from "@/features/alerts/PlayButton";
-import { alarmAuthorization, alarmsSupported, requestAlarmAuthorization, type AlarmAuth } from "../../modules/tazkeer-alarm";
+import { alarmAuthorization, alarmsSupported, fullScreenAllowed, openAlarmSettings, requestAlarmAuthorization, type AlarmAuth } from "../../modules/tazkeer-alarm";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { fill, minutesText } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
@@ -21,19 +21,41 @@ export default function AlertsScreen() {
   const blocked = permission === "blocked" || permission === "denied";
   const [preview, setPreview] = useState<MuezzinId | null>(null);
   useEffect(() => () => stopAdhan(), []);
-  // Full-screen alarms exist on iOS 26 and later only (AlarmKit).
+  // Full-screen alarms: iOS 26 and later (AlarmKit), Android 8 and later.
   const canAlarm = alarmsSupported();
+  const android = Platform.OS === "android";
   const [alarmAuth, setAlarmAuth] = useState<AlarmAuth>("unavailable");
+  const [fullScreen, setFullScreen] = useState(true);
+  // Android grants alarms in Settings, not in a prompt: when the person comes
+  // back from there, check again and finish choosing the alarm.
+  const wantsAlarm = useRef(false);
+  const latest = useRef({ prefs, update });
+  latest.current = { prefs, update };
   useEffect(() => {
-    if (canAlarm) void alarmAuthorization().then(setAlarmAuth);
+    if (!canAlarm) return;
+    const check = async () => {
+      const r = await alarmAuthorization();
+      setAlarmAuth(r);
+      setFullScreen(fullScreenAllowed());
+      if (r === "authorized" && wantsAlarm.current) {
+        wantsAlarm.current = false;
+        latest.current.update({ ...latest.current.prefs, style: "alarm" });
+      }
+    };
+    void check();
+    const sub = AppState.addEventListener("change", (s) => s === "active" && void check());
+    return () => sub.remove();
   }, [canAlarm]);
 
   async function chooseStyle(style: "notification" | "alarm") {
     if (style === "alarm" && alarmAuth !== "authorized") {
       // Asked here, when the person picks the alarm (point of need).
+      if (android && permission !== "granted" && !(await ask())) return;
+      wantsAlarm.current = android;
       const r = await requestAlarmAuthorization();
       setAlarmAuth(r);
       if (r !== "authorized") return;
+      wantsAlarm.current = false;
     }
     update({ ...prefs, style });
   }
@@ -118,10 +140,24 @@ export default function AlertsScreen() {
             <Choice label={a.styleAlarm} selected={prefs.style === "alarm" && alarmAuth === "authorized"} onPress={() => void chooseStyle("alarm")} />
           </Row>
           {prefs.style === "alarm" && alarmAuth === "authorized" && <Txt tone="secondary" size="small">{a.styleAlarmNote}</Txt>}
+          {prefs.style === "alarm" && alarmAuth === "authorized" && !fullScreen && (
+            <>
+              <Txt tone="secondary" size="small">{a.fullScreenOff}</Txt>
+              <Button kind="link" label={a.fullScreenAllow} onPress={() => openAlarmSettings("fullScreen")} />
+            </>
+          )}
           {alarmAuth === "denied" && (
             <>
-              <Txt tone="secondary" size="small">{a.styleAlarmDenied}</Txt>
-              <Button kind="link" label={t.app.openSettings} onPress={() => void Linking.openSettings()} />
+              <Txt tone="secondary" size="small">{android ? a.styleAlarmDeniedAndroid : a.styleAlarmDenied}</Txt>
+              <Button
+                kind="link"
+                label={t.app.openSettings}
+                onPress={() => {
+                  if (!android) return void Linking.openSettings();
+                  wantsAlarm.current = true;
+                  openAlarmSettings(permission === "granted" ? "exact" : "notifications");
+                }}
+              />
             </>
           )}
         </Card>

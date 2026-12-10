@@ -1,4 +1,5 @@
 {
-  "platforms": ["apple"],
-  "apple": { "modules": ["TazkeerAlarmModule"] }
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["TazkeerAlarmModule"] },
+  "android": { "modules": ["expo.modules.tazkeeralarm.TazkeerAlarmModule"] }
 }

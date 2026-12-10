@@ -1,0 +1,32 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Exact alarms at the prayer time, allowed by the person in Settings
+       (Alarms & reminders). USE_EXACT_ALARM is not used: Google Play keeps
+       it for alarm-clock and calendar apps. -->
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+  <!-- Full-screen adhan; from Android 14 the person may have to allow it. -->
+  <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <!-- To set the waiting alarms again after the phone restarts. -->
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+  <application>
+    <receiver android:name="expo.modules.tazkeeralarm.AlarmReceiver" android:exported="false" />
+    <receiver android:name="expo.modules.tazkeeralarm.StopReceiver" android:exported="false" />
+    <receiver android:name="expo.modules.tazkeeralarm.RestoreReceiver" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+      </intent-filter>
+    </receiver>
+    <activity
+      android:name="expo.modules.tazkeeralarm.AdhanAlarmActivity"
+      android:exported="false"
+      android:excludeFromRecents="true"
+      android:launchMode="singleInstance"
+      android:taskAffinity=""
+      android:showWhenLocked="true"
+      android:turnScreenOn="true"
+      android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+  </application>
+</manifest>
