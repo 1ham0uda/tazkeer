@@ -152,7 +152,22 @@ Reference: https://www.esa.gov.eg/praytimes.aspx
 
 ### 4.7 Adhan recordings (notification sound and in-app playback)
 
-Status: **Blocked — no recording has a verified rights holder yet.** Review by the coding agent, 10 December 2026; not a rights approval (only a rights reviewer can clear a recording).
+Status: **Candidate — verify, in the app by owner decision (10 December 2026).** The owner chose to ship the four recordings below, labelled free by their uploaders, with full credit on the app's sources screen, while rights are still unverified. This is an owner product decision, not a rights approval: none of the recordings has a verified rights holder, and a rights reviewer still has to clear each one (or it is removed). Review by the coding agent, 10 December 2026.
+
+In the app (downloaded 10 December 2026; built by `scripts/build_adhan_audio.sh` into `mobile/assets/adhan/`: a full AAC copy for playback and an opening of 29 seconds or less for the notification; words and order unchanged):
+
+| Id | Muezzin | Source | Licence as labelled | Risk noted |
+|---|---|---|---|---|
+| harak | Sheikh Abdulnasser Harak (Egypt) | archive.org item `adhan-from-egypt-abdulnasser-harak`, file "Adhan from Egypt Abdulnasser Harak.mp3" | Public Domain Mark 1.0 | High: a well-known broadcast muezzin; the uploader ("Summernight") is not shown to own the recording, and the PD mark is likely wrong. |
+| doha | A muezzin in Doha, Qatar (not named) | archive.org item `adhan.recordings.from.doha.qatar`, files 01_Fajr (Fajr) and 02_Dhuhr (all other prayers) | Public Domain Mark 1.0 | Medium: recorder unknown; a 2013 recording is not public domain. Only recording with the Fajr wording, so it is used for Fajr when the chosen muezzin has none. |
+| asim | Asim Javed (Islamic Center of Richardson) | archive.org item `icr-friday-prayer-1st-adhan-17th-may-2024-9th-dhul-qadah-1445-by-asim-javed` (mp3) | CC0 1.0 | Medium: uploader not shown to be the muezzin or ICR. |
+| aaqib | Aaqib Azeez | Wikimedia Commons "File:The Adhan - Muslim Call to Prayer - Aaqib Azeez.mp3" (sha1 971bced4b0bf6067358afc78cac6e9d219226c19) | CC0 1.0 ("own work" of uploader Atcovi) | Medium: muezzin is not the stated author. |
+
+Downloaded files, sha256: harak `38a60f60e31b87fd6ea52886faeb4d3e97ad151a85dd4ff8a0fd335c00d4c648`; doha Fajr `a64afe612048e2e068d9475cf481f34acc1fe3c7f34de700bebe6779fa3d1bc0`; doha Dhuhr `106b6c632799eb1da7e87782b3cf160e27a76dde086f9557e920cdcb1883dc3b`; asim `22052fc7f331ba8cf0e8bbbc3cf7346a9f4eef22af3fadf188aaf62bea5a076a`; aaqib `0faa59e2028bbb2f60a670b53ec89ffcf628f3c195b43fb41d9bdbc99000c1b3`. The adhan wording in each still needs scholarly review.
+
+The more famous recordings asked for (Masjid al-Haram, Masjid an-Nabawi, well-known reciters' adhans) were not added: every free-labelled copy found is a re-upload by someone who does not own it. Takedown path: the sources screen asks owners who object to contact us; remove the file from `packages/core/src/alerts/adhan.ts`, `mobile/assets/adhan/` and app.json, and ship an update.
+
+Earlier status (kept for the record): Blocked — no recording has a verified rights holder yet.
 
 What each recording needs before use (ADR 0019): the exact file, the muezzin's name, who made the recording, a licence from the person who owns the recording (not only an uploader's label), attribution text, and permission for: offline bundling in the app, use as a notification sound, and trimming (an iOS notification sound must be 30 seconds or shorter, so the notification would play the opening and a tap opens the full adhan). The adhan wording itself also needs scholarly review: some versions add phrases or follow a particular madhab, and the app should offer only versions the scholarly reviewer accepts.
 
@@ -168,7 +183,7 @@ Checked 10 December 2026 (Wikimedia Commons API and Internet Archive metadata; n
 | Internet Archive: many re-uploads (Makkah, Quba Mosque muezzin, others) | Various marks set by uploaders | Rejected: uploaded by people who do not own the recordings. |
 | Cambridge World Oral Literature Project: Cairo muezzins (2010) | CC BY-NC-ND 3.0 | Not usable: no derivatives (cannot trim for the notification); non-commercial terms need review. |
 
-Recommended path (owner decision): obtain recordings with written permission directly, for example from a mosque's muezzin who agrees to record several adhans for Tazkeer under CC BY 4.0 (or a written licence covering the uses above), and confirm the two "Candidate — verify" uploads with their owners. Until then the app keeps the phone's notification sound.
+Recommended path (owner decision): obtain recordings with written permission directly, for example from a mosque's muezzin who agrees to record several adhans for Tazkeer under CC BY 4.0 (or a written licence covering the uses above), and confirm the "Candidate — verify" uploads with their owners, then replace any recording that cannot be confirmed.
 
 ## 5. Required internal source registry schema
 

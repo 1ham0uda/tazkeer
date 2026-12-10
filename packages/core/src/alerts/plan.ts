@@ -3,6 +3,7 @@
 // still delay or drop notifications (AGENTS.md section 8: never promise delivery).
 import { addDays, computeDay, dateInZone, type CalcSettings } from "../prayer/calc";
 import type { PrayerKey } from "../prayer/methods";
+import { DEFAULT_MUEZZIN, isMuezzin, type MuezzinId } from "./adhan";
 
 export const alertPrayers = ["fajr", "dhuhr", "asr", "maghrib", "isha"] as const satisfies readonly PrayerKey[];
 export type AlertPrayer = (typeof alertPrayers)[number];
@@ -15,8 +16,14 @@ export type AlertPrefs = {
   on: Record<AlertPrayer, boolean>;
   /** Extra reminder this many minutes before (0 = none). */
   before: BeforeMinutes;
-  /** "sound" plays the notification sound; "silent" shows it quietly. */
-  sound: "sound" | "silent";
+  /**
+   * "adhan" plays the opening of the chosen adhan at the prayer time (reminders
+   * before it use the phone's sound); "sound" plays the phone's notification
+   * sound; "silent" shows it quietly.
+   */
+  sound: "adhan" | "sound" | "silent";
+  /** Whose adhan, when sound is "adhan". */
+  muezzin: MuezzinId;
 };
 
 export const ALERTS_STORAGE_KEY = "tazkeer-alerts-v1";
@@ -24,7 +31,8 @@ export const ALERTS_STORAGE_KEY = "tazkeer-alerts-v1";
 export const defaultAlertPrefs: AlertPrefs = {
   on: { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false },
   before: 0,
-  sound: "sound",
+  sound: "adhan",
+  muezzin: DEFAULT_MUEZZIN,
 };
 
 export function parseAlertPrefs(value: unknown): AlertPrefs {
@@ -34,7 +42,9 @@ export function parseAlertPrefs(value: unknown): AlertPrefs {
   return {
     on: Object.fromEntries(alertPrayers.map((k) => [k, on[k] === true])) as Record<AlertPrayer, boolean>,
     before: (beforeChoices as readonly unknown[]).includes(v.before) ? (v.before as BeforeMinutes) : 0,
-    sound: v.sound === "silent" ? "silent" : "sound",
+    // Saved before the adhan existed: "sound" stays the phone's sound.
+    sound: v.sound === "silent" || v.sound === "sound" ? v.sound : "adhan",
+    muezzin: isMuezzin(v.muezzin) ? v.muezzin : DEFAULT_MUEZZIN,
   };
 }
 

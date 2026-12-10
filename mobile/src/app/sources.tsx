@@ -3,6 +3,7 @@
 // and the recitations' source and terms.
 import { useState } from "react";
 import { Linking, StyleSheet, Text, View } from "react-native";
+import { muezzins } from "@tazkeer/core/alerts/adhan";
 import { adhkarManifest } from "@/content/adhkar";
 import { namesManifest } from "@/content/names";
 import { notesManifest } from "@/content/notes";
@@ -85,6 +86,17 @@ export default function Sources() {
         <Txt tone="secondary" size="small">{t.audio.sourceText}</Txt>
         <Txt tone="secondary" size="small">{t.audio.riwayaNote}</Txt>
         <Button kind="link" label={t.audio.terms} onPress={() => void Linking.openURL("https://alquran.cloud/terms-and-conditions")} />
+      </Card>
+
+      <Card>
+        <Txt style={styles.h}>{t.app.alerts.adhanSources}</Txt>
+        {muezzins.map((m) => (
+          <View key={m.id} style={{ gap: 2, paddingVertical: 4 }}>
+            <Text style={{ color: colors.link, textDecorationLine: "underline", fontSize: 16 }} onPress={() => void Linking.openURL(m.source)}>{`${m.name[locale]} · ${m.place[locale]}`}</Text>
+            <Text style={{ color: colors.textSecondary, fontSize: 13, textDecorationLine: "underline" }} onPress={() => void Linking.openURL(m.licenceUrl)}>{m.licence}</Text>
+          </View>
+        ))}
+        <Txt tone="secondary" size="small">{t.app.alerts.adhanSourcesNote}</Txt>
       </Card>
 
       <Txt size="large" accessibilityRole="header">{t.credits.softwareHeading}</Txt>

@@ -9,6 +9,7 @@ import { AppState, Platform } from "react-native";
 import { ALERTS_STORAGE_KEY, anyAlertOn, coveredUntil, parseAlertPrefs, planAlerts, type AlertPrefs } from "@tazkeer/core/alerts/plan";
 import { formatTime } from "@tazkeer/core/prayer/calc";
 import { countryDefault } from "@tazkeer/core/prayer/defaults";
+import { adhanChannel, clipName } from "@/features/alerts/adhanAudio";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { fill, minutesText } from "@/lib/i18n";
 import { readText, writeText } from "@/lib/kv";
@@ -49,10 +50,20 @@ async function cancelPrayerAlerts() {
   await Promise.all(all.filter((n) => !n.identifier.startsWith("khatma:")).map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)));
 }
 
-async function ensureChannels(t: { soundOn: string; soundOff: string }) {
+async function ensureChannels(t: { soundOn: string; soundOff: string; adhan: string }, prefs: AlertPrefs) {
   if (Platform.OS !== "android") return;
   await Notifications.setNotificationChannelAsync(CHANNEL_SOUND, { name: t.soundOn, importance: Notifications.AndroidImportance.HIGH, sound: "default" });
   await Notifications.setNotificationChannelAsync(CHANNEL_SILENT, { name: t.soundOff, importance: Notifications.AndroidImportance.DEFAULT, sound: null });
+  if (prefs.sound === "adhan") {
+    await Notifications.setNotificationChannelAsync(adhanChannel(prefs.muezzin), { name: t.adhan, importance: Notifications.AndroidImportance.HIGH, sound: clipName(prefs.muezzin) });
+  }
+}
+
+/** Sound and Android channel for one notification: the adhan only at the prayer time itself. */
+function soundFor(prefs: AlertPrefs, kind: "time" | "before"): { sound: string | boolean; channelId: string } {
+  if (prefs.sound === "silent") return { sound: false, channelId: CHANNEL_SILENT };
+  if (prefs.sound === "adhan" && kind === "time") return { sound: clipName(prefs.muezzin), channelId: adhanChannel(prefs.muezzin) };
+  return { sound: true, channelId: CHANNEL_SOUND };
 }
 
 export function AlertsProvider({ children }: { children: ReactNode }) {
@@ -103,24 +114,26 @@ export function AlertsProvider({ children }: { children: ReactNode }) {
       const plan = planAlerts(new Date(), loc, settings, prefs);
       const a = t.app.alerts;
       const place = loc.source === "gps" ? fill(t.prayer.nearLabel, { city: loc.name }) : loc.name;
-      const signature = JSON.stringify([locale, prefs.sound, place, plan.map((p) => `${p.id}@${p.fireAt.getTime()}`)]);
+      const signature = JSON.stringify([locale, prefs.sound, prefs.muezzin, place, plan.map((p) => `${p.id}@${p.fireAt.getTime()}`)]);
       const scheduled = await Notifications.getAllScheduledNotificationsAsync();
       if (signature === readText(SIGNATURE_KEY) && scheduled.filter((n) => !n.identifier.startsWith("khatma:")).length === plan.length) return;
 
-      await ensureChannels(a);
+      await ensureChannels(a, prefs);
       await cancelPrayerAlerts();
       for (const p of plan) {
         const name = t.prayer.names[p.prayer];
         const time = formatTime(p.prayerAt, loc.timeZone, locale);
+        const snd = soundFor(prefs, p.kind);
         await Notifications.scheduleNotificationAsync({
           identifier: p.id,
           content: {
             title: name,
             body: p.kind === "time" ? fill(a.bodyTime, { prayer: name, time, place }) : fill(a.bodyBefore, { prayer: name, n: minutesText(prefs.before, locale), time }),
-            sound: prefs.sound === "sound",
-            data: { prayer: p.prayer, kind: p.kind },
+            sound: snd.sound,
+            // A tap on the prayer-time notification opens the full adhan (AdhanOpener).
+            data: { prayer: p.prayer, kind: p.kind, at: p.fireAt.getTime(), adhan: prefs.sound === "adhan" && p.kind === "time" ? prefs.muezzin : null },
           },
-          trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: p.fireAt, channelId: prefs.sound === "sound" ? CHANNEL_SOUND : CHANNEL_SILENT },
+          trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: p.fireAt, channelId: snd.channelId },
         });
       }
       const last = coveredUntil(plan);

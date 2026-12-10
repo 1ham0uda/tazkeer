@@ -81,7 +81,7 @@ Each stage ends with something that runs on a phone, in both languages and both 
 - A switch for each prayer, an optional reminder before the prayer, silent or sound.
 - Scheduled on the phone for the coming days. iOS keeps at most 64 waiting notifications, so the schedule is a rolling window, refreshed when the app opens or runs in the background, and recalculated when the city or settings change.
 - Android: exact-alarm permission and battery-saver guidance, explained at the point of need.
-- Sound: the system sound by default. A full adhan recording needs a cleared source first (see Gates).
+- Sound: the adhan by default (four muezzins to choose from, owner decision of 10 December 2026, rights still Candidate — verify in docs/03 §4.7), or the system sound, or silent.
 - Clear wording that the phone's system can delay notifications.
 - **Done when:** tested over several days on a real iPhone and Android phone, including after a restart and a time-zone change.
 - **Progress (10 December 2026):**
@@ -91,6 +91,7 @@ Each stage ends with something that runs on a phone, in both languages and both 
   - Permission is asked when the first switch is turned on; if it is refused, the screen says so and links to the phone settings.
   - The screen shows the date the schedule covers and says the phone's system can delay notifications.
   - Checked on the iPhone simulator in Arabic and English (screens only; the simulator cannot grant notification permission without a tap).
+  - Adhan (10 December 2026): sound choices are adhan / notification sound / silent; four muezzins with a preview, credited on the sources screen. The notification plays the adhan's opening (29 s, `adhan_<id>.wav`, registered through the expo-notifications plugin; iOS refuses longer sounds) and a tap within 30 minutes opens the adhan screen with the full recording; Fajr uses a recording with the Fajr wording. Reminders before the prayer keep the normal sound. Android gets one channel per muezzin, since a channel's sound cannot change. The sound files need a native rebuild (`npx expo prebuild` and `npx expo run:ios`); the adhan screen and the preview work after a reload.
   - Left for the device tests: the Android exact-alarm permission and battery-saver guidance, delivery over several days, after a restart and after a time-zone change. Background refresh is not added yet: if the app is not opened for 14 days the notifications stop, and the screen shows the last covered date.
 
 ### M3 — Content on the phone (works with no connection)
@@ -154,6 +155,7 @@ Each stage ends with something that runs on a phone, in both languages and both 
   - phone-only: download single surahs or a whole Quran per reciter for offline listening (each file checked by sha256; stops resume), playback speed, playback with the screen locked and lock-screen controls;
   - sync: reciter, next-surah and follow choices, the last place heard and listening time follow the account (time is added up, never overwritten);
   - server: `/api/audio/reciters/<id>/surah/<n>` (files, sizes and sha256 for one surah) and lengths, sizes and source in `/api/audio/reciters`;
+  - fixed 10 December 2026: nothing played (on the simulator, streamed or downloaded) because expo-audio 58.0.12's playlist `add()` passes a plain URL string to native code, which only takes `{ uri }`; the error was swallowed and after 15 seconds the screen said the connection was slow. Sources are now passed as `{ uri }`;
   - left: listening on the simulator end to end, then on real phones with the screen locked (iOS and Android).
 
 ### M6 — Tracker and plans

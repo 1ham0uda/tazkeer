@@ -6,6 +6,7 @@ import * as SystemUI from "expo-system-ui";
 import { useEffect } from "react";
 import { View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { AdhanOpener } from "@/features/alerts/AdhanOpener";
 import { AlertsProvider } from "@/features/alerts/Alerts";
 import { PlayerBar } from "@/features/audio/PlayerBar";
 import { KhatmaReminderSync } from "@/features/tracker/KhatmaReminder";
@@ -46,6 +47,7 @@ function Shell() {
       </Stack>
       {!inTabs && <PlayerBar bottomInset />}
       <KhatmaReminderSync />
+      <AdhanOpener />
     </View>
   );
 }

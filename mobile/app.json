@@ -64,7 +64,13 @@
       [
         "expo-notifications",
         {
-          "enableRemoteNotifications": false
+          "enableRemoteNotifications": false,
+          "sounds": [
+            "./assets/adhan/adhan_harak.wav",
+            "./assets/adhan/adhan_doha.wav",
+            "./assets/adhan/adhan_asim.wav",
+            "./assets/adhan/adhan_aaqib.wav"
+          ]
         }
       ],
       "expo-font",

@@ -1,9 +1,11 @@
 // Prayer notification choices. Permission is asked only when the first prayer
 // is switched on (point of need); the system can still delay notifications.
-import { router } from "expo-router";
-import { Linking, Switch, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Linking, Pressable, Switch, View } from "react-native";
+import { muezzins, type MuezzinId } from "@tazkeer/core/alerts/adhan";
 import { alertPrayers, beforeChoices, type AlertPrayer } from "@tazkeer/core/alerts/plan";
 import { useAlerts } from "@/features/alerts/Alerts";
+import { playAdhan, stopAdhan } from "@/features/alerts/adhanAudio";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { fill, minutesText } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
@@ -15,6 +17,18 @@ export default function AlertsScreen() {
   const { prefs, update, permission, ask, until } = useAlerts();
   const a = t.app.alerts;
   const blocked = permission === "blocked" || permission === "denied";
+  const [preview, setPreview] = useState<MuezzinId | null>(null);
+  useEffect(() => () => stopAdhan(), []);
+
+  async function togglePreview(id: MuezzinId) {
+    if (preview === id) {
+      stopAdhan();
+      setPreview(null);
+      return;
+    }
+    setPreview(id);
+    await playAdhan(id, "dhuhr", () => setPreview(null));
+  }
 
   async function toggle(k: AlertPrayer, on: boolean) {
     if (on && permission !== "granted" && !(await ask())) return;
@@ -71,11 +85,40 @@ export default function AlertsScreen() {
       <Card>
         <Txt size="large" accessibilityRole="header">{a.sound}</Txt>
         <Row>
+          <Choice label={a.soundAdhan} selected={prefs.sound === "adhan"} onPress={() => update({ ...prefs, sound: "adhan" })} />
           <Choice label={a.soundOn} selected={prefs.sound === "sound"} onPress={() => update({ ...prefs, sound: "sound" })} />
           <Choice label={a.soundOff} selected={prefs.sound === "silent"} onPress={() => update({ ...prefs, sound: "silent" })} />
         </Row>
-        <Txt tone="secondary" size="small">{a.adhanNote}</Txt>
+        {prefs.sound === "adhan" && <Txt tone="secondary" size="small">{a.adhanNote}</Txt>}
       </Card>
+
+      {prefs.sound === "adhan" && (
+        <Card>
+          <Txt size="large" accessibilityRole="header">{a.muezzinLabel}</Txt>
+          {muezzins.map((m, i) => {
+            const on = prefs.muezzin === m.id;
+            return (
+              <View key={m.id} style={{ flexDirection: "row", alignItems: "center", gap: 10, minHeight: 56, borderTopWidth: i ? 0.5 : 0, borderColor: colors.borderSubtle }}>
+                <Pressable
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: on }}
+                  onPress={() => update({ ...prefs, muezzin: m.id })}
+                  style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 8 }}
+                >
+                  <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: on ? colors.brandPrimary : colors.borderSubtle, alignItems: "center", justifyContent: "center" }}>
+                    {on && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: colors.brandPrimary }} />}
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Txt>{m.name[locale]}</Txt>
+                    <Txt tone="secondary" size="small">{m.place[locale]}</Txt>
+                  </View>
+                </Pressable>
+                <Button kind="link" label={preview === m.id ? a.previewStop : a.preview} onPress={() => void togglePreview(m.id)} />
+              </View>
+            );
+          })}
+        </Card>
+      )}
 
       {untilText && permission === "granted" && <Txt tone="secondary">{fill(a.scheduledUntil, { date: untilText })}</Txt>}
       <Note>
