@@ -31,7 +31,7 @@ build() { # <file id> <source> <start s> <end s> <muezzin id for a clip, or ->
 # Bounds from the loudness per second: 12 parts for an adhan, 14 for Fajr
 # (with the Fajr wording twice), separated by the muezzin's pauses; after them
 # the broadcast goes on (supplication, iqama), which is not kept.
-build mulla       mulla.mp4         0    227.3 mulla
+build mulla       mulla.mp4         1.8  227.3 mulla  # a word before the adhan (0.5–1.6 s) is left out
 build naif        naif.mp4          0    205   naif
 build faisal      faisal.mp4        0    189   faisal
 build faisal-fajr faisal-fajr.mp4   0    280   -
