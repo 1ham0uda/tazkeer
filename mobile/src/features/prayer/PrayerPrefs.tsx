@@ -1,5 +1,6 @@
 // The saved location and calculation choices, shared by the prayer-times and
-// Qibla screens. Kept on this phone only (no account sync yet; that is stage M5).
+// Qibla screens. Kept on this phone; signed in, they follow the account
+// (document "prayer", coordinates rounded to about 1 km, ADR 0015, stage M4).
 // `now` ticks every 30 seconds and when the app comes back to the foreground.
 //
 // When the location came from GPS, "follow" is on and the phone already allows
@@ -12,10 +13,23 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AppState } from "react-native";
 import { gpsLocation, shouldFollow } from "@tazkeer/core/location/gps";
 import { PRAYER_STORAGE_KEY, parsePrefs, parsePrefsValue, type PrayerPrefs } from "@tazkeer/core/prayer/prefs";
+import { markDirty } from "@/features/sync/dirty";
 import { readText, writeText } from "@/lib/kv";
 import { cities } from "./cities";
 
 const RECHECK_MS = 5 * 60_000;
+const UPDATED_KEY = "tazkeer-prayer-updated-v1";
+
+/** When the prayer choices last changed on this phone (ms), for "newer copy wins". */
+export const prayerUpdatedAt = () => Number(readText(UPDATED_KEY)) || 0;
+export const readPrayerPrefs = () => parsePrefs(readText(PRAYER_STORAGE_KEY));
+const reloaders = new Set<() => void>();
+/** Saves the account's copy on this phone (no change mark) and shows it. */
+export function applyPrayerFromAccount(p: PrayerPrefs, updatedAt: number) {
+  writeText(PRAYER_STORAGE_KEY, JSON.stringify(parsePrefsValue(p)));
+  writeText(UPDATED_KEY, String(updatedAt));
+  reloaders.forEach((r) => r());
+}
 
 export type Moved = { from: string; to: string };
 
@@ -44,6 +58,20 @@ export function PrayerPrefsProvider({ children }: { children: ReactNode }) {
     prefsRef.current = next;
     setPrefs(next);
     writeText(PRAYER_STORAGE_KEY, JSON.stringify(next));
+    writeText(UPDATED_KEY, String(Date.now()));
+    markDirty("prayer");
+  }, []);
+
+  useEffect(() => {
+    const r = () => {
+      const next = readPrayerPrefs();
+      prefsRef.current = next;
+      setPrefs(next);
+    };
+    reloaders.add(r);
+    return () => {
+      reloaders.delete(r);
+    };
   }, []);
 
   const follow = useCallback(async () => {

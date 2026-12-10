@@ -74,3 +74,13 @@ export function maxMerge(a: Counts, b: Counts): Counts {
   for (const [k, n] of Object.entries(b)) out[k] = Math.max(out[k] ?? 0, n);
   return out;
 }
+
+/** Tasbih lists joining (a guest list into the account's): same ids keep the larger total; other ids are added. */
+export function mergeTasbih(account: Tasbih[], local: Tasbih[]): Tasbih[] {
+  const out = account.map((a) => {
+    const l = local.find((x) => x.id === a.id);
+    return l ? { ...a, total: Math.max(a.total, l.total) } : a;
+  });
+  for (const l of local) if (!out.some((x) => x.id === l.id)) out.push(l);
+  return out.slice(0, MAX_TASBIH);
+}

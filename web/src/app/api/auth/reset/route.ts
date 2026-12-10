@@ -1,7 +1,7 @@
 import { consumeToken } from "@/server/account-email";
 import { db } from "@/server/db";
 import { withErrors } from "@/server/guard";
-import { clientIp, error, json, rateLimited, readJson } from "@/server/http";
+import { clientIp, error, isAppClient, json, rateLimited, readJson } from "@/server/http";
 import { hashPassword } from "@/server/password";
 import { createSession } from "@/server/session";
 import { validPassword } from "@/server/validate";
@@ -21,6 +21,6 @@ export const POST = withErrors(async (request) => {
   ]);
   await pool.query("delete from sessions where user_id = $1", [user.id]);
   await pool.query("delete from email_tokens where user_id = $1 and purpose = 'reset'", [user.id]);
-  await createSession(user.id);
-  return json({ ok: true });
+  const token = await createSession(user.id, { app: isAppClient(request) });
+  return json(token ? { ok: true, token } : { ok: true });
 });

@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AlertsProvider } from "@/features/alerts/Alerts";
+import { startSync } from "@/features/sync/engine";
 import { PrayerPrefsProvider } from "@/features/prayer/PrayerPrefs";
 import { PrefsProvider, usePrefs } from "@/lib/prefs";
 
@@ -23,6 +24,8 @@ function Shell() {
   // If a font fails to load, the system Arabic font is used rather than blocking the app.
   const [loaded, error] = useFonts(fonts);
   const ready = loaded || !!error;
+  // Account sync runs in the background when signed in (stage M4).
+  useEffect(() => startSync(), []);
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(colors.bgPage);
     if (ready) SplashScreen.hideAsync();

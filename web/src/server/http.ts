@@ -1,7 +1,17 @@
 import "server-only";
 import { NextResponse } from "next/server";
 
-/** Reject cross-site writes: the Origin must match the Host the request came to. */
+/**
+ * A request from the Tazkeer app (stage M4): it carries the app client header
+ * and no Origin. Browsers always send Origin on cross-site writes, and a
+ * custom header from another site would need a CORS preflight this API never
+ * grants, so a web page cannot pass for the app.
+ */
+export function isAppClient(request: Request): boolean {
+  return request.headers.get("x-tazkeer-client") === "app" && !request.headers.get("origin");
+}
+
+/** Reject cross-site writes: the Origin must match the Host the request came to (the app is checked by isAppClient). */
 export function sameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");

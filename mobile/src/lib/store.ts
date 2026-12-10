@@ -27,5 +27,5 @@ export function createStore<T>(key: string, parse: (raw: unknown) => T) {
     return () => listeners.delete(l);
   };
   const use = () => useSyncExternalStore(subscribe, get, get);
-  return { get, set, use };
+  return { get, set, use, subscribe };
 }

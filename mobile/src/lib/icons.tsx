@@ -3,7 +3,7 @@
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { usePrefs } from "./prefs";
 
-export type IconName = "clock" | "compass" | "calendar" | "gear" | "chevron-start" | "chevron-end" | "pin" | "search" | "check" | "sliders" | "bell" | "book" | "sun" | "moon" | "bookmark" | "grid" | "beads" | "reset" | "plus" | "minus" | "star" | "info" | "close";
+export type IconName = "clock" | "compass" | "calendar" | "gear" | "chevron-start" | "chevron-end" | "pin" | "search" | "check" | "sliders" | "bell" | "book" | "sun" | "moon" | "bookmark" | "grid" | "beads" | "reset" | "plus" | "minus" | "star" | "info" | "close" | "user";
 
 export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
   const { rtl, colors } = usePrefs();
@@ -12,6 +12,12 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
   const common = { stroke, strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" accessible={false}>
+      {name === "user" && (
+        <>
+          <Circle cx={12} cy={8.5} r={3.5} {...common} />
+          <Path d="M5 19.5c1.2-3.3 3.8-5 7-5s5.8 1.7 7 5" {...common} />
+        </>
+      )}
       {name === "clock" && (
         <>
           <Circle cx={12} cy={12} r={8.5} {...common} />

@@ -43,6 +43,7 @@ All are the versions Expo SDK 58 lists in its `bundledNativeModules.json`, so th
 | expo-font | 58.0.12 | MIT | Loads the Amiri Quran and Amiri fonts (SIL OFL 1.1, the website's files, checked by sha256 in `scripts/build_mobile_packs.mjs`) | 2026-12-10 |
 | expo-crypto | 58.0.9 | MIT | sha256 of downloaded hadith files, checked against the pack manifest before storing and when opening (native, no network use) | 2026-12-10 |
 | expo-keep-awake | 58.0.4 | MIT | Keeps the screen on while a Quran or hadith reading screen is open; already part of the Expo SDK (a dependency of `expo`), now listed directly | 2026-12-10 |
+| expo-secure-store | 58.0.4 | MIT | Keeps the account session token in the Keychain / Keystore (ADR 0020); nothing else is stored there | 2026-12-10 |
 | @react-native/metro-config (dev) | 0.88.2 | MIT | Matches React Native 0.88 (avoids a newer auto-installed peer) | 2026-12-10 |
 
 No analytics, crash reporting, push service, ads or remote config SDKs are included (AGENTS.md section 5).

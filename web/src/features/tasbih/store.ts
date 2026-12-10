@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { hasAuthHint } from "@/features/account/client";
 import { fetchState, pushState } from "@/features/sync/client";
-import { parseTasbih, type Tasbih } from "@/features/sync/state";
+import { mergeTasbih, parseTasbih, type Tasbih } from "@/features/sync/state";
 
 /**
  * The user's tasbih counters (labels they write themselves, targets, and
@@ -65,14 +65,7 @@ function update(items: Tasbih[]) {
 }
 
 /** Same ids: larger total wins; other ids are added (guest list joining the account's). */
-export function mergeLists(account: Tasbih[], local: Tasbih[]): Tasbih[] {
-  const out = account.map((a) => {
-    const l = local.find((x) => x.id === a.id);
-    return l ? { ...a, total: Math.max(a.total, l.total) } : a;
-  });
-  for (const l of local) if (!out.some((x) => x.id === l.id)) out.push(l);
-  return out.slice(0, 50);
-}
+export const mergeLists = mergeTasbih;
 
 let inFlight: Promise<void> | null = null;
 /** Brings the list in line with the account; concurrent calls share one request. */

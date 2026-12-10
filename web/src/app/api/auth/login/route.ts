@@ -1,7 +1,7 @@
 import { pickLocale, sendAccountEmail } from "@/server/account-email";
 import { db } from "@/server/db";
 import { withErrors } from "@/server/guard";
-import { clientIp, error, json, rateLimited, readJson } from "@/server/http";
+import { clientIp, error, isAppClient, json, rateLimited, readJson } from "@/server/http";
 import { dummyHash, verifyPassword } from "@/server/password";
 import { createSession } from "@/server/session";
 import { normalizeEmail } from "@/server/validate";
@@ -26,11 +26,11 @@ export const POST = withErrors(async (request) => {
   if (!user || !ok) return error("invalid_credentials", 401);
   // The language of the last sign-in is the language of later emails (ADR 0017).
   await pool.query("update users set last_login_at = now(), locale = $2 where id = $1", [user.id, pickLocale(body?.locale)]);
-  await createSession(user.id);
+  const token = await createSession(user.id, { app: isAppClient(request) });
   // Accounts made before email existed, or whose link expired, get a confirmation link without asking (ADR 0014).
   if (user.needs_link)
     void sendAccountEmail({ id: user.id, email, displayName: user.display_name }, "verify", pickLocale(body?.locale)).catch((err) =>
       console.error("verify email failed", (err as Error).message),
     );
-  return json({ email, displayName: user.display_name });
+  return json(token ? { email, displayName: user.display_name, token } : { email, displayName: user.display_name });
 });

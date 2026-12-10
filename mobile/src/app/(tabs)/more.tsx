@@ -1,12 +1,16 @@
 import { router, type Href } from "expo-router";
 import type { IconName } from "@/lib/icons";
+import { useAccount } from "@/features/account/session";
+import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { Card, ListRow, Screen, Txt } from "@/lib/ui";
 
 export default function More() {
   const { t } = usePrefs();
+  const account = useAccount();
   const items: { icon: IconName; title: string; href: Href }[] = [
     { icon: "search", title: t.siteSearch.title, href: "/search" },
+    { icon: "user", title: account ? fill(t.account.greeting, { name: account.displayName }) : t.account.logIn, href: "/account" },
     { icon: "calendar", title: t.hijri.page.title, href: "/hijri" },
     { icon: "book", title: t.nav.hadith, href: "/hadith" },
     { icon: "star", title: t.nav.names, href: "/names" },

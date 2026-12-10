@@ -4,7 +4,7 @@ vi.mock("server-only", () => ({}));
 
 const { hashPassword, verifyPassword } = await import("@/server/password");
 const { normalizeEmail, normalizeName, parsePlace, validPassword } = await import("@/server/validate");
-const { sameOrigin, rateLimited } = await import("@/server/http");
+const { isAppClient, sameOrigin, rateLimited } = await import("@/server/http");
 
 describe("password hashing", () => {
   it("verifies the right password and rejects others", async () => {
@@ -53,6 +53,13 @@ describe("request guards", () => {
     expect(sameOrigin(req({ origin: "https://tazkeer.app", host: "tazkeer.app" }))).toBe(true);
     expect(sameOrigin(req({ origin: "https://evil.example", host: "tazkeer.app" }))).toBe(false);
     expect(sameOrigin(req({ host: "tazkeer.app" }))).toBe(false);
+  });
+
+  it("recognises the app only without an Origin header", () => {
+    expect(isAppClient(req({ "x-tazkeer-client": "app" }))).toBe(true);
+    expect(isAppClient(req({ "x-tazkeer-client": "app", origin: "https://evil.example" }))).toBe(false);
+    expect(isAppClient(req({ "x-tazkeer-client": "web" }))).toBe(false);
+    expect(isAppClient(req({}))).toBe(false);
   });
 
   it("limits repeated attempts", () => {
