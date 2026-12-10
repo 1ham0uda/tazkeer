@@ -146,7 +146,7 @@ export default function HadithSearch() {
                   <Text
                     style={
                       h.lang === "ar"
-                        ? StyleSheet.flatten([ar, { fontFamily: ARABIC_FONT, fontSize: 19, lineHeight: 34, color: colors.textPrimary }])
+                        ? StyleSheet.flatten([ar, { fontFamily: ARABIC_FONT, fontSize: 19, lineHeight: 34, color: colors.textPrimary , textAlign: "center" }])
                         : { writingDirection: "ltr", textAlign: rtl ? "right" : "left", fontSize: 16, lineHeight: 24, color: colors.textPrimary }
                     }
                   >

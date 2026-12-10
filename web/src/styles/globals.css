@@ -265,21 +265,6 @@ a {
   color: #F3EDE7;
 }
 
-/* Light theme: the photo shows through a warm cream veil, with plum text. */
-[data-theme="light"] .hero {
-  color: #30252D;
-}
-
-[data-theme="light"] .hero .lead {
-  color: #503C4B;
-}
-
-[data-theme="light"] .hero-overlay {
-  background:
-    radial-gradient(60% 70% at 50% 50%, rgb(243 237 231 / 0.82), rgb(243 237 231 / 0.5) 75%),
-    linear-gradient(rgb(243 237 231 / 0.15), rgb(243 237 231 / 0.45));
-}
-
 .hero-inner {
   max-inline-size: 44rem;
   margin-inline: auto;
@@ -2238,7 +2223,8 @@ button.ayah-num.is-bookmarked {
   font-family: "Amiri", var(--font-ui-ar);
   font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
   line-height: 2.1;
-  text-align: start;
+  /* Centred, as in the Mushaf reader: no empty strip on one side. */
+  text-align: center;
   color: var(--color-text);
 }
 
@@ -2519,7 +2505,8 @@ button.ayah-num.is-bookmarked {
   font-family: "Amiri", var(--font-ui-ar);
   font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
   line-height: 2;
-  text-align: start;
+  /* Centred, as in the Mushaf reader: no empty strip on one side. */
+  text-align: center;
 }
 
 .hadith-en {

@@ -129,7 +129,7 @@ export default function HadithChapter() {
                 <Button kind="link" label={t.app.hadithPack.share} onPress={() => share(x)} />
                 <TrackCheck entry={{ kind: "hadith", ref: hadithId(slug, x.n), period: "", on: localDate() }} label={h.read} a11yLabel={fill(h.readLabel, { n: nf.format(x.n) })} />
               </View>
-              <Text selectable style={StyleSheet.flatten([ar, { fontFamily: ARABIC_FONT, fontSize: 22, lineHeight: 42, color: colors.textPrimary }])}>{x.ar}</Text>
+              <Text selectable style={StyleSheet.flatten([ar, { fontFamily: ARABIC_FONT, fontSize: 22, lineHeight: 42, color: colors.textPrimary , textAlign: "center" }])}>{x.ar}</Text>
               {translation && (
                 <View style={{ gap: 4 }}>
                   <Txt tone="secondary" size="small" style={{ fontWeight: "600" }}>{`${h.translation} · ${h.translatorUnknown}`}</Txt>

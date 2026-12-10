@@ -98,7 +98,7 @@ export default function AdhkarChapter() {
               <Txt tone="secondary" size="small" style={{ fontWeight: "700" }}>{nf.format(i + 1)}</Txt>
               <Txt tone="secondary" size="small">{repeatLabel(d.repeat)}</Txt>
             </View>
-            <Text style={StyleSheet.flatten([ar, { fontFamily: ARABIC_FONT, fontSize: 21, lineHeight: 40, color: colors.textPrimary }])}>{d.ar}</Text>
+            <Text style={StyleSheet.flatten([ar, { fontFamily: ARABIC_FONT, fontSize: 21, lineHeight: 40, color: colors.textPrimary , textAlign: "center" }])}>{d.ar}</Text>
             {locale === "en" && d.en ? (
               <View style={{ gap: 4 }}>
                 <Txt tone="secondary" size="small" style={{ fontWeight: "600" }}>{`${a.translation} (${a.translatorUnknown})`}</Txt>
