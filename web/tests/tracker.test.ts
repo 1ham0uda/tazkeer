@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addDaysTo, entryKey, isDate, parseEntry, parseKey, type Entry } from "@/features/tracker/definitions";
-import { khatma, monthRange, nextUnreadPage, prayersByDay, rollingRanges, shiftMonth, summarize } from "@/features/tracker/stats";
+import { dayGlance, khatma, monthRange, nextUnreadPage, prayersByDay, rollingRanges, shiftMonth, summarize } from "@/features/tracker/stats";
 
 describe("tracker entries", () => {
   it("accepts each kind in its documented shape", () => {
@@ -199,5 +199,26 @@ describe("fasting", async () => {
     expect(isStateName("fasting")).toBe(true);
     expect(parseFasting({ qadaOwed: 5, since: "2026-12-01" })).toEqual({ qadaOwed: 5, since: "2026-12-01" });
     for (const bad of [{ qadaOwed: -1, since: "2026-12-01" }, { qadaOwed: 1.5, since: "2026-12-01" }, { qadaOwed: 1, since: "x" }, null]) expect(parseFasting(bad)).toBeNull();
+  });
+});
+
+describe("dayGlance", () => {
+  const today = "2026-12-10";
+  it("counts today's prayers, daily adhkar and pages", () => {
+    const list = [
+      { kind: "prayer", ref: "fajr", period: today, on: today },
+      { kind: "prayer", ref: "dhuhr", period: today, on: today },
+      { kind: "prayer", ref: "fajr", period: "2026-12-09", on: "2026-12-09" },
+      { kind: "adhkar", ref: "morning", period: today, on: today },
+      { kind: "adhkar", ref: "after_fajr", period: today, on: today },
+      { kind: "quran_page", ref: "1", period: "k1", on: today },
+      { kind: "quran_page", ref: "2", period: "k1", on: "2026-12-09" },
+    ] as Entry[];
+    const g = dayGlance(list, today);
+    expect(g).toMatchObject({ prayers: 2, prayersTotal: 5, adhkar: 1, adhkarTotal: 4, pages: 1, plan: null });
+  });
+  it("shows today's portion when a plan is set", () => {
+    const list = [{ kind: "khatma", ref: "plan-30", period: "k1", on: today }] as Entry[];
+    expect(dayGlance(list, today).plan).toEqual({ read: 0, target: 21 });
   });
 });

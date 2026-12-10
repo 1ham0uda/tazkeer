@@ -548,6 +548,15 @@
     "updated": "Last updated: 9 December 2026"
   },
   "tracker": {
+    "glance": {
+      "title": "Your day",
+      "prayers": "Prayers {n} of {total}",
+      "adhkar": "Adhkar {n} of {total}",
+      "portion": "Today's portion {n} of {total} pages",
+      "pages": "Pages today: {n}",
+      "open": "Open the tracker",
+      "ring": "{n} of {total} prayers today"
+    },
     "title": "Tracker",
     "lead": "Your prayers, adhkar, Quran and hadith reading, day by day and month by month. This record is for you alone.",
     "loading": "Loading…",

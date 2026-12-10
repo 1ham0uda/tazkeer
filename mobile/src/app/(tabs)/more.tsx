@@ -7,6 +7,7 @@ import { fill } from "@/lib/i18n";
 import { Icon, type IconName } from "@/lib/icons";
 import { usePrefs } from "@/lib/prefs";
 import { Card, ListRow, Screen, Txt, PageHeader } from "@/lib/ui";
+import { GlanceRing } from "@/features/tracker/Glance";
 
 type Item = { icon: IconName; title: string; href: Href };
 
@@ -43,7 +44,7 @@ export default function More() {
 
   return (
     <Screen>
-      <PageHeader icon="grid" title={t.app.more} />
+      <PageHeader trailing={<GlanceRing />} icon="grid" title={t.app.more} />
 
       <Pressable
         accessibilityRole="button"

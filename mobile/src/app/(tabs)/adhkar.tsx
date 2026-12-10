@@ -7,6 +7,7 @@ import { AFTER_PRAYER, FEATURED, MORNING_EVENING, SESSIONS, SLEEP, WAKING, loadC
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { Card, ListRow, Screen, Txt, PageHeader } from "@/lib/ui";
+import { GlanceRing } from "@/features/tracker/Glance";
 
 export default function AdhkarIndex() {
   const { t, locale, colors, rtl } = usePrefs();
@@ -21,7 +22,7 @@ export default function AdhkarIndex() {
 
   return (
     <Screen>
-      <PageHeader icon="sun" title={a.title} lead={a.lead} />
+      <PageHeader trailing={<GlanceRing />} icon="sun" title={a.title} lead={a.lead} />
       <Card>
         {SESSIONS.map((s, i) => (
           <ListRow key={s} first={i === 0} icon={s === "morning" ? "sun" : "moon"} title={a.sessionTitle[s]} subtitle={me ? count(me.items.length) : undefined} onPress={() => router.push({ pathname: "/adhkar/[id]", params: { id: s } })} />

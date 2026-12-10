@@ -13,6 +13,7 @@ import { DayPicker, dayDiff } from "@/features/prayer/DayPicker";
 import { Icon } from "@/lib/icons";
 import { LocationChooser } from "@/features/prayer/LocationChooser";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
+import { DayStrip } from "@/features/tracker/Glance";
 import { TrackCheck } from "@/features/tracker/TrackCheck";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
@@ -115,6 +116,8 @@ function TimesView() {
           </View>
         )}
       </View>
+
+      <DayStrip />
 
       {/* The day: arrows, or tap the date for a month calendar. */}
       <View style={StyleSheet.flatten([styles.dayBar, { backgroundColor: colors.bgSurface, borderColor: colors.borderSubtle }])}>

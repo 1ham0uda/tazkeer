@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { AFTER_PRAYER, adhkarAvailable } from "@/features/adhkar/content";
 import { PrayerTimesTool } from "@/features/prayer/PrayerTimesTool";
+import { DayStrip } from "@/features/tracker/DayStrip";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -25,6 +26,7 @@ export default async function PrayerTimesPage({ params }: { params: Params }) {
       <div className="container narrow">
         <h1>{t.prayer.title}</h1>
         <p className="lead">{t.prayer.lead}</p>
+        <DayStrip locale={locale} labels={t.tracker.glance} />
         <PrayerTimesTool
           t={t.prayer}
           h={t.hijri}

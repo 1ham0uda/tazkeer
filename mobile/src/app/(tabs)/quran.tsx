@@ -9,6 +9,7 @@ import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
 import { Button, Card, Choice, ListRow, Row, Screen, Txt, useArabicStyle, PageHeader } from "@/lib/ui";
 import { SurahName } from "@/features/quran/SurahName";
+import { GlanceRing } from "@/features/tracker/Glance";
 
 const openPage = (page: number, s?: number, a?: number) => router.push({ pathname: "/quran/read", params: { page: String(page), ...(s && a ? { s: String(s), a: String(a) } : {}) } });
 
@@ -30,7 +31,7 @@ export default function QuranIndex() {
 
   return (
     <Screen>
-      <PageHeader icon="book" title={q.title} lead={q.lead} />
+      <PageHeader trailing={<GlanceRing />} icon="book" title={q.title} lead={q.lead} />
       <Row>
         <Button kind="primary" icon="book" label={last ? t.app.reader.continue : q.startReading} onPress={() => (last ? openPage(last.page, last.surah, last.ayah) : openPage(1))} />
         <Button icon="search" label={q.search.open} onPress={() => router.push("/quran/search")} />

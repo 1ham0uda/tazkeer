@@ -1,4 +1,4 @@
-import { ADHKAR, PRAYERS, QURAN_PAGES, addDaysTo, keyToEntry, type Entry } from "./definitions";
+import { ADHKAR, DAILY_ADHKAR, PRAYERS, QURAN_PAGES, addDaysTo, keyToEntry, type Entry } from "./definitions";
 
 export type Entries = Record<string, string>; // entryKey -> on (YYYY-MM-DD)
 
@@ -171,3 +171,22 @@ export function ramadanSummary(list: Entry[], today: string, hijri: { toHijri: (
 
 /** Qada fasts marked on or after `since`. */
 export const qadaDone = (list: Entry[], since: string) => list.filter((e) => e.kind === "fast" && e.ref === "qada" && e.period >= since).length;
+
+export type DayGlance = { prayers: number; prayersTotal: number; adhkar: number; adhkarTotal: number; pages: number; plan: { read: number; target: number } | null };
+
+/**
+ * Today at a glance (the strip on the prayer times and the small ring next to
+ * page titles): prayers and daily adhkar marked for the day, pages read today,
+ * and today's portion when a khatma plan is set. Counts only; never a judgement.
+ */
+export function dayGlance(list: Entry[], today: string): DayGlance {
+  const plan = khatmaPlan(list, khatma(list), today);
+  return {
+    prayers: list.filter((e) => e.kind === "prayer" && e.period === today).length,
+    prayersTotal: PRAYERS.length,
+    adhkar: list.filter((e) => e.kind === "adhkar" && e.period === today && (DAILY_ADHKAR as readonly string[]).includes(e.ref)).length,
+    adhkarTotal: DAILY_ADHKAR.length,
+    pages: list.filter((e) => e.kind === "quran_page" && e.on === today).length,
+    plan: plan && !plan.done && plan.daysLeft > 0 ? { read: plan.readToday, target: plan.todayTarget } : null,
+  };
+}

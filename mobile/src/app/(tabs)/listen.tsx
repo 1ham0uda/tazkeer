@@ -14,6 +14,7 @@ import { usePrefs } from "@/lib/prefs";
 import { Button, Card, ListRow, Note, Screen, SearchField, Txt, PageHeader } from "@/lib/ui";
 import { nameFilter } from "@tazkeer/core/audio/find";
 import { SurahName } from "@/features/quran/SurahName";
+import { GlanceRing } from "@/features/tracker/Glance";
 
 export default function Listen() {
   const { t, locale } = usePrefs();
@@ -39,7 +40,7 @@ export default function Listen() {
 
   return (
     <Screen>
-      <PageHeader icon="headphones" title={a.title} lead={a.lead} />
+      <PageHeader trailing={<GlanceRing />} icon="headphones" title={a.title} lead={a.lead} />
       {state === "loading" && !list.length && <ActivityIndicator />}
       {state === "offline" && <Note>{t.app.audio.offline}</Note>}
 

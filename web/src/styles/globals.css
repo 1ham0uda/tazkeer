@@ -4000,3 +4000,31 @@ html[lang="ar"] .surah-name-inline {
   font-family: "Amiri Quran", serif;
   font-weight: 400;
 }
+
+/* Today at a glance above the prayer times, linking to the tracker. */
+.day-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block: var(--space-3) var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.day-strip:hover {
+  border-color: var(--color-brand-accent);
+}
+
+.day-strip-text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.day-strip .ring-text strong {
+  font-size: 0.85rem;
+}

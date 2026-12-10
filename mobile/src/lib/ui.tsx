@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
  * The top of a page: a small icon beside the title, a short description and a
  * short accent line under it. Light, so the page content stays first.
  */
-export function PageHeader({ icon, title, lead, children }: { icon?: IconName; title: ReactNode; lead?: ReactNode; children?: ReactNode }) {
+export function PageHeader({ icon, title, lead, children, trailing }: { icon?: IconName; title: ReactNode; lead?: ReactNode; children?: ReactNode; trailing?: ReactNode }) {
   const { colors } = usePrefs();
   return (
     <View style={{ gap: 6 }}>
@@ -251,6 +251,7 @@ export function PageHeader({ icon, title, lead, children }: { icon?: IconName; t
             title
           )}
         </View>
+        {trailing}
       </View>
       {typeof lead === "string" ? (
         <Txt tone="secondary" size="small">

@@ -328,7 +328,7 @@ export function TrackerDashboard({ locale, t, prayerNames, surahNames, books }: 
 }
 
 /** A progress ring (one series, brand accent). The label carries the value for screen readers. */
-function Ring({ value, max, size = 96, label, children }: { value: number; max: number; size?: number; label: string; children: React.ReactNode }) {
+export function Ring({ value, max, size = 96, label, children }: { value: number; max: number; size?: number; label: string; children: React.ReactNode }) {
   const stroke = size < 80 ? 6 : 9;
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;

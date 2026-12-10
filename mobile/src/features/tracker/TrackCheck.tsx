@@ -42,7 +42,7 @@ export function TrackCheck({ entry, label, a11yLabel, disabled = false, compact 
 /** A progress ring (one value, brand accent). The label carries the value for screen readers. */
 export function Ring({ value, max, size = 96, label, children }: { value: number; max: number; size?: number; label: string; children: ReactNode }) {
   const { colors } = usePrefs();
-  const stroke = size < 80 ? 6 : 9;
+  const stroke = size < 50 ? 4 : size < 80 ? 6 : 9;
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const frac = max ? Math.min(1, value / max) : 0;
