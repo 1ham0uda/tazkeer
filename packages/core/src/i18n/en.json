@@ -49,7 +49,35 @@
       "sources": "Every religious text comes verbatim from a documented source, with credit.",
       "offline": "Calculations run on your device; the mobile app will also work offline."
     },
-    "open": "Open"
+    "open": "Open",
+    "widgets": {
+      "prayerNext": "Next prayer",
+      "prayerChoose": "Choose your city to see the next prayer and the time left here",
+      "qiblaFrom": "Qibla direction from {city}",
+      "qiblaDistance": "{km} km to the Kaaba",
+      "qiblaAny": "Choose your city and the needle turns to the Qibla",
+      "quranCount": "{pages} pages · {surahs} surahs",
+      "quranContinue": "Continue from page {p}",
+      "hadithToday": "Hadith of the day · {book}",
+      "namesCount": "{n} names with their explanation",
+      "hijriDay": "Day {d} of {len}",
+      "readHadith": "Read the hadith",
+      "next": "Next"
+    },
+    "stats": {
+      "pages": "Mushaf pages",
+      "surahs": "surahs",
+      "ayahs": "ayahs",
+      "hadith": "hadiths from the six books",
+      "adhkar": "adhkar and duas",
+      "names": "Names of Allah"
+    },
+    "download": {
+      "title": "Get the Tazkeer app",
+      "lead": "Prayer times, adhan, the Quran and adhkar on your phone, working offline.",
+      "from": "Download on",
+      "soon": "Soon"
+    }
   },
   "features": {
     "prayer": {

@@ -77,7 +77,18 @@ p {
 
 a {
   color: var(--color-link);
-  text-underline-offset: 0.2em;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Links inside running text stay recognisable without an underline. */
+p a:not([class]),
+li a:not([class]) {
+  font-weight: 600;
+}
+
+a:not([class]):hover {
+  color: var(--color-primary);
 }
 
 :focus-visible {
@@ -331,6 +342,7 @@ a {
   display: inline-block;
   margin-block-start: var(--space-3);
   font-weight: 600;
+  text-decoration: none;
 }
 
 .badge-live {
@@ -393,13 +405,27 @@ a {
   color: var(--color-text);
   font: inherit;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .button-primary {
   background: var(--color-primary);
   border-color: var(--color-primary);
   color: var(--color-primary-foreground);
+}
+
+.button-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
 }
 
 .button:disabled {
@@ -413,9 +439,13 @@ a {
   padding: 0;
   color: var(--color-link);
   font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--color-primary);
 }
 
 .field {
@@ -2920,7 +2950,7 @@ button.ayah-num.is-bookmarked {
 }
 
 .book-bars a:hover .book-bar-head > :first-child {
-  text-decoration: underline;
+  color: var(--color-primary);
 }
 
 .book-bar-head {
@@ -3895,7 +3925,7 @@ body.has-audio-dock .reader-bar {
 }
 
 .listen-row-main a:hover {
-  text-decoration: underline;
+  color: var(--color-primary);
 }
 
 .listen-row .muted {
@@ -4333,4 +4363,661 @@ html[lang="ar"] .surah-name-inline {
 
 .day-strip .ring-text strong {
   font-size: 0.85rem;
+}
+
+/* ------------------------------------------------------------------
+ * Store download buttons (StoreButtons). Our own design with generic
+ * glyphs; the stores' marks are not used. In the hero they sit on the
+ * plum overlay, elsewhere on the page colours.
+ * ------------------------------------------------------------------ */
+
+.store-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+}
+
+.store-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-inline-size: 12.5rem;
+  min-block-size: 3.6rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 16px;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary-foreground);
+  text-decoration: none;
+  box-shadow: 0 6px 18px -10px rgb(48 37 45 / 0.55);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.store-button:hover {
+  color: var(--color-primary-foreground);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -12px rgb(48 37 45 / 0.6);
+}
+
+.store-button:active {
+  transform: translateY(0);
+}
+
+.store-text {
+  display: grid;
+  line-height: 1.15;
+  text-align: start;
+}
+
+.store-text small {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.store-text strong {
+  font-size: 1.2rem;
+  letter-spacing: 0.01em;
+}
+
+.store-soon {
+  position: absolute;
+  inset-block-start: -0.6rem;
+  inset-inline-end: 0.8rem;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--color-brand-accent);
+  color: var(--color-on-accent);
+}
+
+.hero .store-button,
+.get-app .store-button {
+  background: rgb(243 237 231 / 0.1);
+  border-color: rgb(243 237 231 / 0.45);
+  color: #f3ede7;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hero .store-button:hover,
+.get-app .store-button:hover {
+  background: rgb(243 237 231 / 0.18);
+  border-color: #bd9278;
+  color: #f3ede7;
+}
+
+.store-buttons.is-compact {
+  justify-content: flex-start;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.store-buttons.is-compact .store-button {
+  min-inline-size: 10.5rem;
+  min-block-size: 3rem;
+  padding-block: 0.4rem;
+  border-radius: 13px;
+}
+
+.store-buttons.is-compact .store-text strong {
+  font-size: 1.02rem;
+}
+
+.footer-app {
+  padding-block-end: var(--space-3);
+  margin-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.site-footer .footer-app-title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* A plum band in both themes, as the hero. */
+.get-app-inner {
+  display: grid;
+  gap: var(--space-3);
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: calc(var(--radius) + 6px);
+  background:
+    radial-gradient(80% 140% at 100% 0%, rgb(189 146 120 / 0.35), transparent 60%),
+    linear-gradient(135deg, #503c4b, #30252d);
+  color: #f3ede7;
+}
+
+.get-app-inner h2 {
+  margin-block-start: 0;
+}
+
+.get-app .lead {
+  margin-block-end: 0;
+  color: #e6d9d0;
+}
+
+.get-app .store-buttons {
+  margin-block-start: 0;
+}
+
+@media (min-width: 52rem) {
+  .get-app-inner {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Homepage: numbers strip and the live widgets.
+ * ------------------------------------------------------------------ */
+
+.section-stats {
+  border-block-end: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+}
+
+.stats-strip {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4) 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.stats-strip li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.stats-strip strong {
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem);
+  line-height: 1.1;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .stats-strip strong {
+  color: var(--color-brand-accent);
+}
+
+.stats-strip span:not(.visually-hidden) {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.widget-grid {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+
+@media (min-width: 60rem) {
+  .widget-wide {
+    grid-column: span 2;
+  }
+}
+
+.widget-full {
+  grid-column: 1 / -1;
+}
+
+.widget {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.widget:hover {
+  border-color: var(--color-brand-accent);
+  box-shadow: 0 10px 28px -20px rgb(48 37 45 / 0.6);
+}
+
+.widget p {
+  margin: 0;
+}
+
+.widget-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.widget-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.widget-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--color-brand-accent) 18%, transparent);
+  color: var(--color-text);
+}
+
+.widget-open:hover {
+  background: var(--color-brand-accent);
+  color: var(--color-on-accent);
+}
+
+.widget-sub {
+  font-size: 0.9rem;
+}
+
+.widget-cta {
+  align-self: flex-start;
+  margin-block-start: auto;
+}
+
+.widget-wait {
+  min-block-size: 6rem;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--color-bg-subtle), var(--color-surface), var(--color-bg-subtle));
+  background-size: 200% 100%;
+  animation: widget-shimmer 1.6s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes widget-shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* Prayer: the countdown with its sky. */
+.widget-sky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1;
+  display: grid;
+  place-content: center;
+  gap: 0.2rem;
+  min-block-size: 11rem;
+  padding: var(--space-3);
+  border-radius: 12px;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  text-align: center;
+}
+
+.widget-sky .next-name {
+  font-size: 1.7rem;
+}
+
+.widget-sky .countdown {
+  transform: scale(0.85);
+}
+
+.widget-sky .widget-wait {
+  inline-size: 12rem;
+  opacity: 0.2;
+}
+
+.widget-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  color: inherit;
+  font-weight: 600;
+  max-inline-size: 16rem;
+}
+
+.widget-empty:hover {
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* Qibla: a small dial whose needle turns to the Kaaba. */
+.hw-qibla-mini {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.hw-qibla-dial {
+  inline-size: 8.5rem;
+  block-size: 8.5rem;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.hw-dial-ring {
+  fill: var(--color-bg);
+  stroke: var(--color-border-subtle);
+  stroke-width: 1.5;
+}
+
+.hw-dial-tick {
+  stroke: var(--color-border-subtle);
+  stroke-width: 1;
+}
+
+.hw-dial-tick.major {
+  stroke: var(--color-text);
+  stroke-width: 1.6;
+}
+
+.hw-dial-letter {
+  font-size: 7px;
+  font-weight: 700;
+  fill: var(--color-muted);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.hw-qibla-needle {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 1.6s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+}
+
+.hw-qibla-needle.is-seeking {
+  animation: hw-qibla-seek 9s ease-in-out infinite;
+}
+
+@keyframes hw-qibla-seek {
+  0%, 100% { transform: rotate(-35deg); }
+  50% { transform: rotate(75deg); }
+}
+
+.hw-needle-head {
+  fill: var(--color-brand-accent);
+}
+
+.hw-needle-tail {
+  fill: var(--color-border-subtle);
+}
+
+.hw-needle-kaaba {
+  fill: var(--color-text);
+}
+
+.hw-dial-hub {
+  fill: var(--color-text);
+}
+
+.hw-qibla-mini-text {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.92rem;
+}
+
+.hw-qibla-deg {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Marquee strips (Quran surahs, names of Allah). */
+.marquee {
+  overflow: hidden;
+  /* The track is laid out left to right in both languages so the loop lines up. */
+  direction: ltr;
+  /* Fade at both ends. */
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  inline-size: max-content;
+  direction: ltr;
+  animation: marquee-move 120s linear infinite;
+}
+
+.marquee-track.is-reverse {
+  animation-direction: reverse;
+}
+
+/* Arabic: items read right to left and drift rightwards. */
+[dir="rtl"] .marquee-set {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .marquee-track {
+  animation-direction: reverse;
+}
+
+[dir="rtl"] .marquee-track.is-reverse {
+  animation-direction: normal;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-set {
+  display: flex;
+  gap: var(--space-2);
+  padding-inline-end: var(--space-2);
+  padding-block: 0.3rem;
+}
+
+@keyframes marquee-move {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.hw-chip-surah,
+.hw-chip-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.hw-chip-surah:hover,
+.hw-chip-name:hover {
+  border-color: var(--color-brand-accent);
+  background: color-mix(in srgb, var(--color-brand-accent) 16%, var(--color-bg));
+  color: var(--color-text);
+}
+
+.hw-chip-num {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 1.6rem;
+  block-size: 1.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--color-brand-accent);
+  color: var(--color-on-accent);
+}
+
+.hw-chip-ar {
+  font-family: "Amiri", var(--font-ui-ar);
+  font-size: 1.15rem;
+}
+
+.hw-chip-en {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.hw-chip-name {
+  font-family: "Amiri", var(--font-ui-ar);
+  font-size: 1.3rem;
+  padding-inline: 1.1rem;
+}
+
+/* Adhkar: one dhikr at a time, fading to the next. */
+.rotator {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  min-block-size: 9rem;
+}
+
+.rotator-text {
+  animation: rotator-in 0.7s ease both;
+}
+
+.widget-adhkar .dhikr-text {
+  font-size: 1.2rem;
+  line-height: 2;
+}
+
+@keyframes rotator-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rotator-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.rotator-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  max-inline-size: 70%;
+}
+
+.rotator-dots span {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 999px;
+  background: var(--color-border-subtle);
+  transition: background-color 0.3s ease, inline-size 0.3s ease;
+}
+
+.rotator-dots span.is-on {
+  inline-size: 16px;
+  background: var(--color-brand-accent);
+}
+
+/* Hadith of the day. */
+.hadith-day {
+  position: relative;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 12px;
+  background: var(--color-bg);
+  flex: 1;
+}
+
+.hadith-day::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--space-3);
+  inset-inline-start: 0;
+  inline-size: 4px;
+  border-radius: 999px;
+  background: var(--color-brand-accent);
+}
+
+.hadith-day blockquote {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.widget-hadith .hadith-text {
+  font-size: 1.2rem;
+}
+
+/* Hijri: today's date with the month's progress. */
+.hw-hijri-mini {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.hw-hijri-day {
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+[data-theme="dark"] .hw-hijri-day {
+  color: var(--color-brand-accent);
+}
+
+.hw-hijri-month {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.hw-hijri-bar {
+  inline-size: 100%;
+  max-inline-size: 14rem;
+  block-size: 8px;
+  border-radius: 999px;
+  background: var(--color-bg-subtle);
+  overflow: hidden;
+}
+
+.hw-hijri-bar span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--color-brand-accent);
+  animation: hijri-grow 1.2s ease-out both;
+  transform-origin: left;
+}
+
+[dir="rtl"] .hw-hijri-bar span {
+  transform-origin: right;
+}
+
+@keyframes hijri-grow {
+  from { transform: scaleX(0); }
+}
+
+.hw-hijri-mini .fine {
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track,
+  .hw-qibla-needle,
+  .hw-qibla-needle.is-seeking,
+  .rotator-text,
+  .hw-hijri-bar span,
+  .widget-wait {
+    animation: none;
+    transition: none;
+  }
+  .marquee-set[aria-hidden="true"] {
+    display: none;
+  }
 }

@@ -1,4 +1,5 @@
 import { AudioDock } from "@/features/audio/AudioDock";
+import { StoreButtons } from "@/features/home/StoreButtons";
 import { loadSurahList, quranAvailable } from "@/features/quran/content";
 import { TrackerSync } from "@/features/tracker/TrackerSync";
 import type { Metadata } from "next";
@@ -64,6 +65,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <AudioDock locale={locale} t={t.audio} surahNames={surahNames} />
         <footer className="site-footer">
           <div className="container">
+            <div className="footer-app">
+              <p className="footer-app-title">{t.home.download.title}</p>
+              <StoreButtons d={t.home.download} locale={locale} compact />
+            </div>
             <p>{t.footer.notice}</p>
             <p>{t.footer.nonProfit}</p>
             <p>
