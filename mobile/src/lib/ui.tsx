@@ -95,7 +95,7 @@ export function Button({ label, onPress, kind = "secondary", icon, disabled }: {
       }
     >
       {icon && <Icon name={icon} size={20} color={fg} />}
-      <Text style={{ color: fg, fontSize: 16, fontWeight: "600", textDecorationLine: kind === "link" ? "underline" : "none" }}>{label}</Text>
+      <Text style={{ color: fg, fontSize: 16, fontWeight: "600", textDecorationLine: "none" }}>{label}</Text>
     </Pressable>
   );
 }

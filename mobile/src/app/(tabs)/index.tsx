@@ -102,7 +102,7 @@ function TimesView() {
           <Text style={{ color: onBrand, fontSize: 15, fontWeight: "600", flexShrink: 1 }} numberOfLines={1}>
             {`${place}${locale === "ar" ? "، " : ", "}${country}`}
           </Text>
-          <Text style={{ color: onBrand, opacity: 0.75, fontSize: 13, textDecorationLine: "underline" }}>{p.change}</Text>
+          <Text style={{ color: onBrand, opacity: 0.85, fontSize: 13, fontWeight: "600" }}>{p.change}</Text>
         </Pressable>
         {next ? (
           <View style={{ alignItems: "center", gap: 2 }}>
