@@ -22,6 +22,9 @@
    - Expo's EAS Build service is not used: it would add an outside service and hold the signing keys (AGENTS.md §5).
 6. **The worship tracker is declared as sensitive religious data** in the App Store privacy label ("Sensitive info") and the Google Play Data safety form ("Religious beliefs"). It is collected only when the person signs in, is optional, and is not shared.
 
+7. **Android full-screen adhan** (owner, 13 December 2026): declared in Play Console as alarm functionality (the adhan alarm the person sets per prayer), with a short screen recording. If Google refuses the default grant, the app sends the person to the "Manage full-screen intents" setting and falls back to an ordinary notification until it is allowed.
+8. **EU: not a trader** (owner, 13 December 2026). The app is free and non-profit, so the owner declares non-trader status under the Digital Services Act. No contact address or phone is shown on the EU listing, and the app stays available in the EU.
+
 ## Done in the repository (13 December 2026)
 
 - `mobile/app.json`:
@@ -37,7 +40,7 @@
 
 See `docs/18_STORE_RELEASE_STUDY.md` §9:
 - the Android first run;
-- store accounts and the EU trader-status answer;
+- store accounts (the EU answer is decided: non-trader);
 - screenshots and listing text;
 - the Play Console declarations (full-screen intent, foreground service, Data safety, content rating, target audience);
 - App Privacy and the age questionnaire;

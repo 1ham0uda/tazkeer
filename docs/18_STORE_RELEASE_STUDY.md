@@ -174,7 +174,7 @@ Google also needs a **public page that explains how to delete the account**, rea
 
 ## 8. Decisions for the owner
 
-**Decided 13 December 2026 (ADR 0023):** 1 — individual accounts in the owner's name; 2 — option B, all content; 3 — no scholarly review before release; 4 — iPad supported; 5 — local builds; 7 — the table in §6 confirmed, tracker as sensitive data. Still open: 6 — the Android full-screen adhan declaration (recommended: declare it as an alarm, §4); 8 — EU trader status and countries.
+**Decided 13 December 2026 (ADR 0023):** 1 — individual accounts in the owner's name; 2 — option B, all content; 3 — no scholarly review before release; 4 — iPad supported; 5 — local builds; 7 — the table in §6 confirmed, tracker as sensitive data. 6 — the Android full-screen adhan declared as an alarm; 8 — EU: non-trader. Still open: which countries to publish in (default: all).
 
 1. **Account type** on each store: individual or organisation (§2). If organisation: the legal entity, the D-U-N-S number and the Apple fee waiver.
 2. **Content in the first public version:** option A, B or C (§5).
