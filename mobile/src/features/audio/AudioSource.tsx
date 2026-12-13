@@ -12,7 +12,6 @@ export function AudioSourceNote() {
     <View style={{ gap: 6, marginTop: 8 }}>
       <Txt size="small" style={{ fontWeight: "700" }}>{a.sourceTitle}</Txt>
       <Txt tone="secondary" size="small">{a.sourceText}</Txt>
-      <Txt tone="secondary" size="small">{a.riwayaNote}</Txt>
       <Txt tone="secondary" size="small">{t.app.audio.privacy}</Txt>
       {source && (
         <Text accessibilityRole="link" onPress={() => void Linking.openURL(source.terms)} style={{ color: colors.link, textDecorationLine: "underline", fontSize: 14 }}>

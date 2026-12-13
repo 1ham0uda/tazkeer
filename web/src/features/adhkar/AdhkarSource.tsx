@@ -20,8 +20,8 @@ export function AdhkarSource({ t, manifest, locale }: { t: Dictionary["adhkar"];
         {after}
       </p>
       <p>{t.repeatNote} {t.noTakhrij}</p>
-      <p className="review-note">
-        {t.reviewNote} <ReportLink />
+      <p>
+        <ReportLink />
       </p>
     </footer>
   );

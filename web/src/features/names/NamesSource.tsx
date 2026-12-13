@@ -19,8 +19,8 @@ export function NamesSource({ t, manifest }: { t: Dictionary["names"]; manifest:
         </a>
         {after}
       </p>
-      <p className="review-note">
-        {t.reviewNote} <ReportLink />
+      <p>
+        <ReportLink />
       </p>
     </footer>
   );

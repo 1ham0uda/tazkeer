@@ -69,7 +69,6 @@ export default async function LocaleLayout({ children, params }: { children: Rea
               <p className="footer-app-title">{t.home.download.title}</p>
               <StoreButtons d={t.home.download} locale={locale} compact />
             </div>
-            <p>{t.footer.notice}</p>
             <p>{t.footer.nonProfit}</p>
             <p>
               <a href={`/${locale}/credits`}>{t.footer.credits}</a>

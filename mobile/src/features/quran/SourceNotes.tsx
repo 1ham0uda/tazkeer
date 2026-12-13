@@ -37,7 +37,6 @@ export function NotesSourceNote() {
     <>
       <LinkedText template={fill(n.source, { tv: m.translation.source_version, fv: m.tafsir.source_version, site: "\u0000" })} token={"\u0000"} label="QuranEnc.com" url="https://quranenc.com" />
       <Txt tone="secondary" size="small">{n.translationNote}</Txt>
-      <Txt tone="secondary" size="small">{n.reviewNote}</Txt>
       <Button kind="link" label={t.app.report} onPress={() => void Linking.openURL(`${SITE}/${locale}/contact`)} />
     </>
   );

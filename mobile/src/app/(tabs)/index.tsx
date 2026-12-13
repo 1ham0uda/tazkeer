@@ -15,6 +15,7 @@ import { Icon } from "@/lib/icons";
 import { LocationChooser } from "@/features/prayer/LocationChooser";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { DayStrip } from "@/features/tracker/Glance";
+import { AccountInvite } from "@/features/account/AccountInvite";
 import { TrackCheck } from "@/features/tracker/TrackCheck";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
@@ -204,6 +205,8 @@ function TimesView() {
       </View>
 
       <DayStrip />
+
+      <AccountInvite />
 
       <Note>
         <Txt style={{ fontWeight: "600" }}>{p.estimateTitle}</Txt>

@@ -95,7 +95,6 @@ export default function NameScreen() {
         <Text style={{ color: colors.link, textDecorationLine: "underline" }} onPress={() => void Linking.openURL("https://github.com/rn0x/Names_Of_Allah_Json")}>Names_Of_Allah_Json</Text>
         {after}
       </Txt>
-      <Txt tone="secondary" size="small">{nt.reviewNote}</Txt>
       <Button kind="link" label={t.app.report} onPress={() => void Linking.openURL(`https://tazkeer.app/${locale}/contact`)} />
     </Screen>
   );

@@ -73,7 +73,7 @@ export function ChapterView({ locale, book, chapter, part }: { locale: Locale; b
                 {locale === "en" && (
                   <div className="hadith-en" lang="en" dir="ltr">
                     <p className="dhikr-label">
-                      {t.translation} <span>({t.translatorUnknown})</span>
+                      {t.translation}
                     </p>
                     {h.nr && <p className="narrator">{h.nr}</p>}
                     {h.en ? <p>{h.en}</p> : <p className="muted">{t.noTranslation}</p>}

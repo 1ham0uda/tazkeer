@@ -5021,3 +5021,32 @@ html[lang="ar"] .surah-name-inline {
     display: none;
   }
 }
+
+/* Account invitation under the prayer list (signed-out visitors only). */
+.account-invite {
+  margin-block: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-subtle);
+  background:
+    radial-gradient(80% 120% at 100% 0%, color-mix(in srgb, var(--color-brand-accent) 18%, transparent), transparent 60%),
+    var(--color-surface);
+}
+
+.account-invite h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.25rem;
+}
+
+.account-invite p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.account-invite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-block-start: var(--space-3);
+}

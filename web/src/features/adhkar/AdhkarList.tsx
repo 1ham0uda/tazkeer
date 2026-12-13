@@ -104,7 +104,7 @@ export function AdhkarList({
               {locale === "en" && d.en && (
                 <div className="dhikr-translation" lang="en" dir="ltr">
                   <p className="dhikr-label">
-                    {t.translation} <span>({t.translatorUnknown})</span>
+                    {t.translation}
                   </p>
                   <p>{d.en}</p>
                   {d.tl && (

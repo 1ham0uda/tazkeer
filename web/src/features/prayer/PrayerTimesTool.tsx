@@ -13,6 +13,7 @@ import { highLatitudeKeys, methodKeys, prayerKeys, type HighLatitudeKey, type Ma
 import type { PrayerPrefs } from "./storage";
 import { Countdown } from "./Countdown";
 import { SkyBackdrop } from "./SkyBackdrop";
+import { AccountInvite } from "@/features/account/AccountInvite";
 import { Icon } from "@/components/Icon";
 import { TrackCheck } from "@/features/tracker/TrackCheck";
 import { PRAYERS } from "@/features/tracker/definitions";
@@ -206,6 +207,7 @@ function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOf
       </ol>
       {anyMissing && <p className="muted">{t.polarNote}</p>}
       {afterTimes}
+      <AccountInvite v={t.invite} locale={locale} />
 
       <aside className="callout" aria-labelledby="estimate-title">
         <p id="estimate-title" className="callout-title">

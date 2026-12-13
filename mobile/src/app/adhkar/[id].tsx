@@ -104,7 +104,7 @@ export default function AdhkarChapter() {
             <Text style={StyleSheet.flatten([ar, { fontFamily: ARABIC_FONT, fontSize: 21, lineHeight: 40, color: colors.textPrimary , textAlign: "center" }])}>{d.ar}</Text>
             {locale === "en" && d.en ? (
               <View style={{ gap: 4 }}>
-                <Txt tone="secondary" size="small" style={{ fontWeight: "600" }}>{`${a.translation} (${a.translatorUnknown})`}</Txt>
+                <Txt tone="secondary" size="small" style={{ fontWeight: "600" }}>{a.translation}</Txt>
                 <Txt>{d.en}</Txt>
               </View>
             ) : null}
@@ -156,7 +156,6 @@ export default function AdhkarChapter() {
           {after}
         </Txt>
         <Txt tone="secondary" size="small">{`${a.repeatNote} ${a.noTakhrij}`}</Txt>
-        <Txt tone="secondary" size="small">{a.reviewNote}</Txt>
         <Button kind="link" label={t.app.report} onPress={() => void Linking.openURL(`https://tazkeer.app/${locale}/contact`)} />
       </View>
     </Screen>

@@ -73,7 +73,6 @@ export function AyahSheet({ selected, onClose, surahLabel }: { selected: Selecte
                 <Txt tone="secondary" size="small">{n.translationNote}</Txt>
               </View>
             )}
-            {(prefs.tafsir || prefs.translation) && <Txt tone="secondary" size="small">{n.reviewNote}</Txt>}
           </ScrollView>
         </View>
       )}

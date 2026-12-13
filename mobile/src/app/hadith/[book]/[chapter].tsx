@@ -132,7 +132,7 @@ export default function HadithChapter() {
               <Text selectable style={StyleSheet.flatten([ar, { fontFamily: ARABIC_FONT, fontSize: 22, lineHeight: 42, color: colors.textPrimary , textAlign: "center" }])}>{x.ar}</Text>
               {translation && (
                 <View style={{ gap: 4 }}>
-                  <Txt tone="secondary" size="small" style={{ fontWeight: "600" }}>{`${h.translation} · ${h.translatorUnknown}`}</Txt>
+                  <Txt tone="secondary" size="small" style={{ fontWeight: "600" }}>{h.translation}</Txt>
                   {x.en || x.nr ? (
                     <Text selectable style={{ writingDirection: "ltr", textAlign: locale === "ar" ? "right" : "left", fontSize: 16, lineHeight: 25, color: colors.textPrimary }}>
                       {[x.nr, x.en].filter(Boolean).join(" ")}

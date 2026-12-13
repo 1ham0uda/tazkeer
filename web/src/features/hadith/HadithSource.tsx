@@ -26,8 +26,8 @@ export function HadithSource({ t, manifest }: { t: Dictionary["hadith"]; manifes
       <p>
         {t.numberNote} {t.noGrading}
       </p>
-      <p className="review-note">
-        {t.reviewNote} <ReportLink />
+      <p>
+        <ReportLink />
       </p>
     </footer>
   );

@@ -16,8 +16,8 @@ export function NotesSource({ t, manifest }: { t: Dictionary["quran"]; manifest:
         {after}
       </p>
       <p>{t.notes.translationNote}</p>
-      <p className="review-note">
-        {t.notes.reviewNote} <ReportLink />
+      <p>
+        <ReportLink />
       </p>
     </footer>
   );

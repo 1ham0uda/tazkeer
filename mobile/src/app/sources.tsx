@@ -51,7 +51,6 @@ export default function Sources() {
         <Txt style={styles.h}>{q.notes.open}</Txt>
         <LinkedText template={fill(q.notes.source, { tv: nm.translation.source_version, fv: nm.tafsir.source_version, site: "\u0000" })} token={"\u0000"} label="QuranEnc.com" url="https://quranenc.com" />
         <Txt tone="secondary" size="small">{q.notes.translationNote}</Txt>
-        <Txt tone="secondary" size="small">{q.notes.reviewNote}</Txt>
       </Card>
 
       <Card>
@@ -67,7 +66,6 @@ export default function Sources() {
           label="hisnmuslim.com"
           url="https://www.hisnmuslim.com/"
         />
-        <Txt tone="secondary" size="small">{t.adhkar.reviewNote}</Txt>
       </Card>
 
       <Card>
@@ -78,13 +76,11 @@ export default function Sources() {
           label="Names_Of_Allah_Json"
           url="https://github.com/rn0x/Names_Of_Allah_Json"
         />
-        <Txt tone="secondary" size="small">{t.names.reviewNote}</Txt>
       </Card>
 
       <Card>
         <Txt style={styles.h}>{t.audio.title}</Txt>
         <Txt tone="secondary" size="small">{t.audio.sourceText}</Txt>
-        <Txt tone="secondary" size="small">{t.audio.riwayaNote}</Txt>
         <Button kind="link" label={t.audio.terms} onPress={() => void Linking.openURL("https://alquran.cloud/terms-and-conditions")} />
       </Card>
 

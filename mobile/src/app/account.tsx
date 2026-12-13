@@ -2,7 +2,7 @@
 // password link; signed in: sync status, name, password, reminder emails, log
 // out, and deleting the account (required for apps that allow sign-up).
 // An account is optional; everything works without one.
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Linking, StyleSheet, Switch, TextInput, View, type TextInputProps } from "react-native";
 import {
@@ -54,7 +54,9 @@ function SignedOut() {
   const { t, locale } = usePrefs();
   const a = t.account;
   const expired = useExpired();
-  const [mode, setMode] = useState<Mode>("login");
+  // Opened from the sign-up invitation with ?mode=signup.
+  const { mode: asked } = useLocalSearchParams<{ mode?: string }>();
+  const [mode, setMode] = useState<Mode>(asked === "signup" ? "signup" : "login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

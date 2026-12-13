@@ -20,7 +20,6 @@ export function HadithSource({ meta }: { meta: HadithMeta }) {
         {parts.map((p, i) => (p === "{site}" ? link(originalSource.name, originalSource.url, i) : p === "{repo}" ? link("hadith-json", edition.source_url, i) : p))}
       </Txt>
       <Txt tone="secondary" size="small">{`${t.hadith.numberNote} ${t.hadith.noGrading}`}</Txt>
-      <Txt tone="secondary" size="small">{t.hadith.reviewNote}</Txt>
       <Button kind="link" label={t.app.report} onPress={() => void Linking.openURL(`${SITE}/${locale}/contact`)} />
     </>
   );

@@ -8,7 +8,6 @@ export function AudioSource({ t, terms }: { t: Dictionary["audio"]; terms: strin
         <strong>{t.sourceTitle}</strong>
       </p>
       <p>{t.sourceText}</p>
-      <p>{t.riwayaNote}</p>
       <p>{t.privacy}</p>
       <p>
         <a href={terms} rel="noopener noreferrer">

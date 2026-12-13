@@ -2,7 +2,7 @@
   "meta": {
     "siteName": "Tazkeer",
     "title": "Tazkeer — a quiet daily companion",
-    "description": "Tazkeer: prayer times, Qibla, the Quran and adhkar, in Arabic and English. The site is under development."
+    "description": "Tazkeer: prayer times, Qibla, the Quran and adhkar, in Arabic and English."
   },
   "a11y": {
     "skipToContent": "Skip to content",
@@ -34,11 +34,11 @@
     "listen": "Listen"
   },
   "home": {
-    "eyebrow": "In development",
+    "eyebrow": "Free, with no ads",
     "heading": "A quiet daily companion",
     "lead": "Tazkeer is a non-profit website and app for prayer times, Qibla, the Quran and adhkar. It works in Arabic and English, and calculates prayer times on your device.",
     "featuresHeading": "Sections",
-    "featuresNote": "Every section below is available now as a preview. The adhkar, hadith and Names of Allah texts were published before their scholarly review was complete, and every page names its source.",
+    "featuresNote": "Every section names its source on its own pages.",
     "status": {
       "planned": "In preparation",
       "preview": "Preview"
@@ -110,7 +110,6 @@
     }
   },
   "footer": {
-    "notice": "The site is under development, and some sections are not finished yet.",
     "nonProfit": "A non-profit project, with no ads.",
     "credits": "Sources and credits",
     "privacy": "Privacy",
@@ -158,7 +157,7 @@
     ],
     "licenseText": "Licence text",
     "contentHeading": "Sources of the religious content",
-    "contentIntro": "Each section's source, version and review status, as shown on the section's own pages.",
+    "contentIntro": "Each section's source and version, as shown on the section's own pages.",
     "searchIndex": "Tanzil's Simple Clean text (1.1) is used only for the search index; search results always show the Uthmani text.",
     "open": "Open the section"
   },
@@ -243,7 +242,14 @@
     "autoLocation": "Update my place automatically when I travel",
     "autoLocationHint": "Works when you chose “my current location”, using the location permission you already gave the browser; it never asks again. When you move to another city the times change with you, and your account is updated if you are signed in.",
     "moved": "You moved from {from} to {to}, so the times were updated.",
-    "dismiss": "OK"
+    "dismiss": "OK",
+    "invite": {
+      "title": "Keep your day in your account",
+      "body": "An account is free and optional. With it, your bookmarks, tracker, khatma and counters follow you to any device and to the Tazkeer phone app, and are not lost if you change devices.",
+      "create": "Create a free account",
+      "login": "I have an account",
+      "later": "Not now"
+    }
   },
   "hijri": {
     "months": [
@@ -403,8 +409,7 @@
       "backToSurah": "Back to the surah",
       "ayahLink": "Ayah {n}",
       "source": "English translation: Rowwad Translation Center, version {tv}. Tafsir al-Muyassar, version {fv}. Both from {site}, unchanged. Arabic text from the Tanzil project.",
-      "translationNote": "A translation conveys the meanings; it is not a substitute for the Arabic text.",
-      "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete."
+      "translationNote": "A translation conveys the meanings; it is not a substitute for the Arabic text."
     },
     "search": {
       "title": "Search the Quran",
@@ -773,10 +778,8 @@
     "repeatNote": "Repeat counts follow the source's repeat field; the text is shown unchanged.",
     "translation": "English translation",
     "transliteration": "Transliteration",
-    "translatorUnknown": "translator not identified",
     "afterPrayerLink": "Adhkar after the prayer",
     "source": "Source: {book} by {author}, as published on {site} (version {version}).",
-    "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete. If you find an error, please contact us.",
     "noTakhrij": "The source does not give a reference (takhrij) for each item.",
     "fromChapter": "From the chapter “{chapter}” in Hisn al-Muslim",
     "sessionTitle": {
@@ -812,11 +815,9 @@
     "link": "Link to this hadith",
     "copyNumber": "No. {n} in this edition",
     "translation": "English translation",
-    "translatorUnknown": "translator not identified",
     "noTranslation": "The source has no English translation for this hadith.",
     "noGrading": "This edition does not include hadith gradings, so none are shown.",
     "source": "Source: the text of the six books and their English translation as on {site}, via the {repo} repository (version {version}).",
-    "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete. If you find an error, please contact us.",
     "search": {
       "title": "Search the hadith",
       "open": "Search the hadith",
@@ -857,8 +858,7 @@
     "next": "Next name",
     "back": "All names",
     "source": "Source: {book} by {author}, via the {repo} repository (version {version}). Ayahs under \"From the Quran\" are the Tanzil text, as on the site's Quran pages.",
-    "explanationNote": "The explanation is quoted from the book unchanged, including ayahs in the book's own spelling.",
-    "reviewNote": "This section is published by the project owner's decision; its scholarly review is not yet complete. If you find an error, please contact us."
+    "explanationNote": "The explanation is quoted from the book unchanged, including ayahs in the book's own spelling."
   },
   "tasbih": {
     "title": "Tasbih",
@@ -901,7 +901,7 @@
       ],
       [
         "Religious texts",
-        "Every religious text is taken from its source unchanged, and the source is named on its page and on the sources page. We do not generate or alter religious texts or grade hadith. Some sections were published before their scholarly review was complete, as their pages state. A translation conveys the meanings and is no substitute for the Arabic text."
+        "Every religious text is taken from its source unchanged, and the source is named on its page and on the sources page. We do not generate or alter religious texts or grade hadith. A translation conveys the meanings and is no substitute for the Arabic text."
       ],
       [
         "Your account",
@@ -968,7 +968,6 @@
       "mujawwad": "Mujawwad",
       "muallim": "Teaching"
     },
-    "riwayaNote": "The Mushaf shown is in the Hafs ʿan ʿAsim reading. The reading and accuracy of these recordings have not yet had a scholarly review.",
     "missing": "Ayahs not available for this reciter, skipped: {n}",
     "resume": "Carry on listening",
     "resumeText": "Surah {surah}, ayah {n} — {reciter}",
