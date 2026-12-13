@@ -209,13 +209,6 @@ function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOf
       {afterTimes}
       <AccountInvite v={t.invite} locale={locale} />
 
-      <aside className="callout" aria-labelledby="estimate-title">
-        <p id="estimate-title" className="callout-title">
-          {t.estimateTitle}
-        </p>
-        <p>{fill(t.estimate, { method: t.methods[method], country })}</p>
-      </aside>
-
       <details className="panel settings">
         <summary>{t.settings}</summary>
         <div className="settings-grid">

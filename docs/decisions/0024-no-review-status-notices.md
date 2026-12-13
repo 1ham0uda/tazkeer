@@ -19,6 +19,7 @@ Removed from the website and the app:
   - "The site is under development" (the meta description).
 - **The review wording on two pages.** "Some sections were published before their scholarly review was complete" (terms of use), and "and review status" (credits page).
 - **"translator not identified"** next to the English translations of adhkar and hadith.
+- **The "Estimated times" note** under the prayer list ("we have not yet checked them against the official times in your country…"), on the website and in the app (owner, 14 December 2026). The terms of use still say that times are calculated on the device and that the mosque or official authority prevails where they differ.
 
 ## Kept
 
@@ -26,7 +27,7 @@ Removed from the website and the app:
 - The "report an error" link.
 - The factual notes about the source itself: no takhrij in the source, no hadith grading in the edition, the edition's own numbering, "a translation conveys the meanings".
 - The private review copy's banner (not public).
-- The prayer-time accuracy note and the rights-holder contact line. Both are waiting for the owner's answer (they protect users and the store account).
+- The rights-holder contact line under the adhans on the app's sources screen ("if you own one of these recordings and do not agree to its use, please contact us"): kept by the owner, 14 December 2026.
 
 ## Consequences
 

@@ -199,8 +199,6 @@
     "unavailableTime": "Not available",
     "polarNote": "Some times do not occur at this latitude on this date.",
     "timeZone": "Time zone: {tz}",
-    "estimateTitle": "Estimated times",
-    "estimate": "Calculated with the {method} method. We have not yet checked them against the official times in {country}. If they differ, follow your mosque's timetable or your country's official authority.",
     "settings": "Prayer time calculation",
     "method": "Calculation method",
     "countryDefault": "Default for {country}: {method}",

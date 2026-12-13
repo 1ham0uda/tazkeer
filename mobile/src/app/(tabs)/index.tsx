@@ -208,11 +208,6 @@ function TimesView() {
 
       <AccountInvite />
 
-      <Note>
-        <Txt style={{ fontWeight: "600" }}>{p.estimateTitle}</Txt>
-        <Txt>{fill(p.estimate, { method: p.methods[method], country })}</Txt>
-      </Note>
-
       <Txt tone="secondary" size="small">
         {fill(p.timeZone, { tz: loc.timeZone })}
         {"\n"}
