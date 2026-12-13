@@ -17,3 +17,11 @@ export function writeText(key: string, value: string): void {
     // Not saved; the choice still applies until the app closes.
   }
 }
+
+export function removeText(key: string): void {
+  try {
+    Storage.removeItemSync(key);
+  } catch {
+    // Already gone or storage unavailable.
+  }
+}

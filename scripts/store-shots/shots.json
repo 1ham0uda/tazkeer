@@ -1,0 +1,110 @@
+{
+  "shots": [
+    {
+      "id": "prayer",
+      "ar": {
+        "title": "مواقيت دقيقة لمدينتك",
+        "sub": "تُحسب على هاتفك، مع عدّاد للصلاة القادمة"
+      },
+      "en": {
+        "title": "Prayer times for your city",
+        "sub": "Calculated on your phone, with a countdown to the next prayer"
+      }
+    },
+    {
+      "id": "quran",
+      "ar": {
+        "title": "المصحف صفحةً صفحةً",
+        "sub": "بخط واضح، مع التفسير والعلامات وخطة الختمة"
+      },
+      "en": {
+        "title": "The Mushaf, page by page",
+        "sub": "Clear script, with tafsir, bookmarks and a khatma plan"
+      }
+    },
+    {
+      "id": "alerts",
+      "ar": {
+        "title": "الأذان في وقته",
+        "sub": "تنبيه بالأذان الذي تختاره، أو أذان كامل كمنبّه"
+      },
+      "en": {
+        "title": "The adhan on time",
+        "sub": "A reminder with the adhan you choose, or the full adhan as an alarm"
+      },
+      "devices": [
+        "iphone"
+      ]
+    },
+    {
+      "id": "names",
+      "devices": [
+        "ipad"
+      ],
+      "ar": {
+        "title": "أسماء الله الحسنى",
+        "sub": "مع شرح كل اسم"
+      },
+      "en": {
+        "title": "The Names of Allah",
+        "sub": "With the explanation of each name"
+      }
+    },
+    {
+      "id": "adhkar",
+      "ar": {
+        "title": "أذكار الصباح والمساء",
+        "sub": "مع عدّاد لكل ذكر"
+      },
+      "en": {
+        "title": "Morning and evening adhkar",
+        "sub": "With a counter for each dhikr"
+      }
+    },
+    {
+      "id": "hijri",
+      "ar": {
+        "title": "التقويم الهجري",
+        "sub": "مع العدّ التنازلي لرمضان والعيدين"
+      },
+      "en": {
+        "title": "The Hijri calendar",
+        "sub": "With a countdown to Ramadan and the two Eids"
+      }
+    },
+    {
+      "id": "listen",
+      "ar": {
+        "title": "استمع إلى القرآن",
+        "sub": "تلاوات كاملة تعمل في الخلفية ودون إنترنت"
+      },
+      "en": {
+        "title": "Listen to the Quran",
+        "sub": "Complete recitations in the background, and offline"
+      }
+    },
+    {
+      "id": "hadith",
+      "ar": {
+        "title": "الكتب الستة في الحديث",
+        "sub": "مع البحث فيها"
+      },
+      "en": {
+        "title": "The six books of hadith",
+        "sub": "With search and English translation"
+      }
+    },
+    {
+      "id": "dark",
+      "dark": true,
+      "ar": {
+        "title": "هادئ ليلًا ونهارًا",
+        "sub": "بلا إعلانات ولا تتبّع، بالعربية والإنجليزية"
+      },
+      "en": {
+        "title": "Calm by day and night",
+        "sub": "No ads, no tracking, in Arabic and English"
+      }
+    }
+  ]
+}

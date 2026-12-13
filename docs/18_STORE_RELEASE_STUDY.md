@@ -203,6 +203,12 @@ Google also needs a **public page that explains how to delete the account**, rea
 
 ---
 
+**Progress, 14 December 2026:**
+- The store text in Arabic and English is ready for your approval (`docs/store/listing-ar.md`, `listing-en.md`).
+- The form answers are drafted (`docs/store/submission-answers.md`).
+- Screenshots for the App Store (iPhone 6.9" and iPad 13") and Google Play are in `docs/store/screenshots/`, with the Play icon and feature graphic.
+- Missing: the Qibla image and Android screens (both need a real phone or the Android emulator).
+
 ## 10. Sources (checked 13 December 2026)
 
 - Apple — Upcoming requirements (Xcode 26 / iOS 26 SDK from 28 Apr 2026; iOS 13 minimum): https://developer.apple.com/news/upcoming-requirements/
