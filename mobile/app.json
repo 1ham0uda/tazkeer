@@ -3,7 +3,7 @@
     "name": "Tazkeer",
     "slug": "tazkeer",
     "scheme": "tazkeer",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -17,6 +17,10 @@
           "ar",
           "en"
         ]
+      },
+      "buildNumber": "1",
+      "config": {
+        "usesNonExemptEncryption": false
       }
     },
     "android": {
@@ -34,8 +38,12 @@
       ],
       "blockedPermissions": [
         "ACCESS_BACKGROUND_LOCATION",
-        "android.permission.RECORD_AUDIO"
-      ]
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "versionCode": 1
     },
     "plugins": [
       "expo-router",

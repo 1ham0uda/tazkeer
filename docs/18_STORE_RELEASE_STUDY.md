@@ -1,6 +1,6 @@
 # Store release study — App Store and Google Play
 
-**Status:** Study for the owner (13 December 2026). Nothing here is approved; the decisions in §8 are the owner's.
+**Status:** Study for the owner (13 December 2026). The owner's decisions are recorded in §8 and ADR 0023.
 **Scope:** The Tazkeer mobile app (`mobile/`, Expo SDK 58, React Native 0.88) as it is in the repository today, measured against the current App Store and Google Play requirements. This is milestone M8 in `docs/16_MOBILE_APP_PLAN.md`.
 
 Store rules were checked on 13 December 2026 from the stores' own pages (links in §10). They change often: check them again before submitting.
@@ -173,6 +173,8 @@ Google also needs a **public page that explains how to delete the account**, rea
 ---
 
 ## 8. Decisions for the owner
+
+**Decided 13 December 2026 (ADR 0023):** 1 — individual accounts in the owner's name; 2 — option B, all content; 3 — no scholarly review before release; 4 — iPad supported; 5 — local builds; 7 — the table in §6 confirmed, tracker as sensitive data. Still open: 6 — the Android full-screen adhan declaration (recommended: declare it as an alarm, §4); 8 — EU trader status and countries.
 
 1. **Account type** on each store: individual or organisation (§2). If organisation: the legal entity, the D-U-N-S number and the Apple fee waiver.
 2. **Content in the first public version:** option A, B or C (§5).

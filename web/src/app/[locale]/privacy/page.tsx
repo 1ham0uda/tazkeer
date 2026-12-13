@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -13,7 +14,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function PrivacyPage({ params }: { params: Params }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const t = getDictionary(locale).privacy;
+  const dict = getDictionary(locale);
+  const t = dict.privacy;
   return (
     <section className="section">
       <div className="container prose">
@@ -27,6 +29,9 @@ export default async function PrivacyPage({ params }: { params: Params }) {
             ))}
           </section>
         ))}
+        <p>
+          <Link href={`/${locale}/account/delete`}>{dict.accountDelete.title}</Link>
+        </p>
         <p className="fine-print">{t.updated}</p>
       </div>
     </section>

@@ -195,6 +195,7 @@ Each stage ends with something that runs on a phone, in both languages and both 
 - Crash reports come only from the stores' own tools: no analytics or tracking libraries.
 - Store descriptions must claim only what works.
 - **Done when:** the owner approves the store builds.
+- **13 December 2026 — owner decisions (ADR 0023):** accounts in the owner's name; all current content ships at the owner's responsibility; no scholarly review before release; iPad supported; local builds; the tracker declared as sensitive data. Requirements and remaining steps: `docs/18_STORE_RELEASE_STUDY.md`.
 
 ## Gates (need people, not code)
 
@@ -203,7 +204,7 @@ Each stage ends with something that runs on a phone, in both languages and both 
 | Rights for storing each text in the app and for offline download | Owner decided on 10 December 2026: the same content as the website, with the same credits (ADR 0019). Each source's terms are still checked for in-app and offline use; anything they forbid is left out and reported | M3 (not blocked) |
 | Offline download of recitations | Covered by ADR 0019, subject to the ADR 0012 terms check | M5 |
 | A full adhan recording for notifications | Owner wants a full adhan; a source is to be found and recorded like the others (ADR 0019) | Adhan sound in M2 (system sound until then) |
-| Scholarly review of all religious content | Scholarly reviewer (owner is arranging) | Public store release (M8) |
+| Scholarly review of all religious content | Scholarly reviewer (owner is arranging) | No longer a condition for the first store release (owner, 13 December 2026, ADR 0023); listings must not claim review |
 | Using Expo's hosted build and update services, if ever wanted | Owner | Nothing: local builds are the default |
 | Store accounts and test devices | Owner | M2 (iPhone), M8 (stores) |
 

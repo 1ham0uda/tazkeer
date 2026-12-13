@@ -532,6 +532,16 @@
         "We use no analytics, no advertising and no tracking cookies."
       ],
       [
+        "In the mobile app",
+        "The app works without an account. Prayer times, the Qibla and the Hijri date are calculated on your phone. Your location is used on the phone only, while the app is open, and is sent to us only if you sign in; then we keep just the city, rounded to about 1 km, as described below.",
+        "Prayer reminders and the adhan alarm are scheduled by your phone's own system (notifications and alarms). We use no remote push service, so nothing about your prayers passes through our server or anyone else's.",
+        "The home-screen widgets read the next prayer and your khatma portion from the app's own storage on your phone.",
+        "The Quran, hadith and adhkar books and the recitations you download come from our server (tazkeer.app). Our server keeps no log of these downloads, and they are not linked to you.",
+        "If you sign in in the app, the session key is kept in the phone's secure storage (Keychain on iPhone, Keystore on Android); your password is never stored on the phone.",
+        "The app contains no analytics, advertising, tracking or crash-reporting libraries. The App Store or Google Play may send us anonymous crash reports if you allowed that in your phone's settings.",
+        "Everything the app keeps on the phone is removed when you delete the app."
+      ],
+      [
         "If you create an account",
         "We keep your email address, the name you enter, a scrypt hash of your password (never the password itself), and the dates the account was created and last used.",
         "We also keep what you choose to save: bookmarks (surah, ayah, page and when you added it) and your last reading place."
@@ -559,7 +569,7 @@
       [
         "Storage and deletion",
         "The data is on the project's own server. The database is backed up daily, and backups older than 14 days are deleted.",
-        "You can delete your account from the My account page. It is deleted with all its bookmarks immediately and leaves the backups within 14 days."
+        "You can delete your account on the website (the My account page) or in the app (More → My account → “Delete my account permanently”). It is deleted immediately with all its data, and leaves the backups within 14 days. The full steps are on the Delete account page."
       ],
       [
         "Contact messages",
@@ -573,7 +583,7 @@
         "These emails are sent through Brevo (Sendinblue, France), which receives your address and the message so it can deliver it; the message includes your name and, in reminders, the number of days or pages it mentions. Your tracker record itself is never sent to it. Our database keeps only a hash of each account link and its expiry; a link is deleted once used or expired. Brevo logs when each email is sent, delivered and opened, as email services usually do."
       ]
     ],
-    "updated": "Last updated: 9 December 2026"
+    "updated": "Last updated: 13 December 2026"
   },
   "tracker": {
     "glance": {
@@ -1100,5 +1110,31 @@
       "server": "Something went wrong on the server. Please try later.",
       "origin": "Request not allowed."
     }
+  },
+  "accountDelete": {
+    "title": "Delete your Tazkeer account",
+    "lead": "You can delete your Tazkeer account, and all the data saved in it, at any time — on the website or in the app.",
+    "appTitle": "In the Tazkeer mobile app",
+    "appSteps": [
+      "Open the app and sign in.",
+      "Go to More, then My account.",
+      "Under Delete account, enter your password, tap “Delete my account permanently”, and confirm."
+    ],
+    "webTitle": "On the website",
+    "webSteps": [
+      "Log in at tazkeer.app.",
+      "Open the My account page.",
+      "Under Delete account, enter your password, press “Delete my account permanently”, and confirm."
+    ],
+    "openAccount": "Open My account",
+    "whatTitle": "What is deleted",
+    "what": [
+      "Deleted immediately: your email, name and password (stored as a hash), bookmarks and reading place, tracker record, adhkar and tasbih counters, your city and prayer and display settings, and listening time.",
+      "A copy remains in the server's daily backups for up to 14 days, then it is deleted automatically.",
+      "Contact messages are deleted one year after the last reply; you can ask us to delete them sooner."
+    ],
+    "helpTitle": "Can't log in?",
+    "help": "If you forgot your password, use “Forgot password” to reset it, then delete the account. If that is not possible, write to us from the Contact us page using the email address of the account, and we will delete it for you.",
+    "contact": "Contact us"
   }
 }
