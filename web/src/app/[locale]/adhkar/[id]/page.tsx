@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo, fillSeo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Icon } from "@/components/Icon";
@@ -31,7 +32,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!isLocale(locale) || !adhkarAvailable()) return {};
   const { category, session } = find(id);
   if (!category) return {};
-  return { title: session ? getDictionary(locale).adhkar.sessionTitle[session] : locale === "ar" ? category.ar : category.en };
+  const t = getDictionary(locale);
+  const v = { name: session ? t.adhkar.sessionTitle[session] : locale === "ar" ? category.ar : category.en };
+  return seo(locale, `/adhkar/${id}`, fillSeo(t.seo.adhkarChapter.title, v), fillSeo(t.seo.adhkarChapter.desc, v));
 }
 
 export default async function AdhkarChapterPage({ params }: { params: Params }) {

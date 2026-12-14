@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
@@ -8,7 +9,9 @@ type Params = Promise<{ locale: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
-  return isLocale(locale) ? { title: getDictionary(locale).privacy.title } : {};
+  if (!isLocale(locale)) return {};
+  const s = getDictionary(locale).seo.privacy;
+  return seo(locale, "/privacy", s.title, s.desc);
 }
 
 export default async function PrivacyPage({ params }: { params: Params }) {

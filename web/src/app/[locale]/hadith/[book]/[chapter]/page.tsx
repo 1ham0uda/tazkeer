@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { seo, fillSeo } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { ChapterView } from "@/features/hadith/ChapterView";
 import { hadithAvailable, loadBook, parsePositive } from "@/features/hadith/content";
+import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale } from "@/i18n/config";
 
 type Params = Promise<{ locale: string; book: string; chapter: string }>;
@@ -19,7 +21,11 @@ function resolve(book: string, chapter: string) {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, book, chapter } = await params;
   const r = isLocale(locale) ? resolve(book, chapter) : null;
-  return r ? { title: `${r.c.ar} — ${locale === "ar" ? r.b.ar : r.b.en}` } : {};
+  if (!r || !isLocale(locale)) return {};
+  const s = getDictionary(locale).seo.hadithChapter;
+  const nf = new Intl.NumberFormat(locale);
+  const v = { chapter: locale === "ar" ? r.c.ar : r.c.en || r.c.ar, book: locale === "ar" ? r.b.ar : r.b.en, first: nf.format(r.c.first), last: nf.format(r.c.last) };
+  return seo(locale, `/hadith/${r.b.slug}/${r.c.i}`, fillSeo(s.title, v), fillSeo(s.desc, v));
 }
 
 export default async function HadithChapterPage({ params }: { params: Params }) {

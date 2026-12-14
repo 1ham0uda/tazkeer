@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { UpcomingEvents } from "@/features/hijri/UpcomingEvents";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -44,6 +46,13 @@ function hadithPool(locale: string): { book: string; pool: HadithCard[] } | null
   const step = short.length / Math.min(POOL_SIZE, short.length);
   const pool = Array.from({ length: Math.min(POOL_SIZE, short.length) }, (_, i) => short[Math.floor(i * step)]);
   return { book: locale === "ar" ? book.ar : book.en, pool };
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const s = getDictionary(locale).seo.home;
+  return seo(locale, "", s.title, s.desc, { absolute: true });
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {

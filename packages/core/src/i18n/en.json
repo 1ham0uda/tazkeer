@@ -1133,5 +1133,107 @@
     "helpTitle": "Can't log in?",
     "help": "If you forgot your password, use “Forgot password” to reset it, then delete the account. If that is not possible, write to us from the Contact us page using the email address of the account, and we will delete it for you.",
     "contact": "Contact us"
+  },
+  "seo": {
+    "home": {
+      "title": "Tazkeer — Prayer times, the Quran and adhkar",
+      "desc": "Prayer times and adhan for your city, the Qibla, the full Quran page by page, adhkar, the six books of hadith and the Hijri calendar. Free, with no ads."
+    },
+    "prayer": {
+      "title": "Prayer times today and adhan times",
+      "desc": "Today's prayer times for your city: Fajr, Dhuhr, Asr, Maghrib and Isha, with a countdown to the next prayer and your country's calculation method."
+    },
+    "qibla": {
+      "title": "Qibla direction from your location",
+      "desc": "Find the Qibla direction with your phone's compass or as a bearing from north, and the distance from your city to the Kaaba in Makkah."
+    },
+    "hijri": {
+      "title": "Today's Hijri date and Hijri calendar",
+      "desc": "Today's Hijri date, the Hijri calendar for every month beside the Gregorian, and a countdown to Ramadan, the two Eids and the Day of Arafah."
+    },
+    "quran": {
+      "title": "The Holy Quran: full text in Uthmani script",
+      "desc": "Read the whole Mushaf page by page (604 pages) in Uthmani script, with Al-Tafsir al-Muyassar, an English translation of the meanings and Quran search."
+    },
+    "quranPage": {
+      "title": "Surah {surah} — Mushaf page {n}",
+      "desc": "Page {n} of the Mushaf in Uthmani script: {surahs}, Juz {juz}. Read and listen, with tafsir and an English translation."
+    },
+    "tafsir": {
+      "title": "Tafsir of Surah {surah} — translation and tafsir",
+      "desc": "Surah {surah} ayah by ayah, with an English translation of the meanings and Al-Tafsir al-Muyassar in Arabic."
+    },
+    "adhkar": {
+      "title": "Adhkar and duas — full text",
+      "desc": "Morning and evening adhkar, after-prayer adhkar, adhkar for sleep and waking and more from Hisn al-Muslim, in full, with a counter for each dhikr."
+    },
+    "adhkarChapter": {
+      "title": "{name} — full text",
+      "desc": "{name} in full from Hisn al-Muslim, with the number of repetitions, an English translation and a counter for each dhikr."
+    },
+    "hadith": {
+      "title": "The six books of hadith — Bukhari, Muslim and the Sunan",
+      "desc": "Read and search Sahih al-Bukhari, Sahih Muslim and the Sunan of Abu Dawud, al-Tirmidhi, al-Nasa'i and Ibn Majah, with English translation."
+    },
+    "hadithBook": {
+      "title": "{book} — full text with search",
+      "desc": "{book}: {count} hadiths in {chapters} books, with English translation and search."
+    },
+    "hadithChapter": {
+      "title": "{chapter} — {book}",
+      "desc": "{chapter}, {book}: hadiths {first} to {last}, with English translation."
+    },
+    "names": {
+      "title": "The 99 Names of Allah with their meanings",
+      "desc": "The ninety-nine Names of Allah, each with its meaning, explanation and evidence from the Quran and Sunnah (in Arabic)."
+    },
+    "name": {
+      "title": "Meaning of Allah's name {name}",
+      "desc": "Explanation of Allah's name {name}: its meaning and evidence from the Quran and Sunnah (in Arabic)."
+    },
+    "listen": {
+      "title": "Listen to the Quran by famous reciters",
+      "desc": "Listen to the whole Quran recited by Mishary Alafasy, Mahmoud Khalil Al-Husary, Mohamed Siddiq Al-Minshawi, Abdul Basit Abdus-Samad and others."
+    },
+    "listenSurah": {
+      "title": "Surah {surah} — listen by famous reciters",
+      "desc": "Listen to Surah {surah} in full by several famous reciters, ayah by ayah, with the text in Uthmani script."
+    },
+    "reciter": {
+      "title": "{reciter} — the complete Quran",
+      "desc": "Listen to the complete Quran recited by {reciter}, surah by surah and ayah by ayah."
+    },
+    "reciterSurah": {
+      "title": "Surah {surah} by {reciter}",
+      "desc": "Listen to Surah {surah} in full recited by {reciter}, ayah by ayah, with the text of the surah."
+    },
+    "tasbih": {
+      "title": "Digital tasbih counter",
+      "desc": "A digital tasbih to count your dhikr easily; your counts stay on your device."
+    },
+    "tracker": {
+      "title": "Prayer, adhkar and Quran tracker",
+      "desc": "Record your prayers, adhkar and the Quran pages you read each day, and plan a khatma — no points, no comparisons."
+    },
+    "contact": {
+      "title": "Contact us",
+      "desc": "Write to the Tazkeer team: a question, a suggestion or an error in a text or a prayer time."
+    },
+    "credits": {
+      "title": "Sources and credits",
+      "desc": "The sources of Tazkeer's texts and their licences: the Quran, tafsir, translation, hadith, adhkar, recitations, images and software."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "desc": "What Tazkeer keeps and why: no ads and no tracking; an account is optional and can be deleted at any time."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "desc": "Terms of use for the Tazkeer website and app."
+    },
+    "accountDelete": {
+      "title": "Delete your Tazkeer account",
+      "desc": "How to delete your Tazkeer account and all its data, in the app or on the website."
+    }
   }
 }

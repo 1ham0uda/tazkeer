@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo, fillSeo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
@@ -28,8 +29,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const n = parse(surah);
   if (!isLocale(locale) || !n || !notesAvailable()) return {};
   const info = loadSurahList()[n - 1];
-  const t = getDictionary(locale).quran;
-  return { title: `${t.notes.title} — ${t.surah} ${locale === "ar" ? info.ar : info.tr}` };
+  const s = getDictionary(locale).seo.tafsir;
+  const v = { surah: locale === "ar" ? info.ar : info.tr };
+  return seo(locale, `/quran/${n}/tafsir`, fillSeo(s.title, v), fillSeo(s.desc, v));
 }
 
 // Ayah numbers are display annotations, kept outside the text (as in the reader).

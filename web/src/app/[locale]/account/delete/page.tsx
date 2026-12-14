@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
@@ -8,7 +9,9 @@ type Params = Promise<{ locale: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
-  return isLocale(locale) ? { title: getDictionary(locale).accountDelete.title } : {};
+  if (!isLocale(locale)) return {};
+  const s = getDictionary(locale).seo.accountDelete;
+  return seo(locale, "/account/delete", s.title, s.desc);
 }
 
 /**

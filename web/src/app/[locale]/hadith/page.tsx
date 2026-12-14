@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
@@ -13,7 +14,8 @@ type Params = Promise<{ locale: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale) || !hadithAvailable()) return {};
-  return { title: getDictionary(locale).hadith.title };
+  const s = getDictionary(locale).seo.hadith;
+  return seo(locale, "/hadith", s.title, s.desc);
 }
 
 export default async function HadithIndexPage({ params }: { params: Params }) {

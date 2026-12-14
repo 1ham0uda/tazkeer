@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
@@ -13,8 +14,8 @@ type Params = Promise<{ locale: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const t = getDictionary(locale);
-  return { title: t.prayer.title, description: t.prayer.lead };
+  const s = getDictionary(locale).seo.prayer;
+  return seo(locale, "/prayer-times", s.title, s.desc);
 }
 
 export default async function PrayerTimesPage({ params }: { params: Params }) {

@@ -1,5 +1,6 @@
 import { Icon } from "@/components/Icon";
 import type { Metadata } from "next";
+import { seo, fillSeo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AudioSource } from "@/features/audio/AudioSource";
@@ -25,8 +26,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const n = parse(surah);
   if (!isLocale(locale) || !r || !n || !quranAvailable()) return {};
   const info = loadSurahList()[n - 1];
-  const t = getDictionary(locale);
-  return { title: `${t.quran.surah} ${locale === "ar" ? info.ar : info.tr} — ${locale === "ar" ? r.nameAr : r.nameEn}` };
+  const s = getDictionary(locale).seo.reciterSurah;
+  const v = { surah: locale === "ar" ? info.ar : info.tr, reciter: locale === "ar" ? r.nameAr : r.nameEn };
+  return seo(locale, `/listen/reciter/${r.id}/${n}`, fillSeo(s.title, v), fillSeo(s.desc, v));
 }
 
 /**

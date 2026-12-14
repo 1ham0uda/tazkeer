@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { hadithAvailable, loadBooks } from "@/features/hadith/content";
 import { loadSurahList, quranAvailable } from "@/features/quran/content";
@@ -10,7 +11,9 @@ type Params = Promise<{ locale: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
-  return isLocale(locale) ? { title: getDictionary(locale).tracker.title } : {};
+  if (!isLocale(locale)) return {};
+  const s = getDictionary(locale).seo.tracker;
+  return seo(locale, "/tracker", s.title, s.desc);
 }
 
 export default async function TrackerPage({ params }: { params: Params }) {

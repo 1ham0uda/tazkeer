@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { Tasbih } from "@/features/tasbih/Tasbih";
 import { isLocale } from "@/i18n/config";
@@ -8,7 +9,9 @@ type Params = Promise<{ locale: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
-  return isLocale(locale) ? { title: getDictionary(locale).tasbih.title } : {};
+  if (!isLocale(locale)) return {};
+  const s = getDictionary(locale).seo.tasbih;
+  return seo(locale, "/tasbih", s.title, s.desc);
 }
 
 export default async function TasbihPage({ params }: { params: Params }) {

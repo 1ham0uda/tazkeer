@@ -10,6 +10,7 @@ import { isReviewEdition } from "@/lib/edition";
 import { isLocale, localeDirection, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { themeBootScript } from "@/lib/theme";
+import { SITE } from "@/lib/seo";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
 
@@ -30,10 +31,29 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: { default: t.meta.title, template: `%s — ${t.meta.siteName}` },
     description: t.meta.description,
     metadataBase: new URL("https://tazkeer.app"),
-    // Each page's Arabic/English addresses are listed in /sitemap.xml (hreflang there, not here).
+    // Each page sets its own canonical address and Arabic/English alternates (lib/seo.ts); /sitemap.xml lists them too.
     openGraph: { siteName: t.meta.siteName, locale: locale === "ar" ? "ar_AR" : "en_US", type: "website" },
     // Open to search engines by owner decision (ADR 0016); the review copy stays out.
     robots: isReviewEdition ? { index: false, follow: false, nocache: true } : { index: true, follow: true },
+  };
+}
+
+function siteJsonLd(locale: string) {
+  const org = { "@type": "Organization", "@id": `${SITE}/#org`, name: "Tazkeer", alternateName: "تذكير", url: SITE, logo: `${SITE}/apple-icon.png` };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      org,
+      {
+        "@type": "WebSite",
+        "@id": `${SITE}/#website`,
+        name: locale === "ar" ? "تذكير" : "Tazkeer",
+        alternateName: locale === "ar" ? "Tazkeer" : "تذكير",
+        url: `${SITE}/${locale}`,
+        inLanguage: locale,
+        publisher: { "@id": `${SITE}/#org` },
+      },
+    ],
   };
 }
 
@@ -49,6 +69,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body>
+        {/* Structured data: the site, its name in both languages and its publisher (logo for search results). */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd(locale)) }}
+        />
         <a className="skip-link" href="#main">
           {t.a11y.skipToContent}
         </a>

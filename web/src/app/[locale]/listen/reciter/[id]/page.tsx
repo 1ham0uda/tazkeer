@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo, fillSeo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AudioSource } from "@/features/audio/AudioSource";
@@ -16,7 +17,10 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, id } = await params;
   const r = findReciter(id);
-  return isLocale(locale) && r ? { title: `${locale === "ar" ? r.nameAr : r.nameEn} — ${getDictionary(locale).audio.title}` } : {};
+  if (!isLocale(locale) || !r) return {};
+  const s = getDictionary(locale).seo.reciter;
+  const v = { reciter: locale === "ar" ? r.nameAr : r.nameEn };
+  return seo(locale, `/listen/reciter/${r.id}`, fillSeo(s.title, v), fillSeo(s.desc, v));
 }
 
 /** Ayahs of a surah that this reciter's copy lacks. */

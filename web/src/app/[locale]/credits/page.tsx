@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -24,7 +25,8 @@ type Params = Promise<{ locale: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: getDictionary(locale).credits.title };
+  const s = getDictionary(locale).seo.credits;
+  return seo(locale, "/credits", s.title, s.desc);
 }
 
 // The recitations section reads the server's audio index, which changes without a rebuild.

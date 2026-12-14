@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { AudioSource } from "@/features/audio/AudioSource";
 import { ListenBrowser } from "@/features/audio/ListenBrowser";
@@ -16,7 +17,9 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
-  return isLocale(locale) ? { title: getDictionary(locale).audio.title } : {};
+  if (!isLocale(locale)) return {};
+  const s = getDictionary(locale).seo.listen;
+  return seo(locale, "/listen", s.title, s.desc);
 }
 
 export default async function ListenPage({ params }: { params: Params }) {

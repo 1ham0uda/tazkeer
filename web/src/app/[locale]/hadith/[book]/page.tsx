@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo, fillSeo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
@@ -22,7 +23,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, book } = await params;
   if (!isLocale(locale) || !hadithAvailable()) return {};
   const b = loadBook(book);
-  return b ? { title: locale === "ar" ? b.ar : b.en } : {};
+  if (!b) return {};
+  const s = getDictionary(locale).seo.hadithBook;
+  const nf = new Intl.NumberFormat(locale);
+  const v = { book: locale === "ar" ? b.ar : b.en, count: nf.format(b.count), chapters: nf.format(b.chapters.length) };
+  return seo(locale, `/hadith/${b.slug}`, fillSeo(s.title, v), fillSeo(s.desc, v));
 }
 
 export default async function HadithBookPage({ params }: { params: Params }) {

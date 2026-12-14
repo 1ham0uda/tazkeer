@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo, fillSeo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
@@ -27,7 +28,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, id } = await params;
   if (!isLocale(locale) || !namesAvailable()) return {};
   const n = find(id);
-  return n ? { title: `${n.ar} — ${getDictionary(locale).names.title}` } : {};
+  if (!n) return {};
+  const s = getDictionary(locale).seo.name;
+  return seo(locale, `/names/${n.id}`, fillSeo(s.title, { name: n.ar }), fillSeo(s.desc, { name: n.ar }));
 }
 
 // Ayah numbers are display annotations, kept outside the text (as in the reader).

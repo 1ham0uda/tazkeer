@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NamesSource } from "@/features/names/NamesSource";
@@ -11,7 +12,8 @@ type Params = Promise<{ locale: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale) || !namesAvailable()) return {};
-  return { title: getDictionary(locale).names.title };
+  const s = getDictionary(locale).seo.names;
+  return seo(locale, "/names", s.title, s.desc);
 }
 
 export default async function NamesIndexPage({ params }: { params: Params }) {

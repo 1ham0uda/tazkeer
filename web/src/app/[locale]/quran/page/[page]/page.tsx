@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seo, fillSeo } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ListenButton } from "@/features/audio/ListenButton";
@@ -29,8 +30,16 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { locale, page } = await params;
   const p = parse(page);
   if (!isLocale(locale) || !p || !quranAvailable()) return {};
-  const t = getDictionary(locale);
-  return { title: `${t.quran.pageN.replace("{n}", new Intl.NumberFormat(locale).format(p))} — ${t.quran.title}` };
+  const s = getDictionary(locale).seo.quranPage;
+  const nf = new Intl.NumberFormat(locale);
+  const list = loadSurahList();
+  const qp = loadPage(p);
+  const name = (n: number) => (locale === "ar" ? list[n - 1].ar : list[n - 1].tr);
+  const surahs = qp.segments
+    .map((g) => `${name(g.surah)} ${nf.format(g.ayahs[0].n)}–${nf.format(g.ayahs[g.ayahs.length - 1].n)}`)
+    .join(locale === "ar" ? "، " : ", ");
+  const v = { surah: name(qp.segments[0].surah), n: nf.format(p), surahs, juz: nf.format(qp.juz) };
+  return seo(locale, `/quran/page/${p}`, fillSeo(s.title, v), fillSeo(s.desc, v));
 }
 
 export default async function MushafPage({ params }: { params: Params }) {
