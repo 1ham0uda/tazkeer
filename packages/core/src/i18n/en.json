@@ -247,6 +247,33 @@
       "create": "Create a free account",
       "login": "I have an account",
       "later": "Not now"
+    },
+    "city": {
+      "h1": "Prayer times in {city} today",
+      "lead": "Today's adhan times in {city}, {country}: Fajr, Dhuhr, Asr, Maghrib and Isha.",
+      "todayTitle": "Today's times",
+      "monthTitle": "Prayer times in {city} for {month}",
+      "day": "Day",
+      "qiblaTitle": "Qibla direction in {city}",
+      "qiblaText": "The Qibla in {city} is {deg}° from true north ({point}), and the Kaaba in Makkah is about {km} km away.",
+      "qiblaLink": "Open the Qibla compass",
+      "method": "Calculation method: {method}. Asr: {madhab} school. Time zone: {tz}.",
+      "otherCities": "Prayer times in other cities in {country}",
+      "makeMine": "Make {city} my city in Tazkeer",
+      "countryH1": "Prayer times in {country}",
+      "countryLead": "Today's prayer times in cities of {country}. Choose your city for the whole month and the Qibla direction.",
+      "cityColumn": "City",
+      "citiesHeading": "Prayer times by city",
+      "citiesLead": "A page for each city with today's and this month's times and the Qibla direction.",
+      "home": "Home",
+      "seoCityTitle": "Prayer times in {city} today — adhan times",
+      "seoCityDesc": "Prayer times in {city} today, {date}: Fajr {fajr}, Dhuhr {dhuhr}, Asr {asr}, Maghrib {maghrib}, Isha {isha}. With the monthly timetable and the Qibla.",
+      "seoCountryTitle": "Prayer times in {country} today",
+      "seoCountryDesc": "Today's prayer times in cities of {country}: Fajr, Dhuhr, Asr, Maghrib and Isha, with the monthly timetable and the Qibla direction for each city.",
+      "madhabs": {
+        "shafi": "Shafi'i",
+        "hanafi": "Hanafi"
+      }
     }
   },
   "hijri": {

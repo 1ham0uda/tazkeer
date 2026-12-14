@@ -5050,3 +5050,101 @@ html[lang="ar"] .surah-name-inline {
   gap: var(--space-2) var(--space-3);
   margin-block-start: var(--space-3);
 }
+
+/* Prayer times by city and country (/prayer-times/<city>, /prayer-times/country/<cc>). */
+.crumbs {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-block-end: var(--space-2);
+}
+
+.city-times h2 {
+  margin-block-start: var(--space-5);
+}
+
+.city-date {
+  font-weight: 600;
+}
+
+.city-make {
+  margin-block: var(--space-3);
+}
+
+.month-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.month-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+}
+
+.month-table th,
+.month-table td {
+  padding: 0.55rem 0.7rem;
+  text-align: center;
+  white-space: nowrap;
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.month-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--color-bg-subtle);
+  font-weight: 700;
+}
+
+.month-table tbody th {
+  text-align: start;
+  font-weight: 600;
+}
+
+.month-table tbody tr:last-child th,
+.month-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.month-table tr.is-today {
+  background: color-mix(in srgb, var(--color-brand-accent) 20%, transparent);
+}
+
+.city-links {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.city-links a {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.92rem;
+}
+
+.city-links a:hover {
+  border-color: var(--color-brand-accent);
+}
+
+.city-index {
+  margin-block-start: var(--space-5);
+}
+
+.city-index-country {
+  margin-block-start: var(--space-4);
+}
+
+.city-index-country h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
