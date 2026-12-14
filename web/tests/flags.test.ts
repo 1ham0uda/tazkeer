@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blockedPageHtml, defaultFlags, flagForPath, isFlagId, maintenanceAllows, stripLocale } from "@/features/admin/flags";
+import { blockedPageHtml, defaultFlags, flagForPath, isFlagId, maintenanceAllows, stripLocale, widgetEnabled } from "@/features/admin/flags";
 
 describe("defaultFlags", () => {
   it("keeps every feature on and maintenance off", () => {
@@ -83,6 +83,24 @@ describe("maintenanceAllows", () => {
     expect(maintenanceAllows("/api/auth/login")).toBe(false);
     expect(maintenanceAllows("/api/quran/search")).toBe(false);
     expect(maintenanceAllows("/api/state")).toBe(false);
+  });
+});
+
+describe("widgetEnabled", () => {
+  it("follows the switch of the feature it belongs to", () => {
+    const flags = defaultFlags();
+    expect(widgetEnabled(flags, "quran")).toBe(true);
+    flags.quran = false;
+    expect(widgetEnabled(flags, "quran")).toBe(false);
+    expect(widgetEnabled(flags, "hadith")).toBe(true);
+  });
+
+  it("always shows a feature without a switch, and never hides on maintenance", () => {
+    const flags = defaultFlags();
+    flags.maintenance = true;
+    // The Hijri card has no flag of its own; maintenance takes the page instead.
+    expect(widgetEnabled(flags, "hijri")).toBe(true);
+    expect(widgetEnabled(flags, "prayer")).toBe(true);
   });
 });
 

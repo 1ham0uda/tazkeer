@@ -82,6 +82,16 @@ export function flagForPath(pathname: string): FlagId | null {
   return null;
 }
 
+/**
+ * True when a feature block may be shown — a home widget, for example.
+ * A feature with no switch of its own (the Hijri card) always shows, and
+ * `maintenance` never hides a block: it takes the whole page instead.
+ */
+export function widgetEnabled(flags: Record<FlagId, boolean>, feature: FlagId | "hijri"): boolean {
+  if (feature === "hijri" || feature === "maintenance") return true;
+  return flags[feature];
+}
+
 /** Endpoints that stay reachable while the site is closed for maintenance. */
 const MAINTENANCE_EXEMPT = ["/api/admin", "/api/auth/logout", "/api/telemetry"];
 

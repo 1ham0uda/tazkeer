@@ -11,6 +11,8 @@ import { hadithAvailable, loadBook, loadChapter, loadHadithManifest } from "@/fe
 import { loadNames, namesAvailable } from "@/features/names/content";
 import { loadManifest, loadSurahList, quranAvailable } from "@/features/quran/content";
 import { StoreButtons } from "@/features/home/StoreButtons";
+import { widgetEnabled } from "@/features/admin/flags";
+import { getFlags } from "@/server/flags";
 import {
   AdhkarWidget,
   HadithWidget,
@@ -59,6 +61,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
+  const flags = await getFlags();
+  const show = (feature: Parameters<typeof widgetEnabled>[1]) => widgetEnabled(flags, feature);
 
   const labels: HomeLabels = {
     w: t.home.widgets,
@@ -80,12 +84,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     hijriFormat: t.hijri.format,
   };
 
-  const hasQuran = quranAvailable();
+  const hasQuran = quranAvailable() && show("quran");
   const surahs = hasQuran ? loadSurahList().map((s) => ({ n: s.n, ar: s.ar, en: s.tr })) : [];
-  const morningEvening = adhkarAvailable() ? loadCategory(MORNING_EVENING) : undefined;
+  const morningEvening = adhkarAvailable() && show("adhkar") ? loadCategory(MORNING_EVENING) : undefined;
   const dhikrs = (morningEvening?.items ?? []).filter((d) => d.ar.length <= 300).map((d) => ({ id: d.id, ar: d.ar, repeat: d.repeat }));
-  const hadith = hadithAvailable() ? hadithPool(locale) : null;
-  const names = namesAvailable() ? loadNames().map((n) => ({ id: n.id, ar: n.ar })) : [];
+  const hadith = hadithAvailable() && show("hadith") ? hadithPool(locale) : null;
+  const names = namesAvailable() && show("names") ? loadNames().map((n) => ({ id: n.id, ar: n.ar })) : [];
 
   const s = t.home.stats;
   const stats: Stat[] = [
@@ -122,8 +126,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <h2 id="features-heading">{t.home.featuresHeading}</h2>
           <p className="muted">{t.home.featuresNote}</p>
           <ul className="widget-grid">
-            <PrayerWidget t={labels} locale={locale} />
-            <QiblaWidget t={labels} locale={locale} />
+            {show("prayer") && <PrayerWidget t={labels} locale={locale} />}
+            {show("qibla") && <QiblaWidget t={labels} locale={locale} />}
             <HijriWidget t={labels} locale={locale} />
             {surahs.length > 0 && <QuranWidget t={labels} locale={locale} surahs={surahs} />}
             {morningEvening && dhikrs.length > 0 && (

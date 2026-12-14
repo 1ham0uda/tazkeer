@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { isReviewEdition } from "@/lib/edition";
 import { isLocale, localeDirection, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getFlags } from "@/server/flags";
 import { themeBootScript } from "@/lib/theme";
 import { SITE } from "@/lib/seo";
 import "@/styles/tokens.css";
@@ -63,6 +64,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
   const surahNames = quranAvailable() ? loadSurahList().map((s) => (locale === "ar" ? s.ar : s.tr)) : [];
+  const flags = await getFlags();
 
   return (
     <html lang={locale} dir={localeDirection[locale]} suppressHydrationWarning>
@@ -89,7 +91,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <main id="main" tabIndex={-1}>
           {children}
         </main>
-        <AudioDock locale={locale} t={t.audio} surahNames={surahNames} />
+        {flags.listen && <AudioDock locale={locale} t={t.audio} surahNames={surahNames} />}
         <footer className="site-footer">
           <div className="container">
             <div className="footer-app">
