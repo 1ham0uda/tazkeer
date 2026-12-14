@@ -1,6 +1,7 @@
 import { AudioDock } from "@/features/audio/AudioDock";
 import { StoreButtons } from "@/features/home/StoreButtons";
 import { loadSurahList, quranAvailable } from "@/features/quran/content";
+import { Beacon } from "@/features/telemetry/Beacon";
 import { TrackerSync } from "@/features/tracker/TrackerSync";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -84,6 +85,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         )}
         <SiteHeader locale={locale} t={t} />
         <TrackerSync />
+        <Beacon locale={locale} />
         <main id="main" tabIndex={-1}>
           {children}
         </main>

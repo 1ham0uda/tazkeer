@@ -1,6 +1,7 @@
 import { createReadStream, statSync } from "node:fs";
 import { Readable } from "node:stream";
 import { ayahFile, parseRange } from "@/server/audio";
+import { withTrack } from "@/server/telemetry";
 
 type Params = Promise<{ reciter: string; file: string }>;
 
@@ -8,7 +9,7 @@ type Params = Promise<{ reciter: string; file: string }>;
  * One ayah of recitation audio, served from this server's copy (ADR 0012).
  * Supports byte ranges for seeking; nothing about the request is stored.
  */
-export async function GET(request: Request, { params }: { params: Params }) {
+export const GET = withTrack(async (request: Request, { params }: { params: Params }) => {
   const { reciter, file } = await params;
   const m = /^(\d{1,4})\.mp3$/.exec(file);
   const p = m ? ayahFile(reciter, Number(m[1])) : null;
@@ -44,4 +45,4 @@ export async function GET(request: Request, { params }: { params: Params }) {
       ...(range ? { "Content-Range": `bytes ${start}-${end}/${size}` } : {}),
     },
   });
-}
+});

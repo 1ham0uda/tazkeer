@@ -3,6 +3,7 @@ import { MAX_BODY, RETENTION_DAYS, isKind, safePagePath, type AdminMessage, type
 import { db } from "./db";
 import { error, sameOrigin } from "./http";
 import { currentUser, type SessionUser } from "./session";
+import { recordApi, recordError } from "./telemetry";
 import { normalizeEmail, normalizeName } from "./validate";
 
 export type ContactInput = {
@@ -53,14 +54,20 @@ export const isAdmin = (user: SessionUser | null): boolean => !!user && adminEma
 /** Wraps an admin route. Anyone else gets 404, so the route does not reveal that it exists. */
 export function withAdmin(handler: (request: Request, user: SessionUser, ctx: { params: Promise<Record<string, string>> }) => Promise<Response>) {
   return async (request: Request, ctx: { params: Promise<Record<string, string>> }): Promise<Response> => {
-    if (request.method !== "GET" && !sameOrigin(request)) return error("origin", 403);
+    const t0 = Date.now();
+    const track = (res: Response): Response => {
+      recordApi(new URL(request.url).pathname, res.status, Date.now() - t0);
+      return res;
+    };
+    if (request.method !== "GET" && !sameOrigin(request)) return track(error("origin", 403));
     try {
       const user = await currentUser();
-      if (!isAdmin(user)) return error("not_found", 404);
-      return await handler(request, user as SessionUser, ctx);
+      if (!isAdmin(user)) return track(error("not_found", 404));
+      return track(await handler(request, user as SessionUser, ctx));
     } catch (err) {
       console.error("admin api error", (err as Error).message);
-      return error("server", 500);
+      recordError("server", new URL(request.url).pathname, (err as Error).message);
+      return track(error("server", 500));
     }
   };
 }

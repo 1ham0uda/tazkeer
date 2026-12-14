@@ -168,6 +168,73 @@ const MIGRATIONS: { id: string; sql: string }[] = [
       );
     `,
   },
+  {
+    // Usage counters for the admin dashboard (ADR 0025): hourly aggregates only,
+    // never an IP address, a user agent or anything that identifies a visitor.
+    id: "009_telemetry",
+    sql: `
+      create table page_views (
+        bucket timestamptz not null,
+        path text not null,
+        locale text not null check (locale in ('ar', 'en')),
+        views integer not null check (views > 0),
+        primary key (bucket, path, locale)
+      );
+      create index page_views_bucket_idx on page_views (bucket desc);
+      create table page_views_daily (
+        day date not null,
+        path text not null,
+        locale text not null,
+        views integer not null check (views > 0),
+        primary key (day, path, locale)
+      );
+      create table api_stats (
+        bucket timestamptz not null,
+        route text not null,
+        status smallint not null,
+        calls integer not null check (calls > 0),
+        total_ms integer not null check (total_ms >= 0),
+        primary key (bucket, route, status)
+      );
+      create index api_stats_bucket_idx on api_stats (bucket desc);
+      create table error_events (
+        day date not null,
+        path text not null,
+        kind text not null check (kind in ('server', 'client')),
+        message text not null,
+        count integer not null check (count > 0),
+        first_at timestamptz not null default now(),
+        last_at timestamptz not null default now(),
+        primary key (day, path, kind, message)
+      );
+    `,
+  },
+  {
+    // Controls for the admin dashboard: the feature switches, the maintenance
+    // gate and the record of who changed what (owner instruction «كمل»).
+    id: "010_controls",
+    sql: `
+      alter table users add column disabled_at timestamptz;
+      create table site_flags (
+        flag text primary key check (flag in (
+          'maintenance', 'prayer', 'qibla', 'quran', 'listen', 'adhkar',
+          'hadith', 'names', 'tasbih', 'tracker', 'search', 'reminders'
+        )),
+        value boolean not null,
+        updated_at timestamptz not null default now(),
+        updated_by uuid references users(id) on delete set null
+      );
+      create table audit_log (
+        id uuid primary key default gen_random_uuid(),
+        at timestamptz not null default now(),
+        actor uuid references users(id) on delete set null,
+        action text not null check (length(action) between 1 and 40),
+        target text check (target is null or length(target) <= 100),
+        detail text check (detail is null or length(detail) <= 200)
+      );
+      create index audit_log_at_idx on audit_log (at desc);
+    `,
+  },
 ];
 
 function getPool(): Pool {
@@ -205,6 +272,12 @@ export async function db(): Promise<Pool> {
   });
   await migrated;
   return getPool();
+}
+
+/** Pool counters for the admin status panel (ADR 0025); null when no database is configured. */
+export function poolStats(): { total: number; idle: number; waiting: number } | null {
+  if (!process.env.DATABASE_URL || !pool) return null;
+  return { total: pool.totalCount, idle: pool.idleCount, waiting: pool.waitingCount };
 }
 
 export async function withTransaction<T>(fn: (c: PoolClient) => Promise<T>): Promise<T> {

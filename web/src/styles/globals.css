@@ -1862,6 +1862,13 @@ button.ayah-num.is-bookmarked {
   font-weight: 400;
 }
 
+/* Long error messages wrap instead of stretching the table (admin reports). */
+.stats-table .report-message {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--color-muted);
+}
+
 .prayer-cal {
   display: grid;
   grid-template-columns: repeat(7, 1fr);

@@ -3,6 +3,8 @@
  * It calls an internal route in this same process with a key that exists only
  * in memory. Set TAZKEER_REMINDERS=off to stop it, or =on to run it locally.
  */
+import type { Instrumentation } from "next";
+
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
   const setting = process.env.TAZKEER_REMINDERS;
@@ -18,3 +20,13 @@ export async function register() {
   setTimeout(run, 2 * 60_000).unref?.();
   setInterval(run, 60 * 60_000).unref?.();
 }
+
+/**
+ * Server errors go to the admin counters (ADR 0025): path and message only,
+ * de-duplicated per day. Awaited, so nothing is lost on shutdown.
+ */
+export const onRequestError: Instrumentation.onRequestError = async (err, request) => {
+  if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  const { recordError } = await import("./server/telemetry");
+  recordError("server", request.path, err instanceof Error ? err.message : String(err));
+};

@@ -3,6 +3,7 @@ import path from "node:path";
 import { isPackFile, parsePackManifest, type PackManifest } from "@tazkeer/core/hadith/pack";
 import { hadithAvailable } from "@/features/hadith/content";
 import { clientIp, error, rateLimited } from "@/server/http";
+import { withTrack } from "@/server/telemetry";
 
 /**
  * The hadith download pack for the mobile app (ADR 0019): the website's own
@@ -25,7 +26,7 @@ async function loadManifest() {
 
 const type = (file: string) => (file.endsWith(".json") ? "application/json; charset=utf-8" : "text/plain; charset=utf-8");
 
-export async function GET(request: Request, ctx: { params: Promise<{ path: string[] }> }): Promise<Response> {
+export const GET = withTrack(async (request: Request, ctx: { params: Promise<{ path: string[] }> }): Promise<Response> => {
   try {
     if (!hadithAvailable()) return error("unavailable", 404);
     // A whole book is about 100 files; this only stops runaway clients.
@@ -46,4 +47,4 @@ export async function GET(request: Request, ctx: { params: Promise<{ path: strin
     console.error("hadith pack error", (err as Error).message);
     return error("server", 500);
   }
-}
+});

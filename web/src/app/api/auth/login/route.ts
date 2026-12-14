@@ -13,8 +13,8 @@ export const POST = withErrors(async (request) => {
   if (rateLimited(`login:${clientIp(request)}`, 20) || (email && rateLimited(`login:${email}`, 10))) return error("rate_limited", 429);
   if (!email || !password || password.length > 200) return error("invalid_credentials", 401);
   const pool = await db();
-  const { rows } = await pool.query<{ id: string; display_name: string; password_hash: string; needs_link: boolean }>(
-    `select id, display_name, password_hash,
+  const { rows } = await pool.query<{ id: string; display_name: string; password_hash: string; disabled: boolean; needs_link: boolean }>(
+    `select id, display_name, password_hash, disabled_at is not null disabled,
             email_verified_at is null and not exists (
               select 1 from email_tokens t where t.user_id = users.id and t.purpose = 'verify' and t.expires_at > now()
             ) needs_link
@@ -24,6 +24,8 @@ export const POST = withErrors(async (request) => {
   const user = rows[0];
   const ok = await verifyPassword(password, user?.password_hash ?? (await dummyHash()));
   if (!user || !ok) return error("invalid_credentials", 401);
+  // Only after the password checks, so this never confirms that an address exists.
+  if (user.disabled) return error("account_disabled", 403);
   // The language of the last sign-in is the language of later emails (ADR 0017).
   await pool.query("update users set last_login_at = now(), locale = $2 where id = $1", [user.id, pickLocale(body?.locale)]);
   const token = await createSession(user.id, { app: isAppClient(request) });

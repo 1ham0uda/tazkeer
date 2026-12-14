@@ -58,12 +58,18 @@ export async function currentUser(): Promise<SessionUser | null> {
   const token = app ?? (await requestToken());
   if (!token) return null;
   const pool = await db();
-  const { rows } = await pool.query<{ id: string; email: string; display_name: string; renew: boolean }>(
-    `select u.id, u.email, u.display_name, s.expires_at < now() + interval '${APP_SESSION_DAYS / 2} days' renew
+  const { rows } = await pool.query<{ id: string; email: string; display_name: string; disabled: boolean; renew: boolean }>(
+    `select u.id, u.email, u.display_name, u.disabled_at is not null disabled,
+            s.expires_at < now() + interval '${APP_SESSION_DAYS / 2} days' renew
        from sessions s join users u on u.id = s.user_id where s.token_hash = $1 and s.expires_at > now()`,
     [hashToken(token)],
   );
   if (!rows[0]) return null;
+  // A disabled account loses every session at once, wherever it is signed in.
+  if (rows[0].disabled) {
+    await pool.query("delete from sessions where user_id = $1", [rows[0].id]);
+    return null;
+  }
   // An app session in use is renewed once half its time has passed.
   if (app && rows[0].renew)
     await pool.query(`update sessions set expires_at = now() + interval '${APP_SESSION_DAYS} days' where token_hash = $1`, [hashToken(token)]);

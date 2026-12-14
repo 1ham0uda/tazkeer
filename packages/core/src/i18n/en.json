@@ -498,6 +498,7 @@
       "mismatch": "The passwords do not match.",
       "email_taken": "This email is already registered. Try logging in.",
       "invalid_credentials": "The email or password is incorrect.",
+      "account_disabled": "This account is temporarily disabled. Please contact the administrator.",
       "rate_limited": "Too many attempts. Wait a little and try again.",
       "network": "Could not connect. Check your internet connection.",
       "server": "Something went wrong on the server. Please try later.",
@@ -559,7 +560,12 @@
       [
         "Without an account",
         "Prayer times, Qibla and the Hijri date are calculated in your browser. If you are not signed in, your city and settings stay in your browser only.",
-        "We use no analytics, no advertising and no tracking cookies."
+        "We use no external analytics, no advertising and no tracking cookies; how we count visits on this site is described under “Usage measurement” below."
+      ],
+      [
+        "Usage measurement",
+        "We use no external analytics tool and no tracking cookie. Inside this site we count visits to each page, server requests and their response times, and keep totals grouped by the hour: no IP address, no browser, no search words, no visitor identifier, and the count is never linked to an account.",
+        "Its only purpose is to find broken pages and the most visited ones so we can improve the product. Detail is deleted after 90 days and daily totals are kept for two years, and this evidence is visible to administrators only."
       ],
       [
         "In the mobile app",
@@ -613,7 +619,7 @@
         "These emails are sent through Brevo (Sendinblue, France), which receives your address and the message so it can deliver it; the message includes your name and, in reminders, the number of days or pages it mentions. Your tracker record itself is never sent to it. Our database keeps only a hash of each account link and its expiry; a link is deleted once used or expired. Brevo logs when each email is sent, delivered and opened, as email services usually do."
       ]
     ],
-    "updated": "Last updated: 13 December 2026"
+    "updated": "Last updated: 14 December 2026"
   },
   "tracker": {
     "glance": {
@@ -1091,8 +1097,178 @@
     }
   },
   "admin": {
-    "title": "Inbox",
-    "lead": "Messages from the contact page. Only administrators can see them.",
+    "title": "Dashboard",
+    "lead": "System status and the message inbox. Only administrators can see it.",
+    "inboxTitle": "Inbox",
+    "live": {
+      "title": "Live status",
+      "active": "Active now",
+      "requests": "Requests, last 5 min",
+      "errors": "Errors, last 15 min",
+      "uptime": "Uptime",
+      "memory": "Memory (MB)",
+      "pool": "Database connections",
+      "viewsToday": "Page views today",
+      "apiToday": "API calls today",
+      "errorsToday": "Errors today",
+      "signupsToday": "Signups today",
+      "listeningToday": "Listening minutes today",
+      "usersTotal": "Registered users",
+      "sessions": "Live sessions",
+      "newMessages": "New messages",
+      "loading": "Loading status…",
+      "error": "Could not load the status.",
+      "updated": "Last updated: {time}",
+      "refresh": "Refresh"
+    },
+    "reports": {
+      "title": "Reports",
+      "ranges": {
+        "7": "7 days",
+        "30": "30 days",
+        "90": "90 days"
+      },
+      "kinds": {
+        "pages": "Pages",
+        "trend": "Daily trend",
+        "api": "API calls",
+        "errors": "Errors",
+        "features": "Features",
+        "listening": "Listening",
+        "signups": "Growth",
+        "accounts": "Accounts",
+        "tracker": "Tracker",
+        "messages": "Messages"
+      },
+      "loading": "Loading the report…",
+      "error": "Could not load the report.",
+      "empty": "No data in this range.",
+      "totalViews": "Total page views: {n}",
+      "note": "Counts only, with no visitor identifier.",
+      "listeningMinutes": "Listening minutes",
+      "topReciters": "Most listened reciters",
+      "topSurahs": "Most listened surahs",
+      "featureNames": {
+        "home": "Home",
+        "quran": "Quran",
+        "listen": "Listening",
+        "adhkar": "Adhkar",
+        "hadith": "Hadith",
+        "names": "Names",
+        "tasbih": "Tasbih",
+        "tracker": "Tracker",
+        "prayer": "Prayer times",
+        "qibla": "Qibla",
+        "hijri": "Hijri calendar",
+        "search": "Search",
+        "account": "Account",
+        "site": "Site pages"
+      },
+      "cols": {
+        "page": "Page",
+        "path": "Path",
+        "ar": "Arabic",
+        "en": "English",
+        "total": "Total",
+        "day": "Day",
+        "views": "Views",
+        "route": "API route",
+        "calls": "Calls",
+        "avgMs": "Average (ms)",
+        "errorRate": "Error rate",
+        "kind": "Kind",
+        "server": "Server",
+        "client": "Browser",
+        "message": "Message",
+        "count": "Count",
+        "lastDay": "Last day",
+        "feature": "Feature",
+        "share": "Share",
+        "reciter": "Reciter",
+        "surah": "Surah",
+        "minutes": "Minutes",
+        "listeners": "Listeners",
+        "signups": "Signups",
+        "sessions": "New sessions",
+        "verified": "Verified email",
+        "resets": "Password resets",
+        "entries": "Entries",
+        "accounts": "Accounts",
+        "avgClose": "Average time to close: {n} h"
+      },
+      "accounts": {
+        "users": "Total users",
+        "verified": "Verified email",
+        "active": "Signed in, last 30 days",
+        "live": "Live sessions",
+        "remindersOn": "Reminders on",
+        "remindersOff": "Reminders off",
+        "ar": "Arabic",
+        "en": "English"
+      },
+      "trackerKinds": {
+        "prayer": "Prayers",
+        "adhkar": "Adhkar",
+        "quran_page": "Quran pages",
+        "khatma": "Khatma",
+        "hadith": "Hadith",
+        "fast": "Fasts"
+      },
+      "noClose": "No message closed in this range."
+    },
+    "controls": {
+      "title": "Controls",
+      "lead": "Switch a feature off, close the site for maintenance, or manage accounts. Changes take effect within seconds for every visitor.",
+      "flagsLoading": "Loading the switches…",
+      "flagsError": "Could not change the switch.",
+      "maintenanceHint": "Maintenance mode closes the site to visitors and keeps only the admin page open; a switched-off feature looks exactly like a missing page.",
+      "flags": {
+        "maintenance": "Maintenance mode",
+        "prayer": "Prayer times",
+        "qibla": "Qibla",
+        "quran": "Quran",
+        "listen": "Listening",
+        "adhkar": "Adhkar",
+        "hadith": "Hadith",
+        "names": "Names",
+        "tasbih": "Tasbih",
+        "tracker": "Tracker",
+        "search": "Search",
+        "reminders": "Reminders"
+      },
+      "search": "Search by e-mail or name",
+      "searchBtn": "Search",
+      "usersEmpty": "No matching accounts.",
+      "usersError": "Could not load the accounts.",
+      "forbidden": "An administrator account cannot be disabled.",
+      "disable": "Disable",
+      "enable": "Enable",
+      "logout": "Force sign-out",
+      "disabled": "Disabled",
+      "active": "Active",
+      "auditEmpty": "No actions yet.",
+      "auditError": "Could not load the log.",
+      "actions": {
+        "flag_set": "Switch change",
+        "user_disable": "Account disabled",
+        "user_enable": "Account enabled",
+        "user_logout": "Forced sign-out"
+      },
+      "cols": {
+        "email": "E-mail",
+        "name": "Name",
+        "joined": "Joined",
+        "sessions": "Sessions",
+        "status": "Status",
+        "unverified": "Unverified",
+        "actions": "Actions",
+        "time": "Time",
+        "actor": "Administrator",
+        "action": "Action",
+        "target": "Target",
+        "detail": "Detail"
+      }
+    },
     "all": "All",
     "statuses": {
       "new": "New",
