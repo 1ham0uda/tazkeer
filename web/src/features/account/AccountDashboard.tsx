@@ -14,6 +14,8 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { api, hasAuthHint, type Bookmark, type Me, type Place } from "./client";
+import { Icon } from "@/components/Icon";
+import { PasswordInput } from "./PasswordInput";
 
 type State =
   | { kind: "loading" }
@@ -107,6 +109,21 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
       <p className="lead">{t.greeting.replace("{name}", me.displayName)}</p>
       {!me.verified && <VerifyNotice locale={locale} t={t} />}
 
+      {me.admin && (
+        <section className="panel admin-entry" aria-labelledby={`${id}-admin`}>
+          <span className="admin-entry-icon">
+            <Icon name="dashboard" size={28} />
+          </span>
+          <div>
+            <h2 id={`${id}-admin`}>{t.adminTitle}</h2>
+            <p>{t.adminBody}</p>
+          </div>
+          <Link className="button" href={`/${locale}/admin`}>
+            {t.adminLink} <Icon name="arrow-end" size={18} />
+          </Link>
+        </section>
+      )}
+
       <section className="panel" aria-labelledby={`${id}-continue`}>
         <h2 id={`${id}-continue`}>{t.continueTitle}</h2>
         {position ? (
@@ -142,11 +159,6 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
         <Link className="button" href={`/${locale}/account/messages`}>
           {t.messagesLink}
         </Link>
-        {me.admin && (
-          <p>
-            <Link href={`/${locale}/admin`}>{t.adminLink}</Link>
-          </p>
-        )}
       </section>
 
       <section className="panel" aria-labelledby={`${id}-marks`}>
@@ -185,7 +197,7 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
           <form onSubmit={deleteAccount}>
             <div className="field">
               <label htmlFor={`${id}-pw`}>{t.password}</label>
-              <input id={`${id}-pw`} name="password" type="password" autoComplete="current-password" required dir="ltr" />
+              <PasswordInput t={t} id={`${id}-pw`} name="password" autoComplete="current-password" required />
             </div>
             {deleteMessage && (
               <p className="field-error" role="alert">

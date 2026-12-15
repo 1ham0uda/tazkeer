@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { api } from "./client";
+import { PasswordInput } from "./PasswordInput";
 
 type Mode = "login" | "signup";
 
@@ -52,15 +53,13 @@ export function AuthForm({ mode, locale, t }: { mode: Mode; locale: string; t: D
       </div>
       <div className="field">
         <label htmlFor={`${id}-password`}>{t.password}</label>
-        <input
+        <PasswordInput t={t}
           id={`${id}-password`}
           name="password"
-          type="password"
           autoComplete={mode === "signup" ? "new-password" : "current-password"}
           required
           minLength={mode === "signup" ? 8 : undefined}
           maxLength={200}
-          dir="ltr"
           aria-describedby={mode === "signup" ? `${id}-hint` : undefined}
         />
         {mode === "signup" ? (
@@ -76,7 +75,7 @@ export function AuthForm({ mode, locale, t }: { mode: Mode; locale: string; t: D
       {mode === "signup" && (
         <div className="field">
           <label htmlFor={`${id}-confirm`}>{t.confirmPassword}</label>
-          <input id={`${id}-confirm`} name="confirm" type="password" autoComplete="new-password" required maxLength={200} dir="ltr" />
+          <PasswordInput t={t} id={`${id}-confirm`} name="confirm" autoComplete="new-password" required maxLength={200} />
         </div>
       )}
       {message && (

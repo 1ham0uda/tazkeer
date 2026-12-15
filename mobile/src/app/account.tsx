@@ -4,7 +4,7 @@
 // An account is optional; everything works without one.
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { Alert, Linking, StyleSheet, Switch, TextInput, View, type TextInputProps } from "react-native";
+import { Alert, Linking, Pressable, StyleSheet, Switch, TextInput, View, type TextInputProps } from "react-native";
 import {
   changeName,
   changePassword,
@@ -22,6 +22,7 @@ import { useAccount, useExpired } from "@/features/account/session";
 import { useDirty } from "@/features/sync/dirty";
 import { syncNow, useSyncStatus } from "@/features/sync/engine";
 import { fill } from "@/lib/i18n";
+import { Icon } from "@/lib/icons";
 import { usePrefs } from "@/lib/prefs";
 import { SITE } from "@/lib/site";
 import { Back, Button, Card, Choice, Note, Row, Screen, Txt, PageHeader } from "@/lib/ui";
@@ -34,18 +35,38 @@ export default function Account() {
 }
 
 function Field(props: TextInputProps & { label: string }) {
-  const { colors, rtl } = usePrefs();
-  const { label, ...rest } = props;
+  const { t, colors, rtl } = usePrefs();
+  const { label, secureTextEntry, ...rest } = props;
+  // Passwords get an eye that shows or hides what was typed; hidden each time the screen opens.
+  const [shown, setShown] = useState(false);
   return (
     <View style={{ gap: 6 }}>
       <Txt style={{ fontWeight: "600" }}>{label}</Txt>
-      <TextInput
-        accessibilityLabel={label}
-        placeholderTextColor={colors.textSecondary}
-        autoCorrect={false}
-        {...rest}
-        style={StyleSheet.flatten([styles.input, { color: colors.textPrimary, borderColor: colors.controlOutline, backgroundColor: colors.bgSurface, textAlign: rtl ? "right" : "left" }])}
-      />
+      <View>
+        <TextInput
+          accessibilityLabel={label}
+          placeholderTextColor={colors.textSecondary}
+          autoCorrect={false}
+          {...(secureTextEntry ? { autoCapitalize: "none" as const, spellCheck: false } : {})}
+          {...rest}
+          secureTextEntry={secureTextEntry && !shown}
+          style={StyleSheet.flatten([
+            styles.input,
+            { color: colors.textPrimary, borderColor: colors.controlOutline, backgroundColor: colors.bgSurface, textAlign: rtl ? "right" : "left" },
+            secureTextEntry && { paddingEnd: 52 },
+          ])}
+        />
+        {secureTextEntry && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={shown ? t.account.hidePassword : t.account.showPassword}
+            onPress={() => setShown(!shown)}
+            style={({ pressed }) => StyleSheet.flatten([styles.eye, { opacity: pressed ? 0.6 : 1 }])}
+          >
+            <Icon name={shown ? "eye-off" : "eye"} color={colors.textSecondary} />
+          </Pressable>
+        )}
+      </View>
     </View>
   );
 }
@@ -255,5 +276,6 @@ function SignedIn() {
 
 const styles = StyleSheet.create({
   input: { borderWidth: 1.5, borderRadius: 12, minHeight: 48, paddingHorizontal: 14, fontSize: 17 },
+  eye: { position: "absolute", end: 0, top: 0, bottom: 0, width: 50, alignItems: "center", justifyContent: "center" },
   switchRow: { flexDirection: "row", alignItems: "center", gap: 12 },
 });

@@ -496,7 +496,7 @@
     "messagesBody": "Your messages to us and our replies.",
     "messagesLink": "Open my messages",
     "unreadReplies": "New replies: {n}",
-    "adminLink": "Inbox (administrator)",
+    "adminLink": "Open the dashboard",
     "passwordRule": "At least eight characters.",
     "forgotLink": "Forgot your password?",
     "forgotTitle": "Forgot password",
@@ -524,7 +524,11 @@
     "reminderStopLead": "Press the button to stop reminder emails. You can turn them back on in your account settings.",
     "reminderStopButton": "Stop the emails",
     "reminderStopDone": "Done. You will not receive reminder emails any more.",
-    "reminderStopFailed": "This link is not valid. You can turn the emails off in your account settings."
+    "reminderStopFailed": "This link is not valid. You can turn the emails off in your account settings.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "adminTitle": "Dashboard",
+    "adminBody": "Visits and accounts, the site’s health and faults, visitors’ messages, announcements and settings. Shown only to you as an administrator."
   },
   "privacy": {
     "title": "Privacy",

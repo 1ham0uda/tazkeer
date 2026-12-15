@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { api } from "./client";
+import { PasswordInput } from "./PasswordInput";
 
 type T = Dictionary["account"];
 const errorText = (t: T, code: string) => t.errors[code as keyof T["errors"]] ?? t.errors.server;
@@ -95,15 +96,13 @@ export function ResetForm({ locale, t }: { locale: string; t: T }) {
     <form className="panel auth-form" onSubmit={submit}>
       <div className="field">
         <label htmlFor={`${id}-password`}>{t.newPassword}</label>
-        <input
+        <PasswordInput t={t}
           id={`${id}-password`}
           name="password"
-          type="password"
           autoComplete="new-password"
           required
           minLength={8}
           maxLength={200}
-          dir="ltr"
           aria-describedby={`${id}-hint`}
         />
         <p id={`${id}-hint`} className="fine-print">
@@ -112,7 +111,7 @@ export function ResetForm({ locale, t }: { locale: string; t: T }) {
       </div>
       <div className="field">
         <label htmlFor={`${id}-confirm`}>{t.confirmPassword}</label>
-        <input id={`${id}-confirm`} name="confirm" type="password" autoComplete="new-password" required maxLength={200} dir="ltr" />
+        <PasswordInput t={t} id={`${id}-confirm`} name="confirm" autoComplete="new-password" required maxLength={200} />
       </div>
       {message && (
         <p className="field-error" role="alert">

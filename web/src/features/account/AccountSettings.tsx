@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { api } from "./client";
+import { PasswordInput } from "./PasswordInput";
 
 type T = Dictionary["account"];
 type Msg = { ok: boolean; text: string } | null;
@@ -78,15 +79,15 @@ export function AccountSettings({ t, name, onName, reminders }: { t: T; name: st
         <h3>{t.passwordTitle}</h3>
         <div className="field">
           <label htmlFor={`${id}-cur`}>{t.currentPassword}</label>
-          <input id={`${id}-cur`} name="current" type="password" autoComplete="current-password" required dir="ltr" />
+          <PasswordInput t={t} id={`${id}-cur`} name="current" autoComplete="current-password" required />
         </div>
         <div className="field">
           <label htmlFor={`${id}-new`}>{t.newPassword}</label>
-          <input id={`${id}-new`} name="next" type="password" autoComplete="new-password" minLength={8} required dir="ltr" />
+          <PasswordInput t={t} id={`${id}-new`} name="next" autoComplete="new-password" minLength={8} required />
         </div>
         <div className="field">
           <label htmlFor={`${id}-conf`}>{t.confirmPassword}</label>
-          <input id={`${id}-conf`} name="confirm" type="password" autoComplete="new-password" minLength={8} required dir="ltr" />
+          <PasswordInput t={t} id={`${id}-conf`} name="confirm" autoComplete="new-password" minLength={8} required />
         </div>
         <p className="fine-print">{t.passwordHint}</p>
         {message(pwMsg)}

@@ -5405,3 +5405,82 @@ html[lang="ar"] .surah-name-inline {
 .admin-mails .admin-actions {
   margin: 0;
 }
+
+/* Password fields: the eye sits inside the field. */
+.password-input {
+  position: relative;
+}
+
+.field .password-input input {
+  padding-inline-end: 3.25rem;
+}
+
+/* Edge draws its own eye. */
+.password-input input::-ms-reveal {
+  display: none;
+}
+
+.password-input button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 3rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.password-input button:hover {
+  color: var(--color-text);
+}
+
+/* The way to the dashboard on an administrator's account page: plum in both themes, as the hero. */
+.account-grid .admin-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  border: 0;
+  background:
+    radial-gradient(80% 140% at 100% 0%, rgb(189 146 120 / 0.35), transparent 60%),
+    linear-gradient(135deg, #503c4b, #30252d);
+  color: #f3ede7;
+}
+
+.admin-entry-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border-radius: 16px;
+  background: rgb(243 237 231 / 0.12);
+  color: #f0c9ad;
+}
+
+.admin-entry > div {
+  flex: 1 1 16rem;
+}
+
+.admin-entry h2 {
+  margin: 0;
+}
+
+.admin-entry p {
+  margin: var(--space-1) 0 0;
+  color: #e6d9d0;
+}
+
+.admin-entry .button {
+  background: #bd9278;
+  border-color: #bd9278;
+  color: #30252d;
+}
+
+.admin-entry .button:hover {
+  background: #cfa68d;
+  border-color: #cfa68d;
+}
