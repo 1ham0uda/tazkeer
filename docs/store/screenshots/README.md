@@ -1,6 +1,6 @@
 # Store screenshots
 
-Made 14 December 2026 from a **Release build** of version 1.0.0 on iOS simulators. Each image puts a real screen of the app under a caption in our colours. The captions (`scripts/store-shots/shots.json`) claim only what the listing text claims (`docs/store/listing-*.md`).
+Made 14 December 2026 (the prayer screens, light and dark, retaken 15 December) from a **Release build** of version 1.0.0 on iOS simulators. Each image puts a real screen of the app under a caption in our colours. The captions (`scripts/store-shots/shots.json`) claim only what the listing text claims (`docs/store/listing-*.md`).
 
 | Folder | Size (px) | For |
 |---|---|---|

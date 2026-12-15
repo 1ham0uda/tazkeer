@@ -65,11 +65,12 @@ for (const t of targets) {
     let n = 0;
     shots.forEach((shot) => {
       if (shot.devices && !shot.devices.includes(t.device)) return;
+      n++; // counted even when its raw image is missing, so a partial run keeps the numbers
       const img = path.join(rawDir, `${shot.id}-${lang}-${t.device}.png`);
       if (!existsSync(img)) return console.warn(`missing ${path.basename(img)}`);
       const page = path.join(dir, `.${shot.id}.html`);
       writeFileSync(page, html(t, lang, shot, img));
-      const out = path.join(dir, `${String(++n).padStart(2, "0")}-${shot.id}.png`);
+      const out = path.join(dir, `${String(n).padStart(2, "0")}-${shot.id}.png`);
       execFileSync(CHROME, [
         "--headless=new",
         "--disable-gpu",
