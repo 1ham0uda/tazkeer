@@ -92,3 +92,10 @@ Added because the original request asked for them: server consumption, a "what i
 The city and country prayer-time pages published the same day were not wanted by the owner and answered 404 in production; they were reverted. Only the sitemap fix for `/adhkar/27` was kept.
 
 The privacy page now describes the throwaway number and the plays count.
+
+## Addition, 15 December 2026 — who is left out of the visits (owner approved)
+
+- **Administrators:** a browser that has opened the admin page, or the account page of an administrator, remembers it in its own storage and sends no visits while signed in. The server does not look at any account to decide.
+- **Search engines and automated browsers:** recognised by the request's browser name, which is read and discarded, never stored.
+- Their errors still count, because a fault is a fault whoever meets it. Visits recorded before this change were not removed: they cannot be told apart.
+- Recitation plays are counted from server requests and still include administrators.

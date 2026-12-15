@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { isAdminBrowser } from "./own";
 import { BEAT_MS } from "./presence";
 
 type Payload = { path?: string; locale?: string; tab?: string; beat?: true; error?: { message: string } };
@@ -60,6 +61,8 @@ export function Beacon({ locale }: { locale: "ar" | "en" }) {
 }
 
 function send(payload: Payload): void {
+  // Administrators and automated browsers are not visits; their errors still count.
+  if (!payload.error && (isAdminBrowser() || navigator.webdriver)) return;
   void fetch("/api/telemetry", {
     method: "POST",
     headers: { "content-type": "application/json" },

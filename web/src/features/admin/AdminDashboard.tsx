@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AdminInbox } from "@/features/contact/AdminInbox";
 import { RangePicker, Report } from "@/features/telemetry/AdminReports";
+import { markAdminBrowser } from "@/features/telemetry/own";
 import type { RangeDays, ReportKind } from "@/features/telemetry/reports";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { AuditPanel, FlagsPanel, UsersPanel } from "./AdminControls";
@@ -22,6 +23,8 @@ const REPORTS: Partial<Record<Tab, ReportKind[]>> = {
 export function AdminDashboard({ locale, t, kinds }: { locale: string; t: Dictionary["admin"]; kinds: Dictionary["contact"]["kinds"] }) {
   const [tab, setTab] = useState<Tab>("overview");
   const [range, setRange] = useState<RangeDays>(7);
+
+  useEffect(() => markAdminBrowser(true), []);
 
   useEffect(() => {
     const read = () => {

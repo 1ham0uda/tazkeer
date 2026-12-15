@@ -1,6 +1,7 @@
 "use client";
 
 import { AccountSettings } from "./AccountSettings";
+import { markAdminBrowser } from "@/features/telemetry/own";
 import { VerifyNotice } from "./EmailForms";
 import { clearProgress } from "@/features/adhkar/progress";
 import { clearTasbih } from "@/features/tasbih/store";
@@ -44,6 +45,7 @@ export function AccountDashboard({ locale, t, surahNames }: { locale: string; t:
         return;
       }
       if (!me.ok || !pos.ok || !marks.ok) return setState({ kind: "error" });
+      markAdminBrowser(me.data.admin);
       setState({ kind: "ready", me: me.data, position: pos.data.position, bookmarks: marks.data.bookmarks });
     })();
   }, [locale]);
