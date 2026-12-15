@@ -1,15 +1,16 @@
 # User guide plan — website and app
 
-**Status:** Proposed (15 December 2026). Nothing is built until the project owner approves it.
+**Status:** Proposed (15 December 2026; extended the same day with feature tips and the adhan phrases). Nothing is built until the project owner approves it.
 **Goal:** Anyone can find out how to do what they want, including the small options that are easy to miss. To be finished before the store release.
 
-## 1. The three parts
+## 1. The parts
 
 | Part | What it is |
 |---|---|
-| **Section cards** | A small set of 3–5 cards the reader flips through (swipe, or Next/Back), with dots, Skip and "Full guide". Opens by itself once per section, then never again unless asked for. |
-| **Guide button** | A "?" button in the same place on every page. Opens the cards for that page. On a page without its own set, opens the full guide. |
+| **Section cards** | Cards the reader flips through at their own pace (swipe, or Next/Back), one for each thing the section can do, so flipping to the end shows all of it. Dots, Skip and "Full guide". Opens by itself the first time each section is opened, then only when asked for. The first opening of the app starts with a short set on how the app is laid out. |
+| **Guide button** | A "?" button in the same place on every page. Opens that page's list of tasks ("What do you want to do?"): press one to go straight to its card, flip through them all, or open the full guide. |
 | **Full guide page** | `/ar/guide` and `/en/guide` on the website; a Guide screen in the app (More tab). Every section, a search box, and each task as numbered steps with a "Try it now" link. |
+| **Feature tips** | Now and then, while the app or site is open, a small floating card with one thing the person can do ("You can repeat an ayah to memorise it: …"), with "Show me how" and an X (§2a). |
 
 Cards are written as tasks: *"If you want X → 1, 2, 3"*. They do not describe the screen.
 
@@ -21,6 +22,32 @@ Cards are written as tasks: *"If you want X → 1, 2, 3"*. They do not describe 
 - What has been seen is kept on the device only (`localStorage` / the app's key-value store). Nothing is sent to the server.
 - Arabic RTL and English LTR, light and dark, keyboard and screen reader (focus, Escape, labelled steps), reduced motion respected.
 - In the Mushaf the "?" goes in the top bar, outside the page frame, so the page layout is unchanged.
+
+## 2a. Feature tips
+
+- A small card floating above the bottom bar. It moves nothing on the page and takes no focus. X closes it; it also leaves by itself after about 12 seconds.
+- Shown after about 20 seconds in the app, at most once per opening and twice a day. Each tip is shown once; they start again only when all have been seen.
+- Tips suit the page: a Mushaf tip in the Mushaf. A feature the person already uses is not suggested.
+- Never while a guide card is open, during recitation or the adhan, while typing, or on the first visit (the cards do that job).
+- The same switch turns off tips and automatic cards. These are not phone notifications and need no permission.
+
+## 2b. A phrase with each adhan (religious content)
+
+The owner asked for an encouraging phrase in each prayer's notification. Each wording was looked up in the six books the app already carries (`kutub-sittah-hadith-json-70b83d6`, ADR 0009). The text is copied from there by script, never typed or shortened inside a sentence, and shown with its book. Numbers are the numbers in this edition.
+
+| Prayer | Owner's wording | In our edition | Proposed |
+|---|---|---|---|
+| Fajr | "…in congregation… under Allah's protection" | Without "in congregation" in the Arabic: Ibn Majah 3683 (whole), Muslim 1388 (longer) | Ibn Majah 3683 |
+| Dhuhr | "Do not let work distract you from the prayer" | No such hadith found | Bukhari 5742, the deed most loved by Allah: "prayer at its time". Or the owner's sentence as the app's own reminder, without quotation marks or a source |
+| Asr | "Whoever leaves the Asr prayer…" | Bukhari 541, exact | **Owner decides:** Bukhari 541 warns, and AGENTS.md §8 rules out fear as a motivator. Bukhari 561 ("the two cool prayers") encourages |
+| Maghrib | "My nation remains upon the fitrah…" | Ibn Majah 423, with "until the stars cluster", which limits the meaning and must stay; Abu Dawud 418 has a longer form | Ibn Majah 423, the whole sentence |
+| Isha | "Whoever prays Isha in congregation…" | Muslim 1386, exact | Muslim 1386, its first sentence |
+
+- Nothing is graded by us. The edition has no grading field. Ibn Majah 423 carries the compiler's own remark that people differed over it. The final list should be seen by a scholarly reviewer; publishing before that is the owner's decision, as in ADR 0023, and is recorded in a new ADR 0027.
+- The English app uses the edition's own English text, unchanged.
+- Shown under the prayer's name and time in the notification, on the adhan screen, and under the next prayer on the website (which sends no prayer notifications). Not in the "before the prayer" reminder.
+- The full-screen alarm: iOS draws it and our module passes a title only, so there the phrase appears on the adhan screen after opening. On Android our own alarm screen can show it, but Android is not tested yet.
+- A switch in the alert settings turns the phrases off.
 
 ## 3. Content
 
@@ -81,16 +108,16 @@ Without these, the guide describes the present behaviour on each.
 - One source in `packages/core/src/guide/`: sections → tasks → steps, each marked website, app or both. The cards, the "?" button and the full page all read from it.
 - Steps refer to buttons by their dictionary key, so renaming a button updates the guide. Tests fail on a missing key, a missing language or a broken "Try it now" link.
 - Button icons are shown beside the steps. No screenshots: they go out of date with each change.
-- The guide contains no religious text: usage instructions only.
+- The guide and tips contain no religious text: usage instructions only. The adhan phrases (§2b) are kept apart, and a test compares each with the source edition.
 - The website page is server-rendered with its own title and description, added to the sitemap, and linked from the footer and home page.
 - No new library, no database change.
 
 ## 6. Order of work
 
-1. Owner approves this plan and answers §4.
+1. Owner approves this plan and answers §4 and the Dhuhr and Asr phrases in §2b.
 2. The §4 changes, if approved.
 3. Shared content in Arabic and English, with tests.
-4. Website: cards, "?" button, full page. Checked in iPhone Safari and on desktop, then deployed.
-5. App: the same, Release build on the simulator, in both languages and themes.
+4. Website: cards, "?" button, full page, tips, phrase under the next prayer. Checked in iPhone Safari and on desktop, then deployed.
+5. App: the same, plus the notification phrases, Release build on the simulator, in both languages and themes.
 6. Every step of every task is followed on the website and checked against the app's code. Taps in the app cannot be scripted on this Mac, so the owner tries the app's cards by hand.
 7. Retake store screenshots only where the "?" button changes them. Then back to the store accounts and release.
