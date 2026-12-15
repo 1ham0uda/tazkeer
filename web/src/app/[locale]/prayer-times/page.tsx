@@ -6,7 +6,6 @@ import { Icon } from "@/components/Icon";
 import { AFTER_PRAYER, adhkarAvailable } from "@/features/adhkar/content";
 import { PrayerTimesTool } from "@/features/prayer/PrayerTimesTool";
 import { DayStrip } from "@/features/tracker/DayStrip";
-import { cityName, citiesByCountry, countryLabel } from "@/features/prayer/cityPages";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -50,25 +49,6 @@ export default async function PrayerTimesPage({ params }: { params: Params }) {
           }
         />
         <DayStrip locale={locale} labels={t.tracker.glance} />
-
-        <section className="city-index" aria-labelledby="city-index-title">
-          <h2 id="city-index-title">{t.prayer.city.citiesHeading}</h2>
-          <p className="muted">{t.prayer.city.citiesLead}</p>
-          {citiesByCountry().map((g) => (
-            <div key={g.cc} className="city-index-country">
-              <h3>
-                <Link href={`/${locale}/prayer-times/country/${g.cc.toLowerCase()}`}>{countryLabel(g.cc, locale)}</Link>
-              </h3>
-              <ul className="city-links">
-                {g.cities.map((c) => (
-                  <li key={c.slug}>
-                    <Link href={`/${locale}/prayer-times/${c.slug}`}>{cityName(c, locale)}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
       </div>
     </section>
   );

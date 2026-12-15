@@ -7,8 +7,6 @@
 /** Longest path kept, so one odd URL cannot bloat a row. */
 export const MAX_PATH = 200;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-/** Page paths whose slugs are not numbers (cities and countries under prayer-times). */
-const SLUG_PREFIXES = new Set(["prayer-times"]);
 
 /** The start of the UTC hour containing `ms`, matching the `page_views.bucket` rows. */
 export function hourBucket(ms: number): number {
@@ -22,7 +20,7 @@ export function dayKey(ms: number): string {
 
 /**
  * A page path for the counter: locale split off, ids collapsed.
- * `/ar/prayer-times/cairo?x=1` -> `{ path: "/prayer-times/:slug", locale: "ar" }`.
+ * `/ar/quran/page/2?x=1` -> `{ path: "/quran/page/:n", locale: "ar" }`.
  * Returns null for anything that is not a plain site path.
  */
 export function normalizePath(input: unknown, locale?: unknown): { path: string; locale: "ar" | "en" } | null {
@@ -34,10 +32,7 @@ export function normalizePath(input: unknown, locale?: unknown): { path: string;
   const hasLocale = head === "ar" || head === "en";
   const pathLocale = hasLocale ? head : null;
   const rest = hasLocale ? segments.slice(1) : segments;
-  // Under a slug section (prayer-times cities and countries) every segment after
-  // the section name collapses; elsewhere only numbers collapse.
-  const slugSection = rest.length > 0 && SLUG_PREFIXES.has(rest[0] as string);
-  const out = rest.map((seg, i) => (slugSection && i > 0 ? (/^\d+$/.test(seg) ? ":n" : ":slug") : /^\d+$/.test(seg) ? ":n" : seg));
+  const out = rest.map((seg) => (/^\d+$/.test(seg) ? ":n" : seg));
   const path = `/${out.join("/")}`.slice(0, MAX_PATH);
   const loc = pathLocale ?? (locale === "en" ? "en" : "ar");
   return { path, locale: loc };

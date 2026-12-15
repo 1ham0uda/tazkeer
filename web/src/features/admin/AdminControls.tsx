@@ -10,73 +10,97 @@ type Flags = Record<FlagId, boolean>;
 type AdminUser = { id: string; email: string; displayName: string; createdAt: string; verified: boolean; disabled: boolean; sessions: number };
 type AuditRow = { at: string; action: string; target: string | null; detail: string | null; actor: string | null };
 
-/**
- * The controls half of the admin page: feature switches and the maintenance
- * gate, account actions and the audit log. Every call is admin-only and every
- * change is recorded (ADR 0025 addendum).
- */
-export function AdminControls({ locale, t }: { locale: string; t: Controls }) {
+/** A button that acts on the second press, so nothing that closes a door happens by accident. */
+function ConfirmButton({ label, confirm, onConfirm, className = "link-button", skip = false }: { label: string; confirm: string; onConfirm: () => Promise<void>; className?: string; skip?: boolean }) {
+  const [armed, setArmed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const id = setTimeout(() => setArmed(false), 5_000);
+    return () => clearTimeout(id);
+  }, [armed]);
   return (
-    <>
-      <FlagsPanel t={t} />
-      <UsersPanel locale={locale} t={t} />
-      <AuditPanel locale={locale} t={t} />
-    </>
+    <button
+      type="button"
+      className={armed ? `${className} is-armed` : className}
+      disabled={busy}
+      onClick={async () => {
+        if (!skip && !armed) return setArmed(true);
+        setArmed(false);
+        setBusy(true);
+        await onConfirm();
+        setBusy(false);
+      }}
+    >
+      {armed ? confirm : label}
+    </button>
   );
 }
 
 /* ------------------------------------------------------------------ Flags */
 
-function FlagsPanel({ t }: { t: Controls }) {
+/** Maintenance and the feature switches: the state in words, and a confirmed action to change it. */
+export function FlagsPanel({ t }: { t: Controls }) {
   const [flags, setFlags] = useState<Flags | null>(null);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    void api<Flags>("/api/admin/flags").then((r) => {
-      if (r.ok) setFlags(r.data);
-      else setMessage(t.flagsError);
+    void api<{ flags: Flags }>("/api/admin/flags").then((r) => {
+      if (r.ok) setFlags(r.data.flags);
+      else setMessage(t.flagsLoadError);
     });
-  }, [t.flagsError]);
+  }, [t.flagsLoadError]);
 
-  async function toggle(flag: FlagId, value: boolean) {
+  async function set(flag: FlagId, value: boolean) {
     setMessage("");
     const r = await api<{ flags: Flags }>("/api/admin/flags", { method: "PATCH", body: { flag, value } });
     if (r.ok) setFlags(r.data.flags);
     else setMessage(t.flagsError);
   }
 
-  if (!flags) return <p className="hint">{message || t.flagsLoading}</p>;
+  if (!flags) return <p className={message ? "field-error" : "hint"}>{message || t.flagsLoading}</p>;
 
   return (
-    <div className="panel admin-flags">
-      <div className="inbox-filters" role="group">
-        <button
-          type="button"
-          className="chip-button"
-          aria-pressed={flags.maintenance}
-          onClick={() => void toggle("maintenance", !flags.maintenance)}
-        >
-          {t.flags.maintenance}
-        </button>
-        {FEATURE_FLAGS.map((flag) => (
-          <button key={flag} type="button" className="chip-button" aria-pressed={flags[flag]} onClick={() => void toggle(flag, !flags[flag])}>
-            {t.flags[flag]}
-          </button>
-        ))}
-      </div>
-      <p className="fine-print">{t.maintenanceHint}</p>
+    <>
       {message && (
         <p className="field-error" role="alert">
           {message}
         </p>
       )}
-    </div>
+      <div className={flags.maintenance ? "panel admin-maintenance is-on" : "panel admin-maintenance"}>
+        <h3>{t.flags.maintenance}</h3>
+        <p className="muted">{t.maintenanceHint}</p>
+        <p>
+          <strong>{flags.maintenance ? t.siteClosed : t.siteOpen}</strong>
+        </p>
+        <ConfirmButton
+          className={flags.maintenance ? "button button-primary" : "button button-danger"}
+          label={flags.maintenance ? t.openSite : t.closeSite}
+          confirm={t.confirmClose}
+          skip={flags.maintenance}
+          onConfirm={() => set("maintenance", !flags.maintenance)}
+        />
+      </div>
+      <div className="panel">
+        <h3>{t.featuresTitle}</h3>
+        <p className="muted">{t.featuresHint}</p>
+        <ul className="admin-switches">
+          {FEATURE_FLAGS.map((flag) => (
+            <li key={flag}>
+              <span>{t.flags[flag]}</span>
+              <span className={flags[flag] ? "state-tag is-ok" : "state-tag is-off"}>{flags[flag] ? t.on : t.off}</span>
+              <ConfirmButton label={flags[flag] ? t.turnOff : t.turnOn} confirm={t.confirm} skip={!flags[flag]} onConfirm={() => set(flag, !flags[flag])} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
   );
 }
 
 /* ----------------------------------------------------------------- Users */
 
-function UsersPanel({ locale, t }: { locale: string; t: Controls }) {
+export function UsersPanel({ locale, t }: { locale: string; t: Controls }) {
   const [users, setUsers] = useState<AdminUser[] | null>(null);
   const [query, setQuery] = useState("");
   const [message, setMessage] = useState("");
@@ -129,10 +153,11 @@ function UsersPanel({ locale, t }: { locale: string; t: Controls }) {
         </p>
       )}
       {users === null ? (
-        <p className="hint">{t.flagsLoading}</p>
+        <p className="hint">{t.loading}</p>
       ) : users.length === 0 ? (
         <p className="hint">{t.usersEmpty}</p>
       ) : (
+        <div className="table-scroll">
         <table className="stats-table">
           <thead>
             <tr>
@@ -158,15 +183,11 @@ function UsersPanel({ locale, t }: { locale: string; t: Controls }) {
                   {u.verified ? "" : ` · ${t.cols.unverified}`}
                 </td>
                 <td>
-                  <button type="button" className="link-button" onClick={() => void act(u.id, u.disabled ? "enable" : "disable")}>
-                    {u.disabled ? t.enable : t.disable}
-                  </button>
+                  <ConfirmButton label={u.disabled ? t.enable : t.disable} confirm={t.confirm} skip={u.disabled} onConfirm={() => act(u.id, u.disabled ? "enable" : "disable")} />
                   {!u.disabled && (
                     <>
                       {" · "}
-                      <button type="button" className="link-button" onClick={() => void act(u.id, "logout")}>
-                        {t.logout}
-                      </button>
+                      <ConfirmButton label={t.logout} confirm={t.confirm} onConfirm={() => act(u.id, "logout")} />
                     </>
                   )}
                 </td>
@@ -174,6 +195,7 @@ function UsersPanel({ locale, t }: { locale: string; t: Controls }) {
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   );
@@ -181,7 +203,7 @@ function UsersPanel({ locale, t }: { locale: string; t: Controls }) {
 
 /* ----------------------------------------------------------------- Audit */
 
-function AuditPanel({ locale, t }: { locale: string; t: Controls }) {
+export function AuditPanel({ locale, t }: { locale: string; t: Controls }) {
   const [rows, setRows] = useState<AuditRow[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -193,11 +215,12 @@ function AuditPanel({ locale, t }: { locale: string; t: Controls }) {
   }, []);
 
   if (failed) return <p className="field-error">{t.auditError}</p>;
-  if (rows === null) return <p className="hint">{t.flagsLoading}</p>;
+  if (rows === null) return <p className="hint">{t.loading}</p>;
   if (rows.length === 0) return <p className="hint">{t.auditEmpty}</p>;
 
   const when = (iso: string) => new Date(iso).toLocaleString(locale);
   return (
+    <div className="panel table-scroll">
     <table className="stats-table">
       <thead>
         <tr>
@@ -222,5 +245,6 @@ function AuditPanel({ locale, t }: { locale: string; t: Controls }) {
         ))}
       </tbody>
     </table>
+    </div>
   );
 }

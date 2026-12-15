@@ -2,12 +2,17 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { BEAT_MS } from "./presence";
 
-type Payload = { path?: string; locale?: string; error?: { message: string } };
+type Payload = { path?: string; locale?: string; tab?: string; beat?: true; error?: { message: string } };
+
+/** A throwaway number for this open tab: only in memory, gone on reload or close, never in a cookie or storage. */
+let tab = "";
+const tabId = () => (tab ||= Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join(""));
 
 /**
- * Counts the page and reports browser errors (ADR 0025): the path and locale
- * only — no cookie, no identifier, nothing about the visitor. The server keeps
+ * Counts the page, says the tab is still open and reports browser errors
+ * (ADR 0025): the path, the locale and the throwaway tab number above. The server keeps
  * hourly totals and never sees who sent it.
  */
 export function Beacon({ locale }: { locale: "ar" | "en" }) {
@@ -18,7 +23,19 @@ export function Beacon({ locale }: { locale: "ar" | "en" }) {
   useEffect(() => {
     if (!pathname || pathname === lastPath.current) return;
     lastPath.current = pathname;
-    void send({ path: pathname, locale });
+    void send({ path: pathname, locale, tab: tabId() });
+  }, [pathname, locale]);
+
+  useEffect(() => {
+    const beat = () => {
+      if (pathname && document.visibilityState === "visible") void send({ path: pathname, locale, tab: tabId(), beat: true });
+    };
+    const id = setInterval(beat, BEAT_MS);
+    document.addEventListener("visibilitychange", beat);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", beat);
+    };
   }, [pathname, locale]);
 
   useEffect(() => {

@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "./db";
 import { dayKey, hourBucket, normalizeApiRoute, normalizePath } from "@/features/telemetry/paths";
+import { countPresence, PRESENCE_TTL_MS, type Presence } from "@/features/telemetry/presence";
 
 /**
  * In-memory usage counters flushed to PostgreSQL (ADR 0025). Counts only: no
@@ -24,24 +25,39 @@ const MAX_KEYS = 20_000;
 
 type ApiAgg = { calls: number; ms: number };
 
-const pages = new Map<string, number>();
-const apis = new Map<string, ApiAgg>();
-const errors = new Map<string, number>();
-/** Timestamps of recent page views and API calls: "active in the last 5 minutes". */
-const hits: number[] = [];
-const errorHits: number[] = [];
-
-let timers: { flush: ReturnType<typeof setInterval>; purge: ReturnType<typeof setInterval> } | null = null;
+/**
+ * One set of buffers per process: Next.js may load this module once per bundle
+ * (routes, instrumentation), and the dashboard must read what the others wrote.
+ */
+type Store = { pages: Map<string, number>; apis: Map<string, ApiAgg>; errors: Map<string, number>; present: Map<string, Presence>; hits: number[]; errorHits: number[]; timers: boolean };
+const store = ((globalThis as { __tazkeerTelemetry?: Store }).__tazkeerTelemetry ??= {
+  pages: new Map(),
+  apis: new Map(),
+  errors: new Map(),
+  present: new Map(),
+  hits: [],
+  errorHits: [],
+  timers: false,
+});
+const { pages, apis, errors } = store;
+/**
+ * Open tabs seen in the last minutes: a random number each page makes up for
+ * itself, kept only in this map and dropped when its tab goes quiet. Never
+ * written to the database or a log (ADR 0025).
+ */
+const { present } = store;
+/** Timestamps of recent page views and API calls, for "requests in the last 5 minutes". */
+const { hits, errorHits } = store;
 
 /** Counters only start their flush loop once something is recorded. */
 function startTimers(): void {
-  if (timers) return;
+  if (store.timers) return;
   const flushTimer = setInterval(() => void flush(), FLUSH_MS);
   const purgeTimer = setInterval(() => void purge(), PURGE_MS);
   flushTimer.unref?.();
   purgeTimer.unref?.();
   setTimeout(() => void purge(), 5 * 60_000).unref?.();
-  timers = { flush: flushTimer, purge: purgeTimer };
+  store.timers = true;
 }
 
 function touch(list: number[], windowMs: number, now = Date.now()): void {
@@ -52,11 +68,24 @@ function touch(list: number[], windowMs: number, now = Date.now()): void {
   if (list.length > 100_000) list.splice(0, list.length - 100_000);
 }
 
+/** The administrators' own page is never part of the numbers. */
+const isAdminPath = (path: string) => path === "/admin" || path.startsWith("/admin/");
+
+/** "This tab is open on this page": sent with each page view and every 45 seconds while visible. */
+export function recordPresence(id: unknown, input: unknown): void {
+  if (!enabled || typeof id !== "string" || !/^[a-z0-9]{8,24}$/.test(id)) return;
+  const path = normalizePath(input)?.path;
+  if (!path || isAdminPath(path)) return void present.delete(id);
+  const now = Date.now();
+  if (present.size >= MAX_KEYS) for (const [k, v] of present) if (now - v.at > PRESENCE_TTL_MS) present.delete(k);
+  if (present.size < MAX_KEYS || present.has(id)) present.set(id, { at: now, path });
+}
+
 /** A page view from the browser beacon. */
 export function recordPageView(input: unknown, locale?: unknown): void {
   if (!enabled) return;
   const page = normalizePath(input, locale);
-  if (!page) return;
+  if (!page || isAdminPath(page.path)) return;
   const key = `${hourBucket(Date.now())}|${page.path}|${page.locale}`;
   pages.set(key, (pages.get(key) ?? 0) + 1);
   if (pages.size > MAX_KEYS) pages.clear();
@@ -68,6 +97,8 @@ export function recordPageView(input: unknown, locale?: unknown): void {
 export function recordApi(input: unknown, status: number, ms: number): void {
   if (!enabled) return;
   const route = normalizeApiRoute(input);
+  // The dashboard's own polling and the beacon would drown the real requests.
+  if (route.startsWith("/api/admin") || route === "/api/telemetry") return;
   const key = `${hourBucket(Date.now())}|${route}|${status}`;
   const agg = apis.get(key) ?? { calls: 0, ms: 0 };
   agg.calls += 1;
@@ -92,10 +123,11 @@ export function recordError(kind: "server" | "client", input: unknown, message: 
 }
 
 /** The live half of the admin status panel: counters over the sliding windows. */
-export function liveStats(): { active5m: number; requests5m: number; errors15m: number } {
+export function liveStats(): { online: number; where: { feature: string; n: number }[]; requests5m: number; errors15m: number } {
   const now = Date.now();
   const count = (list: number[], windowMs: number) => list.filter((t) => now - t <= windowMs).length;
-  return { active5m: count(hits, WINDOW_MS), requests5m: hits.length, errors15m: count(errorHits, ERROR_WINDOW_MS) };
+  for (const [k, v] of present) if (now - v.at > PRESENCE_TTL_MS) present.delete(k);
+  return { ...countPresence(present.values(), now), requests5m: count(hits, WINDOW_MS), errors15m: count(errorHits, ERROR_WINDOW_MS) };
 }
 
 /** Writes the buffers as aggregate upserts; on failure the data goes back into the buffers. */

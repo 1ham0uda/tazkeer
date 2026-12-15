@@ -11,11 +11,11 @@ A comprehensive admin page, not only the message inbox: how many users are activ
 
 ### What is measured (all first-party, inside this app — no third-party analytics)
 
-1. **Page views**, counted per hour, per normalised path, per locale. The path is normalised before storage: locale prefix moved to its own column, numeric segments become `:n`, city and country slugs under `/prayer-times/` become `:slug`. No query strings are stored (search queries are never stored as text).
+1. **Page views**, counted per hour, per normalised path, per locale. The path is normalised before storage: locale prefix moved to its own column, numeric segments become `:n`. No query strings are stored (search queries are never stored as text).
 2. **API calls**, counted per hour, per normalised route, per HTTP status, with total and max duration in milliseconds.
 3. **Errors**, counted per UTC day, per path, per kind (`server` from `onRequestError` and caught route handlers, `client` from a browser beacon), with the message truncated to 300 characters and de-duplicated into a running count.
-4. **Concurrent activity**: an in-memory sliding window (5 minutes) of page views and API calls in this server process — shown as "active now". It is a counter only; nothing identifies who the visitors are.
-5. **Operational numbers** read on demand for the admin page: process uptime, RSS/heap memory, PostgreSQL pool counts, sums for today (page views, API calls, errors, signups, listening seconds), totals (registered users, live sessions, unread messages).
+4. **People online now**: each open page makes up a random number in its own memory and sends it with its path on each page view and every 45 seconds while visible. The server keeps it in memory only, forgets it 100 seconds after the last signal, and never writes it to the database, a log, a cookie or device storage. It counts open tabs, so one person with two tabs counts twice. (The first version counted requests and labelled them "active now"; corrected 15 December 2026.)
+5. **Operational numbers** read on demand for the admin page: process uptime, processor share and memory, the whole server's load, memory and disk, database size, sums for today (page views, API calls, errors, signups, listening seconds), totals (registered users, live sessions, unread messages).
 
 ### How it is collected
 
@@ -27,7 +27,7 @@ A comprehensive admin page, not only the message inbox: how many users are activ
 
 ### What is never stored
 
-- No IP address, no user agent, no referrer, no cookies beyond the existing session, no device identifiers.
+- No IP address, no user agent, no referrer, no cookies beyond the existing session, no device identifiers. The throwaway tab number above is held in memory only and never stored.
 - No raw search queries, no reading/listening history per person, no coordinates, no religious-activity profile. Per-person data stays in the account tables it already lives in and is never joined to these counters (AGENTS.md §5 and §8).
 - The beacon carries no authentication; the counters cannot be tied to an account.
 
@@ -75,3 +75,20 @@ The owner approved the controls phase for the same admin page: feature switches,
 4. **Audit log:** `audit_log` records actor, action, target and detail for every switch change and account action (last 50 shown on the admin page). Free text is length-capped and a failed insert never fails the action.
 5. **E-mail addresses in the admin page:** the reports never return one; the account table does, because managing an account without seeing its address is impossible. Both are reachable only by `TAZKEER_ADMIN_EMAILS`, and the page stays `noindex`.
 
+
+## Correction, 15 December 2026 (owner request to review and repair the admin page)
+
+The first release was published with faults the owner reported. Found and repaired, then exercised on a production build with a real database:
+
+- Changing report drew the new report with the previous one's data, which crashed the page. Each answer now carries the question it belongs to.
+- The daily-trend and signups reports never ran: `day` was used as a column alias without `as`, a syntax error in PostgreSQL.
+- The switches panel misread the API answer, so every section looked switched off, and one press on "maintenance" would have closed the site. The state is now written in words, and closing the site, switching a section off, disabling an account or signing it out needs a second press.
+- "Active now" counted requests, not people (see point 4).
+- The beacon's limit of 120 signals a minute for the whole site would have lost counts; it is now 3,000.
+- Counters live on `globalThis`, so every server bundle reads the same ones.
+
+Added because the original request asked for them: server consumption, a "what is working" check that opens one real page of each section plus a recitation file and the database (`GET /api/admin/health`), sections nobody opened (shown with zero), plays per reciter for all visitors (from the API counters), and tabs instead of one long page.
+
+The city and country prayer-time pages published the same day were not wanted by the owner and answered 404 in production; they were reverted. Only the sitemap fix for `/adhkar/27` was kept.
+
+The privacy page now describes the throwaway number and the plays count.

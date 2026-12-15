@@ -29,16 +29,24 @@ export async function adminReport<K extends ReportKind>(kind: K, range: RangeDay
 
   if (kind === "trend") {
     const { rows } = await pool.query<{ day: string; n: number }>(
-      `select to_char(bucket at time zone 'utc', 'YYYY-MM-DD') day, sum(views)::int n
-         from page_views where bucket >= $1 group by 1 order by 1`,
+      `select to_char(bucket at time zone 'utc', 'YYYY-MM-DD') as day, sum(views)::int as n
+         from page_views where bucket >= $1 and ${NOT_PAGE} group by 1 order by 1`,
       [since],
     );
-    return { rows: rows.map((r) => ({ day: r.day, views: r.n })) } as ReportResult<K>;
+    // Compared only when the whole earlier period was measured; half of one would invent growth.
+    const before = await pool.query<{ n: number | null }>(
+      `select sum(views)::int as n from page_views where bucket >= $1 and bucket < $2 and ${NOT_PAGE}
+          and (select min(bucket) from page_views) < $1::timestamptz + interval '1 day'`,
+      [new Date(since.getTime() - range * 86_400_000), since],
+    );
+    const byDay = new Map(rows.map((r) => [r.day, r.n]));
+    const days = daysBetween(start, utcDay()).map((day) => ({ day, views: byDay.get(day) ?? 0 }));
+    return { rows: days, total: days.reduce((a, d) => a + d.views, 0), previous: before.rows[0]?.n ?? null } as ReportResult<K>;
   }
 
   if (kind === "api") {
     const { rows } = await pool.query<{ route: string; calls: number; ms: number; errs: number }>(
-      `select route, sum(calls)::int calls, sum(total_ms)::int ms,
+      `select route, sum(calls)::int calls, sum(total_ms)::float8 ms,
               sum(case when status >= 400 then calls else 0 end)::int errs
          from api_stats where bucket >= $1 and ${NOT_OWN_API}
         group by 1 order by 2 desc limit 50`,
@@ -77,11 +85,11 @@ export async function adminReport<K extends ReportKind>(kind: K, range: RangeDay
     // Counts only: how many accounts were created and how many sessions started, per UTC day.
     const [signups, sessions, totals] = await Promise.all([
       pool.query<{ day: string; n: number }>(
-        `select to_char(created_at at time zone 'utc', 'YYYY-MM-DD') day, count(*)::int n from users where created_at >= $1 group by 1`,
+        `select to_char(created_at at time zone 'utc', 'YYYY-MM-DD') as day, count(*)::int as n from users where created_at >= $1 group by 1`,
         [since],
       ),
       pool.query<{ day: string; n: number }>(
-        `select to_char(created_at at time zone 'utc', 'YYYY-MM-DD') day, count(*)::int n from sessions where created_at >= $1 group by 1`,
+        `select to_char(created_at at time zone 'utc', 'YYYY-MM-DD') as day, count(*)::int as n from sessions where created_at >= $1 group by 1`,
         [since],
       ),
       pool.query<{ users: number; verified: number; resets: number }>(
@@ -152,7 +160,7 @@ export async function adminReport<K extends ReportKind>(kind: K, range: RangeDay
   }
 
   // Listening: account-level listening time summed up — no per-user row is ever returned (ADR 0025).
-  const [total, reciters, surahs] = await Promise.all([
+  const [total, reciters, surahs, plays] = await Promise.all([
     pool.query<{ secs: number; listeners: number }>(
       `select coalesce(sum(seconds), 0)::int secs, count(distinct user_id)::int listeners
          from listening_time where day >= $1::date`,
@@ -165,6 +173,13 @@ export async function adminReport<K extends ReportKind>(kind: K, range: RangeDay
     pool.query<{ surah: number; secs: number }>(
       `select surah, sum(seconds)::int secs from listening_time where day >= $1::date group by 1 order by 2 desc limit 5`,
       [start],
+    ),
+    // One row per reciter: /api/audio/<reciter>/:id, successful answers only.
+    pool.query<{ reciter: string; n: number }>(
+      `select split_part(route, '/', 4) reciter, sum(calls)::int n from api_stats
+        where bucket >= $1 and route like '/api/audio/%/:id' and route not like '/api/audio/reciters/%' and status in (200, 206)
+        group by 1 order by 2 desc limit 10`,
+      [since],
     ),
   ]);
   const reciterNames = new Map(listReciters().map((r) => [r.id, r]));
@@ -184,6 +199,12 @@ export async function adminReport<K extends ReportKind>(kind: K, range: RangeDay
       ar: surahNames.get(r.surah)?.ar ?? "",
       tr: surahNames.get(r.surah)?.tr ?? "",
       minutes: minutes(r.secs),
+    })),
+    plays: plays.rows.map((r) => ({
+      id: r.reciter,
+      nameAr: reciterNames.get(r.reciter)?.nameAr ?? r.reciter,
+      nameEn: reciterNames.get(r.reciter)?.nameEn ?? r.reciter,
+      n: r.n,
     })),
   } as ReportResult<K>;
 }

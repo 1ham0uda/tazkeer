@@ -82,7 +82,7 @@ describe("featureOf", () => {
     expect(featureOf("/")).toBe("home");
     expect(featureOf("/quran")).toBe("quran");
     expect(featureOf("/quran/2")).toBe("quran");
-    expect(featureOf("/prayer-times/cairo")).toBe("prayer");
+    expect(featureOf("/prayer-times")).toBe("prayer");
     expect(featureOf("/listen")).toBe("listen");
     expect(featureOf("/tracker")).toBe("tracker");
   });
@@ -103,7 +103,7 @@ describe("featureTotals", () => {
       { path: "/contact", n: 10 },
     ];
     const out = featureTotals(rows);
-    expect(out).toEqual([
+    expect(out.filter((r) => r.views > 0)).toEqual([
       { feature: "adhkar", views: 40, share: 0.4 },
       { feature: "quran", views: 50, share: 0.5 },
       { feature: "site", views: 10, share: 0.1 },
@@ -111,7 +111,8 @@ describe("featureTotals", () => {
     expect(out.reduce((a, r) => a + r.share, 0)).toBeCloseTo(1);
   });
 
-  it("returns nothing for no rows", () => {
-    expect(featureTotals([])).toEqual([]);
+  it("lists the parts nobody opened with a zero", () => {
+    expect(featureTotals([{ path: "/quran", n: 1 }]).find((r) => r.feature === "qibla")).toEqual({ feature: "qibla", views: 0, share: 0 });
+    expect(featureTotals([]).every((r) => r.views === 0 && r.share === 0)).toBe(true);
   });
 });

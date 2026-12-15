@@ -247,33 +247,6 @@
       "create": "Create a free account",
       "login": "I have an account",
       "later": "Not now"
-    },
-    "city": {
-      "h1": "Prayer times in {city} today",
-      "lead": "Today's adhan times in {city}, {country}: Fajr, Dhuhr, Asr, Maghrib and Isha.",
-      "todayTitle": "Today's times",
-      "monthTitle": "Prayer times in {city} for {month}",
-      "day": "Day",
-      "qiblaTitle": "Qibla direction in {city}",
-      "qiblaText": "The Qibla in {city} is {deg}° from true north ({point}), and the Kaaba in Makkah is about {km} km away.",
-      "qiblaLink": "Open the Qibla compass",
-      "method": "Calculation method: {method}. Asr: {madhab} school. Time zone: {tz}.",
-      "otherCities": "Prayer times in other cities in {country}",
-      "makeMine": "Make {city} my city in Tazkeer",
-      "countryH1": "Prayer times in {country}",
-      "countryLead": "Today's prayer times in cities of {country}. Choose your city for the whole month and the Qibla direction.",
-      "cityColumn": "City",
-      "citiesHeading": "Prayer times by city",
-      "citiesLead": "A page for each city with today's and this month's times and the Qibla direction.",
-      "home": "Home",
-      "seoCityTitle": "Prayer times in {city} today — adhan times",
-      "seoCityDesc": "Prayer times in {city} today, {date}: Fajr {fajr}, Dhuhr {dhuhr}, Asr {asr}, Maghrib {maghrib}, Isha {isha}. With the monthly timetable and the Qibla.",
-      "seoCountryTitle": "Prayer times in {country} today",
-      "seoCountryDesc": "Today's prayer times in cities of {country}: Fajr, Dhuhr, Asr, Maghrib and Isha, with the monthly timetable and the Qibla direction for each city.",
-      "madhabs": {
-        "shafi": "Shafi'i",
-        "hanafi": "Hanafi"
-      }
     }
   },
   "hijri": {
@@ -564,8 +537,9 @@
       ],
       [
         "Usage measurement",
-        "We use no external analytics tool and no tracking cookie. Inside this site we count visits to each page, server requests and their response times, and keep totals grouped by the hour: no IP address, no browser, no search words, no visitor identifier, and the count is never linked to an account.",
-        "Its only purpose is to find broken pages and the most visited ones so we can improve the product. Detail is deleted after 90 days and daily totals are kept for two years, and this evidence is visible to administrators only."
+        "We use no external analytics tool and no tracking cookie. Inside this site we count visits to each page, server requests and their speed, how often each reciter is played, and faults, and keep them as hourly totals: no IP address, no browser type, no search words, and the count is never linked to an account.",
+        "To know how many people are browsing right now, each open page picks a random temporary number and sends it with its path every 45 seconds. The number stays in the server’s memory for less than two minutes after its last signal, is never written to the database or to your device, and changes each time you open the site.",
+        "We use these figures only to find and improve the sections that are broken or most used, and only the site’s administrators see them. Detail is deleted after 90 days and daily totals are kept for two years."
       ],
       [
         "In the mobile app",
@@ -619,7 +593,7 @@
         "These emails are sent through Brevo (Sendinblue, France), which receives your address and the message so it can deliver it; the message includes your name and, in reminders, the number of days or pages it mentions. Your tracker record itself is never sent to it. Our database keeps only a hash of each account link and its expiry; a link is deleted once used or expired. Brevo logs when each email is sent, delivered and opened, as email services usually do."
       ]
     ],
-    "updated": "Last updated: 14 December 2026"
+    "updated": "Last updated: 15 December 2026"
   },
   "tracker": {
     "glance": {
@@ -1098,27 +1072,39 @@
   },
   "admin": {
     "title": "Dashboard",
-    "lead": "System status and the message inbox. Only administrators can see it.",
+    "lead": "The site’s numbers, its health and its controls. Only administrators see this page.",
     "inboxTitle": "Inbox",
     "live": {
-      "title": "Live status",
-      "active": "Active now",
-      "requests": "Requests, last 5 min",
-      "errors": "Errors, last 15 min",
-      "uptime": "Uptime",
-      "memory": "Memory (MB)",
-      "pool": "Database connections",
-      "viewsToday": "Page views today",
-      "apiToday": "API calls today",
-      "errorsToday": "Errors today",
-      "signupsToday": "Signups today",
-      "listeningToday": "Listening minutes today",
-      "usersTotal": "Registered users",
-      "sessions": "Live sessions",
+      "title": "Right now",
+      "online": "Browsing now",
+      "requests": "Requests, last 5 minutes",
+      "errors": "Errors, last 15 minutes",
+      "todayTitle": "Today",
+      "viewsToday": "Page visits",
+      "apiToday": "Server requests",
+      "errorsToday": "Errors",
+      "signupsToday": "New accounts",
+      "listeningToday": "Members' listening minutes",
+      "usersTotal": "Accounts in total",
+      "sessions": "Signed-in devices",
       "newMessages": "New messages",
-      "loading": "Loading status…",
-      "error": "Could not load the status.",
-      "updated": "Last updated: {time}",
+      "where": "Where they are now",
+      "nobody": "Nobody is browsing the site right now.",
+      "serverTitle": "Server use",
+      "appCpu": "Website processor",
+      "appMemory": "Website memory",
+      "hostMemory": "Whole server memory",
+      "hostLoad": "Whole server processor load",
+      "disk": "Disk space",
+      "database": "Database size",
+      "uptime": "Running for",
+      "ofTotal": "{a} of {b}",
+      "sharedNote": "The server is shared with other projects, so the “whole server” figures include them.",
+      "hours": "{n} hours",
+      "days": "{n} days",
+      "loading": "Loading the status…",
+      "error": "The status could not be loaded.",
+      "updated": "Last update: {time} (renews every 15 seconds)",
       "refresh": "Refresh"
     },
     "reports": {
@@ -1129,16 +1115,16 @@
         "90": "90 days"
       },
       "kinds": {
-        "pages": "Pages",
-        "trend": "Daily trend",
-        "api": "API calls",
+        "pages": "Most visited pages",
+        "trend": "Visits day by day",
+        "api": "Server requests",
         "errors": "Errors",
-        "features": "Features",
+        "features": "Most and least used sections",
         "listening": "Listening",
-        "signups": "Growth",
-        "accounts": "Accounts",
+        "signups": "New accounts",
+        "accounts": "Accounts at a glance",
         "tracker": "Tracker",
-        "messages": "Messages"
+        "messages": "Messages summary"
       },
       "loading": "Loading the report…",
       "error": "Could not load the report.",
@@ -1194,7 +1180,8 @@
         "resets": "Password resets",
         "entries": "Entries",
         "accounts": "Accounts",
-        "avgClose": "Average time to close: {n} h"
+        "avgClose": "Average time to close: {n} h",
+        "plays": "Plays"
       },
       "accounts": {
         "users": "Total users",
@@ -1214,14 +1201,29 @@
         "hadith": "Hadith",
         "fast": "Fasts"
       },
-      "noClose": "No message closed in this range."
+      "noClose": "No message closed in this range.",
+      "rangeLabel": "Period",
+      "asTable": "Show the numbers as a table",
+      "peak": "Highest day: {n}",
+      "change": "{p} on the period before",
+      "topPlays": "Most played reciters",
+      "playsNote": "Ayah files played by all visitors, with or without an account. A recitation already stored on a device is not counted again.",
+      "about": {
+        "pages": "The most visited pages. “:n” stands for any number (a page or a surah).",
+        "api": "What the site and the app ask the server for, and how fast it answers.",
+        "errors": "Every fault visitors or the server met, including missing pages.",
+        "features": "What people use, and what nobody opens.",
+        "listening": "Minutes are counted for account holders only.",
+        "signups": "New accounts each day.",
+        "tracker": "How much members recorded in the tracker, in total."
+      }
     },
     "controls": {
       "title": "Controls",
       "lead": "Switch a feature off, close the site for maintenance, or manage accounts. Changes take effect within seconds for every visitor.",
       "flagsLoading": "Loading the switches…",
       "flagsError": "Could not change the switch.",
-      "maintenanceHint": "Maintenance mode closes the site to visitors and keeps only the admin page open; a switched-off feature looks exactly like a missing page.",
+      "maintenanceHint": "Closes the website and the app's online services for everyone and shows a maintenance message. This page stays open to you so you can reopen it.",
       "flags": {
         "maintenance": "Maintenance mode",
         "prayer": "Prayer times",
@@ -1267,7 +1269,23 @@
         "action": "Action",
         "target": "Target",
         "detail": "Detail"
-      }
+      },
+      "loading": "Loading…",
+      "flagsLoadError": "The switches could not be loaded.",
+      "confirm": "Press again to confirm",
+      "confirmClose": "Press again to close the site for everyone",
+      "siteOpen": "The site is open to visitors.",
+      "siteClosed": "The site is closed for maintenance.",
+      "closeSite": "Close the site for maintenance",
+      "openSite": "Open the site to visitors",
+      "featuresTitle": "Sections of the site",
+      "featuresHint": "Switching a section off closes its pages within seconds, and switching it on brings them back. Its link may stay in the menu until the next release.",
+      "on": "On",
+      "off": "Off",
+      "turnOff": "Switch off",
+      "turnOn": "Switch on",
+      "usersTitle": "Manage accounts",
+      "auditTitle": "Action log"
     },
     "all": "All",
     "statuses": {
@@ -1309,6 +1327,49 @@
       "network": "Could not connect. Check your internet connection.",
       "server": "Something went wrong on the server. Please try later.",
       "origin": "Request not allowed."
+    },
+    "tabs": {
+      "overview": "Overview",
+      "usage": "Usage",
+      "listening": "Listening",
+      "accounts": "Accounts",
+      "performance": "Performance and faults",
+      "controls": "Controls",
+      "messages": "Messages"
+    },
+    "health": {
+      "title": "What is working right now?",
+      "lead": "We open a real page of every section on the server and check that it answers.",
+      "allOk": "Every section is working.",
+      "problems": "{n} need your attention",
+      "again": "Check again",
+      "checking": "Checking…",
+      "error": "The check could not run.",
+      "states": {
+        "ok": "Working",
+        "slow": "Slow",
+        "down": "Down",
+        "off": "Switched off"
+      },
+      "names": {
+        "home": "Home",
+        "prayer": "Prayer times",
+        "qibla": "Qibla",
+        "quran": "Quran reading",
+        "tafsir": "Tafsir",
+        "quranSearch": "Quran search",
+        "listen": "Listen page",
+        "adhkar": "Adhkar",
+        "hadith": "Hadith",
+        "names": "Names of Allah",
+        "hijri": "Hijri calendar",
+        "tasbih": "Tasbih",
+        "tracker": "Tracker",
+        "account": "Log in",
+        "contact": "Contact us",
+        "audio": "Recitation files",
+        "database": "Database"
+      }
     }
   },
   "accountDelete": {

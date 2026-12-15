@@ -274,12 +274,6 @@ export async function db(): Promise<Pool> {
   return getPool();
 }
 
-/** Pool counters for the admin status panel (ADR 0025); null when no database is configured. */
-export function poolStats(): { total: number; idle: number; waiting: number } | null {
-  if (!process.env.DATABASE_URL || !pool) return null;
-  return { total: pool.totalCount, idle: pool.idleCount, waiting: pool.waitingCount };
-}
-
 export async function withTransaction<T>(fn: (c: PoolClient) => Promise<T>): Promise<T> {
   const client = await (await db()).connect();
   try {

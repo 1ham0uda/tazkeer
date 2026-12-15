@@ -5058,100 +5058,237 @@ html[lang="ar"] .surah-name-inline {
   margin-block-start: var(--space-3);
 }
 
-/* Prayer times by city and country (/prayer-times/<city>, /prayer-times/country/<cc>). */
-.crumbs {
-  font-size: 0.9rem;
-  color: var(--color-muted);
-  margin-block-end: var(--space-2);
+/* Admin dashboard (/admin). */
+.admin {
+  max-inline-size: 68rem;
 }
 
-.city-times h2 {
-  margin-block-start: var(--space-5);
-}
-
-.city-date {
-  font-weight: 600;
-}
-
-.city-make {
-  margin-block: var(--space-3);
-}
-
-.month-table-wrap {
+.admin-tabs {
+  display: flex;
+  gap: var(--space-2);
   overflow-x: auto;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius);
-  background: var(--color-surface);
+  padding-block: var(--space-2);
+  margin-block-end: var(--space-3);
 }
 
-.month-table {
-  inline-size: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-  font-size: 0.92rem;
+.admin-tabs .chip-button {
+  flex-shrink: 0;
 }
 
-.month-table th,
-.month-table td {
-  padding: 0.55rem 0.7rem;
-  text-align: center;
-  white-space: nowrap;
+.admin-tabs .chip-button[aria-current="page"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.admin-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.admin-body h3 {
+  margin-block: 0 var(--space-2);
+}
+
+.admin-body .panel > h3:not(:first-child),
+.admin-body h4 {
+  margin-block: var(--space-3) var(--space-1);
+}
+
+.admin .fine {
+  font-size: 0.88rem;
+}
+
+.admin-tiles,
+.admin-meters,
+.admin-where,
+.admin-health,
+.admin-switches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-3);
+}
+
+.admin-tiles li {
+  display: grid;
+}
+
+.admin-tiles strong,
+.admin-big strong {
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.admin-tiles span {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.admin-where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.admin-meters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+.admin-meter {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+}
+
+.admin-meter > span:first-child {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.meter-track {
+  block-size: 8px;
+  border-radius: 999px;
+  background: var(--color-bg-subtle);
+  overflow: hidden;
+}
+
+.meter-track > span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+}
+
+.meter-track > .is-high {
+  background: var(--color-danger);
+}
+
+.admin-health li,
+.admin-switches li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(6.5rem, auto);
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 2.75rem;
   border-block-end: 1px solid var(--color-border-subtle);
 }
 
-.month-table thead th {
-  position: sticky;
-  inset-block-start: 0;
-  background: var(--color-bg-subtle);
-  font-weight: 700;
+.admin-health li > :last-child,
+.admin-switches li > :last-child {
+  text-align: end;
 }
 
-.month-table tbody th {
-  text-align: start;
-  font-weight: 600;
-}
-
-.month-table tbody tr:last-child th,
-.month-table tbody tr:last-child td {
-  border-block-end: 0;
-}
-
-.month-table tr.is-today {
-  background: color-mix(in srgb, var(--color-brand-accent) 20%, transparent);
-}
-
-.city-links {
-  list-style: none;
-  margin: var(--space-2) 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.city-links a {
-  display: inline-block;
-  padding: 0.3rem 0.8rem;
+.state-tag {
+  padding: 0.1rem 0.7rem;
   border-radius: 999px;
-  border: 1px solid var(--color-border-subtle);
-  background: var(--color-surface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--color-bg-subtle);
   color: var(--color-text);
-  font-size: 0.92rem;
 }
 
-.city-links a:hover {
-  border-color: var(--color-brand-accent);
+.state-tag.is-ok {
+  background: var(--color-success-bg);
+  color: var(--color-success);
 }
 
-.city-index {
-  margin-block-start: var(--space-5);
+.state-tag.is-slow {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
 }
 
-.city-index-country {
-  margin-block-start: var(--space-4);
+.state-tag.is-down {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
 }
 
-.city-index-country h3 {
-  margin: 0;
-  font-size: 1.05rem;
+.admin .is-armed {
+  color: var(--color-danger);
+}
+
+.admin .button-danger.is-armed {
+  background: var(--color-danger);
+  color: var(--color-bg);
+}
+
+.admin-maintenance.is-on {
+  border-color: var(--color-danger);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.day-bars {
+  margin: var(--space-2) 0;
+}
+
+.day-bars-plot {
+  display: flex;
+  gap: 2px;
+  block-size: 9rem;
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.day-bar {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+
+.day-bar > span {
+  inline-size: 100%;
+  max-inline-size: 24px;
+  border-start-start-radius: 4px;
+  border-start-end-radius: 4px;
+  background: var(--color-primary);
+}
+
+.day-bar:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  inset-block-start: 0;
+  z-index: 1;
+  padding: 0.2rem 0.6rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  background: var(--color-text);
+  color: var(--color-bg);
+  pointer-events: none;
+}
+
+.day-bars figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+[dir="rtl"] .admin .stats-table [dir="ltr"] {
+  text-align: right;
+}
+
+.admin input[type="search"] {
+  flex: 1 1 14rem;
+  max-inline-size: 24rem;
+  min-block-size: 2.5rem;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
 }

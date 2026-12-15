@@ -1,10 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "@/features/account/client";
 import {
   RANGES,
-  REPORT_KINDS,
   type AccountsReport,
   type ApiReport,
   type ErrorsReport,
@@ -27,58 +26,68 @@ type Kinds = Dictionary["contact"]["kinds"];
 type RangeKey = "7" | "30" | "90";
 type Ctx = { num: Intl.NumberFormat; pct: Intl.NumberFormat; t: Reports; locale: string; statuses: Statuses; kinds: Kinds };
 
-/** The reports half of the admin page (ADR 0025): one report at a time, counts only. */
-export function AdminReports({ locale, t, statuses, kinds }: { locale: string; t: Reports; statuses: Statuses; kinds: Kinds }) {
-  const [kind, setKind] = useState<ReportKind>("pages");
-  const [range, setRange] = useState<RangeDays>(7);
-  const [data, setData] = useState<ReportData | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  const load = useCallback(async (k: ReportKind, r: RangeDays) => {
-    const res = await api<{ data: ReportData }>(`/api/admin/reports?kind=${k}&range=${r}`);
-    if (res.ok) {
-      setData(res.data.data);
-      setFailed(false);
-    } else {
-      setFailed(true);
-    }
-  }, []);
+/** One report (ADR 0025), counts only. */
+export function Report({ kind, range, locale, t, statuses, kinds }: { kind: ReportKind; range: RangeDays; locale: string; t: Reports; statuses: Statuses; kinds: Kinds }) {
+  // The answer keeps the question it belongs to: a report never draws another one's numbers while its own are on the way.
+  const [got, setGot] = useState<{ key: string; data: ReportData | null } | null>(null);
+  const key = `${kind}:${range}`;
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads the chosen report after hydration and on each change
-    void load(kind, range);
-  }, [kind, range, load]);
+    let stale = false;
+    void api<{ data: ReportData }>(`/api/admin/reports?kind=${kind}&range=${range}`).then((r) => {
+      if (!stale) setGot({ key, data: r.ok ? r.data.data : null });
+    });
+    return () => {
+      stale = true;
+    };
+  }, [kind, range, key]);
 
-  const num = new Intl.NumberFormat(locale);
-  const pct = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
-
+  const about = (t.about as Partial<Record<ReportKind, string>>)[kind];
+  const ctx: Ctx = { num: new Intl.NumberFormat(locale), pct: new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }), t, locale, statuses, kinds };
   return (
-    <>
-      <div className="inbox-filters" role="group">
-        {REPORT_KINDS.map((k) => (
-          <button key={k} type="button" className="chip-button" aria-pressed={kind === k} onClick={() => setKind(k)}>
-            {t.kinds[k]}
-          </button>
+    <section className="panel admin-report">
+      <h3>{t.kinds[kind]}</h3>
+      {about && <p className="muted fine">{about}</p>}
+      {got?.key !== key ? <p className="hint">{t.loading}</p> : got.data ? <div className="table-scroll">{renderReport(kind, got.data, ctx)}</div> : <p className="field-error">{t.error}</p>}
+    </section>
+  );
+}
+
+/** Seven, thirty or ninety days, for every report under it. */
+export function RangePicker({ range, setRange, t }: { range: RangeDays; setRange: (r: RangeDays) => void; t: Reports }) {
+  return (
+    <div className="inbox-filters" role="group" aria-label={t.rangeLabel}>
+      {RANGES.map((r) => (
+        <button key={r} type="button" className="chip-button" aria-pressed={range === r} onClick={() => setRange(r)}>
+          {t.ranges[String(r) as RangeKey]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** One thin bar per day; hover or focus a day for its number, and the table below has them all. */
+function DayBars({ rows, ctx, label }: { rows: { day: string; n: number }[]; ctx: Ctx; label: string }) {
+  const max = Math.max(1, ...rows.map((r) => r.n));
+  const date = new Intl.DateTimeFormat(ctx.locale, { day: "numeric", month: "short", timeZone: "UTC" });
+  const on = (day: string) => date.format(new Date(`${day}T00:00:00Z`));
+  const first = rows[0];
+  const end = rows[rows.length - 1];
+  return (
+    <figure className="day-bars">
+      <div className="day-bars-plot" role="img" aria-label={label}>
+        {rows.map((r) => (
+          <span key={r.day} className="day-bar" data-tip={`${on(r.day)}: ${ctx.num.format(r.n)}`}>
+            <span style={{ blockSize: `${(r.n / max) * 100}%` }} />
+          </span>
         ))}
       </div>
-      <div className="inbox-filters" role="group">
-        {RANGES.map((r) => (
-          <button
-            key={r}
-            type="button"
-            className="chip-button"
-            aria-pressed={range === r}
-            onClick={() => setRange(r)}
-          >
-            {t.ranges[String(r) as RangeKey]}
-          </button>
-        ))}
-      </div>
-      {failed && <p className="field-error">{t.error}</p>}
-      {!data && !failed && <p className="hint">{t.loading}</p>}
-      {data && renderReport(kind, data, { num, pct, t, locale, statuses, kinds })}
-      <p className="fine-print">{t.note}</p>
-    </>
+      <figcaption>
+        <span>{first && on(first.day)}</span>
+        <span>{ctx.t.peak.replace("{n}", ctx.num.format(Math.max(0, ...rows.map((r) => r.n))))}</span>
+        <span>{end && on(end.day)}</span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -102,7 +111,9 @@ function renderReport(kind: ReportKind, data: ReportData, ctx: Ctx) {
           <tbody>
             {r.rows.map((row) => (
               <tr key={row.path}>
-                <th scope="row">{row.path}</th>
+                <th scope="row" dir="ltr">
+                  {row.path}
+                </th>
                 <td>{num.format(row.ar)}</td>
                 <td>{num.format(row.en)}</td>
                 <td>{num.format(row.total)}</td>
@@ -117,24 +128,34 @@ function renderReport(kind: ReportKind, data: ReportData, ctx: Ctx) {
 
   if (kind === "trend") {
     const r = data as TrendReport;
-    if (r.rows.length === 0) return <p className="hint">{t.empty}</p>;
+    const change = r.previous ? (r.total - r.previous) / r.previous : null;
     return (
-      <table className="stats-table">
-        <thead>
-          <tr>
-            <th>{t.cols.day}</th>
-            <th>{t.cols.views}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {r.rows.map((row) => (
-            <tr key={row.day}>
-              <th scope="row">{row.day}</th>
-              <td>{num.format(row.views)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <>
+        <p className="admin-big">
+          <strong>{num.format(r.total)}</strong> {t.cols.views}
+          {change !== null && <span className="muted"> · {t.change.replace("{p}", new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0, signDisplay: "exceptZero" }).format(change))}</span>}
+        </p>
+        <DayBars rows={r.rows.map((d) => ({ day: d.day, n: d.views }))} ctx={ctx} label={t.kinds.trend} />
+        <details>
+          <summary>{t.asTable}</summary>
+          <table className="stats-table">
+            <thead>
+              <tr>
+                <th>{t.cols.day}</th>
+                <th>{t.cols.views}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[...r.rows].reverse().map((row) => (
+                <tr key={row.day}>
+                  <th scope="row">{row.day}</th>
+                  <td>{num.format(row.views)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      </>
     );
   }
 
@@ -224,6 +245,9 @@ function renderReport(kind: ReportKind, data: ReportData, ctx: Ctx) {
     if (r.rows.length === 0) return <p className="hint">{t.empty}</p>;
     return (
       <>
+        <DayBars rows={r.rows.map((d) => ({ day: d.day, n: d.signups }))} ctx={ctx} label={t.kinds.signups} />
+        <details>
+        <summary>{t.asTable}</summary>
         <table className="stats-table">
           <thead>
             <tr>
@@ -233,7 +257,7 @@ function renderReport(kind: ReportKind, data: ReportData, ctx: Ctx) {
             </tr>
           </thead>
           <tbody>
-            {r.rows.map((row) => (
+            {[...r.rows].reverse().map((row) => (
               <tr key={row.day}>
                 <th scope="row">{row.day}</th>
                 <td>{num.format(row.signups)}</td>
@@ -242,6 +266,7 @@ function renderReport(kind: ReportKind, data: ReportData, ctx: Ctx) {
             ))}
           </tbody>
         </table>
+        </details>
         <p className="fine-print">
           {t.accounts.users}: {num.format(r.totals.users)}
           {" · "}
@@ -353,7 +378,29 @@ function renderReport(kind: ReportKind, data: ReportData, ctx: Ctx) {
           <span>{t.cols.listeners}</span>
         </li>
       </ul>
-      <h3>{t.topReciters}</h3>
+      <h4>{t.topPlays}</h4>
+      <p className="muted fine">{t.playsNote}</p>
+      {r.plays.length === 0 ? (
+        <p className="hint">{t.empty}</p>
+      ) : (
+        <table className="stats-table">
+          <thead>
+            <tr>
+              <th>{t.cols.reciter}</th>
+              <th>{t.cols.plays}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {r.plays.map((row) => (
+              <tr key={row.id}>
+                <th scope="row">{locale === "ar" ? row.nameAr : row.nameEn}</th>
+                <td>{num.format(row.n)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <h4>{t.topReciters}</h4>
       {r.reciters.length === 0 ? (
         <p className="hint">{t.empty}</p>
       ) : (
@@ -374,7 +421,7 @@ function renderReport(kind: ReportKind, data: ReportData, ctx: Ctx) {
           </tbody>
         </table>
       )}
-      <h3>{t.topSurahs}</h3>
+      <h4>{t.topSurahs}</h4>
       {r.surahs.length === 0 ? (
         <p className="hint">{t.empty}</p>
       ) : (
