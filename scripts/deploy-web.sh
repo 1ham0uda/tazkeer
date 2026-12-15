@@ -110,4 +110,6 @@ done
 
 # Keep the three newest images of each kind for rollback; touch nothing else on the shared host.
 ssh "$HOST" "for r in tazkeer-web tazkeer-web-review; do docker images \$r --format '{{.Tag}}' | tail -n +4 | xargs -r -I{} docker rmi \$r:{} >/dev/null 2>&1 || true; done"
+# Build leftovers nobody used for three days; they are only a cache, rebuilt when needed.
+ssh "$HOST" "docker builder prune -f --filter until=72h >/dev/null 2>&1 || true"
 echo "==> Published $TAG (review copy: $([[ $REVIEW == 1 ]] && echo yes || echo no))"
