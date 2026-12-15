@@ -7,6 +7,7 @@ import { addDays, computeDay, dateInZone, formatTime, nextPrayer, type YMD } fro
 import { countryDefault } from "@tazkeer/core/prayer/defaults";
 import { prayerKeys, type MadhabKey, type MethodKey } from "@tazkeer/core/prayer/methods";
 import { PRAYERS } from "@tazkeer/core/tracker/definitions";
+import { HelpButton } from "@/features/guide/HelpButton";
 import { countryName } from "@/features/prayer/cities";
 import { Countdown } from "@/features/prayer/Countdown";
 import { SkyBackdrop } from "@/features/prayer/SkyBackdrop";
@@ -97,13 +98,17 @@ function TimesView() {
       {/* The place and the next prayer, on the brand colour. */}
       <View style={StyleSheet.flatten([styles.hero, { backgroundColor: colors.brandPrimary }])}>
         {next && <SkyBackdrop today={times} dark={scheme === "dark"} cardColor={colors.brandPrimary} />}
-        <Pressable accessibilityRole="button" accessibilityLabel={`${place}، ${country} · ${p.change}`} onPress={() => update({ ...prefs, location: null })} style={[styles.place, clear]}>
+        <View style={StyleSheet.flatten([{ flexDirection: "row", alignItems: "center", gap: 8 }, clear])}>
+        <Pressable accessibilityRole="button" accessibilityLabel={`${place}، ${country} · ${p.change}`} onPress={() => update({ ...prefs, location: null })} style={[styles.place, { flex: 1 }]}>
           <Icon name="pin" size={18} color={onBrand} />
           <Text style={{ color: onBrand, fontSize: 15, fontWeight: "600", flexShrink: 1 }} numberOfLines={1}>
             {`${place}${locale === "ar" ? "، " : ", "}${country}`}
           </Text>
           <Text style={{ color: onBrand, opacity: 0.85, fontSize: 13, fontWeight: "600" }}>{p.change}</Text>
         </Pressable>
+        {/* Solid, so the moon of the backdrop does not show through it. */}
+        <HelpButton color={onBrand} background={colors.brandPrimary} />
+        </View>
         {next ? (
           <View style={{ alignItems: "center", gap: 2 }}>
             <Text style={{ color: onBrand, opacity: 0.8, fontSize: 15 }}>{p.next}</Text>

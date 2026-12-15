@@ -121,3 +121,12 @@ Without these, the guide describes the present behaviour on each.
 5. App: the same, plus the notification phrases, Release build on the simulator, in both languages and themes.
 6. Every step of every task is followed on the website and checked against the app's code. Taps in the app cannot be scripted on this Mac, so the owner tries the app's cards by hand.
 7. Retake store screenshots only where the "?" button changes them. Then back to the store accounts and release.
+
+## Delivery (15 December 2026)
+
+- **Website:** live, version `2ba3e37`.
+- **App:** built in `mobile/src/features/guide/`, `mobile/src/app/guide.tsx`, `mobile/src/content/phrases.ts` and `mobile/src/features/audio/RangeForm.tsx`. Viewed on the iPhone simulator: cards, tip, full guide, adhan screen; the text of the scheduled notifications was read too.
+- **Not tried yet:** pressing and swiping the cards by hand on a phone, the memorise form in the app, and anything on Android.
+- **Full-screen alarms** show their title only; the phrase is on the adhan screen and in ordinary notifications.
+- **Store screenshots** were taken before the "?" button and need retaking before submission.
+- **Phrases:** the five still need a scholarly review.

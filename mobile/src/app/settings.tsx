@@ -2,6 +2,8 @@ import Constants from "expo-constants";
 import { Image, StyleSheet, View } from "react-native";
 import { themeChoices } from "@tazkeer/core/theme/theme";
 import { fill, languageNames, locales } from "@/lib/i18n";
+import { AutoSwitch } from "@/features/guide/GuideHost";
+import { guideStore } from "@/features/guide/store";
 import { usePrefs } from "@/lib/prefs";
 import { setUsageCount, useUsageCount } from "@/lib/usage";
 import { router } from "expo-router";
@@ -12,6 +14,7 @@ const marks = { light: require("../../assets/splash-icon-light.png"), dark: requ
 export default function Settings() {
   const { t, locale, setLocale, theme, setTheme, scheme } = usePrefs();
   const counted = useUsageCount();
+  const guide = guideStore.use();
   return (
     <Screen>
       <Back />
@@ -39,6 +42,11 @@ export default function Settings() {
           <Choice label={t.app.usage.on} selected={counted} onPress={() => setUsageCount(true)} />
           <Choice label={t.app.usage.off} selected={!counted} onPress={() => setUsageCount(false)} />
         </Row>
+      </Card>
+      <Card>
+        <Txt style={styles.label}>{t.guide.title}</Txt>
+        <AutoSwitch value={guide.auto} />
+        <Button kind="link" icon="help" label={t.guide.full} onPress={() => router.push("/guide")} />
       </Card>
       <Button label={t.app.alerts.open} icon="bell" onPress={() => router.push("/alerts")} />
       <View style={styles.about}>

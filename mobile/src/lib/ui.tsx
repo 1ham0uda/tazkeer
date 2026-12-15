@@ -3,8 +3,9 @@
 // once without restarting the app. Styles are passed as single objects.
 import { Children, isValidElement, type ReactNode, type RefObject } from "react";
 import { Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
-import { router } from "expo-router";
+import { router, useSegments } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { HelpButton } from "@/features/guide/HelpButton";
 import { Icon, type IconName } from "./icons";
 import { usePrefs } from "./prefs";
 
@@ -31,6 +32,8 @@ export function Screen({ children, edgeTop = true, scrollRef }: { children: Reac
       {bar && (
         <View style={StyleSheet.flatten([styles.topBar, { paddingTop: insets.top + 6, paddingLeft: 14 + insets.left, paddingRight: 14 + insets.right, backgroundColor: colors.bgSurface, borderColor: colors.borderSubtle }])}>
           <BackPill />
+          <View style={{ flex: 1 }} />
+          <HelpButton />
         </View>
       )}
       <ScrollView
@@ -246,6 +249,8 @@ const styles = StyleSheet.create({
 export function PageHeader({ icon, title, lead, children, trailing }: { icon?: IconName; title: ReactNode; lead?: ReactNode; children?: ReactNode; trailing?: ReactNode }) {
   const { colors } = usePrefs();
   const side = useSideInsets();
+  // Other screens have the "?" in the bar with the back button.
+  const inTabs = useSegments()[0] === "(tabs)";
   // With the camera at the side, the status bar sits beside the title and
   // reaches a little below it: leave that room before the page's content.
   const below = side.paddingLeft || side.paddingRight ? 22 : 0;
@@ -266,6 +271,7 @@ export function PageHeader({ icon, title, lead, children, trailing }: { icon?: I
             title
           )}
         </View>
+        {inTabs && <HelpButton />}
         {trailing}
       </View>
       {typeof lead === "string" ? (

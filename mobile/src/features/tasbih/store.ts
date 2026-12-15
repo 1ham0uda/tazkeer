@@ -3,6 +3,7 @@
 // the website (packages/core sync state). Signed in, the list follows the
 // account (stage M4): newer copy wins; a list made while signed out is merged
 // in by id at sign-in.
+import { markUsed } from "@/features/guide/store";
 import { parseTasbih, type Tasbih } from "@tazkeer/core/sync/state";
 import { signedIn } from "@/features/account/session";
 import { markDirty } from "@/features/sync/dirty";
@@ -32,6 +33,7 @@ export function ensureDefault(label: string) {
   if (store.get().items.length === 0) store.set((d) => ({ ...d, items: [{ id: "main", label, target: 33, total: 0 }] }));
 }
 export function addCounter(label: string, target: number | null): string {
+  markUsed("tasbih.many");
   const id = newId();
   update([...store.get().items, { id, label: label.trim().slice(0, 60), target, total: 0 }]);
   return id;

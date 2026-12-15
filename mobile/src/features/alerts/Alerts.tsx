@@ -12,6 +12,7 @@ import { countryDefault } from "@tazkeer/core/prayer/defaults";
 import { adhanChannel, clipName, hasClip } from "@/features/alerts/adhanAudio";
 import { alarmAuthorization, alarmsSupported, cancelAlarms, replaceAlarms } from "../../../modules/tazkeer-alarm";
 import { alarmSound, fullAdhan } from "@tazkeer/core/alerts/adhan";
+import { phraseFor } from "@/content/phrases";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { fill, minutesText } from "@/lib/i18n";
 import { readText, writeText } from "@/lib/kv";
@@ -130,7 +131,7 @@ export function AlertsProvider({ children }: { children: ReactNode }) {
       const notify = useAlarms ? plan.filter((p) => p.kind === "before") : plan;
       const a = t.app.alerts;
       const place = loc.source === "gps" ? fill(t.prayer.nearLabel, { city: loc.name }) : loc.name;
-      const signature = JSON.stringify([locale, prefs.sound, prefs.muezzin, useAlarms, hasClip(prefs.muezzin), place, plan.map((p) => `${p.id}@${p.fireAt.getTime()}`)]);
+      const signature = JSON.stringify([locale, prefs.sound, prefs.muezzin, useAlarms, hasClip(prefs.muezzin), prefs.phrases, place, plan.map((p) => `${p.id}@${p.fireAt.getTime()}`)]);
       const scheduled = await Notifications.getAllScheduledNotificationsAsync();
       if (signature === readText(SIGNATURE_KEY) && scheduled.filter((n) => !n.identifier.startsWith("khatma:")).length === notify.length) return;
 
@@ -156,11 +157,13 @@ export function AlertsProvider({ children }: { children: ReactNode }) {
         const name = t.prayer.names[p.prayer];
         const time = formatTime(p.prayerAt, loc.timeZone, locale);
         const snd = soundFor(prefs, p.kind);
+        // At the prayer time only; unchanged and with its book (ADR 0027).
+        const phrase = prefs.phrases && p.kind === "time" ? phraseFor(p.prayer, locale) : null;
         await Notifications.scheduleNotificationAsync({
           identifier: p.id,
           content: {
             title: name,
-            body: p.kind === "time" ? fill(a.bodyTime, { prayer: name, time, place }) : fill(a.bodyBefore, { prayer: name, n: minutesText(prefs.before, locale), time }),
+            body: p.kind === "time" ? fill(a.bodyTime, { prayer: name, time, place }) + (phrase ? `\n${phrase.text}\n${phrase.book}` : "") : fill(a.bodyBefore, { prayer: name, n: minutesText(prefs.before, locale), time }),
             sound: snd.sound,
             // A tap on the prayer-time notification opens the full adhan (AdhanOpener).
             data: { prayer: p.prayer, kind: p.kind, at: p.fireAt.getTime(), adhan: prefs.sound === "adhan" && p.kind === "time" ? prefs.muezzin : null },

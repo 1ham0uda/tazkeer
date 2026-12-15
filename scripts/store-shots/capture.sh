@@ -14,6 +14,8 @@ mkdir -p "$OUT"
 KV="$(xcrun simctl get_app_container "$SIM" app.tazkeer data)/Documents/SQLite/ExpoSQLiteStorage"
 
 setkv() { sqlite3 "$KV" "insert or replace into storage(key, value) values('$1', '$2');"; }
+# No guide cards or tips over the screenshots.
+setkv tazkeer.guide '{"auto":false,"seen":["start"],"tips":[],"used":[],"day":"","count":0}'
 bar() { xcrun simctl status_bar "$SIM" override --time "9:41" --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode active --cellularBars 4; }
 shot() { # id path theme
   xcrun simctl terminate "$SIM" app.tazkeer 2>/dev/null || true

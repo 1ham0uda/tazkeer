@@ -8,6 +8,7 @@
 //    account is dropped, not merged.
 //  - Signing out clears the phone's copy (it stays in the account).
 // Entries hold IDs and dates only, never religious text.
+import { markUsed } from "@/features/guide/store";
 import { MAX_BATCH, entryKey, keyToEntry, parseEntry, type Entry } from "@tazkeer/core/tracker/definitions";
 import { toList, type Entries } from "@tazkeer/core/tracker/stats";
 import { useMemo } from "react";
@@ -51,6 +52,8 @@ export function useTrackerList() {
 export const isDone = (entries: Entries, e: Pick<Entry, "kind" | "ref" | "period">) => entryKey(e) in entries;
 
 export function mark(entry: Entry, done: boolean) {
+  if (done && entry.kind === "prayer") markUsed("prayer.mark");
+  if (done && entry.ref.startsWith("plan-")) markUsed("tracker.plan");
   if (!parseEntry(entry)) return;
   const k = entryKey(entry);
   store.set((s) => {

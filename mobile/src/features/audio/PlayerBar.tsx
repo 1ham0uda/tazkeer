@@ -3,19 +3,18 @@
 // sheet: reciter, repeat, a passage to memorise, going on to the next surah,
 // following the page, and speed (phone only).
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { AYAH_COUNTS } from "@tazkeer/core/audio/model";
 import { loadSurahList } from "@/content/quran";
+import { markUsed } from "@/features/guide/store";
 import { ToggleChip } from "@/features/quran/AyahSheet";
 import { Icon, type IconName } from "@/lib/icons";
 import { fill } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
-import { Button, Choice, IconButton, RadioRow, Row, Txt } from "@/lib/ui";
+import { Choice, IconButton, RadioRow, Row, Txt } from "@/lib/ui";
+import { RangeForm, REPEATS } from "./RangeForm";
 import { loadReciters, reciterName, useReciters } from "./reciters";
 import { SPEEDS, nextAyah, play, previous, setFollow, setLockScreenLabels, setReciter, setSettings, setSpeed, speedStore, stop, toggle, useFollow, usePlayer } from "./player";
-
-const REPEATS = [1, 2, 3, 5, 10, 0];
 
 function useTitle() {
   const { t, locale } = usePrefs();
@@ -112,7 +111,10 @@ function PlayerSheet({ visible, onClose }: { visible: boolean; onClose: () => vo
           <View>
             <Txt style={{ fontWeight: "700" }}>{a.reciter}</Txt>
             {reciters.list.map((r) => (
-              <RadioRow key={r.id} label={reciterName(r, locale)} hint={a.styles[r.style as keyof typeof a.styles] ?? r.style} selected={r.id === s.reciter} onPress={() => setReciter(r.id)} />
+              <RadioRow key={r.id} label={reciterName(r, locale)} hint={a.styles[r.style as keyof typeof a.styles] ?? r.style} selected={r.id === s.reciter} onPress={() => {
+                markUsed("listen.reciter");
+                setReciter(r.id);
+              }} />
             ))}
           </View>
 
@@ -129,7 +131,10 @@ function PlayerSheet({ visible, onClose }: { visible: boolean; onClose: () => vo
             <Txt style={{ fontWeight: "700" }}>{t.app.audio.speed}</Txt>
             <Row>
               {SPEEDS.map((x) => (
-                <Choice key={x} label={`${new Intl.NumberFormat(locale).format(x)}×`} selected={speed === x} onPress={() => setSpeed(x)} />
+                <Choice key={x} label={`${new Intl.NumberFormat(locale).format(x)}×`} selected={speed === x} onPress={() => {
+                  markUsed("listen.speed");
+                  setSpeed(x);
+                }} />
               ))}
             </Row>
             <Txt tone="secondary" size="small">{t.app.audio.speedNote}</Txt>
@@ -140,7 +145,7 @@ function PlayerSheet({ visible, onClose }: { visible: boolean; onClose: () => vo
             <ToggleChip label={a.follow} on={follow} onPress={() => setFollow(!follow)} />
           </Row>
 
-          {s.pos && <RangeForm key={`${s.pos.surah}-${s.settings.range ? 1 : 0}`} surah={s.pos.surah} ayah={s.pos.ayah} />}
+          {s.pos && <RangeForm key={`${s.pos.surah}-${s.settings.range ? `${s.settings.range.from}-${s.settings.range.to}` : 0}`} surah={s.pos.surah} ayah={s.pos.ayah} />}
 
           <Txt tone="secondary" size="small">{t.app.audio.background}</Txt>
           <Txt tone="secondary" size="small">{t.app.audio.privacy}</Txt>
@@ -150,58 +155,9 @@ function PlayerSheet({ visible, onClose }: { visible: boolean; onClose: () => vo
   );
 }
 
-function RangeForm({ surah, ayah }: { surah: number; ayah: number }) {
-  const s = usePlayer();
-  const { t, locale, colors } = usePrefs();
-  const a = t.audio;
-  const nf = new Intl.NumberFormat(locale, { useGrouping: false });
-  const max = AYAH_COUNTS[surah - 1];
-  const active = s.settings.range;
-  const [from, setFrom] = useState(String(active?.from ?? ayah));
-  const [to, setTo] = useState(String(active?.to ?? Math.min(max, ayah + 4)));
-  const [loops, setLoops] = useState(active?.loops ?? 3);
-  const clamp = (v: string) => Math.min(max, Math.max(1, Math.round(Number(v.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))))) || 1));
-  const input = StyleSheet.flatten([styles.input, { borderColor: colors.controlOutline, color: colors.textPrimary, backgroundColor: colors.bgSurface }]);
-  return (
-    <View style={{ gap: 10 }}>
-      <Txt style={{ fontWeight: "700" }}>{a.range}</Txt>
-      <Txt tone="secondary" size="small">{a.rangeHint}</Txt>
-      <View style={{ flexDirection: "row", gap: 12 }}>
-        <View style={{ flex: 1, gap: 4 }}>
-          <Txt size="small">{a.from}</Txt>
-          <TextInput style={input} keyboardType="number-pad" value={from} onChangeText={setFrom} onBlur={() => setFrom(String(clamp(from)))} accessibilityLabel={a.from} />
-        </View>
-        <View style={{ flex: 1, gap: 4 }}>
-          <Txt size="small">{a.to}</Txt>
-          <TextInput style={input} keyboardType="number-pad" value={to} onChangeText={setTo} onBlur={() => setTo(String(clamp(to)))} accessibilityLabel={a.to} />
-        </View>
-      </View>
-      <Txt size="small">{a.loops}</Txt>
-      <Row>
-        {REPEATS.map((n) => (
-          <Choice key={n} label={n === 0 ? a.endless : fill(a.times, { n: nf.format(n) })} selected={loops === n} onPress={() => setLoops(n)} />
-        ))}
-      </Row>
-      <Row>
-        <Button
-          kind="primary"
-          label={a.applyRange}
-          onPress={() => {
-            const x = clamp(from), y = clamp(to);
-            const lo = Math.min(x, y), hi = Math.max(x, y);
-            void play({ surah, ayah: lo, settings: { range: { surah, from: lo, to: hi, loops } } });
-          }}
-        />
-        {active && <Button label={a.clearRange} onPress={() => setSettings({ range: null })} />}
-      </Row>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   bar: { borderTopWidth: StyleSheet.hairlineWidth, paddingHorizontal: 10, paddingTop: 8, gap: 4 },
   row: { flexDirection: "row", alignItems: "center", gap: 6 },
   play: { width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center" },
   control: { width: 40, height: 44, alignItems: "center", justifyContent: "center" },
-  input: { borderWidth: 1.5, borderRadius: 12, minHeight: 48, paddingHorizontal: 14, fontSize: 18 },
 });

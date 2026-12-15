@@ -8,6 +8,7 @@ import { useAlerts } from "@/features/alerts/Alerts";
 import { playAdhan, stopAdhan } from "@/features/alerts/adhanAudio";
 import { PlayButton } from "@/features/alerts/PlayButton";
 import { alarmAuthorization, alarmsSupported, fullScreenAllowed, openAlarmSettings, requestAlarmAuthorization, type AlarmAuth } from "../../modules/tazkeer-alarm";
+import { markUsed } from "@/features/guide/store";
 import { usePrayerPrefs } from "@/features/prayer/PrayerPrefs";
 import { fill, minutesText } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
@@ -117,7 +118,10 @@ export default function AlertsScreen() {
         <Txt size="large" accessibilityRole="header">{a.before}</Txt>
         <Row>
           {beforeChoices.map((n) => (
-            <Choice key={n} label={n === 0 ? a.beforeNone : fill(a.beforeN, { n: minutesText(n, locale) })} selected={prefs.before === n} onPress={() => update({ ...prefs, before: n })} />
+            <Choice key={n} label={n === 0 ? a.beforeNone : fill(a.beforeN, { n: minutesText(n, locale) })} selected={prefs.before === n} onPress={() => {
+              if (n) markUsed("alerts.before");
+              update({ ...prefs, before: n });
+            }} />
           ))}
         </Row>
       </Card>
@@ -130,6 +134,20 @@ export default function AlertsScreen() {
           <Choice label={a.soundOff} selected={prefs.sound === "silent"} onPress={() => update({ ...prefs, sound: "silent" })} />
         </Row>
         {prefs.sound === "adhan" && <Txt tone="secondary" size="small">{a.adhanNote}</Txt>}
+      </Card>
+
+      <Card>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+          <Txt style={{ flex: 1, fontWeight: "600" }}>{a.phrases}</Txt>
+          <Switch
+            accessibilityLabel={a.phrases}
+            value={prefs.phrases}
+            onValueChange={(v) => update({ ...prefs, phrases: v })}
+            trackColor={{ true: colors.brandPrimary, false: colors.borderSubtle }}
+            ios_backgroundColor={colors.borderSubtle}
+          />
+        </View>
+        <Txt tone="secondary" size="small">{a.phrasesNote}</Txt>
       </Card>
 
       {canAlarm && prefs.sound !== "silent" && (

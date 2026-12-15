@@ -3,7 +3,7 @@
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { usePrefs } from "./prefs";
 
-export type IconName = "clock" | "compass" | "calendar" | "gear" | "chevron-start" | "chevron-end" | "pin" | "search" | "check" | "sliders" | "bell" | "book" | "sun" | "moon" | "bookmark" | "grid" | "beads" | "reset" | "plus" | "minus" | "star" | "info" | "close" | "user" | "play" | "pause" | "skip-next" | "skip-prev" | "headphones" | "download" | "prayer" | "sunrise" | "sleep" | "eye" | "eye-off";
+export type IconName = "clock" | "compass" | "calendar" | "gear" | "chevron-start" | "chevron-end" | "pin" | "search" | "check" | "sliders" | "bell" | "book" | "sun" | "moon" | "bookmark" | "grid" | "beads" | "reset" | "plus" | "minus" | "star" | "info" | "close" | "user" | "play" | "pause" | "skip-next" | "skip-prev" | "headphones" | "download" | "prayer" | "sunrise" | "sleep" | "eye" | "eye-off" | "help";
 
 export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
   const { rtl, colors } = usePrefs();
@@ -30,6 +30,12 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
           <Path d="M2.8 12S6.2 5.8 12 5.8 21.2 12 21.2 12 17.8 18.2 12 18.2 2.8 12 2.8 12Z" {...common} />
           <Circle cx={12} cy={12} r={2.8} {...common} />
           {name === "eye-off" && <Path d="M4.5 4.5l15 15" {...common} />}
+        </>
+      )}
+      {name === "help" && (
+        <>
+          <Circle cx={12} cy={12} r={9} {...common} />
+          <Path d="M9.4 9.6a2.7 2.7 0 1 1 3.9 2.5c-.9.5-1.3 1-1.3 1.9M12 17v.2" {...common} />
         </>
       )}
       {name === "user" && (

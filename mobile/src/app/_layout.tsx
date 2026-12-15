@@ -10,6 +10,7 @@ import { AdhanOpener } from "@/features/alerts/AdhanOpener";
 import { LaunchRoute } from "@/features/nav/LaunchRoute";
 import { AlertsProvider } from "@/features/alerts/Alerts";
 import { PlayerBar } from "@/features/audio/PlayerBar";
+import { GuideHost } from "@/features/guide/GuideHost";
 import { KhatmaReminderSync } from "@/features/tracker/KhatmaReminder";
 import { UsageBeacon } from "@/features/usage/UsageBeacon";
 import { WidgetSync } from "@/features/widgets/WidgetSync";
@@ -49,6 +50,7 @@ function Shell() {
         <Stack.Screen name="(tabs)" />
       </Stack>
       {!inTabs && <PlayerBar bottomInset />}
+      <GuideHost />
       <KhatmaReminderSync />
       <WidgetSync />
       <AdhanOpener />

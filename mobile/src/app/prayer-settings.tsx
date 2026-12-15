@@ -1,5 +1,6 @@
 // Calculation settings for prayer times, as on the website: method, Asr madhab,
 // high-latitude rule, and following the phone's location.
+import { markUsed } from "@/features/guide/store";
 import { router } from "expo-router";
 import { Switch, View } from "react-native";
 import { countryDefault } from "@tazkeer/core/prayer/defaults";
@@ -32,7 +33,10 @@ export default function PrayerSettings() {
             onPress={() => update({ ...prefs, method: null })}
           />
           {methodKeys.map((k) => (
-            <RadioRow key={k} label={p.methods[k]} selected={prefs.method === k} onPress={() => update({ ...prefs, method: k })} />
+            <RadioRow key={k} label={p.methods[k]} selected={prefs.method === k} onPress={() => {
+              markUsed("prayer.mosque");
+              update({ ...prefs, method: k });
+            }} />
           ))}
         </View>
       </Card>

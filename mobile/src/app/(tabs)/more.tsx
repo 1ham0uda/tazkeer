@@ -39,7 +39,7 @@ export default function More() {
         { icon: "gear", title: t.app.settings, href: "/settings" },
       ],
     },
-    { title: m.about, items: [{ icon: "info", title: t.credits.title, href: "/sources" }] },
+    { title: m.about, items: [{ icon: "help", title: t.guide.title, href: "/guide" }, { icon: "info", title: t.credits.title, href: "/sources" }] },
   ];
 
   return (
