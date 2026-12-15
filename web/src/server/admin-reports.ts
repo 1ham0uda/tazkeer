@@ -21,15 +21,16 @@ export async function adminReport<K extends ReportKind>(kind: K, range: RangeDay
 
   if (kind === "pages") {
     const { rows } = await pool.query<{ path: string; locale: string; n: number }>(
-      `select path, locale, sum(views)::int n from page_views where bucket >= $1 and ${NOT_PAGE} group by 1, 2`,
+      `select path, locale, sum(views)::int n from page_views where bucket >= $1 and client = 'web' and ${NOT_PAGE} group by 1, 2`,
       [since],
     );
     return { rows: topPaths(rows), total: rows.reduce((a, r) => a + r.n, 0) } as ReportResult<K>;
   }
 
   if (kind === "trend") {
-    const { rows } = await pool.query<{ day: string; n: number }>(
-      `select to_char(bucket at time zone 'utc', 'YYYY-MM-DD') as day, sum(views)::int as n
+    const { rows } = await pool.query<{ day: string; n: number; app: number }>(
+      `select to_char(bucket at time zone 'utc', 'YYYY-MM-DD') as day, sum(views)::int as n,
+              coalesce(sum(views) filter (where client = 'app'), 0)::int as app
          from page_views where bucket >= $1 and ${NOT_PAGE} group by 1 order by 1`,
       [since],
     );
@@ -41,7 +42,7 @@ export async function adminReport<K extends ReportKind>(kind: K, range: RangeDay
     );
     const byDay = new Map(rows.map((r) => [r.day, r.n]));
     const days = daysBetween(start, utcDay()).map((day) => ({ day, views: byDay.get(day) ?? 0 }));
-    return { rows: days, total: days.reduce((a, d) => a + d.views, 0), previous: before.rows[0]?.n ?? null } as ReportResult<K>;
+    return { rows: days, total: days.reduce((a, d) => a + d.views, 0), app: rows.reduce((a, r) => a + r.app, 0), previous: before.rows[0]?.n ?? null } as ReportResult<K>;
   }
 
   if (kind === "api") {
@@ -74,8 +75,8 @@ export async function adminReport<K extends ReportKind>(kind: K, range: RangeDay
   }
 
   if (kind === "features") {
-    const { rows } = await pool.query<{ path: string; n: number }>(
-      `select path, sum(views)::int n from page_views where bucket >= $1 and ${NOT_PAGE} group by 1`,
+    const { rows } = await pool.query<{ path: string; client: string; n: number }>(
+      `select path, client, sum(views)::int n from page_views where bucket >= $1 and ${NOT_PAGE} group by 1, 2`,
       [since],
     );
     return { rows: featureTotals(rows) } as ReportResult<K>;

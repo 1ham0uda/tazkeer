@@ -133,6 +133,7 @@ function renderReport(kind: ReportKind, data: ReportData, ctx: Ctx) {
       <>
         <p className="admin-big">
           <strong>{num.format(r.total)}</strong> {t.cols.views}
+          {r.app > 0 && <span className="muted"> · {t.split.replace("{web}", num.format(r.total - r.app)).replace("{app}", num.format(r.app))}</span>}
           {change !== null && <span className="muted"> · {t.change.replace("{p}", new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0, signDisplay: "exceptZero" }).format(change))}</span>}
         </p>
         <DayBars rows={r.rows.map((d) => ({ day: d.day, n: d.views }))} ctx={ctx} label={t.kinds.trend} />
@@ -223,7 +224,8 @@ function renderReport(kind: ReportKind, data: ReportData, ctx: Ctx) {
         <thead>
           <tr>
             <th>{t.cols.feature}</th>
-            <th>{t.cols.views}</th>
+            <th>{t.cols.web}</th>
+            <th>{t.cols.app}</th>
             <th>{t.cols.share}</th>
           </tr>
         </thead>
@@ -231,7 +233,8 @@ function renderReport(kind: ReportKind, data: ReportData, ctx: Ctx) {
           {r.rows.map((row) => (
             <tr key={row.feature}>
               <th scope="row">{t.featureNames[row.feature as keyof typeof t.featureNames] ?? row.feature}</th>
-              <td>{num.format(row.views)}</td>
+              <td>{num.format(row.views - row.app)}</td>
+              <td>{num.format(row.app)}</td>
               <td>{pct.format(row.share)}</td>
             </tr>
           ))}

@@ -8,7 +8,8 @@ export type Resources = {
   uptimeSec: number;
   app: { cpu: number; memory: number; memoryLimit: number | null };
   host: { load: number; cores: number; memoryUsed: number; memoryTotal: number };
-  disk: { used: number; total: number } | null;
+  /** As `df` counts it: `full` is the share of what ordinary programs may use. */
+  disk: { used: number; total: number; full: number } | null;
   database: number | null;
 };
 
@@ -31,7 +32,7 @@ export async function resources(): Promise<Resources> {
   const total = os.totalmem();
   const [disk, size] = await Promise.all([
     statfs(process.cwd()).then(
-      (s) => ({ used: (s.blocks - s.bfree) * s.bsize, total: s.blocks * s.bsize }),
+      (s) => ({ used: (s.blocks - s.bfree) * s.bsize, total: s.blocks * s.bsize, full: (s.blocks - s.bfree) / Math.max(1, s.blocks - s.bfree + s.bavail) }),
       () => null,
     ),
     db()

@@ -1,6 +1,6 @@
 /**
- * Starts the hourly reminder pass (ADR 0017) in the production server.
- * It calls an internal route in this same process with a key that exists only
+ * Starts the hourly reminder pass (ADR 0017) and the owner's watch pass every
+ * 15 minutes (ADR 0026) in the production server. Each calls an internal route in this same process with a key that exists only
  * in memory. Set TAZKEER_REMINDERS=off to stop it, or =on to run it locally.
  */
 import type { Instrumentation } from "next";
@@ -19,6 +19,12 @@ export async function register() {
       .catch((err: Error) => console.error("reminder pass failed:", err.message));
   setTimeout(run, 2 * 60_000).unref?.();
   setInterval(run, 60 * 60_000).unref?.();
+  const watch = () =>
+    fetch(`http://127.0.0.1:${port}/api/internal/watch`, { method: "POST", headers: { "x-tazkeer-cron": key }, signal: AbortSignal.timeout(5 * 60_000) })
+      .then((r) => (r.ok ? undefined : Promise.reject(new Error(`status ${r.status}`))))
+      .catch((err: Error) => console.error("watch pass failed:", err.message));
+  setTimeout(watch, 3 * 60_000).unref?.();
+  setInterval(watch, 15 * 60_000).unref?.();
 }
 
 /**

@@ -3,6 +3,7 @@ import { Image, StyleSheet, View } from "react-native";
 import { themeChoices } from "@tazkeer/core/theme/theme";
 import { fill, languageNames, locales } from "@/lib/i18n";
 import { usePrefs } from "@/lib/prefs";
+import { setUsageCount, useUsageCount } from "@/lib/usage";
 import { router } from "expo-router";
 import { Back, Button, Card, Choice, Row, Screen, Txt, PageHeader } from "@/lib/ui";
 
@@ -10,6 +11,7 @@ const marks = { light: require("../../assets/splash-icon-light.png"), dark: requ
 
 export default function Settings() {
   const { t, locale, setLocale, theme, setTheme, scheme } = usePrefs();
+  const counted = useUsageCount();
   return (
     <Screen>
       <Back />
@@ -28,6 +30,14 @@ export default function Settings() {
           {themeChoices.map((c) => (
             <Choice key={c} label={t.app.themes[c]} selected={c === theme} onPress={() => setTheme(c)} />
           ))}
+        </Row>
+      </Card>
+      <Card>
+        <Txt style={styles.label}>{t.app.usage.title}</Txt>
+        <Txt tone="secondary" size="small">{t.app.usage.about}</Txt>
+        <Row>
+          <Choice label={t.app.usage.on} selected={counted} onPress={() => setUsageCount(true)} />
+          <Choice label={t.app.usage.off} selected={!counted} onPress={() => setUsageCount(false)} />
         </Row>
       </Card>
       <Button label={t.app.alerts.open} icon="bell" onPress={() => router.push("/alerts")} />

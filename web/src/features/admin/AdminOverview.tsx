@@ -81,6 +81,7 @@ export function AdminLive({ locale, t }: { locale: string; t: Admin }) {
         <Tiles
           items={[
             [l.online, num.format(live.online)],
+            [l.inApp, num.format(live.inApp)],
             [l.requests, num.format(live.requests5m)],
             [l.errors, num.format(live.errors15m)],
             [l.usersTotal, num.format(totals.users)],
@@ -106,6 +107,7 @@ export function AdminLive({ locale, t }: { locale: string; t: Admin }) {
         <Tiles
           items={[
             [l.viewsToday, num.format(today.pageViews)],
+            [l.appToday, num.format(today.appViews)],
             [l.signupsToday, num.format(today.signups)],
             [l.listeningToday, num.format(Math.round(today.listeningSeconds / 60))],
             [l.apiToday, num.format(today.apiCalls)],
@@ -120,7 +122,7 @@ export function AdminLive({ locale, t }: { locale: string; t: Admin }) {
           <Meter label={l.appMemory} text={s.app.memoryLimit ? of(s.app.memory, s.app.memoryLimit) : size(s.app.memory, locale)} share={s.app.memoryLimit ? s.app.memory / s.app.memoryLimit : null} />
           <Meter label={l.hostLoad} text={pct.format(s.host.load / s.host.cores)} share={s.host.load / s.host.cores} />
           <Meter label={l.hostMemory} text={of(s.host.memoryUsed, s.host.memoryTotal)} share={s.host.memoryUsed / s.host.memoryTotal} />
-          {s.disk && <Meter label={l.disk} text={of(s.disk.used, s.disk.total)} share={s.disk.used / s.disk.total} />}
+          {s.disk && <Meter label={l.disk} text={of(s.disk.used, s.disk.total)} share={s.disk.full} />}
           {s.database !== null && <Meter label={l.database} text={size(s.database, locale)} share={null} />}
           <Meter label={l.uptime} text={hours >= 48 ? fill(l.days, { n: num.format(Math.floor(hours / 24)) }) : fill(l.hours, { n: num.format(Math.round(hours * 10) / 10) })} share={null} />
         </ul>

@@ -11,7 +11,7 @@ type AdminUser = { id: string; email: string; displayName: string; createdAt: st
 type AuditRow = { at: string; action: string; target: string | null; detail: string | null; actor: string | null };
 
 /** A button that acts on the second press, so nothing that closes a door happens by accident. */
-function ConfirmButton({ label, confirm, onConfirm, className = "link-button", skip = false }: { label: string; confirm: string; onConfirm: () => Promise<void>; className?: string; skip?: boolean }) {
+export function ConfirmButton({ label, confirm, onConfirm, className = "link-button", skip = false }: { label: string; confirm: string; onConfirm: () => Promise<void>; className?: string; skip?: boolean }) {
   const [armed, setArmed] = useState(false);
   const [busy, setBusy] = useState(false);
   useEffect(() => {

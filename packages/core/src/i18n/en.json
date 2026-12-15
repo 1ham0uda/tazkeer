@@ -548,7 +548,8 @@
         "The home-screen widgets read the next prayer and your khatma portion from the app's own storage on your phone.",
         "The Quran, hadith and adhkar books and the recitations you download come from our server (tazkeer.app). Our server keeps no log of these downloads, and they are not linked to you.",
         "If you sign in in the app, the session key is kept in the phone's secure storage (Keychain on iPhone, Keystore on Android); your password is never stored on the phone.",
-        "The app contains no analytics, advertising, tracking or crash-reporting libraries. The App Store or Google Play may send us anonymous crash reports if you allowed that in your phone's settings.",
+        "The app contains no advertising, no tracking, no external analytics tools and no crash-reporting libraries. The App Store or Google Play may send us anonymous crash reports if you allowed that in your phone's settings.",
+        "When you are online, the app sends only the name of the section you opened (such as “Quran” or “Adhkar”) to be counted in the usage totals: not the page or the surah, not your account, and nothing that identifies you or your phone. You can turn this off in the app's settings.",
         "Everything the app keeps on the phone is removed when you delete the app."
       ],
       [
@@ -1105,7 +1106,9 @@
       "loading": "Loading the status…",
       "error": "The status could not be loaded.",
       "updated": "Last update: {time} (renews every 15 seconds)",
-      "refresh": "Refresh"
+      "refresh": "Refresh",
+      "inApp": "Of them in the app",
+      "appToday": "App sections opened"
     },
     "reports": {
       "title": "Reports",
@@ -1181,7 +1184,9 @@
         "entries": "Entries",
         "accounts": "Accounts",
         "avgClose": "Average time to close: {n} h",
-        "plays": "Plays"
+        "plays": "Plays",
+        "web": "Site",
+        "app": "App"
       },
       "accounts": {
         "users": "Total users",
@@ -1216,7 +1221,8 @@
         "listening": "Minutes are counted for account holders only.",
         "signups": "New accounts each day.",
         "tracker": "How much members recorded in the tracker, in total."
-      }
+      },
+      "split": "Site {web} · App {app}"
     },
     "controls": {
       "title": "Controls",
@@ -1254,7 +1260,10 @@
         "flag_set": "Switch change",
         "user_disable": "Account disabled",
         "user_enable": "Account enabled",
-        "user_logout": "Forced sign-out"
+        "user_logout": "Forced sign-out",
+        "mail_set": "E-mail setting changed",
+        "announce_set": "Announcement published",
+        "announce_clear": "Announcement taken down"
       },
       "cols": {
         "email": "E-mail",
@@ -1370,6 +1379,50 @@
         "audio": "Recitation files",
         "database": "Database"
       }
+    },
+    "owner": {
+      "loading": "Loading…",
+      "loadError": "The settings could not be loaded.",
+      "saveError": "Not saved. Please try again.",
+      "confirm": "Press again to confirm",
+      "on": "On",
+      "off": "Off",
+      "turnOn": "Switch on",
+      "turnOff": "Switch off",
+      "announcementTitle": "Announcement to all visitors",
+      "announcementHint": "A bar at the top of every page of the site, within two minutes. Visitors can close it, and it returns only with a new announcement.",
+      "announcementOn": "The announcement is showing now.",
+      "announcementOff": "There is no announcement.",
+      "announcementEnded": "The announcement's time is over and it no longer shows.",
+      "textAr": "Text in Arabic (up to 200 characters)",
+      "textEn": "Text in English (leave empty to show it in Arabic only)",
+      "href": "“More” link (optional), such as /quran or an address starting with https",
+      "until": "Last day to show it (optional)",
+      "preview": "It will look like this:",
+      "publish": "Publish the announcement",
+      "republish": "Publish the change",
+      "confirmPublish": "Press again to show it to every visitor",
+      "takeDown": "Take it down",
+      "errors": {
+        "invalid_text": "Write at least one text, up to 200 characters.",
+        "invalid_href": "The link is not valid. Start it with / for a page of the site, or with https.",
+        "invalid_until": "The date is not valid."
+      },
+      "mailTitle": "E-mails to you",
+      "mailHint": "Sent to the site’s administrators only.",
+      "mails": {
+        "alerts": {
+          "title": "Fault alerts",
+          "about": "When a section stops working, the server’s disk fills up (90%) or the whole site goes down, and again when it is back."
+        },
+        "weekly": {
+          "title": "Weekly report",
+          "about": "Every Sunday at 9 in the morning, Cairo time: visits, accounts, most used sections and faults."
+        }
+      },
+      "test": "Send me a sample",
+      "testSent": "The sample was sent to your e-mail. It may take a minute.",
+      "testFailed": "The sample could not be sent."
     }
   },
   "accountDelete": {
@@ -1499,5 +1552,10 @@
       "title": "Delete your Tazkeer account",
       "desc": "How to delete your Tazkeer account and all its data, in the app or on the website."
     }
+  },
+  "announcement": {
+    "label": "Announcement",
+    "more": "More",
+    "close": "Close the announcement"
   }
 }

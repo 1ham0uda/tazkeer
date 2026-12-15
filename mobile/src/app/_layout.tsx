@@ -11,6 +11,7 @@ import { LaunchRoute } from "@/features/nav/LaunchRoute";
 import { AlertsProvider } from "@/features/alerts/Alerts";
 import { PlayerBar } from "@/features/audio/PlayerBar";
 import { KhatmaReminderSync } from "@/features/tracker/KhatmaReminder";
+import { UsageBeacon } from "@/features/usage/UsageBeacon";
 import { WidgetSync } from "@/features/widgets/WidgetSync";
 import { startSync } from "@/features/sync/engine";
 import { PrayerPrefsProvider } from "@/features/prayer/PrayerPrefs";
@@ -52,6 +53,7 @@ function Shell() {
       <WidgetSync />
       <AdhanOpener />
       <LaunchRoute />
+      <UsageBeacon />
     </View>
   );
 }

@@ -9,7 +9,7 @@ export type AdminStats = {
   live: ReturnType<typeof liveStats>;
   server: Resources;
   /** Since the start of the current UTC day. */
-  today: { pageViews: number; apiCalls: number; errors: number; signups: number; listeningSeconds: number };
+  today: { pageViews: number; appViews: number; apiCalls: number; errors: number; signups: number; listeningSeconds: number };
   totals: { users: number; sessions: number; newMessages: number };
 };
 
@@ -19,8 +19,9 @@ export async function adminStats(): Promise<AdminStats> {
   const pool = await db();
   const one = async (sql: string, params: unknown[] = []): Promise<number> =>
     (await pool.query<{ n: number }>(sql, params)).rows[0]?.n ?? 0;
-  const [pageViews, apiCalls, errors, signups, listeningSeconds, users, sessions, newMessages, server] = await Promise.all([
-    one("select coalesce(sum(views), 0)::int n from page_views where bucket >= $1 and path not like '/admin%'", [dayStart]),
+  const [pageViews, appViews, apiCalls, errors, signups, listeningSeconds, users, sessions, newMessages, server] = await Promise.all([
+    one("select coalesce(sum(views), 0)::int n from page_views where bucket >= $1 and client = 'web' and path not like '/admin%'", [dayStart]),
+    one("select coalesce(sum(views), 0)::int n from page_views where bucket >= $1 and client = 'app'", [dayStart]),
     one("select coalesce(sum(calls), 0)::int n from api_stats where bucket >= $1 and route not like '/api/admin%' and route <> '/api/telemetry'", [dayStart]),
     one("select coalesce(sum(count), 0)::int n from error_events where day >= $1::date", [dayStart]),
     one("select count(*)::int n from users where created_at >= $1", [dayStart]),
@@ -34,7 +35,7 @@ export async function adminStats(): Promise<AdminStats> {
     now: Date.now(),
     live: liveStats(),
     server,
-    today: { pageViews, apiCalls, errors, signups, listeningSeconds },
+    today: { pageViews, appViews, apiCalls, errors, signups, listeningSeconds },
     totals: { users, sessions, newMessages },
   };
 }

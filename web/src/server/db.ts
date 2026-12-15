@@ -235,6 +235,30 @@ const MIGRATIONS: { id: string; sql: string }[] = [
       create index audit_log_at_idx on audit_log (at desc);
     `,
   },
+  {
+    // Owner tools (ADR 0026): settings and the announcement, open problems
+    // already e-mailed, and app visits counted apart from the website's.
+    id: "011_owner_tools",
+    sql: `
+      create table admin_settings (
+        key text primary key check (key in ('alerts', 'weekly', 'announcement')),
+        value jsonb not null,
+        updated_at timestamptz not null default now(),
+        updated_by uuid references users(id) on delete set null
+      );
+      create table admin_notices (
+        key text primary key check (length(key) <= 60),
+        opened_at timestamptz not null default now(),
+        notified_at timestamptz not null default now()
+      );
+      alter table page_views add column client text not null default 'web' check (client in ('web', 'app'));
+      alter table page_views drop constraint page_views_pkey;
+      alter table page_views add primary key (bucket, path, locale, client);
+      alter table page_views_daily add column client text not null default 'web' check (client in ('web', 'app'));
+      alter table page_views_daily drop constraint page_views_daily_pkey;
+      alter table page_views_daily add primary key (day, path, locale, client);
+    `,
+  },
 ];
 
 function getPool(): Pool {

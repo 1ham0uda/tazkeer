@@ -1,4 +1,5 @@
 import { AudioDock } from "@/features/audio/AudioDock";
+import { AnnouncementBar } from "@/features/admin/AnnouncementBar";
 import { StoreButtons } from "@/features/home/StoreButtons";
 import { loadSurahList, quranAvailable } from "@/features/quran/content";
 import { Beacon } from "@/features/telemetry/Beacon";
@@ -85,6 +86,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             {t.review.banner}
           </p>
         )}
+        <AnnouncementBar locale={locale} t={t.announcement} />
         <SiteHeader locale={locale} t={t} />
         <TrackerSync />
         <Beacon locale={locale} />

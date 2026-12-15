@@ -48,7 +48,9 @@ ssh "$HOST" 'set -e; d=$HOME/'"$APP_DIR"'/secrets; mkdir -p "$d"; chmod 700 "$d"
   fi
   job="47 3 * * * \$HOME/'"$APP_DIR"'/web/deploy/backup-db.sh >> \$HOME/'"$APP_DIR"'/backups/backup.log 2>&1"
   mkdir -p "$HOME/'"$APP_DIR"'/backups"; chmod 700 "$HOME/'"$APP_DIR"'/backups"
-  (crontab -l 2>/dev/null | grep -v "tazkeer/web/deploy/backup-db.sh"; echo "$job") | crontab -'
+  (crontab -l 2>/dev/null | grep -v "tazkeer/web/deploy/backup-db.sh"; echo "$job") | crontab -
+  watch="*/5 * * * * \$HOME/'"$APP_DIR"'/web/deploy/watchdog.sh >> \$HOME/'"$APP_DIR"'/backups/watchdog.log 2>&1"
+  (crontab -l 2>/dev/null | grep -v "tazkeer/web/deploy/watchdog.sh"; echo "$watch") | crontab -'
 
 echo "==> Upload public copy ($TAG)"
 # The Docker build context is a copy of the pnpm workspace (ADR 0018): root

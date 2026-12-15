@@ -1,4 +1,4 @@
-import { timingSafeEqual } from "node:crypto";
+import { isCronCall } from "@/server/cron-key";
 import { error, json } from "@/server/http";
 import { runReminders } from "@/server/reminders";
 
@@ -8,9 +8,7 @@ import { runReminders } from "@/server/reminders";
  * so this route answers 404 to everyone else.
  */
 export async function POST(request: Request): Promise<Response> {
-  const key = process.env.TAZKEER_CRON_KEY ?? "";
-  const given = request.headers.get("x-tazkeer-cron") ?? "";
-  if (!key || given.length !== key.length || !timingSafeEqual(Buffer.from(given), Buffer.from(key))) return error("not_found", 404);
+  if (!isCronCall(request)) return error("not_found", 404);
   try {
     return json(await runReminders());
   } catch (err) {

@@ -69,7 +69,7 @@ TRACKER
 
 YOUR PRIVACY
 • The app works without an account. Prayer times and the Qibla are calculated on your phone, and your location is not sent anywhere.
-• No ads, no analytics, no tracking.
+• No ads and no tracking. We count only the names of the sections opened, with nothing that identifies you, and you can turn that off in Settings.
 • An account is optional, to sync your bookmarks and tracker with tazkeer.app and your other phones, and it can be deleted at any time from inside the app.
 
 OFFLINE

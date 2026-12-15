@@ -98,7 +98,7 @@ describe("people online", () => {
 
   it("forgets a tab that went quiet", () => {
     const now = Date.now();
-    expect(countPresence([{ at: now, path: "/quran" }, { at: now - PRESENCE_TTL_MS - 1, path: "/quran" }], now)).toEqual({ online: 1, where: [{ feature: "quran", n: 1 }] });
+    expect(countPresence([{ at: now, path: "/quran", client: "app" }, { at: now - PRESENCE_TTL_MS - 1, path: "/quran", client: "web" }], now)).toEqual({ online: 1, inApp: 1, where: [{ feature: "quran", n: 1 }] });
   });
 });
 

@@ -7,6 +7,7 @@ import { markAdminBrowser } from "@/features/telemetry/own";
 import type { RangeDays, ReportKind } from "@/features/telemetry/reports";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { AuditPanel, FlagsPanel, UsersPanel } from "./AdminControls";
+import { OwnerPanels } from "./AdminMessages";
 import { AdminHealth, AdminLive } from "./AdminOverview";
 
 const TABS = ["overview", "usage", "listening", "accounts", "performance", "controls", "messages"] as const;
@@ -62,6 +63,7 @@ export function AdminDashboard({ locale, t, kinds }: { locale: string; t: Dictio
         {tab === "messages" && <AdminInbox locale={locale} t={t} kinds={kinds} />}
         {tab === "controls" && (
           <>
+            <OwnerPanels t={t.owner} />
             <FlagsPanel t={t.controls} />
             <h2>{t.controls.auditTitle}</h2>
             <AuditPanel locale={locale} t={t.controls} />

@@ -1,7 +1,7 @@
 import "server-only";
 import { db } from "./db";
 import { dayKey, hourBucket, normalizeApiRoute, normalizePath } from "@/features/telemetry/paths";
-import { countPresence, PRESENCE_TTL_MS, type Presence } from "@/features/telemetry/presence";
+import { countPresence, PRESENCE_TTL_MS, type Client, type Presence } from "@/features/telemetry/presence";
 
 /**
  * In-memory usage counters flushed to PostgreSQL (ADR 0025). Counts only: no
@@ -72,21 +72,21 @@ function touch(list: number[], windowMs: number, now = Date.now()): void {
 const isAdminPath = (path: string) => path === "/admin" || path.startsWith("/admin/");
 
 /** "This tab is open on this page": sent with each page view and every 45 seconds while visible. */
-export function recordPresence(id: unknown, input: unknown): void {
+export function recordPresence(id: unknown, input: unknown, client: Client = "web"): void {
   if (!enabled || typeof id !== "string" || !/^[a-z0-9]{8,24}$/.test(id)) return;
   const path = normalizePath(input)?.path;
   if (!path || isAdminPath(path)) return void present.delete(id);
   const now = Date.now();
   if (present.size >= MAX_KEYS) for (const [k, v] of present) if (now - v.at > PRESENCE_TTL_MS) present.delete(k);
-  if (present.size < MAX_KEYS || present.has(id)) present.set(id, { at: now, path });
+  if (present.size < MAX_KEYS || present.has(id)) present.set(id, { at: now, path, client });
 }
 
 /** A page view from the browser beacon. */
-export function recordPageView(input: unknown, locale?: unknown): void {
+export function recordPageView(input: unknown, locale?: unknown, client: Client = "web"): void {
   if (!enabled) return;
   const page = normalizePath(input, locale);
   if (!page || isAdminPath(page.path)) return;
-  const key = `${hourBucket(Date.now())}|${page.path}|${page.locale}`;
+  const key = `${hourBucket(Date.now())}|${page.path}|${page.locale}/${client}`;
   pages.set(key, (pages.get(key) ?? 0) + 1);
   if (pages.size > MAX_KEYS) pages.clear();
   touch(hits, WINDOW_MS);
@@ -123,7 +123,7 @@ export function recordError(kind: "server" | "client", input: unknown, message: 
 }
 
 /** The live half of the admin status panel: counters over the sliding windows. */
-export function liveStats(): { online: number; where: { feature: string; n: number }[]; requests5m: number; errors15m: number } {
+export function liveStats(): { online: number; inApp: number; where: { feature: string; n: number }[]; requests5m: number; errors15m: number } {
   const now = Date.now();
   const count = (list: number[], windowMs: number) => list.filter((t) => now - t <= windowMs).length;
   for (const [k, v] of present) if (now - v.at > PRESENCE_TTL_MS) present.delete(k);
@@ -145,21 +145,24 @@ export async function flush(): Promise<void> {
       const buckets: number[] = [];
       const paths: string[] = [];
       const locales: string[] = [];
+      const clients: string[] = [];
       const views: number[] = [];
       for (const [k, v] of p) {
         const i = k.indexOf("|");
         const j = k.lastIndexOf("|");
         buckets.push(Number(k.slice(0, i)));
         paths.push(k.slice(i + 1, j));
-        locales.push(k.slice(j + 1));
+        const [locale = "ar", client = "web"] = k.slice(j + 1).split("/");
+        locales.push(locale);
+        clients.push(client);
         views.push(v);
       }
       await pool.query(
-        `insert into page_views (bucket, path, locale, views)
-         select to_timestamp(t.b / 1000.0), t.p, t.l, t.v
-           from unnest($1::double precision[], $2::text[], $3::text[], $4::int[]) as t(b, p, l, v)
-         on conflict (bucket, path, locale) do update set views = page_views.views + excluded.views`,
-        [buckets, paths, locales, views],
+        `insert into page_views (bucket, path, locale, client, views)
+         select to_timestamp(t.b / 1000.0), t.p, t.l, t.c, t.v
+           from unnest($1::double precision[], $2::text[], $3::text[], $4::text[], $5::int[]) as t(b, p, l, c, v)
+         on conflict (bucket, path, locale, client) do update set views = page_views.views + excluded.views`,
+        [buckets, paths, locales, clients, views],
       );
     }
     if (a.length) {
@@ -230,10 +233,10 @@ export async function purge(): Promise<void> {
   try {
     await client.query("begin");
     await client.query(
-      `insert into page_views_daily (day, path, locale, views)
-       select (bucket at time zone 'utc')::date, path, locale, sum(views)
-         from page_views where bucket < now() - interval '90 days' group by 1, 2, 3
-       on conflict (day, path, locale) do update set views = page_views_daily.views + excluded.views`,
+      `insert into page_views_daily (day, path, locale, client, views)
+       select (bucket at time zone 'utc')::date, path, locale, client, sum(views)
+         from page_views where bucket < now() - interval '90 days' group by 1, 2, 3, 4
+       on conflict (day, path, locale, client) do update set views = page_views_daily.views + excluded.views`,
     );
     await client.query("delete from page_views where bucket < now() - interval '90 days'");
     await client.query("delete from api_stats where bucket < now() - interval '90 days'");

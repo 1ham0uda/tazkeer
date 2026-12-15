@@ -104,15 +104,15 @@ describe("featureTotals", () => {
     ];
     const out = featureTotals(rows);
     expect(out.filter((r) => r.views > 0)).toEqual([
-      { feature: "adhkar", views: 40, share: 0.4 },
-      { feature: "quran", views: 50, share: 0.5 },
-      { feature: "site", views: 10, share: 0.1 },
+      { feature: "adhkar", views: 40, app: 0, share: 0.4 },
+      { feature: "quran", views: 50, app: 0, share: 0.5 },
+      { feature: "site", views: 10, app: 0, share: 0.1 },
     ].sort((a, b) => b.views - a.views));
     expect(out.reduce((a, r) => a + r.share, 0)).toBeCloseTo(1);
   });
 
   it("lists the parts nobody opened with a zero", () => {
-    expect(featureTotals([{ path: "/quran", n: 1 }]).find((r) => r.feature === "qibla")).toEqual({ feature: "qibla", views: 0, share: 0 });
+    expect(featureTotals([{ path: "/quran", n: 1 }]).find((r) => r.feature === "qibla")).toEqual({ feature: "qibla", views: 0, app: 0, share: 0 });
     expect(featureTotals([]).every((r) => r.views === 0 && r.share === 0)).toBe(true);
   });
 });

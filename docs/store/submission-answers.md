@@ -42,13 +42,14 @@ Draft, 13 December 2026. These answers follow the owner's decisions in ADR 0023 
 | Sensitive info (the worship tracker) | Yes (only with an account) | Yes | App functionality |
 | User content: other user content (bookmarks, reading place, counters, listening time) | Yes (only with an account) | Yes | App functionality |
 | Identifiers: user ID | Yes (the account ID) | Yes | App functionality |
+| Usage data: product interaction (the name of the section opened, ADR 0026) | Yes (unless turned off in the app's settings) | **No** | Analytics |
 | Diagnostics | No (no crash or analytics library; Apple's own reports are not "collected" by the app) | — | — |
 
 **Sign in with Apple:** not required. The app has only its own email accounts, no third-party sign-in.
 
 **Notes for App Review** (English; fill in the demo account when it is created on the server, and delete it after review):
 
-> Tazkeer is a free, non-profit Islamic companion with no ads, no analytics and no tracking. It works without an account.
+> Tazkeer is a free, non-profit Islamic companion with no ads, no third-party analytics and no tracking (it counts anonymously which section is opened, and Settings can turn that off). It works without an account.
 >
 > Location: used only while the app is open, on the device, to calculate prayer times and the Qibla direction. A city can be chosen by hand instead (Prayer tab → choose a city).
 >
@@ -89,6 +90,7 @@ Draft, 13 December 2026. These answers follow the owner's decisions in ADR 0023 
 | Personal info → **Religious or political beliefs** (the worship tracker) | Yes |
 | Location → Approximate location (chosen city, rounded) | Yes |
 | App activity → Other user-generated content (bookmarks, reading place, counters, listening time) | Yes |
+| App activity → App interactions (name of the section opened, no identifier; **Analytics**; the person can turn it off) | Yes |
 | Location → Precise location | **No.** Precise location is used on the phone only and never sent |
 | App info and performance (crash logs, diagnostics) | No |
 

@@ -84,16 +84,18 @@ export function featureOf(path: string): string {
 /** The parts of the product, so one that nobody opened still shows in the report with a zero. */
 export const PRODUCT_FEATURES = ["prayer", "qibla", "quran", "listen", "adhkar", "hadith", "names", "tasbih", "tracker", "hijri", "search"];
 
-export function featureTotals(rows: { path: string; n: number }[]): { feature: string; views: number; share: number }[] {
+export function featureTotals(rows: { path: string; n: number; client?: string }[]): { feature: string; views: number; app: number; share: number }[] {
   const totals = new Map<string, number>(PRODUCT_FEATURES.map((f) => [f, 0]));
+  const inApp = new Map<string, number>();
   let all = 0;
   for (const r of rows) {
     const feature = featureOf(r.path);
+    if (r.client === "app") inApp.set(feature, (inApp.get(feature) ?? 0) + r.n);
     totals.set(feature, (totals.get(feature) ?? 0) + r.n);
     all += r.n;
   }
   return [...totals]
-    .map(([feature, views]) => ({ feature, views, share: all > 0 ? views / all : 0 }))
+    .map(([feature, views]) => ({ feature, views, app: inApp.get(feature) ?? 0, share: all > 0 ? views / all : 0 }))
     .sort((a, b) => b.views - a.views);
 }
 
@@ -101,10 +103,10 @@ export function featureTotals(rows: { path: string; n: number }[]): { feature: s
 
 export type PagesReport = { rows: { path: string; ar: number; en: number; total: number }[]; total: number };
 /** `previous` is the total of the same number of days just before, or null unless all of them were measured. */
-export type TrendReport = { rows: { day: string; views: number }[]; total: number; previous: number | null };
+export type TrendReport = { rows: { day: string; views: number }[]; total: number; app: number; previous: number | null };
 export type ApiReport = { rows: { route: string; calls: number; avgMs: number; errorRate: number }[] };
 export type ErrorsReport = { rows: { path: string; kind: "server" | "client"; message: string; count: number; lastDay: string }[] };
-export type FeaturesReport = { rows: { feature: string; views: number; share: number }[] };
+export type FeaturesReport = { rows: { feature: string; views: number; app: number; share: number }[] };
 export type ListeningReport = {
   minutes: number;
   listeners: number;
