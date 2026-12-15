@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { AFTER_PRAYER, adhkarAvailable } from "@/features/adhkar/content";
+import { prayerPhrases } from "@/features/prayer/phrases";
 import { PrayerTimesTool } from "@/features/prayer/PrayerTimesTool";
 import { DayStrip } from "@/features/tracker/DayStrip";
 import { isLocale } from "@/i18n/config";
@@ -32,6 +33,7 @@ export default async function PrayerTimesPage({ params }: { params: Params }) {
           h={t.hijri}
           locale={locale}
           track={t.tracker}
+          phrases={prayerPhrases()}
           afterTimes={
             adhkarAvailable() && (
               <p className="adhkar-links">

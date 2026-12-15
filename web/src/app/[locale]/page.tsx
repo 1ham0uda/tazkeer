@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { seo } from "@/lib/seo";
 import { UpcomingEvents } from "@/features/hijri/UpcomingEvents";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -124,7 +125,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section id="features" className="section" aria-labelledby="features-heading">
         <div className="container">
           <h2 id="features-heading">{t.home.featuresHeading}</h2>
-          <p className="muted">{t.home.featuresNote}</p>
+          <p className="muted">
+            {t.home.featuresNote} <Link href={`/${locale}/guide`}>{t.guide.title}</Link>
+          </p>
           <ul className="widget-grid">
             {show("prayer") && <PrayerWidget t={labels} locale={locale} />}
             {show("qibla") && <QiblaWidget t={labels} locale={locale} />}

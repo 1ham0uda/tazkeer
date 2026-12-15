@@ -5,7 +5,7 @@
  * "start"/"end" arrows and chevrons follow the reading direction of the
  * element they sit in (mirrored with :dir(rtl)); "left"/"right" never mirror.
  */
-type Name = "arrow-start" | "arrow-end" | "arrow-left" | "arrow-right" | "chevron-start" | "chevron-end" | "text-smaller" | "text-larger" | "reset" | "check" | "sun" | "moon" | "search" | "copy" | "beads" | "play" | "pause" | "skip-next" | "skip-prev" | "close" | "sliders" | "headphones" | "calendar" | "eye" | "eye-off" | "dashboard";
+type Name = "arrow-start" | "arrow-end" | "arrow-left" | "arrow-right" | "chevron-start" | "chevron-end" | "text-smaller" | "text-larger" | "reset" | "check" | "sun" | "moon" | "search" | "copy" | "beads" | "play" | "pause" | "skip-next" | "skip-prev" | "close" | "sliders" | "headphones" | "calendar" | "eye" | "eye-off" | "dashboard" | "help";
 
 const paths: Record<Name, React.ReactNode> = {
   "arrow-right": <path d="M5 12h14M13 6l6 6-6 6" />,
@@ -24,6 +24,12 @@ const paths: Record<Name, React.ReactNode> = {
     <>
       <path d="M4 4.5v15h16" />
       <path d="M8.5 16v-4M13 16V7.5M17.5 16v-6" />
+    </>
+  ),
+  help: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.4 9.6a2.7 2.7 0 1 1 3.9 2.5c-.9.5-1.3 1-1.3 1.9M12 17v.2" />
     </>
   ),
   eye: (

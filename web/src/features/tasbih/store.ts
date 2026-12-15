@@ -1,5 +1,6 @@
 "use client";
 
+import { markUsed } from "@/features/guide/store";
 import { useSyncExternalStore } from "react";
 import { hasAuthHint } from "@/features/account/client";
 import { fetchState, pushState } from "@/features/sync/client";
@@ -112,6 +113,7 @@ export function useTasbihList() {
 const newId = () => Math.random().toString(36).slice(2, 10);
 
 export function addCounter(label: string, target: number | null): string {
+  markUsed("tasbih.many");
   const id = newId();
   update([...get().items, { id, label: label.trim().slice(0, 60), target, total: 0 }]);
   return id;

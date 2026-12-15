@@ -1,6 +1,6 @@
 # User guide plan — website and app
 
-**Status:** Proposed (15 December 2026; extended the same day with feature tips and the adhan phrases). Nothing is built until the project owner approves it.
+**Status:** Approved by the project owner on 15 December 2026, with the recommendations in §2b and §4 (ADR 0027).
 **Goal:** Anyone can find out how to do what they want, including the small options that are easy to miss. To be finished before the store release.
 
 ## 1. The parts

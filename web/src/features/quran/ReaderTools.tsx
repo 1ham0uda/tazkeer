@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { api, hasAuthHint, type Bookmark, type Place } from "@/features/account/client";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { RangeForm } from "@/features/audio/AudioDock";
 import { useHasReciters } from "@/features/audio/ListenButton";
 import { play } from "@/features/audio/player";
+import { markUsed } from "@/features/guide/store";
 import { saveLastPlace } from "./lastPlace";
 
 export type ReaderLabels = {
@@ -18,6 +21,7 @@ export type ReaderLabels = {
   tafsir: string;
   listen: string;
   listenOnly: string;
+  memorise: string;
 };
 
 const key = (p: { surah: number; ayah: number }) => `${p.surah}:${p.ayah}`;
@@ -31,12 +35,13 @@ function placeOf(el: Element): Place | null {
  * Bookmarks and the last reading place for signed-in readers. Reads the ayah
  * buttons rendered by AyahRun; never touches the Quran text itself.
  */
-export function ReaderTools({ locale, labels, surahNames, reciter }: { locale: string; labels: ReaderLabels; surahNames: Record<number, string>; reciter?: string }) {
+export function ReaderTools({ locale, labels, audio, surahNames, reciter }: { locale: string; labels: ReaderLabels; audio: Dictionary["audio"]; surahNames: Record<number, string>; reciter?: string }) {
   const [signedIn, setSignedIn] = useState(false);
   const [marks, setMarks] = useState<Set<string>>(new Set());
   const [selected, setSelected] = useState<Place | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [memorise, setMemorise] = useState(false);
   const lastSaved = useRef("");
   const hasAudio = useHasReciters();
 
@@ -60,15 +65,18 @@ export function ReaderTools({ locale, labels, surahNames, reciter }: { locale: s
     });
   }, [marks]);
 
-  // Selecting an ayah opens the bar.
+  // Pressing an ayah, or its number, opens the bar.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const btn = (e.target as Element | null)?.closest?.(".ayah-num");
+      const btn = (e.target as Element | null)?.closest?.(".ayah, .ayah-num");
       if (!btn) return;
+      // Text being selected to copy is left alone.
+      if (window.getSelection()?.toString()) return;
       const p = placeOf(btn);
       if (p) {
         setSelected(p);
         setFailed(false);
+        setMemorise(false);
       }
     };
     document.addEventListener("click", onClick);
@@ -130,7 +138,10 @@ export function ReaderTools({ locale, labels, surahNames, reciter }: { locale: s
     }
     const next = new Set(marks);
     if (isMarked) next.delete(key(selected));
-    else next.add(key(selected));
+    else {
+      next.add(key(selected));
+      markUsed("reader.bookmark");
+    }
     setMarks(next);
   }
 
@@ -168,6 +179,7 @@ export function ReaderTools({ locale, labels, surahNames, reciter }: { locale: s
             type="button"
             className="button"
             onClick={() => {
+              markUsed("reader.one");
               // Only this ayah, once (the basmala first at the top of a surah).
               void play({ surah: selected.surah, ayah: selected.ayah, reciter, settings: { range: { surah: selected.surah, from: selected.ayah, to: selected.ayah, loops: 1 } } });
               setSelected(null);
@@ -176,13 +188,19 @@ export function ReaderTools({ locale, labels, surahNames, reciter }: { locale: s
             {labels.listenOnly}
           </button>
         )}
-        <Link className="button" href={`/${locale}/quran/${selected.surah}/tafsir#t${selected.surah}-${selected.ayah}`}>
+        {hasAudio && (
+          <button type="button" className="button" aria-expanded={memorise} onClick={() => setMemorise(!memorise)}>
+            {labels.memorise}
+          </button>
+        )}
+        <Link className="button" onClick={() => markUsed("reader.tafsir")} href={`/${locale}/quran/${selected.surah}/tafsir#t${selected.surah}-${selected.ayah}`}>
           {labels.tafsir}
         </Link>
         <button type="button" className="button" onClick={() => setSelected(null)}>
           {labels.close}
         </button>
       </div>
+      {memorise && <RangeForm key={key(selected)} surah={selected.surah} ayah={selected.ayah} fresh reciter={reciter} t={audio} num={new Intl.NumberFormat(locale, { useGrouping: false })} onDone={() => setSelected(null)} />}
       {failed && (
         <p className="field-error" role="alert">
           {labels.saveFailed}

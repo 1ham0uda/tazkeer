@@ -1,5 +1,6 @@
 "use client";
 
+import { markUsed } from "@/features/guide/store";
 import { useSyncExternalStore } from "react";
 import { api, hasAuthHint } from "@/features/account/client";
 import { MAX_BATCH, entryKey, keyToEntry, parseEntry, type Entry } from "./definitions";
@@ -98,6 +99,8 @@ export function isDone(entries: Entries, e: Pick<Entry, "kind" | "ref" | "period
 }
 
 export function mark(entry: Entry, done: boolean) {
+  if (done && entry.kind === "prayer") markUsed("prayer.mark");
+  if (done && entry.ref.startsWith("plan-")) markUsed("tracker.plan");
   if (!parseEntry(entry)) return;
   const k = entryKey(entry);
   const entries = { ...get().entries };

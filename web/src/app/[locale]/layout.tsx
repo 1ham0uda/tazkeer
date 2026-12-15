@@ -2,6 +2,7 @@ import { AudioDock } from "@/features/audio/AudioDock";
 import { AnnouncementBar } from "@/features/admin/AnnouncementBar";
 import { StoreButtons } from "@/features/home/StoreButtons";
 import { loadSurahList, quranAvailable } from "@/features/quran/content";
+import { GuideHost } from "@/features/guide/GuideHost";
 import { Beacon } from "@/features/telemetry/Beacon";
 import { TrackerSync } from "@/features/tracker/TrackerSync";
 import type { Metadata } from "next";
@@ -94,6 +95,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           {children}
         </main>
         {flags.listen && <AudioDock locale={locale} t={t.audio} surahNames={surahNames} />}
+        <GuideHost locale={locale} t={t.guide} />
         <footer className="site-footer">
           <div className="container">
             <div className="footer-app">
@@ -102,6 +104,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             </div>
             <p>{t.footer.nonProfit}</p>
             <p>
+              <a href={`/${locale}/guide`}>{t.guide.title}</a>
+              {" · "}
               <a href={`/${locale}/credits`}>{t.footer.credits}</a>
               {" · "}
               <a href={`/${locale}/privacy`}>{t.footer.privacy}</a>

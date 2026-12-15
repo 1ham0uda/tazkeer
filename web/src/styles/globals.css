@@ -1572,6 +1572,10 @@ button.ayah-num.is-bookmarked {
   box-shadow: inset 0 -0.12em 0 var(--color-brand-accent);
 }
 
+.ayah[data-a] {
+  cursor: pointer;
+}
+
 .ayah.is-selected {
   background: color-mix(in srgb, var(--color-brand-accent) 14%, transparent);
   border-radius: 0.2em;
@@ -1590,6 +1594,8 @@ button.ayah-num.is-bookmarked {
   margin-inline: auto;
   padding: var(--space-3);
   background: var(--color-surface);
+  max-block-size: 80vh;
+  overflow-y: auto;
   border: 1px solid var(--color-outline);
   border-radius: var(--radius);
   box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
@@ -5483,4 +5489,331 @@ html[lang="ar"] .surah-name-inline {
 .admin-entry .button:hover {
   background: #cfa68d;
   border-color: #cfa68d;
+}
+
+/* The user guide (docs/19_USER_GUIDE_PLAN.md): low cards that never cover the page. */
+
+.guide-panel,
+.guide-tip {
+  position: fixed;
+  inset-inline: var(--space-3);
+  inset-block-end: var(--space-3);
+  z-index: 24;
+  margin-inline: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+  animation: guide-in 0.25s ease-out;
+}
+
+body.has-audio-dock .guide-panel,
+body.has-audio-dock .guide-tip {
+  inset-block-end: 5.25rem;
+}
+
+@keyframes guide-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+.guide-panel {
+  max-inline-size: 28rem;
+  max-block-size: min(60vh, 30rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-panel:focus {
+  outline: none;
+}
+
+.guide-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.guide-head p {
+  flex: 1;
+  margin: 0;
+  font-weight: 700;
+}
+
+.guide-ask {
+  margin: 0;
+  padding: var(--space-3) var(--space-3) 0;
+  font-weight: 600;
+}
+
+.guide-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  overflow-y: auto;
+}
+
+.guide-list button {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border: 0;
+  border-block-end: 1px solid var(--color-border-subtle);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.guide-list li:last-child button {
+  border-block-end: 0;
+}
+
+.guide-auto {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-block-start: 1px solid var(--color-border-subtle);
+}
+
+.guide-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  transition: block-size 0.2s ease;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.guide-track::-webkit-scrollbar {
+  display: none;
+}
+
+.guide-track > li {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding: var(--space-3);
+  max-block-size: 18rem;
+  overflow-y: auto;
+}
+
+.guide-track h3,
+.guide-task h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.1rem;
+}
+
+.guide-track p,
+.guide-task p {
+  margin: 0 0 var(--space-2);
+}
+
+.guide-steps {
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.guide-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  gap: var(--space-2);
+}
+
+.guide-steps li::before {
+  content: counter(step);
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-surface-subtle);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+[lang="ar"] .guide-steps li::before {
+  content: counter(step, arabic-indic);
+}
+
+.guide-try {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-block-size: 2.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.guide-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 var(--space-3) var(--space-2);
+}
+
+.guide-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.guide-dots span {
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-radius: 999px;
+  background: var(--color-border-subtle);
+}
+
+.guide-dots span[data-on] {
+  background: var(--color-primary);
+}
+
+.guide-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-block-start: 1px solid var(--color-border-subtle);
+  font-size: 0.95rem;
+}
+
+.guide-foot a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.guide-tip {
+  max-inline-size: 26rem;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.guide-tip > div {
+  flex: 1;
+}
+
+.guide-tip p {
+  margin: 0 0 var(--space-1);
+}
+
+.guide-tip-label {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* On wide screens the cards sit in the corner, beside the content. */
+@media (min-width: 64rem) {
+  .guide-panel,
+  .guide-tip {
+    inset-inline-start: auto;
+    inset-inline-end: var(--space-5, 1.5rem);
+    inline-size: 26rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-panel,
+  .guide-tip {
+    animation: none;
+  }
+}
+
+.guide-search {
+  max-inline-size: 32rem;
+  margin-block-end: var(--space-4);
+}
+
+.guide-contents {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.guide-contents a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 999px;
+  background: var(--color-surface);
+  text-decoration: none;
+}
+
+.guide-section,
+.guide-task {
+  scroll-margin-block-start: 8rem;
+}
+
+.guide-tasks {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  margin-block-end: var(--space-5, 1.5rem);
+}
+
+.prayer-phrase {
+  margin: 0;
+  text-align: center;
+}
+
+.prayer-phrase blockquote {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.9;
+}
+
+.prayer-phrase figcaption {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* Five buttons beside the name fit the narrowest phones. */
+@media (max-width: 30rem) {
+  .header-inner {
+    column-gap: var(--space-2);
+  }
+
+  .header-tools {
+    gap: 0.3rem;
+  }
+
+  .header-tools .icon-button {
+    inline-size: 2.35rem;
+    block-size: 2.35rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .brand-name {
+    display: none;
+  }
 }

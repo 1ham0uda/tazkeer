@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
+import { GuideButton } from "@/features/guide/GuideButton";
 import { AccountLink } from "@/features/account/AccountLink";
 import { flagForPath } from "@/features/admin/flags";
 import { getFlags } from "@/server/flags";
@@ -44,6 +45,7 @@ export async function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary 
               <Icon name="search" />
             </Link>
           )}
+          <GuideButton label={t.guide.button} />
           <AccountLink locale={locale} account={t.nav.account} login={t.nav.login} />
           <LanguageSwitch target={other} short={t.a11y.languageSwitchShort} label={t.a11y.languageSwitchLabel} />
           <ThemeButton labels={t.theme} template={t.a11y.themeButton} />

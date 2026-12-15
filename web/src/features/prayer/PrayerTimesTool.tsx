@@ -10,6 +10,8 @@ import { formatHijri, getHijriOffset, toHijri } from "@/features/hijri/hijri";
 import { addDays, computeDay, dateInZone, formatTime, nextPrayer, type YMD } from "./calc";
 import { countryDefault } from "./defaults";
 import { highLatitudeKeys, methodKeys, prayerKeys, type HighLatitudeKey, type MadhabKey, type MethodKey } from "./methods";
+import type { Phrase } from "@tazkeer/core/alerts/phrases";
+import { markUsed } from "@/features/guide/store";
 import type { PrayerPrefs } from "./storage";
 import { Countdown } from "./Countdown";
 import { SkyBackdrop } from "./SkyBackdrop";
@@ -43,7 +45,7 @@ function formatDate(instant: Date, timeZone: string, locale: Locale): string {
 type TrackLabels = { markPrayed: string; notYet: string };
 
 /** `afterTimes` is shown under the prayer list (links to related pages). */
-export function PrayerTimesTool({ t, h, locale, track, afterTimes }: { t: T; h: H; locale: Locale; track: TrackLabels; afterTimes?: React.ReactNode }) {
+export function PrayerTimesTool({ t, h, locale, track, afterTimes, phrases }: { t: T; h: H; locale: Locale; track: TrackLabels; afterTimes?: React.ReactNode; phrases: Phrase[] }) {
   const { ready, prefs, update, now, refresh, moved, dismissMoved } = usePrayerPrefs();
   const [dayOffset, setDayOffset] = useState(0);
 
@@ -57,6 +59,7 @@ export function PrayerTimesTool({ t, h, locale, track, afterTimes }: { t: T; h: 
       h={h}
       track={track}
       afterTimes={afterTimes}
+      phrases={phrases}
       locale={locale}
       prefs={prefs}
       now={now}
@@ -75,6 +78,7 @@ type ViewProps = {
   h: H;
   track: TrackLabels;
   afterTimes?: React.ReactNode;
+  phrases: Phrase[];
   locale: Locale;
   prefs: PrayerPrefs;
   now: Date;
@@ -86,7 +90,7 @@ type ViewProps = {
   dismissMoved: () => void;
 };
 
-function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOffset, setDayOffset, onChange, moved, dismissMoved }: ViewProps) {
+function TimesView({ t, h, track, afterTimes, phrases, locale, prefs, now, refresh, dayOffset, setDayOffset, onChange, moved, dismissMoved }: ViewProps) {
   const loc = prefs.location!;
   const defaults = countryDefault(loc.countryCode);
   const method: MethodKey = prefs.method ?? defaults.method;
@@ -99,6 +103,7 @@ function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOf
   const times = useMemo(() => computeDay(loc.lat, loc.lon, ymd, settings), [loc.lat, loc.lon, ymdKey, settings]); // eslint-disable-line react-hooks/exhaustive-deps
   const tomorrow = useMemo(() => computeDay(loc.lat, loc.lon, addDays(ymd, 1), settings), [loc.lat, loc.lon, ymdKey, settings]); // eslint-disable-line react-hooks/exhaustive-deps
   const next = dayOffset === 0 ? nextPrayer(now, times, tomorrow) : null;
+  const phrase = next && phrases.find((x) => x.prayer === next.key);
   const country = countryName(loc.countryCode, locale);
   const anyMissing = prayerKeys.some((k) => times[k] === null);
   const dateInstant = times.dhuhr ?? new Date(Date.UTC(ymd.year, ymd.month - 1, ymd.day, 12));
@@ -184,6 +189,17 @@ function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOf
         </section>
       )}
 
+      {phrase && (
+        <figure className="prayer-phrase">
+          <blockquote lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+            {phrase[locale]}
+          </blockquote>
+          <figcaption>
+            <Link href={`/${locale}/hadith/${phrase.book}/n/${phrase.n}`}>{locale === "ar" ? phrase.bookAr : phrase.bookEn}</Link>
+          </figcaption>
+        </figure>
+      )}
+
       <ol className="times-list">
         {prayerKeys.map((key) => {
           const at = times[key];
@@ -215,7 +231,10 @@ function TimesView({ t, h, track, afterTimes, locale, prefs, now, refresh, dayOf
           <SelectField
             label={t.method}
             value={prefs.method ?? ""}
-            onChange={(v) => onChange({ ...prefs, method: v ? (v as MethodKey) : null })}
+            onChange={(v) => {
+              markUsed("prayer.mosque");
+              onChange({ ...prefs, method: v ? (v as MethodKey) : null });
+            }}
             options={[
               { value: "", label: fill(t.countryDefault, { country, method: t.methods[defaults.method] }) },
               ...methodKeys.map((k) => ({ value: k, label: t.methods[k] })),

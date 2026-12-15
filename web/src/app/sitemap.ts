@@ -19,7 +19,7 @@ function paths(): { path: string; priority: number; freq: MetadataRoute.Sitemap[
   const add = (path: string, priority: number, freq: MetadataRoute.Sitemap[number]["changeFrequency"] = "monthly") => out.push({ path, priority, freq });
   add("", 1, "weekly");
   for (const p of ["/prayer-times", "/qibla", "/hijri", "/quran", "/adhkar", "/hadith", "/names", "/listen", "/tasbih", "/tracker"]) add(p, 0.9);
-  for (const p of ["/contact", "/credits", "/privacy", "/terms"]) add(p, 0.3, "yearly");
+  for (const p of ["/guide", "/contact", "/credits", "/privacy", "/terms"]) add(p, 0.3, "yearly");
   if (quranAvailable()) {
     if (notesAvailable()) for (const s of range(114)) add(`/quran/${s}/tafsir`, 0.6);
     for (const p of range(604)) add(`/quran/page/${p}`, 0.5, "yearly");

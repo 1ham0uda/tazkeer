@@ -115,7 +115,7 @@ export default async function MushafPage({ params }: { params: Params }) {
             footer: <PageReadToggle page={n} label={t.tracker.pageRead} progress={t.tracker.pageReadProgress} />,
           }))}
         />
-        <ReaderTools locale={locale} labels={t.quran.reader} surahNames={names} />
+        <ReaderTools locale={locale} labels={t.quran.reader} audio={t.audio} surahNames={names} />
         <SourceNote t={t.quran} manifest={manifest} notice={loadSurah(firstSurah).notice} />
       </div>
     </section>

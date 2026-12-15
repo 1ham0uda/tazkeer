@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import { setSetting, useSetting } from "@/features/sync/settingsStore";
 import { Icon } from "@/components/Icon";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { markUsed } from "@/features/guide/store";
 import { AYAH_COUNTS } from "./model";
 import {
   getServerState,
@@ -100,7 +101,10 @@ export function AudioDock({ locale, t, surahNames }: { locale: string; t: Labels
           <div className="audio-fields">
             <label className="field">
               <span>{t.reciter}</span>
-              <select value={s.reciter ?? ""} onChange={(e) => setReciter(e.target.value)}>
+              <select value={s.reciter ?? ""} onChange={(e) => {
+                  markUsed("listen.reciter");
+                  setReciter(e.target.value);
+                }}>
                 {s.reciters?.map((r) => (
                   <option key={r.id} value={r.id}>
                     {name(r)}
@@ -143,7 +147,7 @@ export function AudioDock({ locale, t, surahNames }: { locale: string; t: Labels
             />
             <span>{t.follow}</span>
           </label>
-          {pos && <RangeForm key={`${pos.surah}-${s.settings.range ? 1 : 0}`} surah={pos.surah} ayah={pos.ayah} t={t} num={num} />}
+          {pos && <RangeForm key={`${pos.surah}-${s.settings.range ? `${s.settings.range.from}-${s.settings.range.to}` : 0}`} surah={pos.surah} ayah={pos.ayah} t={t} num={num} />}
           <p className="muted small">{t.privacy}</p>
         </div>
       )}
@@ -200,12 +204,13 @@ export function AudioDock({ locale, t, surahNames }: { locale: string; t: Labels
   );
 }
 
-function RangeForm({ surah, ayah, t, num }: { surah: number; ayah: number; t: Labels; num: Intl.NumberFormat }) {
+/** A passage to repeat. `fresh` (the ayah panel) starts from the pressed ayah alone, whatever is already repeating. */
+export function RangeForm({ surah, ayah, t, num, fresh, reciter, onDone }: { surah: number; ayah: number; t: Labels; num: Intl.NumberFormat; fresh?: boolean; reciter?: string; onDone?: () => void }) {
   const s = usePlayer();
   const max = AYAH_COUNTS[surah - 1];
-  const active = s.settings.range;
+  const active = fresh ? null : s.settings.range;
   const [from, setFrom] = useState(active?.from ?? ayah);
-  const [to, setTo] = useState(active?.to ?? Math.min(max, ayah + 4));
+  const [to, setTo] = useState(active?.to ?? (fresh ? ayah : Math.min(max, ayah + 4)));
   const [loops, setLoops] = useState(active?.loops ?? 3);
   const clamp = (v: number) => Math.min(max, Math.max(1, Math.round(v) || 1));
 
@@ -239,7 +244,9 @@ function RangeForm({ surah, ayah, t, num }: { surah: number; ayah: number; t: La
           className="button button-primary"
           onClick={() => {
             const a = Math.min(from, to), b = Math.max(from, to);
-            void play({ surah, ayah: a, settings: { range: { surah, from: a, to: b, loops } } });
+            markUsed("reader.memorise");
+            void play({ surah, ayah: a, reciter, settings: { range: { surah, from: a, to: b, loops } } });
+            onDone?.();
           }}
         >
           {t.applyRange}

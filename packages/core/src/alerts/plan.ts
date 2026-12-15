@@ -30,6 +30,8 @@ export type AlertPrefs = {
    * Reminders before the prayer are always notifications.
    */
   style: "notification" | "alarm";
+  /** A short hadith with the prayer's notification (ADR 0027). */
+  phrases: boolean;
 };
 
 export const ALERTS_STORAGE_KEY = "tazkeer-alerts-v1";
@@ -40,6 +42,7 @@ export const defaultAlertPrefs: AlertPrefs = {
   sound: "adhan",
   muezzin: DEFAULT_MUEZZIN,
   style: "notification",
+  phrases: true,
 };
 
 export function parseAlertPrefs(value: unknown): AlertPrefs {
@@ -53,6 +56,7 @@ export function parseAlertPrefs(value: unknown): AlertPrefs {
     sound: v.sound === "silent" || v.sound === "sound" ? v.sound : "adhan",
     muezzin: isMuezzin(v.muezzin) ? v.muezzin : DEFAULT_MUEZZIN,
     style: v.style === "alarm" ? "alarm" : "notification",
+    phrases: v.phrases !== false,
   };
 }
 

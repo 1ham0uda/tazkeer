@@ -393,7 +393,8 @@
       "saveFailed": "Could not save. Please try again.",
       "tafsir": "Tafsir and translation",
       "listen": "Listen from this ayah",
-      "listenOnly": "Listen to this ayah only"
+      "listenOnly": "Listen to this ayah only",
+      "memorise": "Repeat to memorise"
     },
     "notes": {
       "title": "Tafsir and translation",
@@ -537,7 +538,8 @@
       [
         "Without an account",
         "Prayer times, Qibla and the Hijri date are calculated in your browser. If you are not signed in, your city and settings stay in your browser only.",
-        "We use no external analytics, no advertising and no tracking cookies; how we count visits on this site is described under “Usage measurement” below."
+        "We use no external analytics, no advertising and no tracking cookies; how we count visits on this site is described under “Usage measurement” below.",
+        "Your browser or phone remembers which guide cards and tips you have seen, so they are not repeated. This is never sent to us."
       ],
       [
         "Usage measurement",
@@ -1555,11 +1557,40 @@
     "accountDelete": {
       "title": "Delete your Tazkeer account",
       "desc": "How to delete your Tazkeer account and all its data, in the app or on the website."
+    },
+    "guide": {
+      "title": "How to use Tazkeer, step by step",
+      "desc": "How to memorise an ayah by repetition, match the prayer times to your mosque, find the Qibla, plan a khatma and more, step by step."
     }
   },
   "announcement": {
     "label": "Announcement",
     "more": "More",
     "close": "Close the announcement"
+  },
+  "guide": {
+    "title": "User guide",
+    "lead": "Everything you can do in Tazkeer, step by step.",
+    "button": "Guide",
+    "ask": "What would you like to do?",
+    "auto": "Show guides and tips automatically",
+    "next": "Next",
+    "prev": "Back",
+    "done": "Got it",
+    "close": "Close the guide",
+    "browse": "Flip through the cards",
+    "list": "All guides for this page",
+    "full": "Full guide",
+    "tryIt": "Try it now",
+    "count": "{n} of {total}",
+    "tip": "Did you know?",
+    "showMe": "Show me how",
+    "closeTip": "Close",
+    "searchLabel": "Search the guide",
+    "searchPlaceholder": "For example: memorise, adhan, compass",
+    "none": "No guide has these words. Try another word.",
+    "contents": "Sections",
+    "contact": "Could not find it? Write to us",
+    "swipe": "Swipe to see the rest"
   }
 }

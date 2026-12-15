@@ -5,7 +5,7 @@ import { computeDay } from "@tazkeer/core/prayer/calc";
 
 const cairo = { lat: 30.06, lon: 31.25, timeZone: "Africa/Cairo" };
 const settings = { method: "Egyptian", madhab: "shafi", highLatitude: "auto" } as const;
-const allOn: AlertPrefs = { on: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true }, before: 0, sound: "sound", muezzin: "mulla", style: "notification" };
+const allOn: AlertPrefs = { on: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true }, before: 0, sound: "sound", muezzin: "mulla", style: "notification", phrases: true };
 
 describe("prayer alert planning", () => {
   it("plans nothing when every prayer is off", () => {
@@ -52,6 +52,7 @@ describe("prayer alert planning", () => {
       sound: "adhan",
       muezzin: "mulla",
       style: "notification",
+      phrases: true,
     });
     expect(parseAlertPrefs({ style: "alarm" }).style).toBe("alarm");
     expect(parseAlertPrefs({ before: 15, sound: "silent" }).before).toBe(15);

@@ -16,6 +16,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildPhrases, phraseRefs } from "../packages/core/src/alerts/phrases.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const src = path.join(root, "web", "content");
@@ -90,6 +91,18 @@ for (const [pack, edition] of Object.entries(PACKS)) {
   // The manifest without its file list (the app downloads the current one).
   const { files: _files, ...meta } = manifest;
   writeFileSync(path.join(out, "hadith", "manifest.json"), JSON.stringify(meta));
+  // The phrase with each prayer (ADR 0027): five excerpts cut from the checked chapter files.
+  const { books } = JSON.parse(buf.toString("utf8"));
+  const phrases = buildPhrases((r) => {
+    const rel = `${r.book}/${r.chapter}.json`;
+    const chapter = readFileSync(path.join(dir, rel));
+    if (sha256(chapter) !== manifest.files?.[rel]) fail(`hadith/${rel}: sha256 does not match the manifest`);
+    const h = JSON.parse(chapter.toString("utf8")).hadiths.find((x) => x.n === r.n);
+    const book = books.find((b) => b.slug === r.book);
+    return h && book ? { ar: h.ar, en: h.en, bookAr: book.ar, bookEn: book.en } : null;
+  });
+  if (phrases.length !== phraseRefs.length) fail("a prayer phrase was not found in the hadith edition");
+  writeFileSync(path.join(out, "hadith", "phrases.json"), JSON.stringify(phrases));
   summary.packs["hadith-index"] = { edition: manifest.hadith.edition.edition_id, exportedAt: manifest.exportedAt, files: 1, sha256: got };
 }
 
